@@ -47,7 +47,7 @@ export function buildFinalPlannerPage(): ToolPageEntry {
     path: '/final-grade-planner/',
     navLabel: 'Final grade planner',
     h1: 'Final Grade Planner — Every Class, One Plan',
-    title: 'Final Grade Calculator — What You Need on Every Final',
+    title: 'Final Grade Planner — Plan Every Final at Once',
     metaDescription:
       'Free final grade calculator: enter every class’s current grade, final weight and target to see the final-exam score each class needs.',
     badge: 'Final exams',
@@ -132,7 +132,9 @@ export function buildFinalPlannerPage(): ToolPageEntry {
     },
     related: [
       { path: '/final-exam-grade-calculator/', label: 'Final exam calculator', blurb: 'One class, one final: the score you need.' },
-      { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Current grade from weighted assessments.' },
+      { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade a single test or paper first.' },
+      { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Build the current course grade from weighted categories.' },
+      { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test score into the letter for one class.' },
       { path: '/semester-gpa-calculator/', label: 'Semester GPA calculator', blurb: 'Turn final grades into a semester GPA.' },
       { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'Credit-weighted GPA for college courses.' },
     ],

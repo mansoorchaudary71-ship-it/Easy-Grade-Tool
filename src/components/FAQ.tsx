@@ -260,6 +260,66 @@ export const WEIGHTED_COURSE_FAQS: FAQItem[] = [
   },
 ];
 
+/** Generic grade-intent FAQs for /grade-calculator/ (replaces WEIGHTED_COURSE_FAQS there). */
+export const GENERIC_GRADE_FAQS: FAQItem[] = [
+  {
+    id: 'generic-how-to-calculate',
+    category: 'general',
+    question: 'How do I calculate a grade from points?',
+    answer:
+      'Divide the points earned by the points possible and multiply by 100. A score of 42 out of 50 gives 42 ÷ 50 × 100 = 84%, which is a B on the standard scale.',
+  },
+  {
+    id: 'generic-calculator-vs-chart',
+    category: 'general',
+    question: 'What is the difference between this grade calculator and the EZ grader chart?',
+    answer:
+      'The calculator works out one score from any points earned and points possible. The EZ grader chart lists every score for one test size, so it is built for speed across a stack of papers. Use the chart when every question counts the same, and the calculator when questions carry different point values.',
+  },
+  {
+    id: 'generic-percent-to-letter',
+    category: 'general',
+    question: 'How do I turn a percentage into a letter grade?',
+    answer:
+      'Match the percentage to your school’s scale. On the standard scale, 90% and above is an A, 80% a B, 70% a C and 60% a D, with anything below 60% an F. On the plus/minus scale the bands split further — 87% is a B+, for example.',
+  },
+  {
+    id: 'generic-points-instead-of-percent',
+    category: 'general',
+    question: 'Can I grade with points instead of percentages?',
+    answer:
+      'Yes. Enter the points earned and the points possible for each piece of work and the calculator converts each one to a percentage first. Scores of 45 out of 50, 88 out of 100 and 27 out of 30 give 160 of 180 points, or 88.9%.',
+  },
+  {
+    id: 'generic-grade-calculator-for-teachers',
+    category: 'general',
+    question: 'What is a grade calculator for teachers?',
+    answer:
+      'A tool that turns scores into percentages and letter grades without hand division. Teachers use it between classes to check one paper, and use the EZ grader chart when a whole stack shares the same test size.',
+  },
+  {
+    id: 'generic-ungraded-work',
+    category: 'general',
+    question: 'How do I calculate my grade if some work is not graded yet?',
+    answer:
+      'Enter only the work that has a score. The result is your standing on the graded work so far, not a prediction — ungraded work is not counted as zero, and the figure changes as new scores arrive.',
+  },
+  {
+    id: 'generic-final-exam-target',
+    category: 'general',
+    question: 'What do I need on the final exam to keep my grade?',
+    answer:
+      'That depends on your current grade, the final’s weight and your target. The final exam grade calculator solves it directly: enter those three numbers and it gives the exact score you need, or says plainly if the target is out of reach.',
+  },
+  {
+    id: 'generic-free-to-use',
+    category: 'general',
+    question: 'Is this grade calculator free to use?',
+    answer:
+      'Yes. It runs in your browser, needs no account and works on a phone or a computer. Nothing you type is uploaded.',
+  },
+];
+
 /**
  * Per-page FAQ headings so each academic calculator gets its own eyebrow, title, intro and call to action
  * while sharing the exact same FAQ UI as every other tool. Keys match the page slugs.
@@ -267,6 +327,13 @@ export const WEIGHTED_COURSE_FAQS: FAQItem[] = [
 export type FaqHeading = Partial<Omit<ToolFaqConfig, 'items'>>;
 
 export const PAGE_FAQ_HEADINGS: Record<string, FaqHeading> = {
+  'grade-calculator': {
+    eyebrow: 'Grade Calculator FAQs',
+    title: 'Grade Calculator FAQs',
+    description:
+      'Straight answers on turning points into a percentage and a letter grade, the EZ grader chart, grading scales and what to do next.',
+    ctaText: 'Enter your points earned and points possible above to see your percentage and letter grade instantly.',
+  },
   'weighted-grade-calculator': {
     eyebrow: 'Weighted Grade FAQs',
     title: 'Weighted Grade Calculator FAQs',

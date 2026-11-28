@@ -46,11 +46,11 @@ const MANUAL: Record<string, { title?: string; h1?: string }> = {
     h1: 'How to Grade Tests Faster: A Stack of 30 in 15 Minutes, Without Errors',
   },
   'grading-scale': {
-    title: 'Grading Scale Chart Generator — 5 to 100 Questions',
+    title: 'Grading Scale Chart — Free Generator for 5 to 100 Questions',
     h1: 'Grading Scale Chart Generator',
   },
   'final-grade-planner': {
-    title: 'Final Grade Planner — What You Need on Every Final',
+    title: 'Final Grade Planner — Plan Every Final at Once',
   },
   'how-many-questions-can-i-miss': {
     h1: 'How Many Questions Can You Miss?',

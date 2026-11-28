@@ -18,6 +18,17 @@ export interface WorkedExampleData {
   outcomes: { label: string; result: string; commentary: string }[];
 }
 
+/**
+ * A lookup table rendered under the tool (same shape as ToolPageTable in toolPages.ts).
+ * FLAGGED: ProgrammaticCalculatorView does not render this yet — see DIFF-REPORT.
+ */
+export interface ProgrammaticLookupTable {
+  heading: string;
+  intro?: string;
+  columns: string[];
+  rows: string[][];
+}
+
 export interface ProgrammaticSeoEntry {
   slug: string;
   path: string;
@@ -34,6 +45,15 @@ export interface ProgrammaticSeoEntry {
   courseName: string;
   initialAssessments?: AssessmentItem[];
   workedExample: WorkedExampleData;
+  /**
+   * Optional second worked example (points-based case) and lookup tables.
+   * FLAGGED: ProgrammaticCalculatorView renders neither `workedExample` nor these
+   * fields today — rendering support is still needed (see DIFF-REPORT).
+   */
+  secondWorkedExample?: WorkedExampleData;
+  lookupTables?: ProgrammaticLookupTable[];
+  /** Plain-language rounding policy shown with the tables. */
+  roundingPolicy?: string;
   audienceComparison: {
     heading: string;
     whoItIsFor: string;
@@ -123,6 +143,79 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
         },
       ],
     },
+    secondWorkedExample: {
+      title: 'Worked example: points instead of percentages',
+      scenario:
+        'A student has 412 of 500 points before a 100-point final in a 600-point course and wants an 80% course total.',
+      inputs: [
+        { label: 'Points earned so far', value: '412 of 500' },
+        { label: 'Final exam points', value: '100' },
+        { label: 'Course total', value: '600 points' },
+        { label: 'Target course grade', value: '80.0%' },
+      ],
+      steps: [
+        {
+          step: 'Step 1: Turn the target into points',
+          formula: 'Target Points = Target Grade × Course Total',
+          math: '0.80 × 600 = 480 points needed in total',
+          explanation: 'An 80% course total means 480 of the 600 course points.',
+        },
+        {
+          step: 'Step 2: Subtract the points already earned',
+          formula: 'Points Needed = Target Points − Points Earned',
+          math: '480 − 412 = 68 points',
+          explanation: 'The final must supply the 68 points not yet earned.',
+        },
+        {
+          step: 'Step 3: Read the result as an exam score',
+          formula: 'Required Exam Score = Points Needed ÷ Exam Points',
+          math: '68 ÷ 100 = 68.0%',
+          explanation:
+            '68 points on a 100-point exam is 68%. The same answer comes from the percentage formula: the current grade is 412 ÷ 500 = 82.4%, the exam weight is 100 ÷ 600 = 16.7%, and (80 − 82.4 × 0.833) ÷ 0.167 = 68.0%.',
+        },
+      ],
+      outcomes: [
+        {
+          label: 'Points needed on the final',
+          result: '68 of 100 points',
+          commentary: 'Score at least 68 points on the final to finish the course at 80%.',
+        },
+        {
+          label: 'As a percentage',
+          result: '68.0% Required',
+          commentary: 'The points method and the percentage formula agree: 68 points out of 100 is 68.0%.',
+        },
+      ],
+    },
+    lookupTables: [
+      {
+        heading: 'What you need on the final for each letter grade',
+        intro: 'For the worked example above: 84% banked on 75% of the course, final exam worth 25%.',
+        columns: ['Target letter', 'Course grade', 'Score needed on the final'],
+        rows: [
+          ['A', '90%', '108.0% — not possible'],
+          ['B+', '86%', '92.0%'],
+          ['B', '80%', '68.0%'],
+          ['C', '70%', '28.0%'],
+          ['D', '60%', 'Already secured (needs −12.0%)'],
+        ],
+      },
+      {
+        heading: 'If you score… — what the final does to your course grade',
+        intro: 'Same 84% standing and 25% final: try an exam score and read the course result.',
+        columns: ['Exam score', 'Course result', 'Letter (standard scale)'],
+        rows: [
+          ['50%', '75.5%', 'C'],
+          ['60%', '78.0%', 'C'],
+          ['70%', '80.5%', 'B'],
+          ['80%', '83.0%', 'B'],
+          ['90%', '85.5%', 'B'],
+          ['100%', '88.0%', 'B+'],
+        ],
+      },
+    ],
+    roundingPolicy:
+      'The solver works from your exact numbers and shows the required score to one decimal place, using ordinary rounding (67.94% shows as 67.9%). It does not round the answer up, so treat the shown figure as a minimum: a required 67.9% means 67.9% or higher, and aiming one point above it covers the rounding. A required score above 100% is flagged as out of reach, and a required score at or below 0% is flagged as already secured — the tool never hides either case behind a rounded number.',
     audienceComparison: {
       heading: 'Who This Calculator Is For vs. General Grade Calculator',
       whoItIsFor:
@@ -307,6 +400,20 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
         question: 'How does a heavier final exam weight change the score I need?',
         answer:
           'A heavier exam means less is banked, so it matters more. With a 78% average on the 60% of the course already marked, a 40% weighting and an 80% target, you bank 46.8 points and need (80 − 46.8) ÷ 0.40 = 83%.',
+      },
+      {
+        id: 'faq-final-how-much-change',
+        category: 'final-exam',
+        question: 'How much can the final change my grade?',
+        answer:
+          'By at most the exam weight, in percentage points. Every point on the final moves the course grade by the exam weight as a decimal, so on a 25% final a 20-point swing on the exam moves the course grade by 5 points. With 84% banked on 75% of the course, the final can move the result across a 25-point range, from 63.0% with a zero to 88.0% with a perfect paper.',
+      },
+      {
+        id: 'faq-final-worth-40',
+        category: 'final-exam',
+        question: 'What do I need on my final if it is worth 40% of my grade?',
+        answer:
+          'Bank 60% of your current grade first, then divide what is left by 0.40. With 84% and a 40% final you bank 50.4 points: an A (90%) needs (90 − 50.4) ÷ 0.40 = 99%, a B (80%) needs 74%, and a C (70%) needs 49%.',
       },
     ],
     searchVolumeTier: 'high',

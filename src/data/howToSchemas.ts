@@ -1,0 +1,627 @@
+import { SITE_LAUNCH_DATE, SITE_LAST_MODIFIED, CONTACT_EMAIL } from './seoConfig.ts';
+
+/**
+ * Per-page HowTo structured data (Phase 2/3 SEO, 2026-11-28).
+ *
+ * One HowTo block per page, written for what THAT page's tool does — never for a
+ * feature the tool lacks. The generic weighted-grade HowTo in
+ * `src/components/ManualGradeHowTo.tsx` (`getHowToSchema`) is NOT used here: it
+ * describes weighted-grade maths, so it must not be emitted on the retitled
+ * `/grade-calculator/` (EZ Grader intent) or on GPA/converter pages.
+ *
+ * `/cgpa-to-percentage-calculator/` is deliberately ABSENT: it already has its
+ * own HowTo via `getCgpaHowToSchema` (wired as `hasCgpaHowTo` in the injector).
+ * `resolvePageHowTo` returns `undefined` for it so the two never double-emit.
+ *
+ * Grading-scale N-question pages share one template: the page size `{n}` is
+ * substituted at resolve time (`/grading-scale/16-questions/` etc.).
+ */
+
+export interface PageHowToStep {
+  name: string;
+  text: string;
+  formula?: string;
+}
+
+export interface PageHowToData {
+  name: string;
+  description: string;
+  totalTime?: string;
+  steps: PageHowToStep[];
+}
+
+const HOWTO_BY_PATH: Record<string, PageHowToData> = {
+  '/': {
+    name: 'How to Use the EZ Grader Chart',
+    description:
+      'Use the EZ grader chart to grade a test: enter the number of questions, pick a scale, count the wrong answers and read the percentage and letter grade.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter the number of questions',
+        text: 'Count the questions on the test and enter that number above. The chart builds one row for every possible number of wrong answers.',
+      },
+      {
+        name: 'Pick your grading scale',
+        text: 'Choose the standard A–F scale, the plus/minus scale, or the 7-point scale — or set your own cutoffs. The chart updates immediately.',
+        formula: 'Standard scale: A 90%, B 80%, C 70%, D 60%. 7-point scale: A 93%, B 86%, C 79%, D 72%.',
+      },
+      {
+        name: 'Count the wrong answers on a paper',
+        text: 'Mark the paper and count how many answers are wrong. Each row of the chart is one wrong-answer count.',
+      },
+      {
+        name: 'Read the percentage and letter across the row',
+        text: 'Find the row for that wrong-answer count and read the percentage and letter grade straight off it — no division per paper.',
+        formula: 'Percentage = (questions − wrong answers) ÷ questions × 100',
+      },
+      {
+        name: 'Print the chart or save a PDF',
+        text: 'Press Print chart for a clean printout, or Download PDF to keep the chart beside you while you grade the stack.',
+      },
+    ],
+  },
+  '/grade-calculator': {
+    name: 'How to Calculate a Grade',
+    description:
+      'Calculate a grade from points earned and points possible, read the letter grade, and use the EZ grader chart for a whole test.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter the points earned and the points possible',
+        text: 'Type the score as points earned out of points possible — for example 42 out of 50. For a test counted by questions, use the EZ grader chart on the homepage instead.',
+      },
+      {
+        name: 'Work out the percentage',
+        text: 'Divide the points earned by the points possible and multiply by 100.',
+        formula: 'Percentage = points earned ÷ points possible × 100',
+      },
+      {
+        name: 'Read the letter grade',
+        text: 'Match the percentage to your grading scale. On the standard scale, 90% and above is an A, 80% a B, 70% a C and 60% a D.',
+      },
+      {
+        name: 'Add more scores if the grade has parts',
+        text: 'If the grade comes from several pieces of work, enter each one. For a course split into weighted categories, use the category grade calculator; for one final exam, use the final exam grade calculator.',
+      },
+      {
+        name: 'Print or save the result',
+        text: 'Print the result or export the grade report as a PDF for your records.',
+      },
+    ],
+  },
+  '/gpa-calculator': {
+    name: 'How to Calculate Your Projected GPA',
+    description:
+      'Calculate your projected GPA: list courses with grades and credit hours, work out quality points, and divide by total credits.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'List every course with its grade and credit hours',
+        text: 'Enter each course’s final letter grade and its credit hours. A 4-credit course counts more than a 2-credit course with the same grade.',
+      },
+      {
+        name: 'Turn each letter into grade points',
+        text: 'Use the 4.0 scale: A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps (A- = 3.7, B+ = 3.3). If your school counts A+ as 4.33, set that in the calculator.',
+      },
+      {
+        name: 'Multiply grade points by credit hours',
+        text: 'Each course’s grade points times its credit hours gives its quality points.',
+        formula: 'Quality points = grade points × credit hours',
+      },
+      {
+        name: 'Add the quality points and divide by total credits',
+        text: 'Add all the quality points together and divide by the total credit hours. That is your semester GPA.',
+        formula: 'GPA = total quality points ÷ total credits',
+      },
+      {
+        name: 'Project the cumulative figure',
+        text: 'Add your previous GPA and credits to see the cumulative result. Try different grades for the next term to project where your overall GPA lands — the calculator shows the combined figure live, before grades post.',
+      },
+    ],
+  },
+  '/weighted-gpa-calculator': {
+    name: 'How to Calculate a Weighted GPA',
+    description:
+      'Calculate a weighted GPA: list courses with grades, credits and levels, add honors or AP/IB bonuses, and divide by total credits.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'List each course with its grade, credits and level',
+        text: 'Enter every course, marking each one regular, honors or AP/IB.',
+      },
+      {
+        name: 'Turn each letter into 4.0-scale points',
+        text: 'A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps (A- = 3.7, B+ = 3.3).',
+      },
+      {
+        name: 'Add your school’s bonus for harder courses',
+        text: 'Add the bonus your school publishes — commonly 0.5 for honors and 1.0 for AP or IB. A course graded F earns no bonus.',
+        formula: 'Weighted points = grade points + bonus',
+      },
+      {
+        name: 'Multiply by credits and add everything up',
+        text: 'Multiply each course’s weighted points by its credits, then add all the products together.',
+        formula: 'Weighted GPA = sum of (grade points + bonus) × credits ÷ total credits',
+      },
+      {
+        name: 'Divide by total credits and compare with unweighted',
+        text: 'Divide the total by the total credits. The calculator shows the weighted and unweighted GPA side by side, from the same courses.',
+      },
+    ],
+  },
+  '/semester-gpa-calculator': {
+    name: 'How to Calculate Your Semester GPA',
+    description: 'Calculate your semester GPA from this term’s courses, grades and credit hours.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'List this semester’s courses',
+        text: 'Enter each course with its final letter grade and credit hours. Leave pass/fail courses out.',
+      },
+      {
+        name: 'Convert letters to grade points',
+        text: 'A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps (A- = 3.7, B+ = 3.3).',
+      },
+      {
+        name: 'Multiply by credits to get quality points',
+        text: 'Grade points times credit hours, per course.',
+        formula: 'Quality points = grade points × credit hours',
+      },
+      {
+        name: 'Divide total quality points by total credits',
+        text: 'The result is your semester GPA for this term only.',
+        formula: 'Semester GPA = total quality points ÷ total credits',
+      },
+    ],
+  },
+  '/cumulative-gpa-calculator': {
+    name: 'How to Calculate Your Cumulative GPA',
+    description:
+      'Calculate your cumulative GPA from your previous GPA and credits plus this semester’s GPA and credits.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Enter your previous GPA and credits',
+        text: 'Use the cumulative GPA and total credits on your transcript so far.',
+      },
+      {
+        name: 'Enter this semester’s GPA and credits',
+        text: 'Use the semester GPA from your courses, with the credits that semester carried.',
+      },
+      {
+        name: 'Weight each GPA by its credits and add them',
+        text: 'Multiply each GPA by its credits, then add the two products.',
+        formula: 'Cumulative GPA = (previous GPA × previous credits + semester GPA × semester credits) ÷ total credits',
+      },
+      {
+        name: 'Test the semester GPA you need',
+        text: 'Try a higher semester GPA to see what it does to the cumulative figure. If the semester GPA needed for a target is above 4.0, the target cannot be reached in one semester.',
+      },
+    ],
+  },
+  '/high-school-gpa-calculator': {
+    name: 'How to Calculate Your High School GPA',
+    description: 'Calculate your high school GPA from your courses, grades, levels and credits.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'List your courses with grades and levels',
+        text: 'Enter each course, marking it regular, honors or AP/IB. Most high school courses count as one credit each.',
+      },
+      {
+        name: 'Convert letters to grade points',
+        text: 'A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps where your school uses them.',
+      },
+      {
+        name: 'Add your school’s bonus for weighted courses',
+        text: 'Commonly 0.5 for honors and 1.0 for AP/IB — but use your school’s published table, not another school’s.',
+      },
+      {
+        name: 'Average with credits and read both figures',
+        text: 'Divide total quality points by total credits. The calculator shows the weighted and unweighted GPA side by side.',
+        formula: 'GPA = total quality points ÷ total credits',
+      },
+    ],
+  },
+  '/college-gpa-calculator': {
+    name: 'How to Calculate Your College GPA',
+    description: 'Calculate your college GPA from your courses, letter grades and credit hours.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'List your courses with grades and credit hours',
+        text: 'Enter each course’s letter grade and its credit hours. Credit hours decide the weight: a 4-credit A moves your GPA twice as much as a 2-credit A.',
+      },
+      {
+        name: 'Convert letters to grade points',
+        text: 'A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps (A- = 3.7, B+ = 3.3). Leave pass/fail courses out.',
+      },
+      {
+        name: 'Multiply grade points by credit hours',
+        text: 'Each course’s grade points times its credit hours gives its quality points.',
+        formula: 'Quality points = grade points × credit hours',
+      },
+      {
+        name: 'Divide by total credit hours',
+        text: 'Total quality points divided by total credit hours is the semester GPA. Add your previous GPA and credits for the cumulative figure.',
+        formula: 'Semester GPA = total quality points ÷ total credit hours',
+      },
+    ],
+  },
+  '/weighted-vs-unweighted-gpa': {
+    name: 'How to Compare Weighted and Unweighted GPA',
+    description: 'Compare weighted and unweighted GPA from the same course list.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'List the same courses for both figures',
+        text: 'Use one course list so the two GPAs describe the same grades.',
+      },
+      {
+        name: 'Work out the unweighted GPA first',
+        text: 'Convert every letter to 4.0-scale points, multiply by credits, add the quality points and divide by total credits. Every course counts the same.',
+      },
+      {
+        name: 'Add the bonus points for the weighted GPA',
+        text: 'Add your school’s bonus (commonly 0.5 for honors, 1.0 for AP/IB) to each weighted course’s points, then average again the same way.',
+      },
+      {
+        name: 'Read the gap between the two',
+        text: 'The difference is entirely the bonus points. A large gap means a schedule full of weighted courses; report the figure your school prints, on the scale it prints it on.',
+      },
+    ],
+  },
+  '/final-grade-planner': {
+    name: 'How to Plan Every Final at Once',
+    description:
+      'Plan every final at once: enter each class’s current grade, final weight and target, and read the required score.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter every class',
+        text: 'Add up to 10 classes, each with its current grade, the final exam’s weight and the target grade.',
+      },
+      {
+        name: 'Solve each class separately',
+        text: 'Each class gets its own required final score from its own numbers.',
+        formula: 'Required final = (target − current grade × (1 − final weight)) ÷ final weight',
+      },
+      {
+        name: 'Sort the three verdicts',
+        text: 'Secured means the target holds even with 0% on the final. Possible means the required score is between 0% and 100%. Impossible means the required score is above 100% — no final score reaches that target.',
+      },
+      {
+        name: 'Rank revision time by the gap',
+        text: 'Put the most hours where the gap between the current grade and the required final is largest, and re-target the impossible ones now, while there is still time to choose.',
+      },
+    ],
+  },
+  '/how-many-questions-can-i-miss': {
+    name: 'How to Work Out How Many Questions You Can Miss',
+    description: 'Work out how many questions you can miss on a test and still hold your target grade.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Enter the number of questions',
+        text: 'Type the test length. The calculator works for any size from 1 to 1000 questions.',
+      },
+      {
+        name: 'Pick the grade you are aiming for',
+        text: 'Choose a letter grade or a custom target percentage.',
+      },
+      {
+        name: 'Read the largest miss count that still holds the grade',
+        text: 'The calculator adds one miss at a time until the rounded score slips under the grade’s minimum, and reports the last count that still cleared it.',
+        formula: 'Score = (questions − wrong) ÷ questions × 100, rounded to one decimal place',
+      },
+      {
+        name: 'Check the next miss',
+        text: 'One more wrong answer costs a full step and drops a letter, so the limit is a budget — spend it on the topics you could not have learned.',
+      },
+    ],
+  },
+  '/final-exam-grade-calculator': {
+    name: 'How to Calculate the Score You Need on Your Final Exam',
+    description:
+      'Work out the minimum final exam score for your target course grade from your current grade and the exam weight.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Find your current course grade',
+        text: 'Read your current percentage from your gradebook, or work it out with the weighted grade calculator. In the worked example it is 84%.',
+      },
+      {
+        name: 'Find the final exam weight in your syllabus',
+        text: 'Write the weight as a decimal: a 25% final is 0.25. If your class uses points, divide the exam points by the course total — a 100-point exam in a 600-point course is 0.167.',
+      },
+      {
+        name: 'Choose your target course grade',
+        text: 'Pick the course result you want, for example 80% for a B, or your syllabus pass mark (often 60% or 70%).',
+      },
+      {
+        name: 'Apply the formula',
+        text: 'Required score = (target − current × (1 − weight)) ÷ weight. With 84%, a 25% final and an 80% target: (80 − 84 × 0.75) ÷ 0.25 = 68%. If the answer is above 100% the target is out of reach; if it is zero or below, the target is already secured.',
+      },
+    ],
+  },
+  '/test-grade-calculator': {
+    name: 'How to Calculate a Test Grade',
+    description:
+      'Turn points earned and points possible into a percentage and a letter grade, with bonus points and penalties.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Add any bonus points and subtract any penalty',
+        text: 'Adjusted points = points earned + bonus points − penalty points. For 42 earned with 2 bonus points, that is 44 points.',
+      },
+      {
+        name: 'Divide by the points possible',
+        text: 'Percentage = adjusted points ÷ points possible × 100. For 44 out of 50: 44 ÷ 50 × 100 = 88%.',
+      },
+      {
+        name: 'Read the letter from your scale',
+        text: 'On the common 10-point scale 88% is a B; on the plus/minus scale it is a B+ (87–89.99%).',
+      },
+      {
+        name: 'Check the points needed for the next grade',
+        text: 'Multiply the next cutoff by the points possible and round up: 90% of 50 is 45 points, so one more point would have reached an A.',
+      },
+    ],
+  },
+  '/quiz-grade-calculator': {
+    name: 'How to Grade a Quiz',
+    description:
+      'Grade a short quiz from the number of questions and how many were missed, including half-credit answers.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Count the correct answers',
+        text: 'Subtract the missed questions from the total. On a 20-question quiz with 3 wrong, that is 17 correct. Count each half-credit answer as 0.5 missed.',
+      },
+      {
+        name: 'Divide by the number of questions and multiply by 100',
+        text: '17 ÷ 20 × 100 = 85%. Each question on a 20-question quiz is worth 5 percentage points.',
+      },
+      {
+        name: 'Read the letter from your scale',
+        text: '85% is a B on the standard A–F scale and a B on the plus/minus scale.',
+      },
+      {
+        name: 'Check how many more you can miss',
+        text: 'The most misses that still keep a grade is the largest whole number of misses at or above that grade’s cutoff. On a 20-question quiz you can miss at most 2 for an A and 4 for a B.',
+      },
+    ],
+  },
+  '/points-grade-calculator': {
+    name: 'How to Convert Points to a Grade',
+    description:
+      'Turn points earned and points possible into a percentage and a letter grade, and find the points needed for the next grade.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Divide points earned by points possible',
+        text: '137 out of 160 is 137 ÷ 160 = 0.85625.',
+      },
+      {
+        name: 'Multiply by 100',
+        text: '0.85625 × 100 = 85.6%. The letter then follows from your scale: 85.6% is a B on the standard scale.',
+      },
+      {
+        name: 'Find the points for the next grade',
+        text: 'Multiply the target by the points possible and round up: 90% of 160 is 144 points, so 7 more points would reach an A.',
+      },
+      {
+        name: 'Add points across assignments the same way',
+        text: 'Add all points earned and all points possible, then divide once: 45/50 + 38/40 + 90/100 is 173 out of 190, or 91.1%. Do not average the percentages.',
+      },
+    ],
+  },
+  '/gpa-to-letter-grade': {
+    name: 'How to Convert a GPA to a Letter Grade',
+    description:
+      'Find the letter grade for any GPA on the 4.0 plus/minus or whole-letter scale, including GPAs between two letters.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Pick your scale',
+        text: 'Use the plus/minus scale (A- 3.70, B+ 3.30) or the whole-letter A–F scale (A 4.00, B 3.00). Do not round the GPA first.',
+      },
+      {
+        name: 'Find the point values around your GPA',
+        text: 'A 3.70 GPA equals A- exactly. A 3.50 sits between B+ (3.30) and A- (3.70).',
+      },
+      {
+        name: 'Read the letter — or the interval',
+        text: 'An exact match is that letter: 3.70 is A-, 3.00 is B, 2.00 is C. Between two values, report the interval with the GPA instead of forcing a single letter.',
+      },
+      {
+        name: 'Check your school’s scale for official use',
+        text: 'Some schools value A+ at 4.33, so a straight-A record reads above 4.0. On the scales used here A+ is 4.0.',
+      },
+    ],
+  },
+  '/letter-grade-to-gpa': {
+    name: 'How to Convert a Letter Grade to GPA',
+    description:
+      'Find the grade points for any letter grade and turn a set of letters into a GPA with credits.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Pick the letter and your scale',
+        text: 'Use the plus/minus scale or the whole-letter A–F scale. B+ exists only on the plus/minus scale.',
+      },
+      {
+        name: 'Read its grade points',
+        text: 'On the plus/minus scale A is 4.00, A- is 3.70, B+ is 3.30, B is 3.00, down to F at 0.00.',
+      },
+      {
+        name: 'Multiply by the course credits',
+        text: 'Points × credits = quality points. A B+ in a 3-credit course is 3.30 × 3 = 9.90 quality points.',
+      },
+      {
+        name: 'Add quality points and divide by total credits',
+        text: 'Total quality points ÷ total credits = GPA. Never average the letters themselves — letters have no arithmetic, only their points do.',
+      },
+    ],
+  },
+  '/letter-grade-calculator': {
+    name: 'How to Convert a Percentage to a Letter Grade and GPA Points',
+    description:
+      'Enter a percentage to get its letter grade and 4.0 GPA points on the standard or plus/minus scale.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Enter the percentage',
+        text: 'Type any value from 0 to 100, for example 89.5%.',
+      },
+      {
+        name: 'Choose the standard or plus/minus scale',
+        text: 'On the standard scale 89.5% is a B; on the plus/minus scale it is a B+. The cutoffs differ — 90 starts an A on the standard scale but an A- on the plus/minus scale.',
+      },
+      {
+        name: 'Read the letter and GPA points',
+        text: '89.5% is a B worth 3.0 points on the standard scale, and a B+ worth 3.3 points on the plus/minus scale.',
+      },
+      {
+        name: 'Use the letter for GPA or forms',
+        text: 'Multiply the points by the course credits for GPA, or report the letter with the percentage. Check your syllabus first: some schools start an A at 93 instead of 90.',
+      },
+    ],
+  },
+  '/grading-scale': {
+    name: 'How to use a grading scale chart',
+    description:
+      'Use a grading scale chart: pick your test size, count the wrong answers, and read the percentage and letter grade.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Pick your test size',
+        text: 'Choose the number of questions on your test to open the chart for that size.',
+      },
+      {
+        name: 'Count the wrong answers',
+        text: 'Count how many answers are wrong on the paper.',
+      },
+      {
+        name: 'Read the percentage and letter',
+        text: 'Find the row for that wrong-answer count and read across to the percentage and the letter grade.',
+      },
+      {
+        name: 'Print the chart',
+        text: 'Use the print button to print the chart, or save the printout as a PDF for your class folder.',
+      },
+    ],
+  },
+};
+
+/** N-question template HowTo (`/grading-scale/{n}-questions/`). */
+function gradingScaleTemplateHowTo(n: number): PageHowToData {
+  const sub = (s: string) => s.replaceAll('{n}', String(n));
+  return {
+    name: `How to read a grading scale chart for ${n} questions`,
+    description: `Read a grading scale chart for ${n} questions: count the wrong answers, find the row, and read the percentage and letter grade.`,
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Count the wrong answers',
+        text: 'Count how many answers are wrong on the paper.',
+        formula: `Correct = ${n} − wrong`,
+      },
+      {
+        name: 'Find the row for that count',
+        text: sub('Find the row for that number of wrong answers in the chart for {n} questions.'),
+      },
+      {
+        name: 'Read the percentage and letter',
+        text: 'Read across the row to the percentage first, then the letter grade.',
+        formula: sub('Percentage = correct ÷ {n} × 100'),
+      },
+      {
+        name: 'Switch to plus/minus if your teacher uses it',
+        text: 'Switch the chart to Plus / minus to see the plus/minus letter. The percentage stays the same and only the letter changes.',
+      },
+    ],
+  };
+}
+
+/**
+ * Resolves the per-page HowTo for a route path (trailing slash and case
+ * insensitive). Returns `undefined` for `/cgpa-to-percentage-calculator/`
+ * (it keeps its own HowTo) and for any path with no block.
+ */
+export function resolvePageHowTo(rawPath: string): PageHowToData | undefined {
+  const clean = (rawPath.split(/[?#]/)[0].replace(/\/+$/, '') || '/').toLowerCase();
+  if (clean === '/cgpa-to-percentage-calculator') return undefined;
+  if (HOWTO_BY_PATH[clean]) return HOWTO_BY_PATH[clean];
+  const m = clean.match(/^\/grading-scale\/(\d+)-questions$/);
+  if (m) return gradingScaleTemplateHowTo(Number(m[1]));
+  return undefined;
+}
+
+/**
+ * Builds the Schema.org HowTo JSON-LD object for a page, mirroring the shape
+ * `getHowToSchema` in `src/components/ManualGradeHowTo.tsx` uses (same
+ * `@id`/`author`/`publisher`/`estimatedCost` conventions).
+ */
+export function buildHowToSchema(
+  canonicalOrigin: string,
+  cleanPath: string,
+  data: PageHowToData
+) {
+  const cleanOrigin = canonicalOrigin.replace(/\/+$/, '');
+  const normalized = cleanPath === '/' ? '' : cleanPath.replace(/\/+$/, '');
+  const url = `${cleanOrigin}${normalized}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    '@id': `${url}#howto`,
+    name: data.name,
+    description: data.description,
+    inLanguage: 'en-US',
+    datePublished: SITE_LAUNCH_DATE,
+    dateModified: SITE_LAST_MODIFIED,
+    author: {
+      '@type': 'Organization',
+      name: 'Easy Grade Tool',
+      url: `${cleanOrigin}/`,
+      email: CONTACT_EMAIL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Easy Grade Tool',
+      url: `${cleanOrigin}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${cleanOrigin}/pwa-512x512.png`,
+      },
+    },
+    totalTime: data.totalTime ?? 'PT2M',
+    estimatedCost: {
+      '@type': 'MonetaryAmount',
+      currency: 'USD',
+      value: '0',
+    },
+    step: data.steps.map((step, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      url: `${url}#howto-step-${i + 1}`,
+      name: step.name,
+      text: step.text,
+      itemListElement: [
+        {
+          '@type': 'HowToDirection',
+          text: step.text,
+        },
+        ...(step.formula
+          ? [
+              {
+                '@type': 'HowToTip',
+                text: `Formula: ${step.formula}`,
+              },
+            ]
+          : []),
+      ],
+    })),
+  };
+}

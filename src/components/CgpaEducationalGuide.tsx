@@ -256,6 +256,17 @@ export const CgpaEducationalGuide: React.FC = () => {
             The reference chart below compares equivalent percentages for common 10-point CGPAs across the five most widely used university conversion formulas:
           </p>
 
+          <p className="text-slate-600 leading-relaxed mb-4 text-sm sm:text-base">
+            <strong>Your CGPA under every formula.</strong> The five columns are five different official answers to
+            the same question, not five ways of saying the same thing. Read across one row to see how much your
+            university&apos;s rule matters: an 8.0 CGPA is 76.00% on the standard × 9.5 rule, 72.50% under VTU /
+            MAKAUT / SPPU, 75.00% under GTU / BPUT, 67.80% under Mumbai University, and 80.00% where the rule is CGPA
+            × 10 — a spread of 12.2 percentage points for the same CGPA. The spread is widest at the top of the scale
+            and narrows as the CGPA falls. Always quote the figure from your own university&apos;s column; the
+            standard × 9.5 column is the fallback only where no university rule is published, and it is marked
+            Standard estimate in the directory below where that applies.
+          </p>
+
           <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white/90 mb-8 shadow-2xs">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead className="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200 ">
@@ -327,6 +338,20 @@ export const CgpaEducationalGuide: React.FC = () => {
             Percentage (%) = CGPA × 20 &nbsp;&nbsp;|&nbsp;&nbsp; Example: 4.15 CGPA × 20 = 83.00%
           </div>
 
+          <h3 className="text-lg font-semibold text-slate-900 mt-5 mb-2">
+            4. The 4.3 and 7.0 scales the calculator does not cover
+          </h3>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            The calculator supports 10.0, 5.0 and 4.0 scales only. Two scales students ask about are not built in.
+            Some schools — including some in Canada, where the scale varies by province and university — value A+ at
+            4.33, so a straight-A record reads above 4.0 on a 4.3 scale. A 4.0 on a 4.3 scale is about 93.0% by the
+            proportional estimate below, but it is still an A on the letter scale; do not quote the estimate as an
+            official conversion. A 7.0 scale works the same way: it is not built into the calculator, and the only
+            estimate the guide offers is (CGPA ÷ maximum CGPA) × 100 — so 6.0 on a 7.0 scale is about 85.7%. The same
+            estimate applies to 6.0, 8.0 and 9.0 maximums. For anything official, only your board or university can
+            confirm the conversion.
+          </p>
+
           {/* 4.0 & 5.0 Scale Reference Table */}
           <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white/90 mb-8 shadow-2xs">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
@@ -356,6 +381,41 @@ export const CgpaEducationalGuide: React.FC = () => {
               </tbody>
             </table>
           </div>
+
+          <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 mt-8 mb-3 tracking-tight">
+            CGPA conversion by country: what the rules actually are
+          </h2>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            <strong>India.</strong> Most conversions on this page are Indian: the 10.0 scale under UGC/CBSE (standard
+            × 9.5) and the university ordinances in the directory below — VTU, Mumbai University, GTU, SPPU, MAKAUT,
+            Anna University and the rest. Pick your university; its ordinance overrules the generic rule.
+          </p>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            <strong>Pakistan.</strong> Institutions regulated by the Higher Education Commission (HEC) — including
+            NUST, LUMS, COMSATS, FAST-NUCES and UET — primarily use a 4.00 scale. Convert linearly: percentage =
+            CGPA × 25, so 3.36 CGPA is 84.00%.
+          </p>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            <strong>United States and Canada.</strong> Universities in the United States and Canada primarily use a
+            4.00 scale, converted the same way: percentage = CGPA × 25. Note that Canadian schools often use a 4.0 or
+            4.3 letter scale that varies by province and university, so there is no single Canadian formula beyond the
+            4.0 conversion — check the institution&apos;s own table.
+          </p>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            <strong>United Arab Emirates.</strong> UAE universities primarily use the 4.00 scale as well (percentage =
+            CGPA × 25).
+          </p>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            <strong>Australia.</strong> Many Australian universities do not use A–F letters at all: they grade with
+            High Distinction, Distinction, Credit and Pass. There is no percentage conversion on this page for that
+            system — use your institution&apos;s published table.
+          </p>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            <strong>United Kingdom and Germany.</strong> No UK- or Germany-specific conversion is documented on this
+            page, so none is stated here. The guide notes only in general terms that universities across Europe and
+            North America grade on different scales and apply distinct ordinances. Do not convert a UK degree class or
+            a German 1–6 mark with any formula on this page.
+          </p>
 
           {/* Searchable University Formula Directory */}
           <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 mt-8 mb-3 tracking-tight">

@@ -14,9 +14,10 @@ import { SITE_OWNER } from '../data/siteIdentity.ts';
 import { buildArticleSchema, shouldHaveArticle } from './articleSchema.ts';
 import { HOME_FAQS } from '../data/homeContent.ts';
 import { getToolPageByPath } from '../data/toolPages.ts';
-import { getFaqSchema, TOOL_FAQS, WEIGHTED_COURSE_FAQS, FAQItem } from '../components/FAQ.tsx';
+import { getFaqSchema, TOOL_FAQS, GENERIC_GRADE_FAQS, FAQItem } from '../components/FAQ.tsx';
 import { getHowToSchema } from '../components/ManualGradeHowTo.tsx';
 import { getCgpaHowToSchema } from '../components/CgpaEducationalGuide.tsx';
+import { resolvePageHowTo, buildHowToSchema } from '../data/howToSchemas.ts';
 
 function escapeHtmlAttr(str: string): string {
   return str
@@ -56,7 +57,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedRouteSeo {
       config: SEO_ROUTES.quick,
       toolKey: 'quick',
       hasFaq: true,
-      customFaqItems: WEIGHTED_COURSE_FAQS,
+      customFaqItems: GENERIC_GRADE_FAQS,
       hasGradeHowTo: false,
       hasCgpaHowTo: false,
       cleanPath,
@@ -511,6 +512,19 @@ export function injectRouteSeoIntoHtml(rawHtml: string, rawPath: string): string
     scripts.push(
       `<script id="schema-org-cgpa-howto" type="application/ld+json">\n${JSON.stringify(cgpaHowToSchema, null, 2)}\n</script>`
     );
+  }
+
+  // Per-page HowTo (Phase 2/3 SEO, 2026-11-28): one HowTo block per page from
+  // src/data/howToSchemas.ts, describing what THAT page's tool does. Skipped
+  // when the generic weighted HowTo (fallback route) or the CGPA HowTo already
+  // emitted above, so only one HowTo script ever lands in the page.
+  if (!hasGradeHowTo && !hasCgpaHowTo) {
+    const pageHowTo = resolvePageHowTo(cleanPath);
+    if (pageHowTo) {
+      scripts.push(
+        `<script id="schema-org-howto" type="application/ld+json">\n${JSON.stringify(buildHowToSchema(BASE_CANONICAL_ORIGIN, cleanPath, pageHowTo), null, 2)}\n</script>`
+      );
+    }
   }
 
   // Remove any existing JSON-LD scripts in <head> so we insert a clean, duplicate-free set

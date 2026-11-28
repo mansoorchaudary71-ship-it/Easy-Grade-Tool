@@ -230,8 +230,8 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
       {!hideHeading && (
         <ToolHeading
           badge="GPA Calculator"
-          title="GPA Calculator — Semester & Cumulative 4.0 Scale"
-          description="Use our free college and high school GPA Calculator to add your classes, select credit hours, and calculate both your Semester and Cumulative GPA in real time."
+          title="GPA Calculator — Projected GPA on the 4.0 Scale"
+          description="Use our free projected GPA calculator to enter your courses and credit hours and see your semester and overall GPA before grades post."
         />
       )}
 
@@ -528,7 +528,7 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
           </div>
 
           <p className="text-slate-600 leading-relaxed mb-4">
-            An essential metric for academic evaluation, the Grade Point Average (GPA) plays a pivotal role in a student&apos;s educational journey. <strong className="font-semibold text-slate-900 ">Understanding how to calculate GPA is crucial for every college and university student, especially when considering how different institutions approach semester and cumulative calculations.</strong> This guide demystifies the GPA calculation process, providing clarity on how to convert letter grades and credit hours into an accurate grade-point average. Need to calculate an individual course grade first? Use our <Link to="/grade-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Weighted Grade Calculator</Link> or <Link to="/" className="text-teal-700 font-semibold underline hover:text-teal-600">Quick Grade Chart</Link>.
+            An essential metric for academic evaluation, the Grade Point Average (GPA) plays a pivotal role in a student&apos;s educational journey. <strong className="font-semibold text-slate-900 ">Understanding how to calculate GPA is crucial for every college and university student, especially when considering how different institutions approach semester and cumulative calculations.</strong> This guide demystifies the GPA calculation process, providing clarity on how to convert letter grades and credit hours into an accurate grade-point average. Need to calculate an individual course grade first? Use our <Link to="/grade-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Grade calculator</Link> or <Link to="/" className="text-teal-700 font-semibold underline hover:text-teal-600">Quick Grade Chart</Link>.
           </p>
 
           <h2 className="text-2xl font-semibold mt-8 mb-4 text-slate-900 tracking-tight">

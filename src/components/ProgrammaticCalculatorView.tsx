@@ -6,6 +6,8 @@ import { Target, GraduationCap } from 'lucide-react';
 import {
   resolveProgrammaticSeo,
   ProgrammaticSeoEntry,
+  ProgrammaticLookupTable,
+  WorkedExampleData,
 } from '../data/programmaticSeoData';
 import { SEO } from './SEO';
 import { GradeCalculator } from './GradeCalculator';
@@ -165,6 +167,81 @@ const FinalExamTargetSolver: React.FC<{ setToast: (msg: string) => void }> = ({ 
   );
 };
 
+/**
+ * Worked-example card. Mirrors the example card in ToolPage.tsx (rounded card, H2
+ * heading, scenario paragraph, definition-list rows) but renders the
+ * WorkedExampleData shape (inputs / steps / outcomes) — ToolPage's entry.example
+ * uses heading / rows / takeaway, which this type does not have, so the steps are
+ * rendered as an ordered list and each outcome carries its commentary below it.
+ */
+const WorkedExampleCard: React.FC<{ example: WorkedExampleData }> = ({ example }) => (
+  <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+    <h2 className="text-xl font-bold tracking-tight text-slate-900 m-0">{example.title}</h2>
+    <p className="text-sm text-slate-700 m-0">{example.scenario}</p>
+    <dl className="m-0 grid sm:grid-cols-2 gap-x-6 gap-y-2">
+      {example.inputs.map((input) => (
+        <div key={input.label} className="flex items-baseline justify-between gap-3 border-b border-slate-200/70 py-1.5">
+          <dt className="text-sm text-slate-700 ">{input.label}</dt>
+          <dd className="m-0 font-bold font-mono text-slate-900 ">{input.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <ol className="m-0 pl-5 list-decimal text-sm text-slate-700 space-y-2">
+      {example.steps.map((step) => (
+        <li key={step.step} className="space-y-0.5">
+          <span className="block font-semibold text-slate-900">{step.step}</span>
+          {step.formula && <span className="block font-mono text-xs text-slate-600">{step.formula}</span>}
+          <span className="block font-mono text-xs text-slate-900">{step.math}</span>
+          <span className="block">{step.explanation}</span>
+        </li>
+      ))}
+    </ol>
+    <ul className="m-0 p-0 list-none space-y-2">
+      {example.outcomes.map((outcome) => (
+        <li key={outcome.label} className="border-b border-slate-200/70 py-1.5 space-y-1">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-sm text-slate-700 ">{outcome.label}</span>
+            <span className="font-bold font-mono text-sm text-slate-900 ">{outcome.result}</span>
+          </div>
+          <p className="text-sm text-slate-700 m-0">{outcome.commentary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
+
+/** Lookup table. Same H2 + intro + table markup as ToolPage.tsx renders for entry.lookupTables. */
+const LookupTableSection: React.FC<{ table: ProgrammaticLookupTable }> = ({ table }) => (
+  <section aria-label={table.heading} className="max-w-4xl space-y-3">
+    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">{table.heading}</h2>
+    {table.intro && <p className="text-base text-slate-700 leading-relaxed m-0">{table.intro}</p>}
+    <div className="overflow-x-auto rounded-2xl border border-slate-200 ">
+      <table className="w-full text-left text-sm border-collapse bg-white ">
+        <thead>
+          <tr className="bg-slate-50 text-slate-800 ">
+            {table.columns.map((c) => (
+              <th key={c} scope="col" className="px-4 py-2.5 font-bold">{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.join('|')} className="border-t border-slate-200 text-slate-900 ">
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="px-4 py-2 font-bold">{cell}</th>
+                ) : (
+                  <td key={i} className="px-4 py-2 font-mono tabular-nums">{cell}</td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+);
+
 export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProps> = ({
   setToast,
   presetSlug,
@@ -227,6 +304,29 @@ export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProp
         </section>
 
         <ToolContentGuide guide="final-exam" />
+
+        {/* Worked examples, lookup tables and rounding policy from the entry data.
+            Each block is optional and guarded, so other programmatic entries render
+            unaffected. Order: headline example, tables, rounding policy, second example. */}
+        {entry.workedExample && (
+          <div className="max-w-4xl space-y-8">
+            <WorkedExampleCard example={entry.workedExample} />
+          </div>
+        )}
+
+        {entry.lookupTables?.map((table) => (
+          <LookupTableSection key={table.heading} table={table} />
+        ))}
+
+        {entry.roundingPolicy && (
+          <p className="max-w-4xl text-base text-slate-700 leading-relaxed m-0">{entry.roundingPolicy}</p>
+        )}
+
+        {entry.secondWorkedExample && (
+          <div className="max-w-4xl space-y-8">
+            <WorkedExampleCard example={entry.secondWorkedExample} />
+          </div>
+        )}
 
         {/* FAQ: same component and UI as every other tool; schema comes from the same entry.customFaqs */}
         <FAQ tool="quick" items={entry.customFaqs} heading={PAGE_FAQ_HEADINGS['final-exam-grade-calculator']} />

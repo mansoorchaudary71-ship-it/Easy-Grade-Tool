@@ -375,7 +375,7 @@ export const ToolPage: React.FC<ToolPageProps> = ({ slug }) => {
       <section aria-label="Related calculators" className="space-y-3 print:hidden content-auto">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">Related grade calculators</h2>
         <ul className="grid sm:grid-cols-2 gap-3 list-none p-0 m-0">
-          {entry.related.slice(0, 5).map((r) => (
+          {entry.related.map((r) => (
             <li key={r.path}>
               <Link
                 to={r.path}

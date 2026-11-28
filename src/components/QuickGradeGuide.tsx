@@ -6,7 +6,7 @@ import { ContentSection } from './GuideShell';
 import { FAQ, FaqHeading } from './FAQ';
 
 const MORE = [
-  { to: '/grade-calculator/', title: 'Weighted grade calculator', text: 'Combine homework, quizzes and exams into a course grade.' },
+  { to: '/grade-calculator/', title: 'Grade calculator', text: 'Grade one test or paper: points, percent and letter.' },
   { to: '/final-exam-grade-calculator/', title: 'Final exam calculator', text: 'Find the score you need on the final for your target grade.' },
   { to: '/test-grade-calculator/', title: 'Test grade calculator', text: 'Percentage and letter for one test, with bonus points.' },
   { to: '/grade-curve-calculator/', title: 'Grade curve calculator', text: 'Four curving methods with before and after scores.' },
@@ -86,6 +86,147 @@ export const QuickGradeGuide: React.FC = () => (
           answers gives 18 ÷ 20 × 100 = 90%. To grade a test where questions have different point values, use the{' '}
           <Link to="/test-grade-calculator/" className={A}>test grade calculator</Link> instead.
         </p>
+
+        <h3 className={H3}>How many wrong for each grade?</h3>
+        <p className={P}>
+          The chart answers one question for every test size: how many wrong answers can you still have and keep each
+          letter? On the standard 90/80/70/60 scale, the limit is the largest whole number of wrong answers whose
+          rounded percentage still reaches the letter&apos;s minimum. One more wrong answer always costs a full step,
+          so the limit is exact — there is no rounding your way out of it. The table below gives the limits for the
+          five most common test sizes; the chart above gives the same answer for any size.
+        </p>
+
+        <h3 className={H3}>Quick reference: how many wrong for an A, B, C or D</h3>
+        <p className={P}>
+          Each question is worth 100 divided by the number of questions. The table shows the most wrong answers that
+          still hold each grade on the standard scale.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 mb-4">
+          <table className="w-full text-left text-sm border-collapse bg-white">
+            <thead>
+              <tr className="bg-slate-50 text-slate-800">
+                <th scope="col" className="px-4 py-2.5 font-bold">Test size</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Each question worth</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Most wrong for A (90%)</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Most wrong for B (80%)</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Most wrong for C (70%)</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Most wrong for D (60%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">10 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">10%</td>
+                <td className="px-4 py-2 font-mono tabular-nums">1</td>
+                <td className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td className="px-4 py-2 font-mono tabular-nums">3</td>
+                <td className="px-4 py-2 font-mono tabular-nums">4</td>
+              </tr>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">20 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">5%</td>
+                <td className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td className="px-4 py-2 font-mono tabular-nums">4</td>
+                <td className="px-4 py-2 font-mono tabular-nums">6</td>
+                <td className="px-4 py-2 font-mono tabular-nums">8</td>
+              </tr>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">25 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">4%</td>
+                <td className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td className="px-4 py-2 font-mono tabular-nums">5</td>
+                <td className="px-4 py-2 font-mono tabular-nums">7</td>
+                <td className="px-4 py-2 font-mono tabular-nums">10</td>
+              </tr>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">50 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">2%</td>
+                <td className="px-4 py-2 font-mono tabular-nums">5</td>
+                <td className="px-4 py-2 font-mono tabular-nums">10</td>
+                <td className="px-4 py-2 font-mono tabular-nums">15</td>
+                <td className="px-4 py-2 font-mono tabular-nums">20</td>
+              </tr>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">100 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">1%</td>
+                <td className="px-4 py-2 font-mono tabular-nums">10</td>
+                <td className="px-4 py-2 font-mono tabular-nums">20</td>
+                <td className="px-4 py-2 font-mono tabular-nums">30</td>
+                <td className="px-4 py-2 font-mono tabular-nums">40</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={P}>
+          On a 25-question test the limits look uneven — 2 wrong still leaves 92% for an A, while 5 wrong leaves
+          exactly 80% for a B — because one question is worth a whole 4%. The chart above shows the exact percentage
+          at each limit.
+        </p>
+
+        <h3 className={H3}>The 7-point scale, and what each letter is worth in GPA points</h3>
+        <p className={P}>
+          Some schools use a 7-point scale instead of the standard 10-point one. On it, A starts at 93%, B at 86%, C
+          at 79% and D at 72%, with F below 72%. The limits are tighter: on a 20-question test you can miss only 1
+          question and still hold an A, and on a 100-question test only 7. Choose the 7-point option above if your
+          school uses it — its cutoffs are fixed.
+        </p>
+        <p className={P}>
+          Each letter also carries GPA points, and those points are what a GPA is built from. On the standard 4.0
+          scale, A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0.0. With plus/minus grades, A- is 3.7, B+ is 3.3, B-
+          is 2.7, C+ is 2.3, C- is 1.7, D+ is 1.3 and D- is 0.7. Multiply the points by the course&apos;s credit hours
+          to get quality points, add them up and divide by total credits — that is the GPA. The GPA calculator does
+          the same maths from your course list.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 mb-4">
+          <table className="w-full text-left text-sm border-collapse bg-white">
+            <thead>
+              <tr className="bg-slate-50 text-slate-800">
+                <th scope="col" className="px-4 py-2.5 font-bold">Test size</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Most wrong for A (93%)</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Most wrong for B (86%)</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Most wrong for C (79%)</th>
+                <th scope="col" className="px-4 py-2.5 font-bold">Most wrong for D (72%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">10 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">0</td>
+                <td className="px-4 py-2 font-mono tabular-nums">1</td>
+                <td className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td className="px-4 py-2 font-mono tabular-nums">2</td>
+              </tr>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">20 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">1</td>
+                <td className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td className="px-4 py-2 font-mono tabular-nums">4</td>
+                <td className="px-4 py-2 font-mono tabular-nums">5</td>
+              </tr>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">25 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">1</td>
+                <td className="px-4 py-2 font-mono tabular-nums">3</td>
+                <td className="px-4 py-2 font-mono tabular-nums">5</td>
+                <td className="px-4 py-2 font-mono tabular-nums">7</td>
+              </tr>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">50 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">3</td>
+                <td className="px-4 py-2 font-mono tabular-nums">7</td>
+                <td className="px-4 py-2 font-mono tabular-nums">10</td>
+                <td className="px-4 py-2 font-mono tabular-nums">14</td>
+              </tr>
+              <tr className="border-t border-slate-200 text-slate-900">
+                <th scope="row" className="px-4 py-2 font-bold">100 questions</th>
+                <td className="px-4 py-2 font-mono tabular-nums">7</td>
+                <td className="px-4 py-2 font-mono tabular-nums">14</td>
+                <td className="px-4 py-2 font-mono tabular-nums">21</td>
+                <td className="px-4 py-2 font-mono tabular-nums">28</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div>

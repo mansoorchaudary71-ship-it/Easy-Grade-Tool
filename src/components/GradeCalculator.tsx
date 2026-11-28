@@ -204,25 +204,25 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
           ogImage={activeSeo.ogImagePlaceholder}
           applicationCategory={activeSeo.applicationCategory}
           featureList={activeSeo.featureList}
-          name={isWeightedRoute ? 'Weighted Grade Calculator' : 'Easy Grade Calculator & Quick Grade Chart'}
-          breadcrumbLabel={isWeightedRoute ? 'Weighted Grade Calculator' : 'Quick Grade Calculator'}
+          name={isWeightedRoute ? 'Grade Calculator' : 'Easy Grade Calculator & Quick Grade Chart'}
+          breadcrumbLabel={isWeightedRoute ? 'Grade Calculator' : 'Quick Grade Calculator'}
         />
       )}
 
       {!hideHeading && (
         <ToolHeading
-          badge={calcTab === 'quick-chart' ? 'Quick Grade' : 'Weighted Grade'}
-          title={calcTab === 'quick-chart' ? 'EZ Grader Chart & Easy Grade Calculator' : 'Weighted Grade Calculator & Final Exam Calculator'}
+          badge={calcTab === 'quick-chart' ? 'Quick Grade' : 'Grade Calculator'}
+          title={calcTab === 'quick-chart' ? 'EZ Grader Chart & Easy Grade Calculator' : 'Grade Calculator — EZ Grader Chart for Teachers'}
           description={
             calcTab === 'quick-chart'
               ? 'Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.'
-              : 'This weighted grade calculator adds up your assessments, calculates weighted averages, and simulates the exact score needed on your final exam.'
+              : 'Grade any test or paper: enter the points earned and the points possible to see the percentage and letter grade, or build the EZ grader chart for the whole test.'
           }
         >
           {calcTab === 'quick-chart' && isHomeRoute && (
             <>
               <div className="cs-banner-actions">
-                <Link to="/grade-calculator/" className="cs-btn cs-btn-primary">Weighted grade calculator</Link>
+                <Link to="/grade-calculator/" className="cs-btn cs-btn-primary">Grade calculator</Link>
                 <Link to="/gpa-calculator/" className="cs-btn cs-btn-outline">GPA calculator</Link>
               </div>
               <ul className="cs-banner-facts" aria-label="Highlights">

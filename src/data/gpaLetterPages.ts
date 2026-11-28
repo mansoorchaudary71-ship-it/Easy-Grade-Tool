@@ -16,6 +16,7 @@ const gpaToLetterRelated: ToolPageEntry['related'] = [
   { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Start from a percentage instead of a GPA.' },
   { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'Where the GPA you are converting came from.' },
   { path: '/high-school-gpa-calculator/', label: 'High school GPA calculator', blurb: 'Weighted and unweighted GPAs, side by side.' },
+  { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Get the percentage first — then turn it into a letter.' },
 ];
 
 const letterToGpaRelated: ToolPageEntry['related'] = [
@@ -23,6 +24,7 @@ const letterToGpaRelated: ToolPageEntry['related'] = [
   { path: '/semester-gpa-calculator/', label: 'Semester GPA calculator', blurb: 'Turn a set of letters into a semester GPA.' },
   { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Add honors and AP bonuses to the points.' },
   { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent to letter on both scales.' },
+  { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'Curved a test? Convert the curved letter to points here.' },
 ];
 
 export function buildGpaToLetterPage(): ToolPageEntry {
@@ -53,6 +55,24 @@ export function buildGpaToLetterPage(): ToolPageEntry {
       'Free, no sign-up, nothing uploaded',
     ],
     sections: [
+      {
+        heading: 'GPA to letter grade: the direct answer',
+        paragraphs: [
+          'A GPA converts to a letter by matching it against the grade-point table for your scale. A 3.70 GPA is an A- on the plus/minus scale, and a 4.00 is an A. A GPA between two point values, such as 3.50 between B+ (3.30) and A- (3.70), has no single letter: the honest answer is the interval, not a letter.',
+        ],
+      },
+      {
+        heading: 'How to convert a GPA to a letter grade',
+        paragraphs: [
+          'Four steps, and the same table the converter uses. Do not round the GPA first: rounding 3.68 up to 3.70 would turn a between-value into an exact A-, which it is not.',
+        ],
+        bullets: [
+          'Step 1 — Pick your scale: plus/minus (A- 3.70, B+ 3.30) or whole-letter A–F (A 4.00, B 3.00).',
+          'Step 2 — Find the two point values your GPA sits between, or the one value it equals.',
+          'Step 3 — An exact match is that letter: 3.70 is A-, 3.00 is B, 2.00 is C.',
+          'Step 4 — Between two values, report the interval with the GPA: 3.50 is between B+ and A-.',
+        ],
+      },
       {
         heading: 'How GPA to letter grade conversion works',
         paragraphs: [
@@ -141,6 +161,36 @@ export function buildGpaToLetterPage(): ToolPageEntry {
         answer:
           'Rarely. Employers and hiring systems normally screen on the GPA number itself — a cutoff such as 3.0 or 3.5 — rather than converting it to a letter. The letter conversion matters mainly on forms that only accept a letter, on transcripts from schools that report letters, and when a job application asks for a grade equivalent alongside the GPA.',
       },
+      {
+        question: 'What letter grade is a 3.0 GPA?',
+        answer:
+          'A 3.0 GPA is a B on both the plus/minus and the whole-letter scales. It is the most common good-standing cutoff: many programs require a 3.0 to stay in good standing, and many employers screen at 3.0.',
+      },
+      {
+        question: 'What letter grade is a 3.7 GPA?',
+        answer:
+          'A 3.7 GPA is an A- on the plus/minus scale, exactly. On a whole-letter scale the same GPA sits between B (3.00) and A (4.00), closer to A — there is no A- without plus/minus grades.',
+      },
+      {
+        question: 'What letter grade is a 3.3 GPA?',
+        answer:
+          'A 3.3 GPA is a B+ on the plus/minus scale, exactly. On the whole-letter scale it sits between B (3.00) and A (4.00). A 3.30 is the value most schools print for B+.',
+      },
+      {
+        question: 'What letter grade is a 2.7 GPA?',
+        answer:
+          'A 2.7 GPA is a B- on the plus/minus scale, exactly. On the whole-letter scale it sits between C (2.00) and B (3.00), closer to B.',
+      },
+      {
+        question: 'What letter grade is a 1.0 GPA?',
+        answer:
+          'A 1.0 GPA is a D on both scales. It is the lowest passing letter on most scales: anything below it, down to 0.0, is an F.',
+      },
+      {
+        question: 'Is a 3.9 GPA an A?',
+        answer:
+          'Not exactly. A 3.9 GPA sits between A- (3.70) and A (4.00) on the plus/minus scale — closer to A, but not an A. On a whole-letter scale it is also between B and A. Report it as 3.90 with the interval rather than rounding it up to a letter it does not equal.',
+      },
     ],
     faqHeading: {
       eyebrow: 'GPA conversion FAQs',
@@ -201,6 +251,24 @@ export function buildLetterToGpaPage(): ToolPageEntry {
       'Free, no sign-up, nothing uploaded',
     ],
     sections: [
+      {
+        heading: 'Letter grade to GPA: the direct answer',
+        paragraphs: [
+          'One letter grade is worth a fixed number of grade points: B+ is 3.30, A is 4.00 and F is 0.00 on the plus/minus scale. A GPA is those points multiplied by course credits, added up and divided by total credits. Pick a letter below to see its points on both scales.',
+        ],
+      },
+      {
+        heading: 'How to convert a letter grade to GPA points',
+        paragraphs: [
+          'The conversion itself is a lookup; the arithmetic starts when credits enter. Never average the letters themselves — letters have no arithmetic, only their points do.',
+        ],
+        bullets: [
+          'Step 1 — Pick the letter and your scale: plus/minus or whole-letter A–F.',
+          'Step 2 — Read its grade points from the table: A 4.00, A- 3.70, B+ 3.30, B 3.00, down to F 0.00.',
+          'Step 3 — Multiply the points by the course credits to get quality points: a B+ in a 3-credit course is 9.90.',
+          'Step 4 — Add the quality points for every course and divide by total credits: that is the GPA.',
+        ],
+      },
       {
         heading: 'How letter grades become GPA points',
         paragraphs: [
@@ -311,6 +379,31 @@ export function buildLetterToGpaPage(): ToolPageEntry {
         question: 'What if my school uses percentages instead of letters?',
         answer:
           'Convert each percentage to a letter first — the letter grade calculator maps any percentage to its letter and points on both scales — then convert those letters to points here. If your school publishes a percentage-to-points table of its own, use that table directly instead of passing through letters.',
+      },
+      {
+        question: 'What GPA is a B?',
+        answer:
+          'A B is 3.00 grade points on both the plus/minus and the whole-letter scales. In a 3-credit course it contributes 9.00 quality points toward the GPA.',
+      },
+      {
+        question: 'What GPA is a C+?',
+        answer:
+          'A C+ is 2.30 grade points on the plus/minus scale. On a whole-letter scale there is no C+: the course counts as a C at 2.00 points.',
+      },
+      {
+        question: 'What GPA is a D?',
+        answer:
+          'A D is 1.00 grade point on both scales. On the plus/minus scale D+ is 1.30 and D- is 0.70, so the same letter D covers three different point values depending on the sign.',
+      },
+      {
+        question: 'What GPA is an A-?',
+        answer:
+          'An A- is 3.70 grade points on the plus/minus scale. A plain A is 4.00 and an A+ is also 4.00 on the scales used here, so the minus is the only thing that costs points at the top.',
+      },
+      {
+        question: 'How many grade points is a B+ in a 4-credit course?',
+        answer:
+          '13.20 quality points: 3.30 points × 4 credits. The same B+ in a 2-credit course is worth 6.60, which is why a grade in a high-credit course moves a GPA further than the same grade in a low-credit course.',
       },
     ],
     faqHeading: {

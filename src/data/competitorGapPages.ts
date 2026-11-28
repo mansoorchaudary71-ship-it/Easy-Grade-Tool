@@ -135,7 +135,7 @@ const targetGpaPage: ToolPageEntry = {
     { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors, AP and IB bonus points included.' },
     { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'Credit-weighted GPA for college courses.' },
     { path: '/gpa-converter/', label: 'GPA converter', blurb: 'SGPA, CGPA, percentage and 4.0 GPA in one place.' },
-    { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Course grades from weighted assessments.' },
+    { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper: points, percent and letter.' },
   ],
 };
 
@@ -145,15 +145,21 @@ const quizQuestions = 20;
 const quizWrong = 3;
 const quizEx = calculateTestGrade({ earned: quizQuestions - quizWrong, possible: quizQuestions });
 const quizLetter = percentToLetter(quizEx.percent, SCALE_STANDARD).letter;
+const quizWorthRows: string[][] = [5, 10, 15, 20].map((n) => [
+  `${n}`,
+  `${roundTo(100 / n, 1)}%`,
+  `${Math.floor((n * 10) / 100)}`,
+  `${Math.floor((n * 20) / 100)}`,
+]);
 
 const quizPage: ToolPageEntry = {
   slug: 'quiz-grade-calculator',
   path: '/quiz-grade-calculator/',
   navLabel: 'Quiz grade calculator',
   h1: 'Quiz Grade Calculator',
-  title: 'Quiz Grade Calculator — Score, Percent & Letter Grade',
+  title: 'Quiz Grade Calculator — Quick Quiz Scores & Percent',
   metaDescription:
-    'Free quiz grade calculator: enter the number of questions and how many you missed to get the percent, letter grade and how many more you can miss.',
+    'Free quiz grade calculator for quizzes of 5–20 questions: enter the questions and misses to get the percent, letter grade and how many more you can miss.',
   badge: 'Quizzes',
   intro:
     'A quiz is a small test, and small tests punish every miss: one wrong answer on a 10-question quiz costs 10 points, while the same miss on a 100-question test costs 1. Enter the number of questions and how many were missed to get the percent, the letter grade, and the miss allowance for every grade boundary.',
@@ -171,6 +177,14 @@ const quizPage: ToolPageEntry = {
     'Per-question value shown for any quiz size',
     'Standard and plus/minus scales',
     'Half-credit misses as 0.5 wrong',
+  ],
+  lookupTables: [
+    {
+      heading: 'What each question is worth on a 5–20 question quiz',
+      intro: 'Short quizzes punish every miss: one wrong answer costs more when there are fewer questions.',
+      columns: ['Questions', 'Each question worth', 'Most misses for an A', 'Most misses for a B'],
+      rows: quizWorthRows,
+    },
   ],
   sections: [
     {
@@ -257,7 +271,7 @@ const quizPage: ToolPageEntry = {
     { path: '/grading-scale/', label: 'Grading scale charts', blurb: 'Score charts for tests of 5 to 100 questions.' },
     { path: '/how-many-questions-can-i-miss/', label: 'How many can I miss', blurb: 'Miss allowances for every test size.' },
     { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Turn quiz, homework and test scores into a course grade.' },
-    { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Course grades from weighted assessments.' },
+    { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper: points, percent and letter.' },
   ],
 };
 
@@ -377,7 +391,7 @@ const assignmentPage: ToolPageEntry = {
     { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Percentage and letter for one test, with bonus points.' },
     { path: '/points-grade-calculator/', label: 'Points grade calculator', blurb: 'Any points score as a percent and letter.' },
     { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Combine assignments into a course grade by category.' },
-    { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Course grades from weighted assessments.' },
+    { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper: points, percent and letter.' },
     { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent, letter and GPA points on common scales.' },
   ],
 };
@@ -393,9 +407,9 @@ const pointsPage: ToolPageEntry = {
   path: '/points-grade-calculator/',
   navLabel: 'Points grade calculator',
   h1: 'Points Grade Calculator',
-  title: 'Points Grade Calculator — Points to Percent & Letter',
+  title: 'Points Grade Calculator — Points Earned vs Possible',
   metaDescription:
-    'Free points grade calculator: enter points earned and points possible to get the percentage, letter grade and points needed for the next grade.',
+    'Free points grade calculator: enter points earned and points possible to get the percentage, letter grade and the points needed for the next grade up.',
   badge: 'Points based',
   intro:
     'Most gradebooks think in points, not percents: an assignment is 137 out of 160, a project is 88 out of 100, and the percent is something you work out afterwards. Enter the two point values to get the percent, the letter grade, and the points still needed for the next grade up.',
@@ -494,11 +508,11 @@ const pointsPage: ToolPageEntry = {
     ctaText: 'Convert points to a grade',
   },
   related: [
-    { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Percentage and letter for one test, with bonus points.' },
+    { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'The general version: any test, any size, with bonus points.' },
     { path: '/quiz-grade-calculator/', label: 'Quiz grade calculator', blurb: 'Question-count grading for quizzes.' },
     { path: '/assignment-grade-calculator/', label: 'Assignment grade calculator', blurb: 'Late penalties and extra credit included.' },
     { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent, letter and GPA points on common scales.' },
-    { path: '/average-grade-calculator/', label: 'Average grade calculator', blurb: 'Mean and median for a list of scores.' },
+    { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'Curve a set of points-based scores five ways.' },
   ],
 };
 
@@ -566,6 +580,138 @@ const categoryPage: ToolPageEntry = {
         'That also means a missing category does not break the calculation — it rescales the rest. If a category has no scores yet, leave it out rather than entering zero: a zero drags the average down, while an omitted category simply lets the graded work speak for itself.',
       ],
     },
+    {
+      heading: 'How Does a Weighted Grading System Work?',
+      paragraphs: [
+        'In a weighted grading system the instructor splits the course into categories and gives each one a percentage, with the percentages adding up to 100%. Category weight grading usually works in two layers: first you average the scores inside each category (by total points, or equally, depending on the course), then you apply the category weight.',
+      ],
+      subsections: [
+        {
+          heading: 'Weighted average grade vs. simple average',
+          paragraphs: [
+            'A simple average treats every score the same. A weighted average does not. If you score 100% on a quiz worth 10% of the course and 70% on an exam worth 90%, the simple average of the two scores is 85%, but the weighted average is 0.10 × 100 + 0.90 × 70 = 73%. The weights decide the outcome, which is why reading the syllabus first matters.',
+          ],
+        },
+        {
+          heading: 'Category weight grading in practice',
+          paragraphs: [
+            'A typical syllabus reads: homework 20%, quizzes 15%, projects 15%, midterm 20%, final exam 30%. Because the final exam alone is worth 30%, one weak exam can outweigh a semester of strong homework. Policies such as dropping the lowest quiz or capping extra credit change the category average before the weight is applied, so enter your scores after those rules.',
+          ],
+        },
+        {
+          heading: 'When the weights do not add up to 100%',
+          paragraphs: [
+            'Mid-semester only some categories are graded. The calculator divides by the weights you have entered, so a partial-term result shows your current standing instead of a number dragged down by work that does not exist yet.',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Weighted Grade Calculator with Points or Percentages',
+      paragraphs: [],
+      subsections: [
+        {
+          heading: 'How does a weighted grade calculator work with total points?',
+          paragraphs: [
+            'Some courses skip category weights and simply add up points: every point counts the same, and the result is points earned divided by points possible. Switch the calculator to Points mode for that. Scores of 45 out of 50, 88 out of 100 and 27 out of 30 give 160 of 180 points, or 88.9%. In Weighted (%) mode the same rows would each need a weight instead.',
+          ],
+        },
+        {
+          heading: 'Weighted grade calculator by percent: 80/20 and 60/40 splits',
+          paragraphs: [
+            'Two-part syllabi are the easiest to check by hand. With coursework worth 80% and an exam worth 20%, a coursework average of 88% and an exam score of 72% give 0.80 × 88 + 0.20 × 72 = 84.8%. With exams worth 60% and homework worth 40%, a 75% exam average and 95% homework give 0.60 × 75 + 0.40 × 95 = 83%. Enter the weights as 80 and 20, or 60 and 40, and the calculator returns the same totals.',
+          ],
+        },
+        {
+          heading: 'Weighted grade calculator with extra credit',
+          paragraphs: [
+            'To add extra credit, type a score that is higher than the Out Of value for that row, such as 105 out of 100, or add a separate bonus row. The calculator does not cap the result at 100%, so you can see the uncapped course total and then apply your instructor’s rule if the class limits extra credit.',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Weighted vs. Unweighted Grades',
+      paragraphs: [],
+      subsections: [
+        {
+          heading: 'What is the difference between weighted and unweighted grades?',
+          paragraphs: [
+            'An unweighted result treats every point or every assignment equally. A weighted one lets some categories count more, so a 90% exam can lift your course total more than a 90% homework set. The word also appears in GPA: a weighted GPA adds extra points for honors or AP classes, which is a separate idea from category weights. Use the GPA calculator for that, and this page for the course percentage.',
+          ],
+        },
+        {
+          heading: 'Weighted grade calculator for high school, AP and honors classes',
+          paragraphs: [
+            'High school teachers usually weight categories such as homework, tests and projects, and the calculator handles that directly. AP and honors weighting normally affects the GPA scale, not the class percentage, so calculate the course percentage here first and then enter the letter in the GPA calculator.',
+          ],
+        },
+        {
+          heading: 'Weighted grade calculator for college and university modules',
+          paragraphs: [
+            'College and university courses often weight coursework, midterms and a final, and modules can carry different credit values. For one course, enter each component with its weight. To combine modules, enter each module’s percentage and use its credit value as the weight: a 40-credit module counts twice as much as a 20-credit module, whatever each result is. Grading scales and degree classifications differ by country, so use the percentage as the reliable result and check your institution’s own table for the letter or class.',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'What Grade Do I Need on the Final?',
+      paragraphs: [],
+      subsections: [
+        {
+          heading: 'How to find the score you need on a weighted final exam',
+          paragraphs: [
+            'Use the target simulator under your results. Enter the course total you want and the weight of the exam, and it solves for the score required. The formula behind it is: needed score = (target − current × (1 − exam weight)) ÷ exam weight. With an 82% standing, a 30% exam and an 80% target, that is (80 − 82 × 0.70) ÷ 0.30 = 75.3%. For a full walkthrough, open the final exam grade calculator.',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Weighted Grade Calculator in Excel, Google Sheets, Canvas, PowerSchool',
+      paragraphs: [],
+      subsections: [
+        {
+          heading: 'How do I make a weighted grade calculator in Excel or Google Sheets?',
+          paragraphs: [
+            'Put each category percentage in one column and its weight in the next. Then use =SUMPRODUCT(B2:B6, C2:C6) / SUM(C2:C6), where column B holds the percentages and column C the weights, and the result is your weighted percentage. The formula works the same in Excel and Google Sheets. This page does the same sum without any setup, which is handy when you only need a quick answer or a what-if score.',
+          ],
+        },
+        {
+          heading: 'Can I use it with Canvas, Blackboard or PowerSchool grades?',
+          paragraphs: [
+            'Yes, by typing the numbers in. Read each category’s percentage or points from your school portal, then enter them with the weights from your syllabus. The calculator does not connect to a school account, so nothing is imported, and nothing you type is sent anywhere. That also means you can test what-if scores before your teacher posts the real ones.',
+          ],
+        },
+        {
+          heading: 'Semester or full-year weighted grades',
+          paragraphs: [
+            'For a semester, enter your categories with their weights. For a full year made of two semesters or terms, enter each term’s result as a row and give each the weight your school uses, such as 50 and 50. If a term counts for less, give it a smaller weight, and the calculator scales the total to match.',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Using the Weighted Grade Calculator',
+      paragraphs: [
+        'To work backwards from a goal, use the final exam grade calculator, which reverses the same formula to give the exact score you need on the exam. For a single quiz or test, the test grade calculator gives the percentage and letter first.',
+      ],
+      bullets: [
+        'Add one row per category or assignment with the score you earned, the points possible and the syllabus weight.',
+        'Check that the weights match your syllabus; the running total is shown next to the list.',
+        'Read your weighted percentage and letter, which update as you type.',
+        'Open the target simulator to test a hypothetical exam score and see the course total it would produce.',
+      ],
+    },
+    {
+      heading: 'Common Weighted Grade Mistakes',
+      paragraphs: [],
+      bullets: [
+        'Adding raw points from different categories as if every point counted the same.',
+        'Typing a weight as a whole number in the formula (20 instead of 0.20).',
+        'Rounding each category before adding, which can move the final result across a letter cutoff.',
+        'Forgetting that extra credit and dropped scores change a category average before it is weighted.',
+      ],
+    },
   ],
   example: {
     heading: 'Worked example: homework, quizzes and tests',
@@ -610,6 +756,142 @@ const categoryPage: ToolPageEntry = {
       answer:
         'Leave it out. An empty category entered as zero drags the average down as if the work were failed, which it is not. Omitting it rescales the remaining categories to their relative weights, which is the honest picture of the work graded so far.',
     },
+    {
+      question: 'How does a grade calculator weighted average work?',
+      answer: 'Each category percentage is multiplied by its syllabus weight and the products are added. With homework 90% at 30%, quizzes 80% at 20% and exams 70% at 50%, the weighted average is 27 + 16 + 35 = 78%.',
+    },
+    {
+      question: 'How do I weight grades when categories count for different amounts?',
+      answer: 'Write each weight as a decimal, multiply it by the category percentage and add the results. The weights should total 1.00; if they total less because some work is still ungraded, divide by the weights used so far.',
+    },
+    {
+      question: 'Is there a weighted mark calculator for scores out of different totals?',
+      answer: 'Yes. Each assessment takes its own points earned and points possible, so a 45 out of 50 and a 18 out of 20 can sit in the same list. The page turns each into a percentage before applying the weight.',
+    },
+    {
+      question: 'What is the formula for a weighted average for grades?',
+      answer: 'Weighted average = (score₁ × weight₁ + score₂ × weight₂ + …) ÷ total of the weights used. A 92 at 40% and an 80 at 60% give (36.8 + 48) ÷ 1.00 = 84.8%.',
+    },
+    {
+      question: 'Can this work as a weightage marks calculator?',
+      answer: 'Yes. Weightage is the share a component carries in the final mark, so a paper with 30% weightage and a score of 70% contributes 21 marks to the course total. Enter the weightage in the weight column and the contribution is calculated.',
+    },
+    {
+      question: 'How do I calculate weighted grade totals when some scores are missing?',
+      answer: 'To calculate weighted grade results with missing scores, include only the categories that have a mark, add their weighted points and divide by the sum of those weights. The result is the current grade, and the final exam calculator shows what the rest of the course needs.',
+    },
+    {
+      question: 'Is there a calculator for weighted grades that is free to use?',
+      answer: 'Yes. The tool is free, works on phones and computers, and needs no account. It also functions as a calculator with weighted grades and a letter result, so the same screen gives the percentage, the letter and the target score.',
+    },
+    {
+      question: 'Can a weighted test calculator handle a midterm worth 30%?',
+      answer: 'Yes. Add the midterm with a weight of 30 and its score, then add the other categories so the weights total 100. A 78% midterm adds 23.4 points to the course grade, which is a weighted score calculation like any other.',
+    },
+    {
+      question: 'What is an online grade calculator for a whole course?',
+      answer: 'It is a tool that combines every graded item into one course percentage. This one is built for weighted syllabi and reports the letter as well. To calculate grade totals for classes graded by total points, switch to Points mode.',
+    },
+    {
+      question: 'How to work out grade percentages when weights differ between categories?',
+      answer: 'Convert each category to a percentage, multiply by its weight and add everything up. That is how to work out grade results for any weighted syllabus, and the calculator shows each category’s contribution next to the total.',
+    },
+    {
+      question: 'What is the exact formula for a weighted course grade?',
+      answer: 'A weighted course grade is computed by multiplying each syllabus category score percentage by its assigned syllabus weight, summing those weighted products, and dividing by the sum of active weights: Weighted Grade (%) = Σ(Category Score % × Category Weight) ÷ Σ(Active Category Weights).',
+    },
+    {
+      question: 'How does the Final Exam Target Grade Calculator determine my required exam score?',
+      answer: 'The Final Exam Target Simulator uses the algebraic formula: Required Final Score = (Target Course Grade − (Current Average × (1 − Final Weight))) ÷ Final Weight. For example, with an 88% current average, a 90% target grade, and a 25% final exam weight, you need (90 − (88 × 0.75)) ÷ 0.25 = 96.0% on the final exam.',
+    },
+    {
+      question: 'What happens if my entered category weights add up to less than 100% mid-semester?',
+      answer: 'When your entered category weights sum to less than 100% (such as 75% before taking a 25% final exam), the calculator automatically normalizes your current standing by dividing your earned weighted points by 75% rather than 100%, giving you an accurate mid-semester course average.',
+    },
+    {
+      question: 'How do I account for dropped lowest quiz or homework scores in a weighted class?',
+      answer: 'Remove or exclude the dropped assignment from that category before averaging the remaining scores for that syllabus bucket, or delete the lowest row directly inside the assessment table so only counted coursework is weighted.',
+    },
+    {
+      question: 'How does extra credit affect a weighted syllabus vs. a total-points syllabus?',
+      answer: 'In a weighted syllabus, extra credit points added to a low-weight category (such as 10% Homework) only boost that specific category, whereas extra credit applied to a high-weight exam category (such as 40% Midterms) produces four times the increase in your overall course percentage.',
+    },
+    {
+      question: 'Should I use Weighted (%) mode or Points mode for my class?',
+      answer: 'Check the grading section of your syllabus. If it lists category percentages such as Homework 20% and Exams 50%, use Weighted (%) mode. If your instructor adds up raw points and divides by the total possible, use Points mode. When a syllabus mixes both, turn each category’s points into a percentage first, then enter those percentages with their weights.',
+    },
+    {
+      question: 'What letter grade does a weighted average of 88.4% earn?',
+      answer: 'On the common 10-point scale an 88.4% is a B, because the B range runs from 80% to 89.99%. On the plus/minus scale it is a B+, which starts at 87%. The calculator shows the letter for whichever scale you select, and your syllabus decides which scale your school applies.',
+    },
+    {
+      question: 'Do I need an account to use the weighted grade calculator?',
+      answer: 'No. You can enter your assessments and weights and see your results straight away without signing up. The arithmetic runs in your browser, so you can try as many what-if scores as you like.',
+    },
+    {
+      question: 'How does a weighted grading system work?',
+      answer: 'A weighted grading system splits a course into categories such as homework, quizzes, exams and a final, and gives each category a percentage of the course grade. You average the scores inside each category, multiply each average by its weight and add the results. A category with a higher weight moves your grade more than one with a lower weight, even if it contains fewer assignments.',
+    },
+    {
+      question: 'What is category weight grading?',
+      answer: 'Category weight grading groups assignments into categories and weights each category instead of each assignment. If homework is 20% of the course, all homework together counts for 20% whether there are five assignments or fifty. The calculator applies the weights you enter to each category’s percentage.',
+    },
+    {
+      question: 'How do I calculate my weighted grade for a class?',
+      answer: 'Turn each category score into a percentage, multiply it by the category weight written as a decimal, then add the results. If some categories are not graded yet, divide by the total weight used so far. For example, 92% at 20%, 85% at 20%, 78% at 25% and 88% at 15% add up to 68.1 from 80% of the course, which is an 85.1% weighted grade.',
+    },
+    {
+      question: 'What is a weighted average grade?',
+      answer: 'A weighted average grade is an average in which some scores count more than others. A 100% on a quiz worth 10% and a 70% on an exam worth 90% give a weighted average of 73%, compared with a simple average of 85%.',
+    },
+    {
+      question: 'How to calculate weighted grades without a calculator?',
+      answer: 'Multiply each category percentage by its weight as a decimal, write down each product, and add the products. Then divide by the total of the weights you used. Keep one extra decimal place until the last step so rounding does not push you over a letter cutoff.',
+    },
+    {
+      question: 'Can I use a weighted grade calculator with points instead of percentages?',
+      answer: 'Yes. In Points mode the calculator adds every point you earned and divides by every point possible, so no weights are needed. Scores of 45 out of 50, 88 out of 100 and 27 out of 30 give 160 of 180 points, or 88.9%. Use Weighted (%) mode when your syllabus gives each category its own percentage.',
+    },
+    {
+      question: 'How do I calculate a weighted grade with an 80/20 or 60/40 split?',
+      answer: 'Multiply each part by its weight and add. With 80% coursework and a 20% exam, an 88% coursework average and a 72% exam give 0.80 × 88 + 0.20 × 72 = 84.8%. With 60% exams and 40% homework, a 75% exam average and 95% homework give 83%. Type the weights as 80 and 20, or 60 and 40, to get the same result here.',
+    },
+    {
+      question: 'Does the weighted grade calculator allow extra credit?',
+      answer: 'Yes. Enter a score above the Out Of value, such as 105 out of 100, or add a bonus row. The result is not capped at 100%, so you can see the uncapped grade and then apply your instructor’s rule if extra credit is limited.',
+    },
+    {
+      question: 'What is the difference between weighted and unweighted grades?',
+      answer: 'In an unweighted grade every point or assignment counts the same. In a weighted grade each category counts for a set share, so an exam worth 40% moves the course grade far more than homework worth 10%. A weighted GPA is a different idea: it adds bonus points for honors or AP classes, and the GPA calculator handles it.',
+    },
+    {
+      question: 'Can I use it for high school, AP and honors classes?',
+      answer: 'Yes for the class grade. Enter your teacher’s categories and weights to get the course percentage. AP and honors weighting usually changes the GPA scale rather than the class percentage, so take the resulting letter to the GPA calculator for the weighted GPA.',
+    },
+    {
+      question: 'How do I calculate a weighted grade for college or university modules with credits?',
+      answer: 'Enter each module’s percentage and use its credit value as the weight, so a 40-credit module counts twice as much as a 20-credit module. The calculator divides by the weights you enter, so they do not need to add up to 100. Grading scales and degree classes differ by country, so check your institution’s table for the final label.',
+    },
+    {
+      question: 'What do I need on the final exam to keep my weighted grade?',
+      answer: 'Use needed score = (target − current grade × (1 − final weight)) ÷ final weight. With an 82% current grade, a 30% final and an 80% target, that is (80 − 82 × 0.70) ÷ 0.30 = 75.3%. The target grade simulator under your results does this for you.',
+    },
+    {
+      question: 'How do I make a weighted grade calculator in Excel or Google Sheets?',
+      answer: 'List each category percentage in one column and its weight in the next, then use =SUMPRODUCT(B2:B6, C2:C6) / SUM(C2:C6). It works the same in Excel and Google Sheets. This page gives the same answer without building a sheet, and it adds a letter grade and a final exam target.',
+    },
+    {
+      question: 'Can I use it with Canvas, Blackboard or PowerSchool grades?',
+      answer: 'Yes, by typing the numbers in. Copy each category’s percentage or points from your school portal and add the weights from your syllabus. The calculator does not connect to school accounts or import anything, which also lets you test what-if scores before real ones are posted.',
+    },
+    {
+      question: 'How do I calculate a full-year or semester weighted grade?',
+      answer: 'For one semester, enter your categories and weights. For a full year, enter each term’s grade as a row and give each term the weight your school uses, such as 50 and 50. A term that counts for less gets a smaller weight.',
+    },
+    {
+      question: 'Is there a free weighted grade calculator app, and can teachers use it?',
+      answer: 'It is free, needs no account and runs in your browser on a phone or computer. You can add it to your home screen from the browser menu, and it keeps working offline after the first visit. Teachers can use it to check one student’s weighted grade; the average grade calculator is the page for a class mean.',
+    },
   ],
   faqHeading: {
     eyebrow: 'Category grade FAQs',
@@ -618,7 +900,7 @@ const categoryPage: ToolPageEntry = {
     ctaText: 'Build a category grade',
   },
   related: [
-    { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Course grades from weighted assessments.' },
+    { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper: points, percent and letter.' },
     { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors, AP and IB bonus points included.' },
     { path: '/assignment-grade-calculator/', label: 'Assignment grade calculator', blurb: 'Late penalties and extra credit included.' },
     { path: '/final-grade-planner/', label: 'Final grade planner', blurb: 'What each final exam needs across all classes.' },

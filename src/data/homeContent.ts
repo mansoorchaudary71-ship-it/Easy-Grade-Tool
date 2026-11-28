@@ -142,4 +142,32 @@ export const HOME_FAQS: FAQItem[] = [
     answer:
       'Yes. Turning on half points lets a half-credit answer count as half of a full question, so partial marks can be entered without changing the chart. The easy grade calculator with half points handles whole stacks of tests without a second spreadsheet.',
   },
+  {
+    id: 'home-how-many-wrong-20-a',
+    category: 'quick-grade',
+    question: 'How many questions can I get wrong on a 20-question test and still get an A?',
+    answer:
+      'Two. Each question on a 20-question test is worth 5%, so 2 wrong leaves 90%, the A cutoff on the standard 90/80/70/60 scale. Three wrong leaves 85%, a B. The chart above shows the same limit for every test size.',
+  },
+  {
+    id: 'home-seven-point-scale',
+    category: 'quick-grade',
+    question: 'What is a 7-point grading scale?',
+    answer:
+      'A 7-point scale sets A at 93%, B at 86%, C at 79% and D at 72%, with F below 72%. It is stricter than the standard 10-point scale, where A starts at 90%. This chart offers it as the 7-point option, and its cutoffs are fixed, so they cannot be edited.',
+  },
+  {
+    id: 'home-each-question-worth',
+    category: 'quick-grade',
+    question: 'How much is each question worth on a test?',
+    answer:
+      'Divide 100 by the number of questions. On a 10-question test each question is worth 10%, on a 20-question test 5%, on a 25-question test 4%, on a 50-question test 2% and on a 100-question test 1%. The percentage for any score is the number right divided by the total, times 100.',
+  },
+  {
+    id: 'home-gpa-points-chart',
+    category: 'quick-grade',
+    question: 'What GPA points does each letter grade earn?',
+    answer:
+      'On the standard 4.0 scale an A earns 4.0 points, a B 3.0, a C 2.0, a D 1.0 and an F 0.0. With plus/minus grades, A- is 3.7, B+ is 3.3, B- is 2.7, C+ is 2.3, C- is 1.7, D+ is 1.3 and D- is 0.7. Those points, multiplied by credit hours, are the quality points behind a GPA.',
+  },
 ];

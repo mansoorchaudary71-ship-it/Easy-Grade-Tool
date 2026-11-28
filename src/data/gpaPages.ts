@@ -61,6 +61,12 @@ export function buildWeightedGpaPage(): ToolPageEntry {
     ],
     sections: [
       {
+        heading: 'Weighted GPA, in one paragraph',
+        paragraphs: [
+          'A weighted GPA is the credit-weighted average of your course grade points after bonus points for harder courses are added. Each letter becomes 4.0-scale points, honors adds 0.5 and AP or IB adds 1.0, then quality points are divided by total credits. The result can rise above 4.0.',
+        ],
+      },
+      {
         heading: 'Weighted grade vs weighted GPA: the same word, two jobs',
         paragraphs: [
           'Teachers and students use "weighted" for two different calculations, and mixing them up is the most common weighted-grade error. A weighted grade weights assessments inside one course — homework at 20%, quizzes at 30%, tests at 50% — and produces a course percent. A weighted GPA weights courses across a transcript — bonus points for honors, AP or IB — and produces a grade-point average above 4.0.',
@@ -204,6 +210,31 @@ export function buildWeightedGpaPage(): ToolPageEntry {
         answer:
           'Enter the grades that appear on your transcript, and use one consistent set. If your transcript lists final year grades, use those with the full course credits. If it lists each semester separately, enter each semester as its own row with its own credits.',
       },
+      {
+        question: 'What is the weighted GPA formula?',
+        answer:
+          'Weighted GPA = the sum of (grade points + bonus) × credits, divided by total credits. Convert every letter to 4.0-scale points, add the honors or AP/IB bonus for each weighted course, multiply by that course’s credits, add all the products together and divide by the total credits.',
+      },
+      {
+        question: 'What is the difference between a weighted GPA and a weighted grade?',
+        answer:
+          'A weighted GPA averages whole courses across a transcript and adds bonus points for honors, AP or IB classes, so its answer is a GPA that can pass 4.0. A weighted grade averages assessments inside one course using syllabus weights, so its answer is a course percentage. One works across courses, the other inside a single course.',
+      },
+      {
+        question: 'How much does one AP class raise a weighted GPA?',
+        answer:
+          'With straight As in six one-credit courses, swapping one regular course for an AP course lifts the weighted GPA from 4.00 to 4.17, a gain of 0.17. The lift is small because one course is only a sixth of the average; more AP courses, or more credits in them, raise it further.',
+      },
+      {
+        question: 'Is a 4.5 weighted GPA possible?',
+        answer:
+          'Yes, with enough weighted As. Three AP courses at A and three regular courses at A in a six-course schedule give a weighted GPA of 4.50 with a 1.0 AP bonus. Any B lowers it, so a 4.5 needs mostly As in the weighted courses, not just a full AP schedule.',
+      },
+      {
+        question: 'Does weighted GPA use plus/minus grades?',
+        answer:
+          'Yes, when the school reports them. An A- counts as 3.7 points and a B+ as 3.3 before the bonus is added, so an A- in an AP course is worth 4.7 weighted points with a 1.0 bonus, not 5.0. The bonus is added after the plus/minus points, never instead of them.',
+      },
     ],
     related: [
       { path: '/weighted-vs-unweighted-gpa/', label: 'Weighted vs unweighted GPA', blurb: 'What each one means, with a side-by-side example.' },
@@ -213,7 +244,9 @@ export function buildWeightedGpaPage(): ToolPageEntry {
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Turn a percentage into a letter and GPA points.' },
       { path: '/high-school-gpa-calculator/', label: 'High school GPA calculator', blurb: 'Weighted and unweighted GPA, side by side.' },
       { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'Credit-weighted GPA for college courses.' },
-      { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Build a course percentage from every assessment.' },
+      { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper with the EZ grader chart.' },
+      { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Build a course percentage from weighted categories.' },
+      { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test score into the letter grade behind a GPA.' },
     ],
   };
 }
@@ -347,7 +380,9 @@ export function buildWeightedVsUnweightedPage(): ToolPageEntry {
       { path: '/gpa-calculator/', label: 'GPA calculator', blurb: 'Semester and cumulative GPA on the 4.0 scale.' },
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent to letter and GPA points.' },
       { path: '/high-school-gpa-calculator/', label: 'High school GPA calculator', blurb: 'Weighted and unweighted GPA, side by side.' },
-      { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Build a course percentage from every assessment.' },
+      { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper with the EZ grader chart.' },
+      { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'The weighted course grade calculator: categories and weights, one course at a time.' },
+      { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test percentage into the letter grade behind a GPA.' },
     ],
   };
 }
@@ -465,6 +500,7 @@ export function buildMissCalculatorPage(): ToolPageEntry {
       },
     ],
     related: [
+      { path: '/', label: 'EZ grader chart', blurb: 'The full EZ grader chart for any test size.' },
       { path: '/grading-scale/', label: 'Grading scale charts', blurb: 'Printable charts for common test lengths.' },
       { path: '/grading-scale/25-questions/', label: '25-question chart', blurb: 'The full table for a test of exactly 25 items.' },
       { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Use marks instead of a head count, with bonus points.' },
@@ -524,6 +560,20 @@ export function buildSemesterGpaPage(): ToolPageEntry {
           'Credits matter: a 4-credit course moves your GPA more than a 1-credit course with the same grade.',
           'Courses graded pass/fail are normally excluded from GPA. Leave them out here too.',
           'Repeated courses follow your school’s policy: some replace the first grade, some average both. Follow your catalog.',
+        ],
+      },
+      {
+        heading: 'Worked example: three courses, ten credits',
+        paragraphs: [
+          'Take a light semester: Biology A in a 3-credit course, History B+ in a 4-credit course, and English A- in a 3-credit course. Convert each letter to points — A is 4.0, B+ is 3.3, A- is 3.7 — and multiply by the credits: Biology gives 12.0 quality points, History gives 13.2, and English gives 11.1.',
+          'Add them: 12.0 + 13.2 + 11.1 = 36.3 quality points across 10 credits. Divide: 36.3 ÷ 10 = 3.63. The semester GPA is 3.63, even though two of the three grades are A-range — the 4-credit B+ carries more weight than either 3-credit A-range course, which is why the credit count matters as much as the letter.',
+        ],
+      },
+      {
+        heading: 'How much can one course move your semester GPA?',
+        paragraphs: [
+          'Start from a 15-credit semester at 3.50 — that is 52.5 quality points. Add one 3-credit A and the total becomes 64.5 quality points across 18 credits, or 3.58. Add a 3-credit C instead and the total is 58.5 across 18 credits, or 3.25. One course moves the semester GPA by a third of a point in either direction.',
+          'The swing is bigger in a light semester: the same 3-credit A added to a 9-credit semester lifts the average further, because each course is a larger share of the total. That is why a single grade can matter more in a 12-credit term than in an 18-credit one.',
         ],
       },
       {
@@ -620,6 +670,9 @@ export function buildSemesterGpaPage(): ToolPageEntry {
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent to letter and GPA points.' },
       { path: '/high-school-gpa-calculator/', label: 'High school GPA calculator', blurb: 'Weighted and unweighted GPA, side by side.' },
       { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'Credit-weighted GPA for college courses.' },
+      { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test score into the letter you enter here.' },
+      { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'See how a curve changes the letters behind a semester GPA.' },
+      { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Build a course percentage from weighted categories first.' },
     ],
   };
 }
@@ -720,6 +773,8 @@ export function buildCumulativeGpaPage(): ToolPageEntry {
       { path: '/final-exam-grade-calculator/', label: 'Final exam calculator', blurb: 'Find the exam score you need for your target grade.' },
       { path: '/final-grade-planner/', label: 'Final grade planner', blurb: 'What every class needs on its final exam.' },
       { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'Credit-weighted GPA for college courses.' },
+      { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test score into a letter before it enters your GPA.' },
+      { path: '/target-gpa-calculator/', label: 'Target GPA calculator', blurb: 'Plan the GPA your remaining credits must average.' },
     ],
   };
 }

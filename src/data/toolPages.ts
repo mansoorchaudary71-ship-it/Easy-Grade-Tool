@@ -123,7 +123,7 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
     h1: 'Test Grade Calculator',
     title: 'Test Grade Calculator — Score Percentage & Letter Grade',
     metaDescription:
-      'Free test score percentage calculator: enter points earned and points possible to get the percentage and letter grade, with bonus points and penalties.',
+      'Free test grade calculator: enter points earned and points possible for the percentage and letter grade — 37 out of 45 is 82.2%, a B, with bonus points.',
     badge: 'Single test or quiz',
     intro:
       'Type the points you earned and the points the test was worth. You get the percentage, the letter grade on your chosen scale, and the points you would have needed for the next grade up.',
@@ -238,10 +238,11 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       },
     ],
     related: [
-      { path: '/', label: 'Quick Grade chart', blurb: 'Printable score for every number of wrong answers.' },
+      { path: '/quiz-grade-calculator/', label: 'Quiz grade calculator', blurb: 'Quick percent and letter for short quizzes of 5–20 questions.' },
       { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Combine tests, homework and projects into a course grade.' },
       { path: '/final-exam-grade-calculator/', label: 'Final exam calculator', blurb: 'Find the exam score you need for your target grade.' },
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent, letter and GPA points on common scales.' },
+      { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'Curve a whole class of test scores five ways.' },
     ],
   },
 
@@ -371,7 +372,7 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
     path: '/letter-grade-calculator/',
     navLabel: 'Letter Grade',
     h1: 'Letter Grade Calculator',
-    title: 'Letter Grade Calculator — Percent to Letter & GPA Points',
+    title: 'Letter Grade Calculator — What Letter Is Your Percent?',
     metaDescription:
       'Convert any percentage to a letter grade and 4.0 GPA points. See what GPA a 73, 85 or 90 is, plus the cutoffs for each letter on A–F and plus/minus scales.',
     badge: 'Percent ↔ letter',
@@ -531,6 +532,17 @@ CORE_PAGES['grade-curve-calculator'].related.push({ path: '/average-grade-calcul
       rows: lookupRows,
     },
   ];
+  const pmSorted = [...SCALE_PLUS_MINUS].sort((a, b) => b.min - a.min);
+  CORE_PAGES['letter-grade-calculator'].lookupTables.push({
+    heading: 'Letter grade to GPA points chart',
+    intro: 'Each letter on the plus/minus scale with its percentage range and GPA points — the same table the converters use.',
+    columns: ['Letter', 'Percent range', 'GPA points'],
+    rows: pmSorted.map((b, i) => [
+      b.letter,
+      i === 0 ? `${b.min}–100%` : `${b.min}–${(pmSorted[i - 1].min - 0.01).toFixed(2)}%`,
+      b.gpa.toFixed(1),
+    ]),
+  });
   CORE_PAGES['letter-grade-calculator'].sections.unshift({
     heading: 'What grade is 75 percent?',
     paragraphs: [
@@ -545,6 +557,21 @@ CORE_PAGES['grade-curve-calculator'].related.push({ path: '/average-grade-calcul
       `44 out of 60 is ${t44pct}%, which is a ${percentToLetter(t44pct, SCALE_STANDARD).letter} on the standard A–F scale and a ${percentToLetter(t44pct, SCALE_PLUS_MINUS).letter} on the plus/minus scale. The same method works for any score: divide points earned by points possible and multiply by 100.`,
     ],
   });
+  const neededFor = (total: number, target: number) => Math.ceil((target * total) / 100);
+  CORE_PAGES['test-grade-calculator'].lookupTables = [
+    {
+      heading: 'Points needed for each grade on common test sizes',
+      intro: 'Whole points needed to reach each grade boundary — rounded up, because a fraction of a point is not awarded.',
+      columns: ['Points possible', 'A (90%)', 'B (80%)', 'C (70%)', 'D (60%)'],
+      rows: [20, 25, 30, 50, 100].map((total) => [
+        `${total}`,
+        `${neededFor(total, 90)}`,
+        `${neededFor(total, 80)}`,
+        `${neededFor(total, 70)}`,
+        `${neededFor(total, 60)}`,
+      ]),
+    },
+  ];
 }
 
 // Competitor-gap revamps (2026-10-28): grade-curve and letter-grade pages

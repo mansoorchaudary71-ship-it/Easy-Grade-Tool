@@ -33,6 +33,8 @@ const hsRelated: ToolPageEntry['related'] = [
   { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'The same honors and AP bonuses on your own courses.' },
   { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'What changes when credits replace equal-weighted courses.' },
   { path: '/cumulative-gpa-calculator/', label: 'Cumulative GPA calculator', blurb: 'How semesters combine across a whole degree.' },
+  { path: '/gpa-calculator/', label: 'GPA calculator', blurb: 'Project your semester and overall GPA on the 4.0 scale.' },
+  { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test score into the letter behind your GPA.' },
   { path: '/blog/high-school-vs-college-gpa/', label: 'High school vs college GPA', blurb: 'The same grades computed three ways.' },
 ];
 
@@ -40,7 +42,11 @@ const collegeRelated: ToolPageEntry['related'] = [
   { path: '/semester-gpa-calculator/', label: 'Semester GPA calculator', blurb: 'One term of courses, grades and credit hours.' },
   { path: '/cumulative-gpa-calculator/', label: 'Cumulative GPA calculator', blurb: 'Add this semester to everything before it.' },
   { path: '/high-school-gpa-calculator/', label: 'High school GPA calculator', blurb: 'Where the GPA you arrived with came from.' },
+  { path: '/gpa-calculator/', label: 'GPA calculator', blurb: 'Project your semester and overall GPA on the 4.0 scale.' },
   { path: '/final-grade-planner/', label: 'Final grade planner', blurb: 'What every class needs on its final exam.' },
+  { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test score into the letter behind your GPA.' },
+  { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'See how a curve changes the letters behind a college GPA.' },
+  { path: '/target-gpa-calculator/', label: 'Target GPA calculator', blurb: 'Plan the grades you need to reach a target GPA.' },
 ];
 
 export function buildHighSchoolGpaPage(): ToolPageEntry {
@@ -169,7 +175,7 @@ export function buildCollegeGpaPage(): ToolPageEntry {
     path: '/college-gpa-calculator/',
     navLabel: 'College GPA calculator',
     h1: 'College GPA Calculator',
-    title: 'College GPA Calculator — Semester & Cumulative, 4.0 Scale',
+    title: 'College GPA Calculator — Credit Hours & Semester GPA',
     metaDescription:
       'Free college GPA calculator: enter courses, letter grades and credit hours to get your semester GPA on the 4.0 scale, then combine it into a cumulative GPA.',
     badge: 'College GPA',

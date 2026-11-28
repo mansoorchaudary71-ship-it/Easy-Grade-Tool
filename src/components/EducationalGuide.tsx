@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FAQ, WEIGHTED_COURSE_FAQS, PAGE_FAQ_HEADINGS } from './FAQ';
+import { FAQ, GENERIC_GRADE_FAQS, PAGE_FAQ_HEADINGS } from './FAQ';
 import { ManualGradeHowTo } from './ManualGradeHowTo';
 import { QuickGradeGuide } from './QuickGradeGuide';
 import { ToolKey } from '../types';
@@ -77,7 +77,7 @@ export const EducationalGuide: React.FC<EducationalGuideProps> = ({ activeTool =
     return (
       <>
         <ToolContentGuide guide="weighted" />
-        <FAQ tool="quick" items={WEIGHTED_COURSE_FAQS} heading={PAGE_FAQ_HEADINGS['weighted-grade-calculator']} />
+        <FAQ tool="quick" items={GENERIC_GRADE_FAQS} heading={PAGE_FAQ_HEADINGS['grade-calculator']} />
       </>
     );
   }

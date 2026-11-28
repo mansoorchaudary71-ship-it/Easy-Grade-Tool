@@ -44,7 +44,7 @@ const PERSONAS: Persona[] = [
     title: 'Know where you stand before the final',
     text: 'Work out your course grade, see exactly what you need on the final exam and keep your GPA on track.',
     links: [
-      { label: 'Weighted grade calculator', path: '/grade-calculator/' },
+      { label: 'Grade calculator', path: '/grade-calculator/' },
       { label: 'Final exam grade calculator', path: '/final-exam-grade-calculator/' },
       { label: 'GPA calculator', path: '/gpa-calculator/' },
     ],
@@ -328,7 +328,7 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
         <div className="nova2-pain-fix">
           <p><strong>This is exactly what Easy Grade Tool is built to fix:</strong> type the numbers once, get the answer instantly — no sign-up, no spreadsheet, no student data stored.</p>
           <Link to="/grade-calculator/" className="cs-btn cs-btn-primary">
-            Start with the weighted grade calculator
+            Start with the grade calculator
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

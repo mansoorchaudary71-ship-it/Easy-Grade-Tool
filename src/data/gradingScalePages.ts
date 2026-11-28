@@ -21,6 +21,11 @@ import { buildQuickChart } from '../utils/gradeCalculations';
  * printable meta descriptions, grade-curve and letter-grade related links, a minimum-correct
  * section, and a pass-mark FAQ on every size except the two (60 and 20 questions) where the
  * 2026-10-26 keyword round already adds a passing-score FAQ, all computed per size.
+ * Draft 2026-11-28 (Phase 2/3, Worker A): CTR title/meta rewrite with a per-question-worth
+ * hook, direct-answer intro lead, the minimum-correct bullets folded into a "how many can
+ * you miss" lookup table, a "how to read this chart" section, a miss-calculator related
+ * link, and a hub retitle/meta + 5 new FAQs + 1 new section. buildAverageGradePage
+ * untouched.
  */
 
 const fmt = (x: number, d = 2): string => String(Number(x.toFixed(d)));
@@ -95,6 +100,38 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
   const passCorrect = passW === null ? null : n - passW;
   const passPct = passW === null ? null : rowFor(passW).formattedPercentage;
 
+  // Miss-allowance hook for the title/meta and the direct-answer intro. All four
+  // letters are reachable with whole questions on every one of the 17 sizes
+  // (verified from chartFor: maxWrong is never null here), so no null branch
+  // is needed in the copy — the table below still guards null defensively.
+  const aWrong = maxWrong['A'];
+  const dWrong = maxWrong['D'];
+  const aHook =
+    aWrong === 0
+      ? 'A perfect paper earns an A'
+      : aWrong === 1
+        ? 'Miss 1 and still get an A'
+        : `Miss up to ${aWrong} and still get an A`;
+  const introMiss =
+    aWrong === 0
+      ? `you need a perfect paper for an A and can miss up to ${dWrong} for a D`
+      : `you can miss up to ${aWrong} for an A and up to ${dWrong} for a D`;
+
+  // "How many can you miss" as a real lookup table (replaces the old
+  // minimum-correct bullets section — same numbers, one place only).
+  const missTable = {
+    heading: `How many can you miss on ${aOrAn(n)} ${n}-question test?`,
+    intro: 'The most wrong answers allowed for each letter on the common 90/80/70/60 scale. The lowest score is the percentage for that many wrong answers.',
+    columns: ['Letter', 'Max wrong', 'Min correct', 'Lowest score'],
+    rows: (['A', 'B', 'C', 'D'] as const).map((letter) => {
+      const w = maxWrong[letter];
+      const mc = minCorrectByLetter.find((m) => m.letter === letter)!;
+      return w === null || mc.correct === null || mc.pct === null
+        ? [letter, '—', '—', 'Not reachable']
+        : [letter, String(w), String(mc.correct), `${mc.pct}%`];
+    }),
+  };
+
   const idx = GRADING_SCALE_SIZES.indexOf(n);
   const prev = idx > 0 ? GRADING_SCALE_SIZES[idx - 1] : null;
   const next = idx < GRADING_SCALE_SIZES.length - 1 ? GRADING_SCALE_SIZES[idx + 1] : null;
@@ -103,10 +140,11 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
   if (next) related.push({ path: gradingScalePath(next), label: `${next}-question grading scale`, blurb: `Score chart for ${aOrAn(next)} ${next}-question test.` });
   related.push(
     { path: '/grading-scale/', label: 'All grading scale charts', blurb: 'Pick any test size from 5 to 100 questions.' },
-    { path: '/', label: 'Quick Grade calculator', blurb: 'Grade a whole class and print a chart for any size.' },
+    { path: '/how-many-questions-can-i-miss/', label: 'How many questions can you miss', blurb: `Miss allowances for every grade on ${aOrAn(n)} ${n}-question test.` },
     { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Points earned out of points possible, with bonus points.' },
     { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: `See how a curve would shift every score on ${aOrAn(n)} ${n}-question test.` },
-    { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: `Turn any ${n}-question score into a letter grade and GPA points.` }
+    { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: `Turn any ${n}-question score into a letter grade and GPA points.` },
+    { path: '/', label: 'Quick Grade calculator', blurb: 'Grade a whole class and print a chart for any size.' }
   );
 
   const faqs: ToolPageFaq[] = [
@@ -147,10 +185,10 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
     path: gradingScalePath(n),
     navLabel: `${n} Questions`,
     h1: `${n}-Question Grading Scale`,
-    title: `Grading Scale for ${n} Questions: Percent & Letter Chart`,
-    metaDescription: `${n}-question grading scale: each answer is worth ${fmt(p, 2)}%. Percentage and letter grade for every score, e.g. ${exampleWrong} wrong = ${ex.formattedPercentage}%. Printable, free.`,
+    title: `Grading Scale for ${n} Questions — Each Question Worth ${fmt(p, 2)}%`,
+    metaDescription: `${n}-question grading scale: each answer is worth ${fmt(p, 2)}%. ${aHook} — percentage and letter grade for every score, e.g. ${exampleWrong} wrong = ${ex.formattedPercentage}%.`,
     badge: `${n}-question test`,
-    intro: `Each question on ${aOrAn(n)} ${n}-question test is worth ${fmt(p, 2)}%. On the common 90/80/70/60 scale you can miss ${allowParts.join(', ')}. The chart below shows the percentage and letter grade for every number of wrong answers from 0 to ${n}.`,
+    intro: `Each question is worth ${fmt(p, 2)}%. This grading scale for ${n} questions uses the common 90/80/70/60 scale — ${introMiss}. The chart below shows the percentage and letter grade for every number of wrong answers from 0 to ${n}.`,
     questions: n,
     keywords: [
       `${n} question grading scale`,
@@ -163,6 +201,7 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
       'Standard A–F and plus/minus letter grades',
       'Printable chart with no sign-up',
     ],
+    lookupTables: [missTable],
     sections: [
       {
         heading: `How ${aOrAn(n)} ${n}-question test is scored`,
@@ -180,15 +219,11 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
         }),
       },
       {
-        heading: `Minimum correct answers on ${aOrAn(n)} ${n}-question test`,
+        heading: `How to read this ${n}-question chart`,
         paragraphs: [
-          `Because only whole-question scores are possible, each letter starts at a specific count rather than an exact percentage. On ${aOrAn(n)} ${n}-question test the lowest score that still earns each letter is:`,
+          `Count the wrong answers on a paper, find that row in the chart above and read across: the percentage first, then the letter. A row for 0 wrong is a perfect paper, and the last row is 0 correct.`,
+          `If your teacher uses plus/minus grades, switch the chart to Plus / minus: the percentage stays the same and only the letter changes. If your teacher's cutoffs differ from 90/80/70/60, set your own cutoffs in the Quick Grade calculator on the home page and print a chart for your scale.`,
         ],
-        bullets: minCorrectByLetter.map(({ letter, correct, pct }) =>
-          correct === null
-            ? `${letter}: not reachable with whole questions`
-            : `${letter}: at least ${correct} correct (${pct}%)`
-        ),
       },
       {
         heading: `Rounding and partial credit on ${n} questions`,
@@ -222,13 +257,25 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
 
 export function buildGradingScaleIndexPage(): ToolPageEntry {
   const sample = [10, 20, 25, 50, 100].filter((n) => GRADING_SCALE_SIZES.includes(n));
+  // Worked rows for the new FAQs, read from the same chart math as the tools:
+  // 2 wrong on 25 = 23/25, 2 wrong on 10 = 8/10; 18/20, 16/20, 12/20 are
+  // 2, 4 and 8 wrong on a 20-question test; 45/50, 40/50, 30/50 are 5, 10
+  // and 20 wrong on a 50-question test.
+  const read25 = chartFor(25).find((x) => x.wrong === 2)!;
+  const read10 = chartFor(10).find((x) => x.wrong === 2)!;
+  const outOf20A = chartFor(20).find((x) => x.wrong === 2)!;
+  const outOf20B = chartFor(20).find((x) => x.wrong === 4)!;
+  const outOf20D = chartFor(20).find((x) => x.wrong === 8)!;
+  const outOf50A = chartFor(50).find((x) => x.wrong === 5)!;
+  const outOf50B = chartFor(50).find((x) => x.wrong === 10)!;
+  const outOf50D = chartFor(50).find((x) => x.wrong === 20)!;
   return {
     slug: 'grading-scale',
     path: '/grading-scale/',
     navLabel: 'Grading Scales',
     h1: 'Grading Scale Generator',
-    title: 'Grading Scale Generator — Charts for 5 to 100 Questions',
-    metaDescription: `Free grading scale generator: build a printable chart for any test, from ${GRADING_SCALE_SIZES[0]} to ${GRADING_SCALE_SIZES[GRADING_SCALE_SIZES.length - 1]} questions, with the percent and letter grade for every score.`,
+    title: 'Grading Scale Chart — Free Generator for 5 to 100 Questions',
+    metaDescription: `Grading scale charts for every test size: pick ${GRADING_SCALE_SIZES[0]} to ${GRADING_SCALE_SIZES[GRADING_SCALE_SIZES.length - 1]} questions and see the percent and letter grade for every score. Free, printable, no sign-up.`,
     badge: 'Score charts',
     intro: 'Choose the number of questions on your test to open a ready-made score chart. Each chart lists the percentage and letter grade for every number of wrong answers, on the standard and plus/minus scales.',
     keywords: [
@@ -271,6 +318,13 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
           'Every chart uses the same rule: percentage = correct answers ÷ total questions × 100, then the letter grade is read from the scale. The standard scale is A 90, B 80, C 70, D 60. The plus/minus scale splits each letter into thirds.',
           'Short quizzes swing the most: on a 10-question quiz one wrong answer is 10 points, while on a 100-question exam it is 1 point.',
           'That is why the grading scale by questions is a separate chart for each test size: the same two misses mean something different on a 10-question quiz than on a 50-question test.',
+        ],
+      },
+      {
+        heading: 'Standard or plus/minus: which scale should you use?',
+        paragraphs: [
+          'Use the standard scale unless your syllabus says otherwise: it is the scale most US schools print, with A at 90, B at 80, C at 70 and D at 60. The plus/minus scale splits each letter into thirds, so the same percentage can read differently — a score that is a B on the standard scale may be a B+ or a B- on the plus/minus scale.',
+          'Check the syllabus before you print: if your teacher grades on plus/minus, open the chart for your test size and switch it to Plus / minus. The percentages do not change, only the letters beside them.',
         ],
       },
       {
@@ -319,6 +373,26 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
     },
     faqs: [
       {
+        question: 'What is a grading scale?',
+        answer: 'A grading scale is a table that turns a percentage into a letter grade. Find the percentage in the table and read the letter beside it: 90% and above is an A, 80% to 89% is a B, 70% to 79% is a C and 60% to 69% is a D on the standard scale.',
+      },
+      {
+        question: 'How do I read a grading scale chart?',
+        answer: `Count the wrong answers on a paper, find that row in the chart for your test size, then read across to the percentage and the letter. A row for 2 wrong on a 25-question test reads ${read25.formattedPercentage}% (${read25.letter}), while the same 2 wrong on a 10-question test reads ${read10.formattedPercentage}% (${read10.letter}) — the test size changes the answer, which is why each size has its own chart.`,
+      },
+      {
+        question: 'What is a 20-point grading scale?',
+        answer: `On a 20-point grading scale each mark is worth 5%, so 18 out of 20 is ${outOf20A.formattedPercentage}% and an ${outOf20A.letter}, 16 out of 20 is ${outOf20B.formattedPercentage}% and a ${outOf20B.letter}, and 12 out of 20 is ${outOf20D.formattedPercentage}% and a ${outOf20D.letter}. Divide the marks earned by 20 and multiply by 100 to get the percentage, then read the letter from the scale your school uses.`,
+      },
+      {
+        question: 'What is a grading scale for 50 marks?',
+        answer: `On a grading scale for 50 marks each mark is worth 2%, so 45 out of 50 is ${outOf50A.formattedPercentage}% and an ${outOf50A.letter}, 40 out of 50 is ${outOf50B.formattedPercentage}% and a ${outOf50B.letter}, and 30 out of 50 is ${outOf50D.formattedPercentage}% and a ${outOf50D.letter}. Divide the marks earned by 50 and multiply by 100, then read the letter from the scale your school uses.`,
+      },
+      {
+        question: 'Can I use these charts for a quiz as well as a test?',
+        answer: `Yes. A quiz grading scale works exactly like a test grading scale: count the wrong answers, look up the row and read the percentage and letter. Short quizzes are where the chart helps most, because one wrong answer moves the score further — ${fmt(100 / 10, 2)}% on a 10-question quiz, against ${fmt(100 / 100, 2)}% on a 100-question test.`,
+      },
+      {
         question: 'Which grading scale do these charts use?',
         answer: 'The standard chart uses A 90, B 80, C 70, D 60. The plus/minus chart uses A+ 97, A 93, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 63, D- 60. If your teacher uses different cutoffs, set them in the Quick Grade calculator.',
       },
@@ -354,6 +428,8 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
     related: [
       { path: '/', label: 'Quick Grade calculator', blurb: 'Any test size, custom cutoffs, class tally.' },
       { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Points earned out of points possible.' },
+      { path: '/how-many-questions-can-i-miss/', label: 'How many questions can you miss', blurb: 'Miss allowances for every grade and test size.' },
+      { path: '/quiz-grade-calculator/', label: 'Quiz grade calculator', blurb: 'Grade a short quiz by questions missed, with half-credit misses.' },
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent to letter and GPA points.' },
       { path: '/average-grade-calculator/', label: 'Average grade calculator', blurb: 'Mean, median and letter for a list of scores.' },
     ],
