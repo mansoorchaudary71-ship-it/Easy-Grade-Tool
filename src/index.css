@@ -5777,6 +5777,52 @@ input[type="number"]:focus {
   }
 }
 
+/* 360px table fit (2026-11-28): the widest tables clipped their last column at
+   360px (letter-grade chart overflowed 61px, quick chart 5px, test-grade chart
+   34px). At phone widths only, tighten cell padding and type so each table's
+   min-content width fits its container with no sideways scroll. Desktop is
+   untouched: these rules live inside the 480px media query, and the scroll
+   containers stay as a fallback. Unlayered rules here beat the layered
+   Tailwind utilities they override. */
+@media (max-width: 480px) {
+  /* Lookup tables (ToolPage + ProgrammaticCalculatorView): px-4 -> px-2 and
+     headers 11px / cells 13px lets long headers ("GPA points (plus/minus)",
+     "Unweighted points") wrap at word boundaries instead of pushing the
+     table past the viewport. Headers stay bold; 11px is the size that keeps
+     the widest 5-column table ("Side-by-side example", 360px min-content)
+     inside a 326px container with margin. */
+  .lookup-table th {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.6875rem;
+  }
+  .lookup-table td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Quick chart (QuickChartTable): tighter cell padding, Score column from
+     text-base to text-sm, grade badge narrower (3.5rem -> 3rem). */
+  .ez-chart-table th,
+  .ez-chart-table td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .ez-chart-table td {
+    font-size: 0.875rem;
+  }
+  .ez-chart-table .ez-chart-pick {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .ez-chart-table td:last-child > span {
+    min-width: 3rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
 /* Core Web Vitals (CWV) Optimizations: LCP (< 2.5s) & Zero-CLS Layout Isolation */
 .seo-content {
   content-visibility: auto;

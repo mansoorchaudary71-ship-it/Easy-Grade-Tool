@@ -216,7 +216,7 @@ const LookupTableSection: React.FC<{ table: ProgrammaticLookupTable }> = ({ tabl
     <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">{table.heading}</h2>
     {table.intro && <p className="text-base text-slate-700 leading-relaxed m-0">{table.intro}</p>}
     <div className="overflow-x-auto rounded-2xl border border-slate-200 ">
-      <table className="w-full text-left text-sm border-collapse bg-white ">
+      <table className="lookup-table w-full text-left text-sm border-collapse bg-white ">
         <thead>
           <tr className="bg-slate-50 text-slate-800 ">
             {table.columns.map((c) => (

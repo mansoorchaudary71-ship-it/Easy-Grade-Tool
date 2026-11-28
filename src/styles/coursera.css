@@ -427,6 +427,14 @@ main [class*="rounded-[24px]"] { border-radius: var(--cs-radius-card); }
 .cs-popular-label { flex-shrink: 0; font-size: 0.9375rem; font-weight: 700; color: var(--cs-ink); }
 .cs-popular-row { display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .cs-popular-row::-webkit-scrollbar { display: none; }
+
+/* 360px pill fit (2026-11-28): at phone widths the five chips (614px) overflowed
+   their 218px row and the last chips were cut off mid-word. Wrap the row so
+   every chip shows whole; desktop is untouched (this is inside the 480px
+   media query, matching the file's existing breakpoint). */
+@media (max-width: 480px) {
+  .cs-popular-row { flex-wrap: wrap; overflow-x: visible; min-width: 0; }
+}
 .cs-chip {
   flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.125rem;
   border: 1px solid var(--cs-field); border-radius: 9999px; background: var(--cs-white);
