@@ -87,13 +87,32 @@ export const QuickGradeGuide: React.FC = () => (
           <Link to="/test-grade-calculator/" className={A}>test grade calculator</Link> instead.
         </p>
 
+        <h3 className={H3}>How rounding works on this EZ grader</h3>
+        <p className={P}>
+          The percentage you see is rounded — whole numbers by default, or one decimal place if you turn on
+          &ldquo;Show decimals&rdquo; — and halves round up. The letter grade is read from the percentage as shown,
+          so the number and the letter always agree.
+        </p>
+        <p className={P}>
+          For example, on a 200-question test, 21 wrong gives 179 ÷ 200 × 100 = 89.5% exactly. With whole numbers
+          shown, that displays as 90% and an A. Turn on decimals and the same paper displays as 89.5% and a B. On
+          the plus/minus scale, 89.96% displays as 90.0% and is therefore an A−, never &ldquo;90.0%&rdquo; next to a B.
+        </p>
+        <p className={P}>
+          Your school&rsquo;s rule still wins: if your teacher rounds differently, use the custom cutoffs to set your
+          own minimum percentage for each letter, and the chart updates immediately.
+        </p>
+
         <h3 className={H3}>How many wrong for each grade?</h3>
         <p className={P}>
           The chart answers one question for every test size: how many wrong answers can you still have and keep each
           letter? On the standard 90/80/70/60 scale, the limit is the largest whole number of wrong answers whose
           rounded percentage still reaches the letter&apos;s minimum. One more wrong answer always costs a full step,
           so the limit is exact — there is no rounding your way out of it. The table below gives the limits for the
-          five most common test sizes; the chart above gives the same answer for any size.
+          five most common test sizes; the chart above gives the same answer for any size. Once you have the
+          percentage, the{' '}
+          <Link to="/letter-grade-calculator/" className={A}>letter grade calculator</Link> turns it into a letter
+          and GPA points.
         </p>
 
         <h3 className={H3}>Quick reference: how many wrong for an A, B, C or D</h3>
@@ -174,8 +193,9 @@ export const QuickGradeGuide: React.FC = () => (
           Each letter also carries GPA points, and those points are what a GPA is built from. On the standard 4.0
           scale, A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0.0. With plus/minus grades, A- is 3.7, B+ is 3.3, B-
           is 2.7, C+ is 2.3, C- is 1.7, D+ is 1.3 and D- is 0.7. Multiply the points by the course&apos;s credit hours
-          to get quality points, add them up and divide by total credits — that is the GPA. The GPA calculator does
-          the same maths from your course list.
+          to get quality points, add them up and divide by total credits — that is the GPA. The{' '}
+          <Link to="/gpa-calculator/" className={A}>projected GPA calculator</Link> does the same maths from your
+          course list.
         </p>
         <div className="overflow-x-auto rounded-2xl border border-slate-200 mb-4">
           <table className="w-full text-left text-sm border-collapse bg-white">
@@ -284,8 +304,12 @@ export const QuickGradeGuide: React.FC = () => (
           curve calculator. Here is how the free tools on this site match the common jobs:
         </p>
         <ul className={UL}>
-          <li>Grading one test at a time: the EZ grader chart above or the test grade calculator.</li>
-          <li>Course grades with categories: the weighted grade calculator.</li>
+          <li>Grading one test at a time: the EZ grader chart above or the{' '}
+            <Link to="/test-grade-calculator/" className={A}>test grade calculator</Link>.
+          </li>
+          <li>Course grades with categories: the{' '}
+            <Link to="/category-grade-calculator/" className={A}>weighted grade calculator</Link>.
+          </li>
           <li>Hard exam, low scores: the grade curve calculator.</li>
           <li>Printing a reference sheet for the class: the grading scale charts.</li>
         </ul>
@@ -323,9 +347,10 @@ export const QuickGradeGuide: React.FC = () => (
         <h2 className={H2}>How Grades Connect Across Tools</h2>
         <p className={P}>
           A test percentage becomes one assessment in a weighted course total, and the course letter feeds your GPA.
-          Start with the chart or the test calculator, move on to the weighted calculator for the whole course, use
-          the final exam page to plan the last assessment, and take the letters to the GPA calculator for a semester
-          or cumulative figure.
+          Start with the chart or the test calculator, move on to the{' '}
+          <Link to="/category-grade-calculator/" className={A}>weighted grade calculator</Link> for the whole course,
+          use the final exam page to plan the last assessment, and take the letters to the GPA calculator for a
+          semester or cumulative figure.
         </p>
 
         <div className="my-6">

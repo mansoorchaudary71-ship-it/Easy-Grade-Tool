@@ -594,6 +594,21 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       p(
         'A letter turns into grade points, and grade points are weighted by credit hours. Take the letters you find here to the GPA calculator to get your semester and cumulative GPA. To apply a curve before converting, use the grade curve calculator, and to find the final exam score you need for a target letter, use the final exam grade calculator.',
       ),
+
+      h2('What is a B+ letter grade?'),
+      p(
+        'A B+ is a letter grade on the plus/minus scale. It sits one step above a plain B and one step below an A−, and it is the grade most students mean when they ask what a high-80s percent is worth.',
+      ),
+      ul(
+        'Percent range on the plus/minus scale: 87–89.99%',
+        'GPA points: 3.3 on the 4.0 scale',
+        'Standard A–F scale equivalent: B (3.0) — there is no B+ on the standard scale',
+        'Points above a plain B: B starts at 83%, so 87% is 4 points into B+ territory',
+        'Points below an A−: A− starts at 90%, so 87% is 3 points short of an A−',
+      ),
+      p(
+        'An 87% is the lowest percent that earns a B+ — 86% is still a B on both scales. On the standard A–F scale the same 87% is simply a B (3.0 GPA points), which is why two students with the same percent can report different letters: the percent is a fact, the letter is the school’s interpretation of it.',
+      ),
     ],
   },
 };

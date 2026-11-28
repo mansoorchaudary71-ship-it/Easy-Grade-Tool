@@ -52,9 +52,9 @@ export const OG_IMAGES: Record<ToolKey | 'default', string> = {
 export const OG_IMAGE_PLACEHOLDERS = OG_IMAGES;
 
 export const SEO_HOME: RouteSeoConfig = {
-  title: 'Easy Grade Calculator & EZ Grader Chart | Easy Grade Tool',
+  title: 'EZ Grader: Free Grade Calculator for Teachers Online',
   description:
-    'Free EZ grader chart and easy grade calculator. Enter the number of questions to see every score and letter grade, then print the chart or save a PDF.',
+    'Free EZ grader for teachers: enter questions and wrong answers to get every percentage and letter grade. Custom scale, printable chart, no sign-up.',
   canonicalPath: '/',
   canonicalUrl: `${BASE_CANONICAL_ORIGIN}/`,
   ogImagePlaceholder: OG_IMAGES.quick,

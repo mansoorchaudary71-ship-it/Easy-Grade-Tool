@@ -170,4 +170,18 @@ export const HOME_FAQS: FAQItem[] = [
     answer:
       'On the standard 4.0 scale an A earns 4.0 points, a B 3.0, a C 2.0, a D 1.0 and an F 0.0. With plus/minus grades, A- is 3.7, B+ is 3.3, B- is 2.7, C+ is 2.3, C- is 1.7, D+ is 1.3 and D- is 0.7. Those points, multiplied by credit hours, are the quality points behind a GPA.',
   },
+  {
+    id: 'home-how-many-wrong-25-a',
+    category: 'quick-grade',
+    question: 'How many questions can I get wrong on a 25-question test and still get an A?',
+    answer:
+      'Two. Each question on a 25-question test is worth 100 ÷ 25 = 4%, so 2 wrong leaves 23 ÷ 25 × 100 = 92%, an A on the standard 90/80/70/60 scale. Three wrong leaves 22 ÷ 25 × 100 = 88%, a B.',
+  },
+  {
+    id: 'home-grade-12-out-of-15',
+    category: 'quick-grade',
+    question: 'What grade is 12 out of 15?',
+    answer:
+      '80%, a B. 12 ÷ 15 × 100 = 80%, which is the bottom of the B band (80–89%) on the standard 10-point scale. Each question is worth 100 ÷ 15 = 6.67%. One more wrong, 11 out of 15, is 11 ÷ 15 × 100 = 73.3%, a C.',
+  },
 ];

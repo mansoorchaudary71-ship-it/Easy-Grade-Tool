@@ -372,9 +372,9 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
     path: '/letter-grade-calculator/',
     navLabel: 'Letter Grade',
     h1: 'Letter Grade Calculator',
-    title: 'Letter Grade Calculator — What Letter Is Your Percent?',
+    title: 'Letter Grade Calculator — Percent to Letter & GPA',
     metaDescription:
-      'Convert any percentage to a letter grade and 4.0 GPA points. See what GPA a 73, 85 or 90 is, plus the cutoffs for each letter on A–F and plus/minus scales.',
+      'Free letter grade calculator: enter any percent to see its letter grade and GPA points on A–F and plus/minus scales, with full cutoff tables for any score.',
     badge: 'Percent ↔ letter',
     intro:
       'Enter a percentage to see its letter grade and GPA points, or pick a letter to see the percentage range and midpoint. Switch between the standard A–F scale and the common plus/minus scale.',
@@ -495,6 +495,16 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
         answer:
           'On the common 4.0 scale an A is 4.0, A- 3.7, B+ 3.3, B 3.0, B- 2.7, C+ 2.3, C 2.0, C- 1.7, D+ 1.3, D 1.0, D- 0.7 and F 0.0. Your registrar may use a different table, so check the official scale.',
       },
+      {
+        question: 'What letter grade is 87%?',
+        answer:
+          '87% is a B+ on the plus/minus scale, worth 3.3 GPA points, and a B on the standard A–F scale, worth 3.0 GPA points. It is the lowest percent that earns a B+ — 86% is still a B on both scales. Which letter you report depends on which scale your school uses.',
+      },
+      {
+        question: 'How do I convert a percentage to a letter grade?',
+        answer:
+          'Find the percent in your school’s scale bands. On the common 10-point scale an A is 90–100%, a B is 80–89%, a C is 70–79%, a D is 60–69% and anything below 60% is an F. On the plus/minus scale each band splits into thirds — for example 87% is a B+ (3.3 GPA points) and 88% is also a B+. Enter any percent in the calculator above to see its letter and GPA points on both scales.',
+      },
     ],
     related: [
       { path: '/gpa-calculator/', label: 'GPA calculator', blurb: 'Combine letters and credits into semester and cumulative GPA.' },
@@ -503,6 +513,8 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       { path: '/letter-grade-to-gpa/', label: 'Letter grade to GPA', blurb: 'What each letter is worth in grade points.' },
       { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Get the percentage first, then the letter.' },
       { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Build the course percentage from every assessment.' },
+      { path: '/how-many-questions-can-i-miss/', label: 'How many questions can you miss', blurb: 'The most wrong answers that still hold each letter grade.' },
+      { path: '/points-grade-calculator/', label: 'Points grade calculator', blurb: 'Points earned vs possible, as a percent and letter.' },
     ],
   },
 };
