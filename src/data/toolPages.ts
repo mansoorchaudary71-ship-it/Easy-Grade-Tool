@@ -463,7 +463,7 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       {
         question: 'Does 89.5% round up to an A?',
         answer:
-          'Only if your instructor rounds before assigning the letter. This calculator does not round for you: it uses the exact value you type, so you can see which side of the cutoff you are on.',
+          "Yes — this calculator rounds first, then reads the letter from the rounded value: halves round up, so 89.5% displays as 90% and shows an A on the standard scale (with decimals on, the same 89.5% shows a B). Your instructor's own rule still decides your official grade.",
       },
       {
         question: 'What is the lowest passing letter grade?',
