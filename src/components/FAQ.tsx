@@ -440,7 +440,7 @@ export const TOOL_FAQS: Record<ToolKey, ToolFaqConfig> = {
         category: 'general',
         question: 'Does this grade calculator round the final percentage?',
         answer:
-          'The displayed percentage is rounded to one decimal place (e.g., 89.6%) for clean, clear readability. However, institutional letter grade classifications and trajectory projections are evaluated using unrounded floating-point precision, ensuring your letter grade assignment strictly follows the selected standard or plus/minus scale.',
+          'Yes — the displayed percentage is rounded (one decimal place by default, e.g. 89.6%), and the letter grade is read from that rounded value: halves round up, so 89.5% displays as 90% and shows an A on the standard scale with whole-number display (with decimals on, the same 89.5% shows a B). The Target Final Exam Simulator is the exception: it calculates from your exact current percentage, not the rounded display value. Your instructor\'s own rule still decides your official grade.',
       },
       {
         id: 'points-to-pass',
