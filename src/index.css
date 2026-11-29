@@ -5851,6 +5851,71 @@ input[type="number"]:focus {
   #filter-wrong-answers::placeholder {
     font-size: 0.9375rem;
   }
+
+  /* Quick reference table (QuickGradeGuide) — stacked cards (2026-11-28):
+     the 6-column table measures 470px in a 292px container at 360px, so no
+     amount of type/padding tightening can fit it. At phone widths only,
+     each row becomes a card: the header row is hidden, the row header
+     ("10 questions") becomes the card title, and each cell becomes a
+     labeled line whose label comes from its data-label attribute — the
+     numbers stay in the table itself, so there is a single data source
+     and nothing can drift. Desktop is untouched: above 480px the table
+     renders exactly as before. The 7-point table below it carries the
+     same .quick-ref-table class and gets the same treatment (its 5
+     columns measured 382px in a 292px container at 360px, so it
+     overflowed the same way); both tables are in QuickGradeGuide.tsx
+     and share this one rule set. */
+  .quick-ref-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+  .quick-ref-table {
+    background: transparent;
+  }
+  .quick-ref-table thead {
+    display: none;
+  }
+  .quick-ref-table,
+  .quick-ref-table tbody,
+  .quick-ref-table tr,
+  .quick-ref-table th,
+  .quick-ref-table td {
+    display: block;
+    width: auto;
+  }
+  .quick-ref-table tbody tr {
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  .quick-ref-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  .quick-ref-table th[scope='row'] {
+    padding: 0 0 0.5rem;
+    border: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .quick-ref-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.25rem 0;
+    border: 0;
+    font-size: 0.875rem;
+  }
+  .quick-ref-table td::before {
+    content: attr(data-label);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    color: #475569;
+  }
 }
 
 /* Core Web Vitals (CWV) Optimizations: LCP (< 2.5s) & Zero-CLS Layout Isolation */

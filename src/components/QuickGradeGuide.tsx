@@ -120,8 +120,8 @@ export const QuickGradeGuide: React.FC = () => (
           Each question is worth 100 divided by the number of questions. The table shows the most wrong answers that
           still hold each grade on the standard scale.
         </p>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 mb-4">
-          <table className="w-full text-left text-sm border-collapse bg-white">
+        <div className="quick-ref-wrap overflow-x-auto rounded-2xl border border-slate-200 mb-4">
+          <table className="quick-ref-table w-full text-left text-sm border-collapse bg-white">
             <thead>
               <tr className="bg-slate-50 text-slate-800">
                 <th scope="col" className="px-4 py-2.5 font-bold">Test size</th>
@@ -135,43 +135,43 @@ export const QuickGradeGuide: React.FC = () => (
             <tbody>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">10 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">10%</td>
-                <td className="px-4 py-2 font-mono tabular-nums">1</td>
-                <td className="px-4 py-2 font-mono tabular-nums">2</td>
-                <td className="px-4 py-2 font-mono tabular-nums">3</td>
-                <td className="px-4 py-2 font-mono tabular-nums">4</td>
+                <td data-label="Each question worth" className="px-4 py-2 font-mono tabular-nums">10%</td>
+                <td data-label="Most wrong for A (90%)" className="px-4 py-2 font-mono tabular-nums">1</td>
+                <td data-label="Most wrong for B (80%)" className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td data-label="Most wrong for C (70%)" className="px-4 py-2 font-mono tabular-nums">3</td>
+                <td data-label="Most wrong for D (60%)" className="px-4 py-2 font-mono tabular-nums">4</td>
               </tr>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">20 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">5%</td>
-                <td className="px-4 py-2 font-mono tabular-nums">2</td>
-                <td className="px-4 py-2 font-mono tabular-nums">4</td>
-                <td className="px-4 py-2 font-mono tabular-nums">6</td>
-                <td className="px-4 py-2 font-mono tabular-nums">8</td>
+                <td data-label="Each question worth" className="px-4 py-2 font-mono tabular-nums">5%</td>
+                <td data-label="Most wrong for A (90%)" className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td data-label="Most wrong for B (80%)" className="px-4 py-2 font-mono tabular-nums">4</td>
+                <td data-label="Most wrong for C (70%)" className="px-4 py-2 font-mono tabular-nums">6</td>
+                <td data-label="Most wrong for D (60%)" className="px-4 py-2 font-mono tabular-nums">8</td>
               </tr>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">25 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">4%</td>
-                <td className="px-4 py-2 font-mono tabular-nums">2</td>
-                <td className="px-4 py-2 font-mono tabular-nums">5</td>
-                <td className="px-4 py-2 font-mono tabular-nums">7</td>
-                <td className="px-4 py-2 font-mono tabular-nums">10</td>
+                <td data-label="Each question worth" className="px-4 py-2 font-mono tabular-nums">4%</td>
+                <td data-label="Most wrong for A (90%)" className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td data-label="Most wrong for B (80%)" className="px-4 py-2 font-mono tabular-nums">5</td>
+                <td data-label="Most wrong for C (70%)" className="px-4 py-2 font-mono tabular-nums">7</td>
+                <td data-label="Most wrong for D (60%)" className="px-4 py-2 font-mono tabular-nums">10</td>
               </tr>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">50 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">2%</td>
-                <td className="px-4 py-2 font-mono tabular-nums">5</td>
-                <td className="px-4 py-2 font-mono tabular-nums">10</td>
-                <td className="px-4 py-2 font-mono tabular-nums">15</td>
-                <td className="px-4 py-2 font-mono tabular-nums">20</td>
+                <td data-label="Each question worth" className="px-4 py-2 font-mono tabular-nums">2%</td>
+                <td data-label="Most wrong for A (90%)" className="px-4 py-2 font-mono tabular-nums">5</td>
+                <td data-label="Most wrong for B (80%)" className="px-4 py-2 font-mono tabular-nums">10</td>
+                <td data-label="Most wrong for C (70%)" className="px-4 py-2 font-mono tabular-nums">15</td>
+                <td data-label="Most wrong for D (60%)" className="px-4 py-2 font-mono tabular-nums">20</td>
               </tr>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">100 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">1%</td>
-                <td className="px-4 py-2 font-mono tabular-nums">10</td>
-                <td className="px-4 py-2 font-mono tabular-nums">20</td>
-                <td className="px-4 py-2 font-mono tabular-nums">30</td>
-                <td className="px-4 py-2 font-mono tabular-nums">40</td>
+                <td data-label="Each question worth" className="px-4 py-2 font-mono tabular-nums">1%</td>
+                <td data-label="Most wrong for A (90%)" className="px-4 py-2 font-mono tabular-nums">10</td>
+                <td data-label="Most wrong for B (80%)" className="px-4 py-2 font-mono tabular-nums">20</td>
+                <td data-label="Most wrong for C (70%)" className="px-4 py-2 font-mono tabular-nums">30</td>
+                <td data-label="Most wrong for D (60%)" className="px-4 py-2 font-mono tabular-nums">40</td>
               </tr>
             </tbody>
           </table>
@@ -197,8 +197,8 @@ export const QuickGradeGuide: React.FC = () => (
           <Link to="/gpa-calculator/" className={A}>projected GPA calculator</Link> does the same maths from your
           course list.
         </p>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 mb-4">
-          <table className="w-full text-left text-sm border-collapse bg-white">
+        <div className="quick-ref-wrap overflow-x-auto rounded-2xl border border-slate-200 mb-4">
+          <table className="quick-ref-table w-full text-left text-sm border-collapse bg-white">
             <thead>
               <tr className="bg-slate-50 text-slate-800">
                 <th scope="col" className="px-4 py-2.5 font-bold">Test size</th>
@@ -211,38 +211,38 @@ export const QuickGradeGuide: React.FC = () => (
             <tbody>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">10 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">0</td>
-                <td className="px-4 py-2 font-mono tabular-nums">1</td>
-                <td className="px-4 py-2 font-mono tabular-nums">2</td>
-                <td className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td data-label="Most wrong for A (93%)" className="px-4 py-2 font-mono tabular-nums">0</td>
+                <td data-label="Most wrong for B (86%)" className="px-4 py-2 font-mono tabular-nums">1</td>
+                <td data-label="Most wrong for C (79%)" className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td data-label="Most wrong for D (72%)" className="px-4 py-2 font-mono tabular-nums">2</td>
               </tr>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">20 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">1</td>
-                <td className="px-4 py-2 font-mono tabular-nums">2</td>
-                <td className="px-4 py-2 font-mono tabular-nums">4</td>
-                <td className="px-4 py-2 font-mono tabular-nums">5</td>
+                <td data-label="Most wrong for A (93%)" className="px-4 py-2 font-mono tabular-nums">1</td>
+                <td data-label="Most wrong for B (86%)" className="px-4 py-2 font-mono tabular-nums">2</td>
+                <td data-label="Most wrong for C (79%)" className="px-4 py-2 font-mono tabular-nums">4</td>
+                <td data-label="Most wrong for D (72%)" className="px-4 py-2 font-mono tabular-nums">5</td>
               </tr>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">25 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">1</td>
-                <td className="px-4 py-2 font-mono tabular-nums">3</td>
-                <td className="px-4 py-2 font-mono tabular-nums">5</td>
-                <td className="px-4 py-2 font-mono tabular-nums">7</td>
+                <td data-label="Most wrong for A (93%)" className="px-4 py-2 font-mono tabular-nums">1</td>
+                <td data-label="Most wrong for B (86%)" className="px-4 py-2 font-mono tabular-nums">3</td>
+                <td data-label="Most wrong for C (79%)" className="px-4 py-2 font-mono tabular-nums">5</td>
+                <td data-label="Most wrong for D (72%)" className="px-4 py-2 font-mono tabular-nums">7</td>
               </tr>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">50 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">3</td>
-                <td className="px-4 py-2 font-mono tabular-nums">7</td>
-                <td className="px-4 py-2 font-mono tabular-nums">10</td>
-                <td className="px-4 py-2 font-mono tabular-nums">14</td>
+                <td data-label="Most wrong for A (93%)" className="px-4 py-2 font-mono tabular-nums">3</td>
+                <td data-label="Most wrong for B (86%)" className="px-4 py-2 font-mono tabular-nums">7</td>
+                <td data-label="Most wrong for C (79%)" className="px-4 py-2 font-mono tabular-nums">10</td>
+                <td data-label="Most wrong for D (72%)" className="px-4 py-2 font-mono tabular-nums">14</td>
               </tr>
               <tr className="border-t border-slate-200 text-slate-900">
                 <th scope="row" className="px-4 py-2 font-bold">100 questions</th>
-                <td className="px-4 py-2 font-mono tabular-nums">7</td>
-                <td className="px-4 py-2 font-mono tabular-nums">14</td>
-                <td className="px-4 py-2 font-mono tabular-nums">21</td>
-                <td className="px-4 py-2 font-mono tabular-nums">28</td>
+                <td data-label="Most wrong for A (93%)" className="px-4 py-2 font-mono tabular-nums">7</td>
+                <td data-label="Most wrong for B (86%)" className="px-4 py-2 font-mono tabular-nums">14</td>
+                <td data-label="Most wrong for C (79%)" className="px-4 py-2 font-mono tabular-nums">21</td>
+                <td data-label="Most wrong for D (72%)" className="px-4 py-2 font-mono tabular-nums">28</td>
               </tr>
             </tbody>
           </table>
