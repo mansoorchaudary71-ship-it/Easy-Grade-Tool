@@ -11,8 +11,8 @@
 :root {
   --ds-slate: #1E293B;
   --ds-slate-deep: #0F172A;
-  --ds-blue: #2457F5;
-  --ds-blue-hover: #2457F5;
+  --ds-blue: #0056D2;
+  --ds-blue-hover: #0056D2;
   --ds-edge: rgba(255, 255, 255, 0.1);
 
   /* Glide curve for sliding pills / hover lifts, springy overshoot for tap release */
@@ -21,18 +21,18 @@
 
   /* Soft ambient elevation */
   --ds-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 4px rgba(15, 23, 42, 0.04), 0 18px 44px -20px rgba(15, 23, 42, 0.28);
-  --ds-shadow-cta: 0 8px 20px -6px rgba(36, 87, 245, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  --ds-shadow-cta-hover: 0 16px 32px -8px rgba(36, 87, 245, 0.7), 0 0 0 4px rgba(36, 87, 245, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --ds-shadow-cta: 0 8px 20px -6px rgba(0, 86, 210, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --ds-shadow-cta-hover: 0 16px 32px -8px rgba(0, 86, 210, 0.7), 0 0 0 4px rgba(0, 86, 210, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
   /* The former indigo/teal scale is now the violet scale (600 = #2457F5) */
   --color-teal-50: #eff6ff;
-  --color-teal-100: #e4edfb;
-  --color-teal-200: #D5DEFF;
+  --color-teal-100: #e3eeff;
+  --color-teal-200: #bfd7ff;
   --color-teal-300: #bfd7ff;
   --color-teal-400: #6ea8ff;
   --color-teal-500: #8b5cf6;
-  --color-teal-600: #2457F5;
-  --color-teal-700: #2457F5;
+  --color-teal-600: #0056D2;
+  --color-teal-700: #0056D2;
   --color-teal-800: #1e40af;
   --color-teal-900: #4c1d95;
   --color-teal-950: #172554;
@@ -69,7 +69,7 @@ html :is(button, [role="button"], [role="tab"], summary, .preset-btn, a[class*="
    2. Primary CTA (#2457F5): gradient, glow, hover lift
    ========================================================================== */
 .premium-surface :is(button, a)[class~="bg-[#2457F5]"]:not([aria-pressed]):not(:disabled) {
-  background-image: linear-gradient(135deg, #8B5CF6 0%, #2457F5 52%, #2457F5 100%);
+  background-image: linear-gradient(135deg, #8B5CF6 0%, #0056D2 52%, #0056D2 100%);
   background-size: 170% 170%;
   background-position: 0% 50%;
   box-shadow: var(--ds-shadow-cta);
@@ -83,14 +83,14 @@ html :is(button, [role="button"], [role="tab"], summary, .preset-btn, a[class*="
 }
 .premium-surface :is(button, a)[class~="bg-[#2457F5]"]:not([aria-pressed]):not(:disabled):active {
   translate: 0 0;
-  box-shadow: 0 4px 10px -4px rgba(36, 87, 245, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 10px -4px rgba(0, 86, 210, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* Secondary / chip buttons: lift and turn violet on hover */
 @media (hover: hover) {
   .premium-surface .preset-btn:not([aria-pressed="true"]):not(.text-white):hover {
     translate: 0 -2px;
-    color: #2457F5;
+    color: #0056D2;
   }
 }
 
@@ -132,8 +132,8 @@ html :is(button, [role="button"], [role="tab"], summary, .preset-btn, a[class*="
 
 /* Result panels rise in softly and carry a violet glow */
 .premium-surface [class*="bg-[#E4EDFB]"] {
-  border-color: #D5DEFF;
-  box-shadow: 0 14px 34px -16px rgba(36, 87, 245, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  border-color: #bfd7ff;
+  box-shadow: 0 14px 34px -16px rgba(0, 86, 210, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7);
   animation: premium-rise 0.38s var(--ds-ease) both;
 }
 
@@ -183,11 +183,11 @@ html :is(button, [role="button"], [role="tab"], summary, .preset-btn, a[class*="
 
 .hero-badge {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #2457F5;
-  background-color: rgba(36, 87, 245, 0.1);
-  border: 1px solid rgba(36, 87, 245, 0.24);
+  color: #0056D2;
+  background-color: rgba(0, 86, 210, 0.1);
+  border: 1px solid rgba(0, 86, 210, 0.24);
 }
-.hero-badge-dot { background-color: #2457F5; box-shadow: 0 0 0 3px rgba(36, 87, 245, 0.18); }
+.hero-badge-dot { background-color: #0056D2; box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.18); }
 
 /* Texture: brown stroke lines, kept very low-opacity */
 .hero-lines { color: #8A5A38; }

@@ -53,39 +53,39 @@ export interface FooterProps {
 const FOOTER_PREMIUM_CSS = `
 /* Light newsletter band: pale aurora wash, white glass controls, brand-blue action. No dark surfaces. */
 .ft-news{position:relative;isolation:isolate;overflow:hidden;color:#0E1424;
-  background:radial-gradient(60% 90% at 8% 0%,#E6EDFF 0%,rgba(230,237,255,0) 70%),radial-gradient(50% 80% at 100% 100%,#FFEFE3 0%,rgba(255,239,227,0) 70%),radial-gradient(40% 70% at 70% 0%,#EFE8FF 0%,rgba(239,232,255,0) 70%),#FFFFFF;
+  background:radial-gradient(60% 90% at 8% 0%,#F0F4FF 0%,rgba(230,237,255,0) 70%),radial-gradient(50% 80% at 100% 100%,#FDF2F8 0%,rgba(255,239,227,0) 70%),radial-gradient(40% 70% at 70% 0%,#FDF2F8 0%,rgba(239,232,255,0) 70%),#FFFFFF;
   animation:ft-rise .7s cubic-bezier(.2,.8,.2,1) both;
-  border:1px solid #E3E8F8;box-shadow:0 30px 70px -36px rgba(36,87,245,.35),0 1px 0 rgba(255,255,255,.9) inset}
+  border:1px solid #c1cbdb;box-shadow:0 30px 70px -36px rgba(0,86,210,.35),0 1px 0 rgba(255,255,255,.9) inset}
 .ft-news::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-  background-image:linear-gradient(rgba(36,87,245,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(36,87,245,.06) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(0,86,210,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,86,210,.06) 1px,transparent 1px);
   background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse at 30% 20%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 20%,#000 0%,transparent 70%)}
 .ft-orb{position:absolute;z-index:-1;border-radius:9999px;filter:blur(54px);pointer-events:none}
-.ft-orb-a{width:15rem;height:15rem;left:-4rem;top:-5rem;background:rgba(36,87,245,.16);animation:ft-drift 11s ease-in-out infinite}
+.ft-orb-a{width:15rem;height:15rem;left:-4rem;top:-5rem;background:rgba(0,86,210,.16);animation:ft-drift 11s ease-in-out infinite}
 .ft-orb-b{width:17rem;height:17rem;right:-5rem;bottom:-7rem;background:rgba(255,160,102,.2);animation:ft-drift 14s ease-in-out infinite reverse}
-.ft-title-accent{background:linear-gradient(90deg,#2457F5,#6F5BFF 70%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ft-title-accent{background:linear-gradient(90deg,#0056D2,#136ef0 70%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .ft-float{animation:ft-float 6s ease-in-out infinite}
 .ft-spark{transform-box:fill-box;transform-origin:center;animation:ft-twinkle 2.8s ease-in-out infinite}
 .ft-spark:nth-of-type(2){animation-delay:.9s}.ft-spark:nth-of-type(3){animation-delay:1.7s}
 .ft-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:9999px;font-size:.72rem;font-weight:600;color:#1B2340;
-  background:rgba(255,255,255,.85);border:1px solid #E1E7FB;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ft-form{display:flex;align-items:center;gap:.4rem;padding:.4rem;border-radius:9999px;background:#fff;border:1px solid #DDE4F8;
-  box-shadow:0 8px 24px -16px rgba(36,87,245,.35);transition:box-shadow .25s,border-color .25s}
-.ft-form:focus-within{border-color:#2457F5;box-shadow:0 0 0 4px rgba(36,87,245,.16),0 12px 30px -14px rgba(36,87,245,.45)}
+  background:rgba(255,255,255,.85);border:1px solid #c1cbdb;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ft-form{display:flex;align-items:center;gap:.4rem;padding:.4rem;border-radius:9999px;background:#fff;border:1px solid #c1cbdb;
+  box-shadow:0 8px 24px -16px rgba(0,86,210,.35);transition:box-shadow .25s,border-color .25s}
+.ft-form:focus-within{border-color:#0056D2;box-shadow:0 0 0 4px rgba(0,86,210,.16),0 12px 30px -14px rgba(0,86,210,.45)}
 .ft-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.35rem;border:0;border-radius:9999px;cursor:pointer;flex-shrink:0;
-  font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(135deg,#2457F5 0%,#4F7BFF 100%);
-  box-shadow:0 10px 24px -10px rgba(36,87,245,.65),inset 0 1px 0 rgba(255,255,255,.25);transition:translate .3s cubic-bezier(.32,.72,0,1),scale .38s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+  font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(135deg,#0056D2 0%,#136ef0 100%);
+  box-shadow:0 10px 24px -10px rgba(0,86,210,.65),inset 0 1px 0 rgba(255,255,255,.25);transition:translate .3s cubic-bezier(.32,.72,0,1),scale .38s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
 .ft-btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;transform:skewX(-20deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:ft-shine 5s ease-in-out infinite}
-.ft-btn:hover:not(:disabled){translate:0 -1.5px;box-shadow:0 16px 34px -10px rgba(36,87,245,.75),0 0 0 4px rgba(36,87,245,.14),inset 0 1px 0 rgba(255,255,255,.3)}
+.ft-btn:hover:not(:disabled){translate:0 -1.5px;box-shadow:0 16px 34px -10px rgba(0,86,210,.75),0 0 0 4px rgba(0,86,210,.14),inset 0 1px 0 rgba(255,255,255,.3)}
 .ft-btn:active:not(:disabled){scale:.96;translate:0 0;transition-duration:.1s,.1s,.2s}
 .ft-btn:disabled{opacity:.75;cursor:wait}
-.ft-btn:focus-visible{outline:3px solid #2457F5;outline-offset:2px}
+.ft-btn:focus-visible{outline:3px solid #0056D2;outline-offset:2px}
 .ft-btn .ft-arrow{transition:transform .2s}.ft-btn:hover:not(:disabled) .ft-arrow{transform:translateX(3px)}
 .ft-msg{animation:ft-pop .35s cubic-bezier(.2,1.2,.3,1) both}
 .ft-more-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;padding:.3rem .85rem;border-radius:9999px;cursor:pointer;
-  font-size:12px;font-weight:700;color:#1A41C9;background:#EEF2FF;border:1px solid #D5DEFF;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
-.ft-more-btn:hover{background:#2457F5;color:#fff;border-color:#2457F5;transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(36,87,245,.9)}
-.ft-more-btn:focus-visible{outline:3px solid #2457F5;outline-offset:2px}
+  font-size:12px;font-weight:700;color:#0b408b;background:#f0f6ff;border:1px solid #c1cbdb;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.ft-more-btn:hover{background:#0056D2;color:#fff;border-color:#0056D2;transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(0,86,210,.9)}
+.ft-more-btn:focus-visible{outline:3px solid #0056D2;outline-offset:2px}
 .ft-more-chev{transition:transform .25s}
 .ft-more-in{animation:ft-reveal .28s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ft-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -859,6 +859,32 @@ export const Footer: React.FC<FooterProps> = ({
                 </Link>
                 <Link to="/terms" onClick={scrollToTop} className="no-underline hover:text-[#2457F5] transition-colors" title="View Terms of Service & Educational Disclaimer">
                   Terms of Service
+                </Link>
+                {/* UI overhaul 2026-11-30: /contact/ + /disclaimer/ land with this
+                    package (staged Phase 1 fix subsumed). Hover colour is the new
+                    primary #0056D2; the #2457F5 literals elsewhere in this file are
+                    re-pointed by src/styles/ui-overhaul.css §11. */}
+                <Link
+                  to="/contact"
+                  onClick={scrollToTop}
+                  onMouseEnter={() => preloadTool('contact')}
+                  onFocus={() => preloadTool('contact')}
+                  onTouchStart={() => preloadTool('contact')}
+                  className="no-underline hover:text-[#0056D2] transition-colors"
+                  title="Contact the Easy Grade Tool team"
+                >
+                  Contact Us
+                </Link>
+                <Link
+                  to="/disclaimer"
+                  onClick={scrollToTop}
+                  onMouseEnter={() => preloadTool('disclaimer')}
+                  onFocus={() => preloadTool('disclaimer')}
+                  onTouchStart={() => preloadTool('disclaimer')}
+                  className="no-underline hover:text-[#0056D2] transition-colors"
+                  title="Read our disclaimer — results are estimates, not official grades"
+                >
+                  Disclaimer
                 </Link>
               </nav>
             </div>

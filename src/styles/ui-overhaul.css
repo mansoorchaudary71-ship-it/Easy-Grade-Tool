@@ -1,0 +1,655 @@
+/* ==========================================================================
+   UI OVERHAUL — Coursera × Dribbble synthesis (2026-11-30)
+   Imported LAST in main.tsx, after warm-background.css. Unlayered on
+   purpose, so it wins over Tailwind's layered utilities and every earlier
+   sheet at equal specificity (same pattern as coursera.css / dribbble-type.css).
+
+   DESIGN TOKENS — benchmark-corrected (see BENCHMARK.md; Coursera values
+   observed first-party from coursera.org served HTML, 2026-11-30):
+     primary  #0056D2  (confirmed; was #2457F5 violet-blue since 25 Oct)
+     hover    #0b408b  (CORRECTED — brief said #00419E, appears 0× on Coursera)
+     tint     #f0f6ff  (CORRECTED — brief said #EBF3FF, appears 0×)
+     tint-2   #e3eeff  (Coursera blue-50)
+     text     #0d0f12 headings / #232b3a body / #53617e muted / #6d7c99 faint
+              (CORRECTED — blue-grey scale; brief's #1F1F1F/#373A3C/#636363
+              appear 0× on Coursera)
+     surface  #ffffff canvas / #f2f5fa weak surface (CORRECTED — brief's
+              #F5F7FA appears 0×) / #F8FAFC alabaster (brief)
+     border   1px solid #c1cbdb (CORRECTED — brief's #E5E7EB is a Dribbble
+              border token, not Coursera's)
+   USER'S EXPLICIT DECISIONS WIN over the literal reference sites (kept as
+   briefed, deviation noted here, not silently "fixed"):
+     (1) glassmorphic white header — blur(12px), rgba(255,255,255,0.9).
+         Dribbble's real header is a flat dark #060318 64px band, but the
+         brief mandates light-mode-only, so the glass header stands.
+     (2) card radii 16–24px. Dribbble's real tiles are 8px; the user asked
+         for 16–24px explicitly.
+     (3) pastel gradient washes (#F0F4FF → #FDF2F8) and the search shadow
+         (0 8px 30px rgba(0,0,0,0.06)) — unverified against the real sites,
+         kept as the user's spec.
+     Dribbble pink #ea4c89: OMITTED. The brief does not ask for pink and
+     the primary is blue; no pink accent is used anywhere in this sheet.
+   TYPE — this brief REPLACES Mona Sans: Plus Jakarta Sans (headings + UI
+   controls) and Inter (body + tabular numerals). Both are already
+   self-hosted in this repo: @font-face in src/fonts.css, woff2 in
+   public/fonts/ (Plus Jakarta Sans latin 400–800, Inter latin) — no
+   Google Fonts request, no new binary upload. Mona Sans is no longer
+   imported (main.tsx) or preloaded (index.html); the file stays in the
+   repo, unused.
+   SCOPE — theme/layout only. No calculator logic, formulas, results,
+   content, routes, links, meta tags, JSON-LD, canonicals or semantic
+   HTML are changed by this sheet. Calculator maths is untouched.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens — re-point every earlier palette at the benchmark-corrected
+      Coursera blue + blue-grey text scale. Because coursera.css already
+      routes most components through --cs-* and the teal/blue utility
+      scales, re-pointing here recolors the whole site at once.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Coursera blue (benchmark-confirmed) */
+  --cs-blue: #0056D2;
+  --cs-blue-hover: #0b408b;
+  --cs-blue-ink: #0b408b;
+  --cs-tint: #f0f6ff;
+  --cs-tint-2: #e3eeff;
+  --cs-ink: #0d0f12;
+  --cs-text: #232b3a;
+  --cs-muted: #53617e;
+  --cs-faint: #6d7c99;
+  --cs-border: #c1cbdb;
+  --cs-field: #c1cbdb;
+  --cs-white: #ffffff;
+  --cs-radius-btn: 9999px;
+  --cs-radius-card: 20px; /* user spec: 16–24px (Dribbble's real tiles are 8px) */
+  --cs-container: 1280px;
+  --cs-focus: 0 0 0 2px #fff, 0 0 0 4px #0056d2;
+  --cs-shadow-search: 0 8px 30px rgba(0, 0, 0, 0.06); /* user spec */
+  --cs-shadow-card: 0 1px 3px rgba(13, 15, 18, 0.04), 0 8px 24px -8px rgba(13, 15, 18, 0.08);
+  --cs-shadow-lift: 0 4px 16px rgba(13, 15, 18, 0.08), 0 12px 32px -8px rgba(13, 15, 18, 0.12);
+
+  /* Older palettes, re-pointed at the same blue */
+  --ds-blue: #0056d2;
+  --ds-blue-hover: #0b408b;
+  --ds-shadow-cta-hover: 0 4px 12px rgba(0, 86, 210, 0.28);
+
+  /* HSL tokens (index.css / tool themes). #0056D2 ≈ 217 91% 41%;
+     #0b408b ≈ 219 88% 29%; #f0f6ff ≈ 216 100% 97%. */
+  --primary: 217 91% 41%;
+  --accent: 217 91% 41%;
+  --background: 0 0% 100%;
+  --foreground: 222 47% 7%;
+  --card-border: 216 33% 83%;
+  --border: 216 33% 83%;
+  --input: 216 33% 83%;
+  --secondary: 216 33% 96%;
+  --secondary-foreground: 222 47% 16%;
+  --muted: 216 33% 96%;
+  --muted-foreground: 222 27% 41%;
+  --tool-primary: 217 91% 41%;
+  --tool-deep: 219 88% 29%;
+  --tool-soft: 216 100% 97%;
+  --tool-accent: 217 91% 41%;
+
+  /* Tailwind v4 utility scales: every blue and teal utility site-wide now
+     resolves to Coursera blue instead of the violet re-point. */
+  --color-teal-50: #f0f6ff;
+  --color-teal-100: #e3eeff;
+  --color-teal-200: #bfd7ff;
+  --color-teal-300: #8db4ff;
+  --color-teal-400: #4f83f1;
+  --color-teal-500: #136ef0;
+  --color-teal-600: #0056d2;
+  --color-teal-700: #0b408b;
+  --color-teal-800: #0b408b;
+  --color-teal-900: #0a2e6b;
+  --color-teal-950: #081f47;
+  --color-blue-50: #f0f6ff;
+  --color-blue-100: #e3eeff;
+  --color-blue-200: #bfd7ff;
+  --color-blue-300: #8db4ff;
+  --color-blue-400: #4f83f1;
+  --color-blue-500: #136ef0;
+  --color-blue-600: #0056d2;
+  --color-blue-700: #0b408b;
+  --color-blue-800: #0b408b;
+  --color-blue-900: #0a2e6b;
+  --color-blue-950: #081f47;
+
+  /* Typography tokens: Plus Jakarta Sans replaces Mona Sans everywhere. */
+  --app-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --app-font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Motion: Dribbble micro-interactions, 200–300ms */
+  --uo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --uo-fast: 200ms;
+  --uo-normal: 250ms;
+}
+
+/* Tool-theme classes (index.css sets them violet; re-point here). */
+.tool-theme-quick,
+.tool-theme-gpa,
+.tool-theme-cgpa,
+.tool-theme-tip,
+.tool-theme-percentage,
+.tool-theme-loan,
+.tool-theme-mortgage,
+.tool-theme-password {
+  --tool-primary: 217 91% 41%;
+  --tool-deep: 219 88% 29%;
+  --tool-soft: 216 100% 97%;
+  --tool-accent: 217 91% 41%;
+  --tool-on-primary: 0 0% 100%;
+}
+html [class*="tool-theme-"] {
+  --tool-primary: 217 91% 41%;
+  --tool-deep: 219 88% 29%;
+  --tool-soft: 216 100% 97%;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base — light mode only: white canvas, alabaster sections, blue-grey
+      text. Inter body, Plus Jakarta Sans headings + UI controls.
+   -------------------------------------------------------------------------- */
+html {
+  background-color: #ffffff;
+}
+html body {
+  background-color: #ffffff;
+  color: #232b3a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body {
+  background-color: #ffffff;
+  color: #232b3a;
+}
+
+/* Headings + UI controls: Plus Jakarta Sans. Body copy stays Inter. */
+h1, h2, h3, h4, h5, h6,
+.cs-banner-title, .cs-h2, .cs-news-title, .cs-panel h3,
+.cs-trust-item h3, .cs-cat h3, .faq-q, .faq-title,
+.cs-eyebrow, .cs-btn, .cs-tab, .cs-chip, .cs-card-link,
+button, [role="button"], [role="tab"],
+input:not(.font-mono):not([type="checkbox"]):not([type="radio"]),
+select, textarea, label {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Tabular numerals everywhere numbers are read (brief: Inter + tabular-nums). */
+body, input, select, textarea, table, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links: no global colour — every link already carries its own colour
+   class (Tailwind text and teal utilities, .cs-* rules via --cs-blue, or
+   footer/nav ink). A blanket `a { color }` here would recolour nav, footer
+   and card links blue; the blue itself is already re-pointed via --cs-blue
+   and the --color-teal and --color-blue scales in §1. */
+
+/* One visible, consistent focus ring (Coursera blue). */
+:is(a, button, input, select, textarea, summary, [role="tab"], [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0056d2;
+}
+
+/* Micro-interactions: 200–300ms, spring ease (brief). */
+.cs-btn, .cs-tab, .cs-chip, .cs-card, .cs-cat, .cs-trust-item,
+.cs-panel-links a, .uo-tool-card, .uo-chip, .uo-hero-search {
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   3. Header — sticky glassmorphic white bar (USER SPEC, see header note:
+      Dribbble's real header is a flat dark band; light-mode-only wins).
+   -------------------------------------------------------------------------- */
+[data-site-chrome],
+.elev-chrome {
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e5e7eb;
+}
+.elev-chrome.is-scrolled {
+  box-shadow: 0 8px 24px rgba(13, 15, 18, 0.08);
+}
+/* The nav row itself stays transparent so the glass shows through. */
+[data-site-chrome] header {
+  background: transparent;
+}
+/* Header search pill (appears on scroll): prominent WHITE pill with the
+   brief's search shadow + blue focus glow — not the old grey fill. */
+.header-search-in > div {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+.header-search-in > div:hover {
+  background: #ffffff;
+  border-color: #c1cbdb;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero — split-focus (USER SPEC layout, implemented in
+      GradeCalculator.tsx: headline + value prop + search left, live
+      final-exam preview right). Pastel gradient wash (user spec).
+   -------------------------------------------------------------------------- */
+.uo-hero {
+  display: grid;
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .uo-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.5rem;
+  }
+}
+.uo-hero .cs-banner {
+  margin-bottom: 0;
+  background: linear-gradient(135deg, #f0f4ff 0%, #fdf2f8 100%);
+  border: 1px solid #c1cbdb;
+  border-radius: 24px;
+  box-shadow: 0 24px 50px -24px rgba(0, 86, 210, 0.14);
+}
+/* Live preview card on the right of the hero. */
+.uo-hero-preview {
+  background: #ffffff;
+  border: 1px solid #c1cbdb;
+  border-radius: 24px;
+  box-shadow: var(--cs-shadow-card);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (min-width: 640px) {
+  .uo-hero-preview { padding: 2rem; }
+}
+.uo-hero-preview .nova2-planner {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+.uo-hero-preview .nova2-planner-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: #0d0f12;
+}
+/* Hero search pill: prominent white pill, brief's shadow + focus glow. */
+.uo-hero-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 52px;
+  padding: 0 1.125rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  color: #53617e;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.uo-hero-search:hover {
+  border-color: #0056d2;
+  color: #232b3a;
+}
+.uo-hero-search:focus-visible {
+  outline: none;
+  border-color: #0056d2;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), 0 0 0 4px rgba(0, 86, 210, 0.15);
+}
+.uo-hero-search kbd {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #53617e;
+  background: #f2f5fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+}
+
+/* Banner buttons + chips follow the new blue. */
+.cs-btn-primary {
+  background: #0056d2;
+  color: #fff !important;
+}
+.cs-btn-primary:hover {
+  background: #0b408b;
+  box-shadow: 0 8px 20px rgba(0, 86, 210, 0.28);
+}
+.cs-btn-outline {
+  color: #0056d2 !important;
+  border-color: #0056d2;
+}
+.cs-btn-outline:hover { background: #f0f6ff; }
+.cs-tab[aria-selected="true"] {
+  background: #e3eeff;
+  box-shadow: 0 2px 10px rgba(0, 86, 210, 0.12);
+}
+.cs-chip {
+  border-color: #c1cbdb;
+  background: #ffffff;
+}
+.cs-chip:hover {
+  border-color: #0056d2;
+  background: #f0f6ff;
+  color: #0056d2 !important;
+}
+.cs-check { background: #e3eeff; color: #0056d2; }
+
+/* --------------------------------------------------------------------------
+   5. Cards — 16–24px radii (USER SPEC; Dribbble's real tiles are 8px),
+      1px #c1cbdb borders (benchmark), soft hover elevation.
+   -------------------------------------------------------------------------- */
+.cs-card, .cs-cat, .cs-trust-item, .cs-panel {
+  border-radius: 20px;
+  border-color: #c1cbdb;
+}
+.cs-card { box-shadow: var(--cs-shadow-card); }
+.cs-card:hover {
+  border-color: #8db4ff;
+  box-shadow: var(--cs-shadow-lift);
+  transform: translateY(-2px);
+}
+.cs-cat:hover, .cs-trust-item:hover {
+  box-shadow: var(--cs-shadow-lift);
+  transform: translateY(-2px);
+}
+.cs-panel { background: #f0f6ff; border-color: #c1cbdb; }
+.cs-panel-links a { border-color: #c1cbdb; }
+.cs-panel-links a:hover {
+  border-color: #0056d2;
+  box-shadow: 0 4px 14px rgba(0, 86, 210, 0.12);
+  color: #0056d2 !important;
+}
+.cs-news-card { background: #f0f6ff; border-color: #c1cbdb; border-radius: 20px; }
+
+/* Section rhythm: generous Coursera-style spacing, alabaster bands. */
+.cs-section { padding-block: 2.5rem; }
+.uo-band {
+  background: #f8fafc;
+  border-block: 1px solid #e5e7eb;
+}
+
+/* --------------------------------------------------------------------------
+   6. All Tools grid (HomeSections.tsx) — Dribbble card layout + Coursera
+      clarity: icon badge, title, 1-line description, quick-launch pill
+      tag, hover lift. Filter chips filter WITHOUT a page reload.
+   -------------------------------------------------------------------------- */
+.uo-tools-head { max-width: 42rem; }
+.uo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.uo-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid #c1cbdb;
+  background: #ffffff;
+  color: #232b3a;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.uo-chip:hover {
+  border-color: #0056d2;
+  color: #0056d2;
+  background: #f0f6ff;
+}
+.uo-chip[aria-pressed="true"] {
+  background: #0056d2;
+  border-color: #0056d2;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 86, 210, 0.28);
+}
+.uo-tools-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  .uo-tools-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .uo-tools-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.uo-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  height: 100%;
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #c1cbdb;
+  border-radius: 20px;
+  box-shadow: var(--cs-shadow-card);
+  color: #232b3a;
+  text-decoration: none;
+}
+.uo-tool-card:hover {
+  border-color: #8db4ff;
+  box-shadow: var(--cs-shadow-lift);
+  transform: translateY(-2px);
+  color: #232b3a;
+}
+.uo-tool-card:hover .uo-tool-title { color: #0056d2; }
+.uo-tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 14px;
+  background: #f0f6ff;
+  color: #0056d2;
+}
+.uo-tool-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0d0f12;
+}
+.uo-tool-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #53617e;
+}
+.uo-tool-tag {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid #c1cbdb;
+  background: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0056d2;
+}
+.uo-tool-card:hover .uo-tool-tag {
+  background: #0056d2;
+  border-color: #0056d2;
+  color: #ffffff;
+}
+.uo-tools-count {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: #53617e;
+}
+
+/* --------------------------------------------------------------------------
+   7. Calculator workspace — pure-white high-contrast inputs in rounded
+      containers; real-time results unchanged (logic untouched). Grade
+      badges keep their semantic colours (gradeTone: A/B emerald,
+      C amber, D/F rose) — colour is never the only signal there.
+   -------------------------------------------------------------------------- */
+/* Every grey-filled calculator input site-wide becomes pure white with a
+   visible #c1cbdb edge (39 uses in 12 calculator files). */
+[class~="bg-[#F0F2F5]"] {
+  background-color: #ffffff;
+  border-color: #c1cbdb;
+}
+[class~="bg-[#F0F2F5]"]:focus {
+  background-color: #ffffff;
+  border-color: #0056d2;
+}
+/* Result + simulator panels: alabaster/white, blue tint — never grey. */
+[class~="bg-[#E0E4F0]"] {
+  background-color: #f0f6ff;
+  border-color: #bfd7ff;
+}
+/* QuickGrader output card keeps its tint but in blue, not slate. */
+.uo-quick-output {
+  background: #f0f6ff;
+  border-color: #c1cbdb;
+}
+
+/* --------------------------------------------------------------------------
+   8. FAQ — smooth pill-bordered accordion (FAQ.tsx). The item keeps its
+      schema.org markup; only radius/border/colour change.
+   -------------------------------------------------------------------------- */
+.faq-q { color: #0d0f12; }
+.faq-a { color: #232b3a; }
+
+/* --------------------------------------------------------------------------
+   9. Footer — light, Coursera-style: #f2f5fa surface (benchmark footer
+      bg), #c1cbdb border. No dark/plum band anywhere.
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: #f2f5fa;
+  border: 1px solid #c1cbdb;
+}
+.site-footer .cs-news-card { background: #ffffff; }
+
+/* --------------------------------------------------------------------------
+   10. Tool pages, guides, legal pages — same system via the tokens above.
+       Banner gradient wash + blue decor lines on every page.
+   -------------------------------------------------------------------------- */
+.cs-banner {
+  background: linear-gradient(135deg, #f0f4ff 0%, #fdf2f8 100%);
+  border: 1px solid #c1cbdb;
+  border-radius: 24px;
+  box-shadow: 0 24px 50px -24px rgba(0, 86, 210, 0.14);
+}
+.cs-lines { color: #0056d2; }
+.cs-banner-title { color: #0d0f12; }
+.cs-banner-sub { color: #53617e; }
+.cs-h2 { color: #0d0f12; }
+.cs-lead { color: #53617e; }
+.cs-eyebrow { color: #0056d2; }
+
+/* --------------------------------------------------------------------------
+   11. Old-primary literal overrides. Earlier sheets hard-code #2457F5 /
+      #1A41C9 / #EEF2FF / #E4EDFB / #D5DEFF / #D6E1FF / #4D63DA as Tailwind
+      arbitrary values (e.g. bg-[#2457F5], hover:bg-[#1A41C9]) in ~25 files.
+      Rather than churning every file, these attribute-token selectors
+      re-point the literals at the benchmark blue. Same established pattern
+      as coursera.css §7 ([class~="bg-[#2457F5]"] inside .premium-surface).
+      Unlayered, so they beat the layered Tailwind utilities.
+   -------------------------------------------------------------------------- */
+/* Primary fill → #0056D2 */
+[class~="bg-[#2457F5]"] { background-color: #0056d2; }
+[class~="hover:bg-[#2457F5]"]:hover { background-color: #0056d2; }
+[class~="text-[#2457F5]"] { color: #0056d2; }
+[class~="hover:text-[#2457F5]"]:hover { color: #0056d2; }
+[class~="!text-[#2457F5]"] { color: #0056d2 !important; }
+[class~="border-[#2457F5]"] { border-color: #0056d2; }
+[class~="focus:border-[#2457F5]"]:focus { border-color: #0056d2; }
+[class~="focus:ring-[#2457F5]"]:focus { --tw-ring-color: #0056d2; }
+[class~="focus-visible:ring-[#2457F5]"]:focus-visible { --tw-ring-color: #0056d2; }
+[class~="focus-within:ring-[#2457F5]"]:focus-within { --tw-ring-color: #0056d2; }
+[class~="shadow-[#2457F5]/20"] { --tw-shadow-color: rgba(0, 86, 210, 0.2); }
+/* Hover fill → #0b408b */
+[class~="hover:bg-[#1A41C9]"]:hover { background-color: #0b408b; }
+/* Periwinkle/indigo cousins → the same blue */
+[class~="text-[#4D63DA]"] { color: #0056d2; }
+[class~="border-[#4D63DA]"] { border-color: #0056d2; }
+[class~="hover:border-[#4D63DA]"]:hover { border-color: #0056d2; }
+[class~="bg-[#4D63DA]/10"] { background-color: rgba(0, 86, 210, 0.1); }
+[class~="border-[#4D63DA]/40"] { border-color: rgba(0, 86, 210, 0.4); }
+[class~="border-[#4D63DA]/45"] { border-color: rgba(0, 86, 210, 0.45); }
+[class~="focus-visible:ring-[#4D63DA]/60"]:focus-visible { --tw-ring-color: rgba(0, 86, 210, 0.6); }
+[class~="from-[#5A6FE6]"] { --tw-gradient-from: #0056d2; }
+[class~="to-[#4157CC]"] { --tw-gradient-to: #0b408b; }
+/* Light-blue tints → benchmark tints */
+[class~="bg-[#EEF2FF]"] { background-color: #f0f6ff; }
+[class~="hover:bg-[#EEF2FF]"]:hover { background-color: #f0f6ff; }
+[class~="bg-[#E4EDFB]"] { background-color: #e3eeff; }
+[class~="bg-[#D6E1FF]"] { background-color: #e3eeff; }
+[class~="hover:bg-[#D5DEFF]"]:hover { background-color: #e3eeff; }
+[class~="hover:bg-[#C8D6FF]"]:hover { background-color: #e3eeff; }
+[class~="hover:bg-[#F3F5FF]"]:hover { background-color: #f0f6ff; }
+[class~="bg-[#F5F7FF]"] { background-color: #f0f6ff; }
+[class~="border-[#D5DEFF]"] { border-color: #c1cbdb; }
+[class~="border-[#D5DEFF]/50"] { border-color: rgba(193, 203, 219, 0.5); }
+[class~="border-[#A5BCF0]"] { border-color: #c1cbdb; }
+[class~="border-[#A5BCF0]/50"] { border-color: rgba(193, 203, 219, 0.5); }
+[class~="border-[#E1E7FB]"] { border-color: #c1cbdb; }
+[class~="border-[#E6E9F2]"] { border-color: #c1cbdb; }
+/* Near-white greys → alabaster / weak surface */
+[class~="bg-[#F8F9FA]"] { background-color: #f8fafc; }
+[class~="bg-[#F4F6F9]"] { background-color: #f8fafc; }
+/* Header search grey → white pill (see §3); hover grey → weak surface */
+[class~="bg-[#F3F3F4]"] {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+[class~="hover:bg-[#E7E7E9]"]:hover { background-color: #f2f5fa; }
+/* Dribbble muted grey → benchmark blue-grey muted */
+[class~="text-[#6E6D7A]"] { color: #53617e; }
+[class~="placeholder:text-[#6E6D7A]"]::placeholder { color: #53617e; }
+
+/* --------------------------------------------------------------------------
+   12. Mobile-first — 44px+ tap targets on the new controls; the header
+       search pill and chips wrap instead of overflowing at 360px.
+   -------------------------------------------------------------------------- */
+.uo-chip, .uo-tool-card, .uo-hero-search, .uo-tool-tag {
+  min-height: 44px;
+}
+@media (max-width: 480px) {
+  .uo-hero-preview { padding: 1.25rem; }
+  .uo-tools-grid { gap: 0.75rem; }
+  .cs-popular-row { flex-wrap: wrap; overflow-x: visible; }
+}
+
+/* --------------------------------------------------------------------------
+   13. Motion + print. Reduced-motion users get no transitions; print keeps
+       the existing print rules (banner flattens to white, footer hidden).
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .uo-tool-card, .uo-chip, .uo-hero-search, .cs-btn, .cs-card {
+    transition: none;
+  }
+  .uo-tool-card:hover, .cs-card:hover { transform: none; }
+}
+@media print {
+  .uo-hero-search, .uo-hero-preview, .uo-chips { display: none !important; }
+  .uo-hero { display: block; }
+  .uo-hero .cs-banner { background: #fff !important; border: 0 !important; }
+}

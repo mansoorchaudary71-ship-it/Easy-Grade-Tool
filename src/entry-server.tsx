@@ -12,6 +12,8 @@ import { PasswordGenerator } from './components/PasswordGenerator';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsOfService } from './components/TermsOfService';
 import { AboutMethodology } from './components/AboutMethodology';
+import { ContactPage } from './components/ContactPage';
+import { DisclaimerPage } from './components/DisclaimerPage';
 import { ProgrammaticCalculatorView } from './components/ProgrammaticCalculatorView';
 import { ToolPage } from './components/ToolPage';
 
@@ -36,6 +38,8 @@ export function render(url: string = '/'): string {
           PrivacyPolicy,
           TermsOfService,
           AboutMethodology,
+          ContactPage,
+          DisclaimerPage,
           ProgrammaticCalculatorView,
           ToolPage,
         }}

@@ -82,7 +82,7 @@ export const SEO_HOME: RouteSeoConfig = {
   ],
 };
 
-export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms', RouteSeoConfig> = {
+export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' | 'disclaimer', RouteSeoConfig> = {
   about: {
     title: 'About & Grading Methodology — Easy Grade Tool',
     description:
@@ -151,6 +151,51 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms', RouteSeoCon
       'Free Educational Use License',
       'Transparent Calculation Disclaimers',
       'No Third-Party Advertising Trackers',
+    ],
+  },
+  /* UI overhaul 2026-11-30: /contact/ + /disclaimer/ land with this package
+     (staged Phase 1 fix subsumed). Same shape as privacy/terms. */
+  contact: {
+    title: 'Contact Us — Easy Grade Tool',
+    description:
+      'Contact the Easy Grade Tool team: questions about grade and GPA calculators, corrections to a formula or university CGPA conversion, privacy requests, and feedback.',
+    canonicalPath: '/contact/',
+    canonicalUrl: `${BASE_CANONICAL_ORIGIN}/contact/`,
+    ogImagePlaceholder: OG_IMAGES.default,
+    ogType: 'website',
+    keywords: [
+      'contact easy grade tool',
+      'easy grade tool support',
+      'grade calculator help',
+      'gpa calculator support',
+    ],
+    schemaType: 'WebPage',
+    applicationCategory: 'EducationalApplication',
+    featureList: [
+      'Direct email support',
+      'Footer contact form',
+      'Corrections and feedback channel',
+    ],
+  },
+  disclaimer: {
+    title: 'Disclaimer — Easy Grade Tool',
+    description:
+      'Easy Grade Tool disclaimer: grade, GPA and CGPA results are estimates for planning, not official grades — verify them with your school, registrar or professor.',
+    canonicalPath: '/disclaimer/',
+    canonicalUrl: `${BASE_CANONICAL_ORIGIN}/disclaimer/`,
+    ogImagePlaceholder: OG_IMAGES.default,
+    ogType: 'website',
+    keywords: [
+      'easy grade tool disclaimer',
+      'grade calculator disclaimer',
+      'gpa estimates disclaimer',
+    ],
+    schemaType: 'WebPage',
+    applicationCategory: 'EducationalApplication',
+    featureList: [
+      'Estimates, not official grades',
+      'Verify with your registrar',
+      'No warranties',
     ],
   },
 };
@@ -449,6 +494,20 @@ export const SITEMAP_VARIATIONS: SitemapRouteEntry[] = [
   {
     path: '/terms/',
     name: SEO_STATIC_PAGES.terms.title,
+    changefreq: 'yearly',
+    priority: 0.3,
+  },
+  /* UI overhaul 2026-11-30: /contact/ + /disclaimer/ (staged Phase 1 fix
+     subsumed). Priority/changefreq mirror /privacy/ and /terms/. */
+  {
+    path: '/contact/',
+    name: SEO_STATIC_PAGES.contact.title,
+    changefreq: 'yearly',
+    priority: 0.3,
+  },
+  {
+    path: '/disclaimer/',
+    name: SEO_STATIC_PAGES.disclaimer.title,
     changefreq: 'yearly',
     priority: 0.3,
   },

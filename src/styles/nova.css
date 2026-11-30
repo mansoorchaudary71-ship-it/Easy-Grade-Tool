@@ -17,11 +17,11 @@
 
 :root {
   /* Brand */
-  --nova-blue: #2457F5;
-  --nova-blue-deep: #1A41C9;
+  --nova-blue: #0056D2;
+  --nova-blue-deep: #0b408b;
   --nova-blue-bright: #4F7BFF;
-  --nova-blue-soft: #EEF2FF;
-  --nova-blue-line: #D5DEFF;
+  --nova-blue-soft: #f0f6ff;
+  --nova-blue-line: #bfd7ff;
   --nova-ink: #0b1220;
   --nova-ink-soft: #3d4657;
   --nova-muted: #5b6472;
@@ -39,56 +39,56 @@
 
   /* Re-point the teal utility ramp at a blue ramp (Tailwind v4 utilities read
      these variables, so every teal utility class becomes blue) */
-  --color-teal-50: #EEF2FF;
+  --color-teal-50: #f0f6ff;
   --color-teal-100: #dce8fb;
   --color-teal-200: #bfd7ff;
   --color-teal-300: #93bbff;
   --color-teal-400: #5b9dff;
   --color-teal-500: #4F7BFF;
-  --color-teal-600: #2457F5;
-  --color-teal-700: #1A41C9;
+  --color-teal-600: #0056D2;
+  --color-teal-700: #0b408b;
   --color-teal-800: #14339F;
   --color-teal-900: #0b2447;
   --color-teal-950: #071a33;
 
   /* Coursera-layer variables: every .cs-* component follows these */
-  --cs-blue: #2457F5;
-  --cs-blue-hover: #1A41C9;
-  --cs-tint: #EEF2FF;
+  --cs-blue: #0056D2;
+  --cs-blue-hover: #0b408b;
+  --cs-tint: #f0f6ff;
   --cs-ink: #0b1220;
   --cs-text: #3d4657;
   --cs-muted: #5b6472;
 
   --nova-shadow-card: 0 1px 2px rgba(11, 18, 32, 0.05), 0 16px 40px -24px rgba(11, 18, 32, 0.22);
   --nova-shadow-lift: 0 2px 4px rgba(11, 18, 32, 0.06), 0 24px 48px -24px rgba(11, 18, 32, 0.28);
-  --nova-shadow-cta: 0 10px 24px -10px rgba(36, 87, 245, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --nova-shadow-cta: 0 10px 24px -10px rgba(0, 86, 210, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --nova-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Re-point the premium layer's own variables at brand blue as well */
-  --ds-blue: #2457F5;
-  --ds-blue-hover: #1A41C9;
-  --ds-shadow-cta: 0 10px 24px -10px rgba(36, 87, 245, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  --ds-shadow-cta-hover: 0 16px 32px -8px rgba(36, 87, 245, 0.6), 0 0 0 4px rgba(36, 87, 245, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --ds-blue: #0056D2;
+  --ds-blue-hover: #0b408b;
+  --ds-shadow-cta: 0 10px 24px -10px rgba(0, 86, 210, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --ds-shadow-cta-hover: 0 16px 32px -8px rgba(0, 86, 210, 0.6), 0 0 0 4px rgba(0, 86, 210, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 /* --------------------------------------------------------------------------
    Base: one typeface, one canvas, one ink
    -------------------------------------------------------------------------- */
 html body {
-  font-family: 'Mona Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: #ffffff;
   color: #0b1220;
   letter-spacing: -0.011em;
 }
 
 html body h1, html body h2, html body h3, html body h4, html body h5, html body h6 {
-  font-family: 'Mona Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #0b1220;
   letter-spacing: -0.03em;
 }
 
 ::selection {
-  background: rgba(36, 87, 245, 0.18);
+  background: rgba(0, 86, 210, 0.18);
 }
 
 /* --------------------------------------------------------------------------
@@ -105,8 +105,8 @@ html body h1, html body h2, html body h3, html body h4, html body h5, html body 
 }
 
 .brand-mark {
-  background: #2457F5;
-  box-shadow: 0 4px 14px rgba(36, 87, 245, 0.35);
+  background: #0056D2;
+  box-shadow: 0 4px 14px rgba(0, 86, 210, 0.35);
   border-radius: 11px;
   width: 36px;
   height: 36px;
@@ -143,7 +143,7 @@ html body h1, html body h2, html body h3, html body h4, html body h5, html body 
    -------------------------------------------------------------------------- */
 .cs-banner {
   background:
-    linear-gradient(115deg, rgba(36, 87, 245, 0.09) 0%, rgba(124, 58, 237, 0.06) 42%, rgba(255, 255, 255, 0) 75%),
+    linear-gradient(115deg, rgba(0, 86, 210, 0.09) 0%, rgba(124, 58, 237, 0.06) 42%, rgba(255, 255, 255, 0) 75%),
     #ffffff;
   border: 1px solid #e7e9ee;
   border-radius: 24px;
@@ -156,7 +156,7 @@ html body h1, html body h2, html body h3, html body h4, html body h5, html body 
 }
 
 .cs-banner-title {
-  font-family: 'Mona Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.02;
@@ -170,7 +170,7 @@ html body h1, html body h2, html body h3, html body h4, html body h5, html body 
 }
 
 .cs-eyebrow {
-  color: #2457F5;
+  color: #0056D2;
 }
 
 /* --------------------------------------------------------------------------
@@ -192,7 +192,7 @@ html body h1, html body h2, html body h3, html body h4, html body h5, html body 
 }
 
 .panel-title {
-  font-family: 'Mona Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   color: #0b1220;
   letter-spacing: -0.02em;
 }
@@ -203,7 +203,7 @@ html body h1, html body h2, html body h3, html body h4, html body h5, html body 
 }
 
 .tool-heading .tool-title {
-  font-family: 'Mona Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   color: #0b1220;
 }
 
@@ -229,8 +229,8 @@ input[type="text"].field-input:focus,
 .field-input:focus,
 .tool-input:focus {
   background: #ffffff;
-  border-color: #2457F5;
-  box-shadow: 0 0 0 4px rgba(36, 87, 245, 0.14);
+  border-color: #0056D2;
+  box-shadow: 0 0 0 4px rgba(0, 86, 210, 0.14);
 }
 
 .field-input:hover,
@@ -242,58 +242,58 @@ input[type="number"]:hover {
 
 /* Stepper buttons: blue, not ink */
 .stepper-tap-btn {
-  background: #2457F5;
+  background: #0056D2;
 }
 
 .stepper-tap-btn:hover:not(:disabled) {
-  background: #1A41C9;
+  background: #0b408b;
 }
 
 /* --------------------------------------------------------------------------
    Buttons: blue primary pill, quiet white secondary, blue selected chips
    -------------------------------------------------------------------------- */
 .button-primary {
-  background: #2457F5;
+  background: #0056D2;
   box-shadow: var(--nova-shadow-cta);
 }
 
 .button-primary:hover {
-  background: #1A41C9;
+  background: #0b408b;
   filter: none;
 }
 
 .primary-action-btn,
 .btn-primary-pill {
-  background-color: #2457F5 !important;
+  background-color: #0056D2 !important;
   box-shadow: var(--nova-shadow-cta) !important;
 }
 
 .primary-action-btn:hover,
 .btn-primary-pill:hover {
-  background-color: #1A41C9 !important;
+  background-color: #0b408b !important;
 }
 
 .preset-btn.active,
 .preset-btn[data-active="true"] {
-  background-color: #2457F5 !important;
+  background-color: #0056D2 !important;
 }
 
 .cs-btn-primary {
-  background: #2457F5;
+  background: #0056D2;
 }
 
 .cs-btn-primary:hover {
-  background: #1A41C9;
-  box-shadow: 0 8px 20px rgba(36, 87, 245, 0.3);
+  background: #0b408b;
+  box-shadow: 0 8px 20px rgba(0, 86, 210, 0.3);
 }
 
 .cs-btn-outline {
-  color: #2457F5 !important;
-  border-color: #2457F5;
+  color: #0056D2 !important;
+  border-color: #0056D2;
 }
 
 .cs-btn-outline:hover {
-  background: #EEF2FF;
+  background: #f0f6ff;
 }
 
 .quick-preset-chip[data-active="true"],
@@ -301,18 +301,18 @@ input[type="number"]:hover {
 .metric-toggle-btn[data-active="true"],
 .scoring-toggle-pill[data-active="true"],
 .precision-pill[data-active="true"] {
-  background: #2457F5;
-  border-color: #2457F5;
+  background: #0056D2;
+  border-color: #0056D2;
 }
 
 .metric-toggle-btn[data-active="true"] {
-  background: rgba(36, 87, 245, 0.1);
-  color: #2457F5;
+  background: rgba(0, 86, 210, 0.1);
+  color: #0056D2;
 }
 
 .metric-toggle-btn[data-active="true"] .metric-toggle-checkbox {
-  background: #2457F5;
-  border-color: #2457F5;
+  background: #0056D2;
+  border-color: #0056D2;
 }
 
 /* Mode switch + segmented track: soft grey track, white sliding pill */
@@ -333,8 +333,8 @@ input[type="number"]:hover {
    -------------------------------------------------------------------------- */
 .primary-result-card,
 .master-output-card {
-  background-color: #EEF2FF !important;
-  border: 1px solid #D5DEFF !important;
+  background-color: #f0f6ff !important;
+  border: 1px solid #bfd7ff !important;
   border-radius: 20px !important;
 }
 
@@ -353,49 +353,49 @@ input[type="number"]:hover {
 /* EZ grader tables: blue active row, quiet header */
 .ez-table tr.ez-row-active,
 .ez-row-current {
-  background: rgba(36, 87, 245, 0.08) !important;
+  background: rgba(0, 86, 210, 0.08) !important;
 }
 
 .ez-table tr.ez-row-active td:first-child,
 .ez-row-current td {
-  color: #2457F5;
+  color: #0056D2;
 }
 
 .ez-active-badge,
 .ez-active-pill {
-  background: #2457F5;
+  background: #0056D2;
 }
 
 .ez-quick-table-icon-pill {
-  background: rgba(36, 87, 245, 0.1);
-  color: #2457F5;
+  background: rgba(0, 86, 210, 0.1);
+  color: #0056D2;
 }
 
 .ez-quick-table-badge {
-  background: #EEF2FF;
-  color: #2457F5;
-  border-color: rgba(36, 87, 245, 0.2);
+  background: #f0f6ff;
+  color: #0056D2;
+  border-color: rgba(0, 86, 210, 0.2);
 }
 
 .prominent-scoring-card.card-correct {
-  border-color: rgba(36, 87, 245, 0.45);
-  background: linear-gradient(180deg, rgba(36, 87, 245, 0.05) 0%, #ffffff 100%);
+  border-color: rgba(0, 86, 210, 0.45);
+  background: linear-gradient(180deg, rgba(0, 86, 210, 0.05) 0%, #ffffff 100%);
 }
 
 .prominent-quick-tap-btn:hover:not(:disabled) {
-  background: #2457F5;
-  border-color: #2457F5;
+  background: #0056D2;
+  border-color: #0056D2;
 }
 
 .quick-preset-chip[data-active="true"] {
-  background: #2457F5;
+  background: #0056D2;
 }
 
 /* --------------------------------------------------------------------------
    Homepage: category cards, persona tabs, trust tiles, quick answers
    -------------------------------------------------------------------------- */
 .cs-h2 {
-  font-family: 'Mona Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #0b1220;
@@ -410,8 +410,8 @@ input[type="number"]:hover {
 }
 
 .cs-cat-icon {
-  background: rgba(36, 87, 245, 0.1);
-  color: #2457F5;
+  background: rgba(0, 86, 210, 0.1);
+  color: #0056D2;
   border-radius: 14px;
 }
 
@@ -429,11 +429,11 @@ input[type="number"]:hover {
 }
 
 .cs-cat li a:hover {
-  color: #2457F5 !important;
+  color: #0056D2 !important;
 }
 
 .cs-card-link {
-  color: #2457F5;
+  color: #0056D2;
 }
 
 /* Persona tabs: grey track, blue active pill */
@@ -450,7 +450,7 @@ input[type="number"]:hover {
 }
 
 .cs-tab[aria-selected="true"] {
-  background: #2457F5;
+  background: #0056D2;
   color: #ffffff;
   box-shadow: var(--nova-shadow-cta);
 }
@@ -474,7 +474,7 @@ input[type="number"]:hover {
 }
 
 .cs-trust-item svg {
-  color: #2457F5;
+  color: #0056D2;
 }
 
 .cs-trust-item h3 {
@@ -486,14 +486,14 @@ input[type="number"]:hover {
    -------------------------------------------------------------------------- */
 .cs-news {
   background:
-    linear-gradient(115deg, rgba(36, 87, 245, 0.1) 0%, rgba(124, 58, 237, 0.06) 55%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(115deg, rgba(0, 86, 210, 0.1) 0%, rgba(124, 58, 237, 0.06) 55%, rgba(255, 255, 255, 0) 100%),
     #f6f7f9;
   border: 1px solid #e7e9ee;
   border-radius: 24px;
 }
 
 .cs-news-title {
-  font-family: 'Mona Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #0b1220;
@@ -545,23 +545,23 @@ input[type="number"]:hover {
 }
 
 .add-button {
-  color: #2457F5;
-  border-color: rgba(36, 87, 245, 0.35);
-  background: rgba(36, 87, 245, 0.06);
+  color: #0056D2;
+  border-color: rgba(0, 86, 210, 0.35);
+  background: rgba(0, 86, 210, 0.06);
 }
 
 .add-button:hover {
-  border-color: #2457F5;
-  background: rgba(36, 87, 245, 0.1);
+  border-color: #0056D2;
+  background: rgba(0, 86, 210, 0.1);
 }
 
 .theme-toggle-btn svg,
 .history-nav-trigger svg {
-  color: #2457F5;
+  color: #0056D2;
 }
 
 .history-badge-count {
-  background: #2457F5;
+  background: #0056D2;
 }
 
 /* --------------------------------------------------------------------------
@@ -600,13 +600,13 @@ input[type="number"]:hover {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #2457F5;
+  background: #0056D2;
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;
   display: grid;
   place-items: center;
-  font-family: 'Mona Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .nova-steps li strong {
@@ -703,7 +703,7 @@ input[type="number"]:hover {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #2457F5;
+  color: #0056D2;
 }
 
 .nova-flow li a strong {
@@ -732,7 +732,7 @@ input[type="number"]:hover {
   gap: 2px;
   background: #ffffff;
   border: 1px solid #e7e9ee;
-  border-left: 4px solid #2457F5;
+  border-left: 4px solid #0056D2;
   border-radius: 12px;
   padding: 14px 18px;
   text-decoration: none;
@@ -741,7 +741,7 @@ input[type="number"]:hover {
 
 .nova-new li a:hover {
   border-color: #bfd7ff;
-  border-left-color: #2457F5;
+  border-left-color: #0056D2;
   box-shadow: var(--nova-shadow-card);
 }
 
@@ -764,7 +764,7 @@ input[type="number"]:hover {
 }
 
 .faq-title {
-  font-family: 'Mona Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #0b1220;

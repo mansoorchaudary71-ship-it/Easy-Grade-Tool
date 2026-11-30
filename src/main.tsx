@@ -3,7 +3,6 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
-import './styles/mona-sans.css';
 import './styles/a11y-touch.css';
 import './styles/premium.css';
 import './styles/ux-refactor.css';
@@ -13,6 +12,7 @@ import './styles/nova.css';
 import './styles/nova2.css';
 import './styles/dribbble-type.css';
 import './styles/warm-background.css';
+import './styles/ui-overhaul.css';
 import { preloadForPath } from './utils/lazyRoutes';
 import { installPrintFocus } from './utils/printFocus';
 

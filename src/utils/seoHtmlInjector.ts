@@ -182,6 +182,33 @@ export function resolveSeoForPath(rawPath: string): ResolvedRouteSeo {
     };
   }
 
+  /* UI overhaul 2026-11-30: /contact/ + /disclaimer/ land with this package
+     (staged Phase 1 fix subsumed). The staged patch notes did not list this
+     file, but without these branches resolveSeoForPath falls through to the
+     SEO_HOME default — homepage title/canonical + homepage FAQ schema on
+     both pages — which fails CHK-02/03/10/11. Same shape as /privacy. */
+  if (cleanPath === '/contact') {
+    return {
+      config: SEO_STATIC_PAGES.contact,
+      toolKey: 'quick',
+      hasFaq: false,
+      hasGradeHowTo: false,
+      hasCgpaHowTo: false,
+      cleanPath: '/contact',
+    };
+  }
+
+  if (cleanPath === '/disclaimer') {
+    return {
+      config: SEO_STATIC_PAGES.disclaimer,
+      toolKey: 'quick',
+      hasFaq: false,
+      hasGradeHowTo: false,
+      hasCgpaHowTo: false,
+      cleanPath: '/disclaimer',
+    };
+  }
+
   const toolPage = getToolPageByPath(cleanPath);
   if (toolPage) {
     return {

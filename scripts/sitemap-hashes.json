@@ -1,19 +1,19 @@
 {
   "/": {
-    "hash": "f12569cfde769548",
-    "lastmod": "2026-11-04"
+    "hash": "dd8420a47b431fd1",
+    "lastmod": "2026-11-30"
   },
   "/grade-calculator/": {
-    "hash": "7a7e47993ac27dd0",
-    "lastmod": "2026-11-04"
+    "hash": "efa841976a5584eb",
+    "lastmod": "2026-11-30"
   },
   "/gpa-calculator/": {
-    "hash": "1ec92a0724852b7c",
-    "lastmod": "2026-11-04"
+    "hash": "afe7118414698209",
+    "lastmod": "2026-11-30"
   },
   "/cgpa-to-percentage-calculator/": {
-    "hash": "9ffd09337e667ec0",
-    "lastmod": "2026-11-04"
+    "hash": "3a0debcecab5d199",
+    "lastmod": "2026-11-30"
   },
   "/tip-calculator/": {
     "hash": "e026adf8caa88ccc",
@@ -24,16 +24,16 @@
     "lastmod": "2026-11-04"
   },
   "/loan-calculator/": {
-    "hash": "23e9feab1a4f9baf",
-    "lastmod": "2026-11-04"
+    "hash": "9715a2c4b1fd5abe",
+    "lastmod": "2026-11-30"
   },
   "/mortgage-calculator/": {
     "hash": "ada9b97bf7fc9f77",
     "lastmod": "2026-11-04"
   },
   "/password-generator/": {
-    "hash": "a0e5f9ec9d26417d",
-    "lastmod": "2026-11-04"
+    "hash": "a0f1039091396e75",
+    "lastmod": "2026-11-30"
   },
   "/about/": {
     "hash": "c602ab7b750749c6",
@@ -47,45 +47,53 @@
     "hash": "f11f21057765c0e1",
     "lastmod": "2026-10-26"
   },
+  "/contact/": {
+    "hash": "b1bee84c30964c69",
+    "lastmod": "2026-11-30"
+  },
+  "/disclaimer/": {
+    "hash": "bdbbc49ec2099cc9",
+    "lastmod": "2026-11-30"
+  },
   "/final-exam-grade-calculator/": {
-    "hash": "31bcf3801302ec76",
-    "lastmod": "2026-11-04"
+    "hash": "d29c4b4c8bc9962e",
+    "lastmod": "2026-11-30"
   },
   "/test-grade-calculator/": {
-    "hash": "b97faccd6b7475f5",
-    "lastmod": "2026-11-04"
+    "hash": "a6bd3a58553562d1",
+    "lastmod": "2026-11-30"
   },
   "/grade-curve-calculator/": {
     "hash": "d2cc3356ae076735",
     "lastmod": "2026-11-04"
   },
   "/letter-grade-calculator/": {
-    "hash": "80cb8ff290ead093",
-    "lastmod": "2026-11-04"
+    "hash": "6375da2a00df99fc",
+    "lastmod": "2026-11-30"
   },
   "/average-grade-calculator/": {
     "hash": "292ef3c20e64d0d8",
     "lastmod": "2026-11-04"
   },
   "/weighted-gpa-calculator/": {
-    "hash": "eeb4c6cb19706d9d",
-    "lastmod": "2026-11-04"
+    "hash": "8093fad906c72d6a",
+    "lastmod": "2026-11-30"
   },
   "/semester-gpa-calculator/": {
-    "hash": "5435af3ba2a13868",
-    "lastmod": "2026-11-04"
+    "hash": "71db26e95735d71b",
+    "lastmod": "2026-11-30"
   },
   "/cumulative-gpa-calculator/": {
-    "hash": "eb25b79c0f3daa20",
-    "lastmod": "2026-11-04"
+    "hash": "35fd2829ca592e35",
+    "lastmod": "2026-11-30"
   },
   "/for-schools/": {
     "hash": "885983c9764efe23",
     "lastmod": "2026-11-04"
   },
   "/blog/": {
-    "hash": "0bd2c98b0bfddef8",
-    "lastmod": "2026-11-04"
+    "hash": "e75c060b70559db1",
+    "lastmod": "2026-11-30"
   },
   "/blog/how-to-grade-30-tests-in-15-minutes/": {
     "hash": "350cff9b9f910261",
@@ -96,72 +104,72 @@
     "lastmod": "2026-11-04"
   },
   "/blog/grading-systems-explained/": {
-    "hash": "8de88b0e9ad95d65",
-    "lastmod": "2026-11-04"
+    "hash": "6bcc98be435724c5",
+    "lastmod": "2026-11-30"
   },
   "/blog/high-school-vs-college-gpa/": {
     "hash": "61cc1b86b76c80c8",
     "lastmod": "2026-11-04"
   },
   "/blog/easy-grade-calculator-guide/": {
-    "hash": "f86b7a04ff169fca",
-    "lastmod": "2026-11-04"
+    "hash": "9f8d984e7988a99c",
+    "lastmod": "2026-11-30"
   },
   "/weighted-vs-unweighted-gpa/": {
-    "hash": "69e8a0088958bddf",
-    "lastmod": "2026-11-04"
+    "hash": "c982af3ffe63e94a",
+    "lastmod": "2026-11-30"
   },
   "/how-many-questions-can-i-miss/": {
-    "hash": "e8db694f33c1fa74",
-    "lastmod": "2026-11-04"
+    "hash": "d0edd1e3ccd923ef",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/": {
-    "hash": "8b94adb741fa3f22",
-    "lastmod": "2026-11-04"
+    "hash": "27a9e836bf02c80b",
+    "lastmod": "2026-11-30"
   },
   "/gpa-to-letter-grade/": {
-    "hash": "257c84501a62ca1e",
-    "lastmod": "2026-11-04"
+    "hash": "29a36847d83f0cbd",
+    "lastmod": "2026-11-30"
   },
   "/letter-grade-to-gpa/": {
-    "hash": "2f6eba528f3a9233",
-    "lastmod": "2026-11-04"
+    "hash": "754ae915c8e8edea",
+    "lastmod": "2026-11-30"
   },
   "/high-school-gpa-calculator/": {
-    "hash": "6bee9ad73893510c",
-    "lastmod": "2026-11-04"
+    "hash": "6472b75bc4bf7679",
+    "lastmod": "2026-11-30"
   },
   "/college-gpa-calculator/": {
-    "hash": "b9affe7f263fa5bc",
-    "lastmod": "2026-11-04"
+    "hash": "5c750a9f76b2aeea",
+    "lastmod": "2026-11-30"
   },
   "/final-grade-planner/": {
-    "hash": "c988e383d545f22c",
-    "lastmod": "2026-11-04"
+    "hash": "0dc15d5cc75dd892",
+    "lastmod": "2026-11-30"
   },
   "/target-gpa-calculator/": {
-    "hash": "f0c708d5b5a0dc4c",
-    "lastmod": "2026-11-04"
+    "hash": "aa402e515e6771dc",
+    "lastmod": "2026-11-30"
   },
   "/quiz-grade-calculator/": {
-    "hash": "1f4bcb0145d7c634",
-    "lastmod": "2026-11-04"
+    "hash": "486162805f54e7f6",
+    "lastmod": "2026-11-30"
   },
   "/assignment-grade-calculator/": {
-    "hash": "b0a535b811a08517",
-    "lastmod": "2026-11-04"
+    "hash": "fb2b0342bd0d4adc",
+    "lastmod": "2026-11-30"
   },
   "/points-grade-calculator/": {
-    "hash": "ec455b5c4c886a28",
-    "lastmod": "2026-11-04"
+    "hash": "ae9cd2623d1d9eca",
+    "lastmod": "2026-11-30"
   },
   "/category-grade-calculator/": {
-    "hash": "331d615eab87c63f",
-    "lastmod": "2026-11-04"
+    "hash": "15adaf65cb703703",
+    "lastmod": "2026-11-30"
   },
   "/gpa-converter/": {
-    "hash": "831cbecde4db021a",
-    "lastmod": "2026-11-04"
+    "hash": "293b912a5132e714",
+    "lastmod": "2026-11-30"
   },
   "/cgpa-to-percentage/vtu/": {
     "hash": "12bc175804bd0b43",
@@ -264,71 +272,71 @@
     "lastmod": "2026-11-04"
   },
   "/grading-scale/5-questions/": {
-    "hash": "810f458d0111875c",
-    "lastmod": "2026-11-04"
+    "hash": "2d5c06d4f02cd12a",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/10-questions/": {
-    "hash": "8cffde6b74e8810f",
-    "lastmod": "2026-11-04"
+    "hash": "a2bed4114e8f024d",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/12-questions/": {
-    "hash": "b376e334c6f24ae6",
-    "lastmod": "2026-11-04"
+    "hash": "c25e8530656a85c1",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/15-questions/": {
-    "hash": "34f8549f8ba84876",
-    "lastmod": "2026-11-04"
+    "hash": "ee227fd601840218",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/16-questions/": {
-    "hash": "8511c76e579d5a8f",
-    "lastmod": "2026-11-04"
+    "hash": "cf178d7a7dbbf1c1",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/18-questions/": {
-    "hash": "e4fe6869f46080c0",
-    "lastmod": "2026-11-04"
+    "hash": "5f86bd2df2a8809e",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/20-questions/": {
-    "hash": "22ac458ac806fd9a",
-    "lastmod": "2026-11-04"
+    "hash": "b1a28a36463eb7ad",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/25-questions/": {
-    "hash": "a0dcd4e022cf742c",
-    "lastmod": "2026-11-04"
+    "hash": "ddcb47211327fc2e",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/30-questions/": {
-    "hash": "49a38c0cad8bb927",
-    "lastmod": "2026-11-04"
+    "hash": "506fccbfd4610c6b",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/35-questions/": {
-    "hash": "6f7f5aa8162d1bb3",
-    "lastmod": "2026-11-04"
+    "hash": "2390cb4e259c43d0",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/40-questions/": {
-    "hash": "011fe603de5b2a62",
-    "lastmod": "2026-11-04"
+    "hash": "7c55d15b1e629b65",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/45-questions/": {
-    "hash": "bc685e745cb4d5a6",
-    "lastmod": "2026-11-04"
+    "hash": "70e41b9fc6d2b4a8",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/50-questions/": {
-    "hash": "2dcaa2c8fe49100b",
-    "lastmod": "2026-11-04"
+    "hash": "80193272dc68d208",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/60-questions/": {
-    "hash": "d0723f5c0dd85f4f",
-    "lastmod": "2026-11-04"
+    "hash": "5d5e7e4f1d13c6d6",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/75-questions/": {
-    "hash": "0e4660c7ad84e4ac",
-    "lastmod": "2026-11-04"
+    "hash": "cea0fb49c26edfb7",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/80-questions/": {
-    "hash": "327ef34eebaf6deb",
-    "lastmod": "2026-11-04"
+    "hash": "14c26425fc084552",
+    "lastmod": "2026-11-30"
   },
   "/grading-scale/100-questions/": {
-    "hash": "e14bbb867306b285",
-    "lastmod": "2026-11-04"
+    "hash": "67d9271e0e3d0ccf",
+    "lastmod": "2026-11-30"
   }
 }

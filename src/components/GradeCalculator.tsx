@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Link } from './SlashLink';
-import { Plus, X, RotateCcw, Target, Download, Printer, Check } from 'lucide-react';
+import { Plus, X, RotateCcw, Target, Download, Printer, Check, Copy, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { gradeTone } from '../utils/gradeTone';
 import { SegmentedControl } from './ui/SegmentedControl';
@@ -37,8 +37,11 @@ export interface GradeCalculatorProps {
   hideSeo?: boolean;
 }
 
+/* UI overhaul 2026-11-30: pure-white high-contrast inputs in rounded
+   containers (1px #c1cbdb edge, Coursera-blue focus ring) — replaces the
+   old grey #F0F2F5 fill. Calculator logic untouched. */
 const ROW_INPUT =
-  'w-full min-h-[48px] bg-[#F0F2F5] border-2 border-transparent text-stone-900 rounded-full px-4 py-3 focus:bg-white focus:border-transparent focus:ring-2 focus:ring-teal-500/40 transition-all font-bold text-base sm:text-sm font-mono text-center placeholder:text-slate-500 ';
+  'w-full min-h-[48px] bg-white border-2 border-[#c1cbdb] text-stone-900 rounded-full px-4 py-3 focus:bg-white focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2]/30 transition-all font-bold text-base sm:text-sm font-mono text-center placeholder:text-slate-500 ';
 const ROW_LABEL = 'block sm:hidden text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1 text-center';
 const BTN_SOLID =
   'bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold shadow-sm px-6 py-3 min-h-[48px] transition-all inline-flex items-center justify-center gap-2 text-sm cursor-pointer active:scale-95';
@@ -162,6 +165,30 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
     setToast?.('Reset to sample assessments');
   };
 
+  /* UI overhaul 2026-11-30: one-click Copy Result — copies the live result
+     as plain text ("Current grade: 89.5% (Grade B)"). Clipboard API with a
+     textarea fallback; click-only, so prerender/SSR are unaffected. */
+  const handleCopyResult = async () => {
+    if (!hasResult) return;
+    const text = `Current grade: ${gradeResult.formattedPercentage}% (Grade ${gradeResult.letterGrade})`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setToast?.('Result copied');
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        setToast?.('Result copied');
+      } catch {
+        setToast?.('Could not copy the result.');
+      }
+    }
+  };
+
   const gradeResult = useMemo(
     () =>
       calculateMultiAssessmentGrade(items, mode, {
@@ -194,6 +221,67 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
   const weightsTotal = Math.round(gradeResult.totalWeight * 100) / 100;
   const ignoredCount = gradeResult.issues.length + gradeResult.blankRowCount;
 
+  /* UI overhaul 2026-11-30 — hero split-focus (home Quick Grade page only):
+     headline + value prop + search + actions on the left, the live
+     final-exam preview on the right. The preview is the same
+     <HomeFinalPlanner /> — moved into its own column, not rebuilt — so its
+     maths and copy are unchanged. `bannerChildren` is the left column's
+     content; the search pill opens the command palette (or falls back to
+     the Explore shelves when the palette is not wired). */
+  const isHero = calcTab === 'quick-chart' && isHomeRoute;
+  const bannerChildren = isHero ? (
+    <>
+      <div className="mt-6 print:hidden">
+        {onOpenCommandPalette ? (
+          <button type="button" onClick={onOpenCommandPalette} className="uo-hero-search" aria-label="Search all calculators">
+            <Search className="size-5 shrink-0" aria-hidden="true" />
+            <span>Search calculators…</span>
+          </button>
+        ) : (
+          <a href="#nova2-explore" className="uo-hero-search">
+            <Search className="size-5 shrink-0" aria-hidden="true" />
+            <span>Search calculators…</span>
+          </a>
+        )}
+      </div>
+      <div className="cs-banner-actions">
+        <Link to="/grade-calculator/" className="cs-btn cs-btn-primary">Grade calculator</Link>
+        <Link to="/gpa-calculator/" className="cs-btn cs-btn-outline">GPA calculator</Link>
+      </div>
+      <ul className="cs-banner-facts" aria-label="Highlights">
+        {['Free, no sign-up', 'Private: runs in your browser', 'Print or save as PDF'].map((f) => (
+          <li key={f}>
+            <span className="cs-check" aria-hidden="true"><Check className="size-3.5" strokeWidth={3} /></span>
+            {f}
+          </li>
+        ))}
+      </ul>
+      <div className="cs-popular" role="group" aria-label="Popular calculators">
+        <span className="cs-popular-label">Popular:</span>
+        <div className="cs-popular-row">
+          <Link to="/final-exam-grade-calculator/" className="cs-chip">Final exam grade</Link>
+          <Link to="/percentage-calculator/" className="cs-chip">Percentage</Link>
+          <Link to="/grading-scale/" className="cs-chip">Grading scale</Link>
+          <Link to="/grade-curve-calculator/" className="cs-chip">Grade curve</Link>
+          <Link to="/tip-calculator/" className="cs-chip">Tip</Link>
+        </div>
+      </div>
+    </>
+  ) : null;
+  const heading = (
+    <ToolHeading
+      badge={calcTab === 'quick-chart' ? 'Quick Grade' : 'Grade Calculator'}
+      title={calcTab === 'quick-chart' ? 'EZ Grader Chart & Easy Grade Calculator' : 'Grade Calculator — EZ Grader Chart for Teachers'}
+      description={
+        calcTab === 'quick-chart'
+          ? 'Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.'
+          : 'Grade any test or paper: enter the points earned and the points possible to see the percentage and letter grade, or build the EZ grader chart for the whole test.'
+      }
+    >
+      {bannerChildren}
+    </ToolHeading>
+  );
+
   return (
     <>
       {!hideSeo && (
@@ -209,45 +297,14 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
         />
       )}
 
-      {!hideHeading && (
-        <ToolHeading
-          badge={calcTab === 'quick-chart' ? 'Quick Grade' : 'Grade Calculator'}
-          title={calcTab === 'quick-chart' ? 'EZ Grader Chart & Easy Grade Calculator' : 'Grade Calculator — EZ Grader Chart for Teachers'}
-          description={
-            calcTab === 'quick-chart'
-              ? 'Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.'
-              : 'Grade any test or paper: enter the points earned and the points possible to see the percentage and letter grade, or build the EZ grader chart for the whole test.'
-          }
-        >
-          {calcTab === 'quick-chart' && isHomeRoute && (
-            <>
-              <div className="cs-banner-actions">
-                <Link to="/grade-calculator/" className="cs-btn cs-btn-primary">Grade calculator</Link>
-                <Link to="/gpa-calculator/" className="cs-btn cs-btn-outline">GPA calculator</Link>
-              </div>
-              <ul className="cs-banner-facts" aria-label="Highlights">
-                {['Free, no sign-up', 'Private: runs in your browser', 'Print or save as PDF'].map((f) => (
-                  <li key={f}>
-                    <span className="cs-check" aria-hidden="true"><Check className="size-3.5" strokeWidth={3} /></span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <div className="cs-popular" role="group" aria-label="Popular calculators">
-                <span className="cs-popular-label">Popular:</span>
-                <div className="cs-popular-row">
-                  <Link to="/final-exam-grade-calculator/" className="cs-chip">Final exam grade</Link>
-                  <Link to="/percentage-calculator/" className="cs-chip">Percentage</Link>
-                  <Link to="/grading-scale/" className="cs-chip">Grading scale</Link>
-                  <Link to="/grade-curve-calculator/" className="cs-chip">Grade curve</Link>
-                  <Link to="/tip-calculator/" className="cs-chip">Tip</Link>
-                </div>
-              </div>
-              <HomeFinalPlanner />
-            </>
-          )}
-        </ToolHeading>
-      )}
+      {!hideHeading && (isHero ? (
+        <div className="uo-hero">
+          {heading}
+          <div className="uo-hero-preview print:hidden" aria-label="Live preview: what do I need on the final exam?">
+            <HomeFinalPlanner />
+          </div>
+        </div>
+      ) : heading)}
 
       {calcTab === 'quick-chart' ? (
         <div id="panel-quick-chart" className="w-full max-w-full pt-1">
@@ -359,7 +416,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
                               id={`assess-name-${item.id}`}
                               type="text"
                               enterKeyHint="next"
-                              className="w-full min-h-[48px] bg-[#F0F2F5] border-2 border-transparent text-stone-900 rounded-full px-5 py-3 focus:bg-white focus:border-transparent focus:ring-2 focus:ring-teal-500/40 transition-all font-bold text-base sm:text-sm placeholder:text-slate-500 "
+                              className="w-full min-h-[48px] bg-white border-2 border-[#c1cbdb] text-stone-900 rounded-full px-5 py-3 focus:bg-white focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2]/30 transition-all font-bold text-base sm:text-sm placeholder:text-slate-500 "
                               value={item.name}
                               onChange={(e) => handleUpdateItem(item.id, 'name', e.target.value)}
                             />
@@ -528,7 +585,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
                       inputMode="decimal"
                       enterKeyHint="next"
                       placeholder="90"
-                      className="w-full min-h-[48px] bg-[#F0F2F5] border-2 border-transparent text-stone-900 rounded-full px-4 py-3 focus:bg-white focus:border-transparent focus:ring-2 focus:ring-teal-500/40 transition-all font-extrabold text-2xl text-center font-mono placeholder:text-slate-500"
+                      className="w-full min-h-[48px] bg-white border-2 border-[#c1cbdb] text-stone-900 rounded-full px-4 py-3 focus:bg-white focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2]/30 transition-all font-extrabold text-2xl text-center font-mono placeholder:text-slate-500"
                       value={targetGrade}
                       onChange={(e) => setTargetGrade(e.target.value)}
                     />
@@ -543,7 +600,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
                       inputMode="decimal"
                       enterKeyHint="done"
                       placeholder="20"
-                      className="w-full min-h-[48px] bg-[#F0F2F5] border-2 border-transparent text-stone-900 rounded-full px-4 py-3 focus:bg-white focus:border-transparent focus:ring-2 focus:ring-teal-500/40 transition-all font-extrabold text-2xl text-center font-mono placeholder:text-slate-500"
+                      className="w-full min-h-[48px] bg-white border-2 border-[#c1cbdb] text-stone-900 rounded-full px-4 py-3 focus:bg-white focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2]/30 transition-all font-extrabold text-2xl text-center font-mono placeholder:text-slate-500"
                       value={finalWeight}
                       onChange={(e) => setFinalWeight(e.target.value)}
                     />
@@ -560,7 +617,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
                       ))}
                     </ul>
                   ) : targetSimulation ? (
-                    <div className="bg-[#E0E4F0] border border-teal-200/60 rounded-[24px] p-4 space-y-2">
+                    <div className="bg-[#f0f6ff] border border-[#bfd7ff] rounded-[24px] p-4 space-y-2">
                       <div className="bg-white border border-stone-100 rounded-xl px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-3">
                         <span className="text-sm font-semibold text-slate-700 ">Required on Final:</span>
                         <strong className="text-2xl font-extrabold text-teal-950 font-mono">
@@ -602,6 +659,16 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
                   >
                     <Printer className="w-4 h-4" aria-hidden="true" />
                     <span>Print Result</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Copy current grade result"
+                    disabled={!hasResult}
+                    onClick={handleCopyResult}
+                    className={`${BTN_SOFT} disabled:opacity-50 disabled:cursor-not-allowed`}
+                  >
+                    <Copy className="w-4 h-4" aria-hidden="true" />
+                    <span>Copy Result</span>
                   </button>
                   <button
                     type="button"

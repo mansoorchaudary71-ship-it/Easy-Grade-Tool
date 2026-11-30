@@ -95,6 +95,18 @@ export const PRERENDER_ROUTES: PrerenderRouteDef[] = [
     targetFile: path.resolve(distDir, 'terms', 'index.html'),
     isSubDir: true,
   },
+  {
+    route: '/contact',
+    toolKey: 'quick',
+    targetFile: path.resolve(distDir, 'contact', 'index.html'),
+    isSubDir: true,
+  },
+  {
+    route: '/disclaimer',
+    toolKey: 'quick',
+    targetFile: path.resolve(distDir, 'disclaimer', 'index.html'),
+    isSubDir: true,
+  },
   // Programmatic SEO routes pre-rendered with genuine on-page content, distinct syllabi & custom FAQs
   ...Object.values(PROGRAMMATIC_SEO_REGISTRY).map((entry) => ({
     route: entry.path,

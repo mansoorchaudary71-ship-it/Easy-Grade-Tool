@@ -68,6 +68,12 @@ export function preloadTool(tool: ToolKey | string, options: { images?: boolean 
     case 'command-palette':
       import('../components/CommandPalette');
       break;
+    case 'contact':
+      import('../components/ContactPage');
+      break;
+    case 'disclaimer':
+      import('../components/DisclaimerPage');
+      break;
     default:
       break;
   }

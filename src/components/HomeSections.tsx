@@ -1,11 +1,11 @@
 import React, { useId, useRef, useState } from 'react';
 import {
   ArrowRight, Calculator, GraduationCap, Banknote, ClipboardCheck, Users,
-  ShieldCheck, WifiOff, Printer, Zap,
+  ShieldCheck, WifiOff, Printer, Zap, Target, FileText, Hash, Sigma, HelpCircle, Table,
 } from 'lucide-react';
 import { Link } from './SlashLink';
 import { DecorLines } from './DecorLines';
-import { TOOL_GROUPS } from '../data/navItems';
+import { NAV_ITEMS, TOOL_GROUPS } from '../data/navItems';
 import { preloadForPath } from '../utils/lazyRoutes';
 
 /* -------------------------------------------------------------------------- */
@@ -84,6 +84,80 @@ const TRUST: { icon: typeof Calculator; title: string; text: string }[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
+/* All Tools grid (UI overhaul 2026-11-30) — every calculator in one grid,   */
+/* filtered by pill chips WITHOUT a page reload. Data is grounded, not       */
+/* invented: the 22 nav tools come from NAV_ITEMS (label + title as the      */
+/* 1-line description); the 8 extra ToolPage routes come from their page     */
+/* data (competitorGapPages.ts / gpaPages.ts titles + gradingScalePages.ts   */
+/* index title). Every path below is an existing route in App.tsx.           */
+/* -------------------------------------------------------------------------- */
+
+type ToolChip = 'gpa' | 'final' | 'weighted' | 'percentage';
+
+interface GridTool {
+  label: string;
+  desc: string;
+  path: string;
+  icon: typeof Calculator;
+  /** Undefined = shows under "All Calculators" only. */
+  chip?: ToolChip;
+}
+
+const CHIP_FOR_PATH: Record<string, ToolChip> = {
+  '/gpa-calculator/': 'gpa',
+  '/weighted-gpa-calculator/': 'gpa',
+  '/semester-gpa-calculator/': 'gpa',
+  '/cumulative-gpa-calculator/': 'gpa',
+  '/high-school-gpa-calculator/': 'gpa',
+  '/college-gpa-calculator/': 'gpa',
+  '/gpa-to-letter-grade/': 'gpa',
+  '/letter-grade-to-gpa/': 'gpa',
+  '/cgpa-to-percentage-calculator/': 'gpa',
+  '/final-exam-grade-calculator/': 'final',
+  '/final-grade-planner/': 'final',
+  '/grade-calculator/': 'weighted',
+  '/average-grade-calculator/': 'weighted',
+  '/': 'percentage',
+  '/percentage-calculator/': 'percentage',
+  '/test-grade-calculator/': 'percentage',
+  '/letter-grade-calculator/': 'percentage',
+};
+
+/** Extra ToolPage routes that NAV_ITEMS does not list. Descriptions are the
+    subtitle half of each page's own title (competitorGapPages.ts /
+    gpaPages.ts), except the grading-scale hub (gradingScalePages.ts index
+    title) and how-many-questions (its metaDescription, first sentence). */
+const EXTRA_GRID_TOOLS: GridTool[] = [
+  { label: 'Target GPA', desc: 'Plan the grades you need', path: '/target-gpa-calculator/', icon: Target, chip: 'final' },
+  { label: 'Quiz Grade', desc: 'Quick quiz scores & percent', path: '/quiz-grade-calculator/', icon: ClipboardCheck, chip: 'percentage' },
+  { label: 'Assignment Grade', desc: 'Late & extra credit', path: '/assignment-grade-calculator/', icon: FileText, chip: 'percentage' },
+  { label: 'Points Grade', desc: 'Points earned vs possible', path: '/points-grade-calculator/', icon: Hash, chip: 'weighted' },
+  { label: 'Category Grade', desc: 'Weighted course grades', path: '/category-grade-calculator/', icon: Sigma, chip: 'weighted' },
+  { label: 'GPA Converter', desc: 'SGPA, CGPA & percent in one place', path: '/gpa-converter/', icon: GraduationCap, chip: 'gpa' },
+  { label: 'How Many Can I Miss', desc: 'Find the most questions you can get wrong on a test and still earn an A, B or C.', path: '/how-many-questions-can-i-miss/', icon: HelpCircle, chip: 'percentage' },
+  { label: 'Grading Scale', desc: 'Free generator for 5 to 100 questions', path: '/grading-scale/', icon: Table, chip: 'percentage' },
+];
+
+const ALL_GRID_TOOLS: GridTool[] = [
+  ...NAV_ITEMS.map((n) => ({
+    label: n.label,
+    desc: n.title,
+    path: n.path,
+    icon: n.icon,
+    chip: CHIP_FOR_PATH[n.path],
+  })),
+  ...EXTRA_GRID_TOOLS,
+];
+
+const GRID_CHIPS: { id: 'all' | ToolChip; label: string }[] = [
+  { id: 'all', label: 'All Calculators' },
+  { id: 'gpa', label: 'GPA & CGPA' },
+  { id: 'final', label: 'Final Exam' },
+  { id: 'weighted', label: 'Weighted Grade' },
+  { id: 'percentage', label: 'Percentage & Scale' },
+];
+
+/* -------------------------------------------------------------------------- */
 /* Component                                                                   */
 /* -------------------------------------------------------------------------- */
 
@@ -102,6 +176,13 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
   const PersonaIcon = persona.icon;
   const [shelfActive, setShelfActive] = useState(0);
   const shelfRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  /* UI overhaul 2026-11-30: All Tools grid filter. Client-side only — no
+     reload. Non-matching cards are hidden, not unmounted, so every tool
+     link stays in the prerendered HTML (same pattern as the shelves). */
+  const [toolFilter, setToolFilter] = useState<'all' | ToolChip>('all');
+  const visibleToolCount = toolFilter === 'all'
+    ? ALL_GRID_TOOLS.length
+    : ALL_GRID_TOOLS.filter((t) => t.chip === toolFilter).length;
 
   const onTabKey = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
@@ -236,6 +317,56 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
             </div>
           );
         })}
+      </section>
+
+      {/* 2b. All calculators — Dribbble card grid + Coursera clarity, filtered
+          by pill chips without a reload (UI overhaul 2026-11-30). */}
+      <section aria-labelledby={`${baseId}-all-tools`} className="cs-section pt-4" id="all-calculators">
+        <p className="cs-eyebrow">All tools</p>
+        <h2 id={`${baseId}-all-tools`} className="cs-h2">Every calculator, one grid</h2>
+        <DecorLines variant="squiggle" className="cs-squiggle" />
+        <p className="cs-lead">Pick a category to narrow the grid — the page never reloads.</p>
+        <div className="uo-chips" role="group" aria-label="Filter calculators by category">
+          {GRID_CHIPS.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={toolFilter === c.id}
+              onClick={() => setToolFilter(c.id)}
+              className="uo-chip"
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <p className="uo-tools-count" role="status">
+          Showing {visibleToolCount} of {ALL_GRID_TOOLS.length} calculators
+        </p>
+        <ul className="uo-tools-grid">
+          {ALL_GRID_TOOLS.map((tool) => {
+            const Icon = tool.icon;
+            const shown = toolFilter === 'all' || tool.chip === toolFilter;
+            return (
+              <li key={tool.path} hidden={!shown}>
+                <Link
+                  to={tool.path}
+                  className="uo-tool-card"
+                  onMouseEnter={() => void preloadForPath(tool.path)}
+                  onFocus={() => void preloadForPath(tool.path)}
+                >
+                  <span className="uo-tool-icon" aria-hidden="true">
+                    <Icon className="size-5" strokeWidth={2} />
+                  </span>
+                  <h3 className="uo-tool-title">{tool.label}</h3>
+                  <p className="uo-tool-desc">{tool.desc}</p>
+                  <span className="uo-tool-tag">
+                    Open <ArrowRight className="size-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       {/* 3. What's new: genuinely new tools, dated, all linking to real pages */}

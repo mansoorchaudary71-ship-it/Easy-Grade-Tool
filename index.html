@@ -83,8 +83,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://www.easygradetool.com/" />
     
-    <!-- Self-Hosted Critical Fonts Preload -->
-    <link rel="preload" href="/fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- UI overhaul (2026-11-30): Plus Jakarta Sans replaces Mona Sans as the site
+         typeface (headings + UI controls); Inter stays self-hosted for body text.
+         Plus Jakarta Sans is ALREADY self-hosted in this repo — @font-face in
+         src/fonts.css, woff2 in public/fonts/ (latin 400–800) — so no Google
+         Fonts request and no new binary upload are needed. -->
 
     <meta property="og:title" content="Easy Grade Calculator: Test Score, Percent &amp; Letter Grade" />
     <meta property="og:description" content="Free easy grade calculator for teachers and students. Get every percentage and letter grade for any test size, with half points and a printable chart." />

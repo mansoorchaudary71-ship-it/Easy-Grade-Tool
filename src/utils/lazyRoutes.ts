@@ -20,6 +20,8 @@ const loaders = {
   privacy: () => import('../components/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy as ComponentType<any> })),
   terms: () => import('../components/TermsOfService').then((m) => ({ default: m.TermsOfService as ComponentType<any> })),
   about: () => import('../components/AboutMethodology').then((m) => ({ default: m.AboutMethodology as ComponentType<any> })),
+  contact: () => import('../components/ContactPage').then((m) => ({ default: m.ContactPage as ComponentType<any> })),
+  disclaimer: () => import('../components/DisclaimerPage').then((m) => ({ default: m.DisclaimerPage as ComponentType<any> })),
   programmatic: () => import('../components/ProgrammaticCalculatorView').then((m) => ({ default: m.ProgrammaticCalculatorView as ComponentType<any> })),
   toolPage: () => import('../components/ToolPage').then((m) => ({ default: m.ToolPage as ComponentType<any> })),
   palette: () => import('../components/CommandPalette').then((m) => ({ default: m.CommandPalette as ComponentType<any> })),
@@ -35,6 +37,8 @@ export const LazyPassword = lazy(loaders.password);
 export const LazyPrivacy = lazy(loaders.privacy);
 export const LazyTerms = lazy(loaders.terms);
 export const LazyAbout = lazy(loaders.about);
+export const LazyContact = lazy(loaders.contact);
+export const LazyDisclaimer = lazy(loaders.disclaimer);
 export const LazyProgrammatic = lazy(loaders.programmatic);
 export const LazyToolPage = lazy(loaders.toolPage);
 export const LazyPalette = lazy(loaders.palette);
@@ -53,6 +57,8 @@ export function preloadForPath(pathname: string): Promise<unknown> {
   if (p === '/privacy') return loaders.privacy();
   if (p === '/terms') return loaders.terms();
   if (p === '/about') return loaders.about();
+  if (p === '/contact') return loaders.contact();
+  if (p === '/disclaimer') return loaders.disclaimer();
   if (p === '/final-exam-grade-calculator') return loaders.programmatic();
   if (['/test-grade-calculator', '/grade-curve-calculator', '/letter-grade-calculator', '/average-grade-calculator', '/grading-scale', '/weighted-gpa-calculator', '/weighted-vs-unweighted-gpa', '/how-many-questions-can-i-miss', '/semester-gpa-calculator', '/cumulative-gpa-calculator', '/for-schools', '/blog'].includes(p)) return loaders.toolPage();
   if (p.startsWith('/blog/')) return loaders.toolPage();

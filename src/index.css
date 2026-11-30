@@ -46,10 +46,10 @@
   --destructive-foreground: 0 0% 100%;
 
   /* Typography tokens */
-  --app-font-sans: 'Mona Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --app-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   /* Sole typeface, per Dribbble's system: the serif display face from the
      violet rebrand is retired — every headline now uses Mona Sans too. */
-  --app-font-serif: 'Mona Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --app-font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --app-font-mono: ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Monaco, Consolas, monospace;
 
   /* Modern Elevation Tokens */
@@ -984,7 +984,7 @@ input[type="text"].field-input,
 .field-input,
 .tool-input {
   border: 2px solid transparent;
-  background: #F0F2F5;
+  background: #ffffff;
   color: var(--color-stone-900, #1c1917);
   border-radius: 12px;
   outline: none;
@@ -1005,8 +1005,8 @@ input[type="text"].field-input:focus,
 .field-input:focus,
 .tool-input:focus {
   background: #ffffff !important;
-  border-color: #2457F5 !important; /* Violet-700 focus outline */
-  box-shadow: 0 0 0 4px rgba(36, 87, 245, 0.15) !important;
+  border-color: #0056D2 !important; /* Violet-700 focus outline */
+  box-shadow: 0 0 0 4px rgba(0, 86, 210, 0.15) !important;
   outline: none !important;
 }
 
@@ -1029,9 +1029,9 @@ input[type="number"]:hover {
 .field-input:focus,
 .tool-input:focus,
 input[type="number"]:focus {
-  border-color: #2457F5;
+  border-color: #0056D2;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(36, 87, 245, 0.15);
+  box-shadow: 0 0 0 4px rgba(0, 86, 210, 0.15);
   outline: none;
 }
 
@@ -2669,16 +2669,16 @@ input[type="number"]:focus {
 }
 
 .button-primary {
-  background: #2457f5;
+  background: #0056D2;
   color: #ffffff;
   border-radius: 9999px;
-  box-shadow: 0 10px 25px -8px rgba(36, 87, 245, 0.45), 0 8px 10px -6px rgba(36, 87, 245, 0.2);
+  box-shadow: 0 10px 25px -8px rgba(0, 86, 210, 0.45), 0 8px 10px -6px rgba(0, 86, 210, 0.2);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .button-primary:hover {
-  background: #1a41c9;
+  background: #0b408b;
   transform: translateY(-1px);
 }
 
@@ -6236,17 +6236,17 @@ input[type="number"]:focus {
 
 .tier-group-b {
   border-color: #c7d2fe;
-  background-color: #eef2ff;
+  background-color: #f0f6ff;
   border-radius: 1rem;
 }
 .tier-group-b-badge {
-  background-color: #eef2ff;
+  background-color: #f0f6ff;
   color: #3730a3;
   border: 1px solid #c7d2fe;
   border-radius: 1rem;
 }
 .tier-group-b-pct {
-  background-color: #eef2ff;
+  background-color: #f0f6ff;
   color: #3730a3;
 }
 
@@ -6308,7 +6308,7 @@ input[type="number"]:focus {
   border-radius: 1rem;
 }
 .tier-row-b {
-  background-color: #eef2ff;
+  background-color: #f0f6ff;
   border: 1px solid #c7d2fe;
   border-radius: 1rem;
 }
