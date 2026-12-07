@@ -513,6 +513,59 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
     ],
   },
+  '/cgpa-to-percentage/hec-pakistan': {
+    name: 'How to Convert CGPA to Percentage for Pakistan (HEC)',
+    description:
+      'Convert a CGPA to a percentage for Pakistan with the HEC band table: enter the CGPA, read the official band percentage and the linear estimate, and use the band number for official forms.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Enter your CGPA on the 4.0 scale',
+        text: 'Type the CGPA exactly as your university prints it, from 0.00 to 4.00 — for example 3.00.',
+      },
+      {
+        name: 'Read the HEC band percentage',
+        text: 'The converter looks up the CGPA’s band in HEC’s §13.1 table and takes the band minimum: 3.00 is 71%.',
+        formula: 'HEC percentage = minimum percentage of the CGPA’s band',
+      },
+      {
+        name: 'Compare with the linear estimate',
+        text: 'The same CGPA multiplied by 25 is the everyday estimate: 3.00 × 25 = 75%. It is not the HEC rule.',
+      },
+      {
+        name: 'Use the band number for official forms',
+        text: 'For HEC attestation, FPSC/CSS forms and official equivalence, use the band-table number. Your university’s own published rule, where one exists, overrules both.',
+      },
+    ],
+  },
+  '/ib-score-to-gpa-converter': {
+    name: 'How to Convert IB Scores to GPA',
+    description:
+      'Convert IB subject scores to GPA: enter six subjects with their levels, read the GPA under the three published tables, and quote the table with the number.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter six subject scores from 1 to 7',
+        text: 'Type each subject’s IB score and mark it higher or standard level — for example 7, 7, 6, 6, 6, 5.',
+      },
+      {
+        name: 'Add TOK / EE core points',
+        text: 'Add 0 to 3 core points from Theory of Knowledge and the Extended Essay to get the diploma total out of 45.',
+      },
+      {
+        name: 'Read the GPA under all three tables',
+        text: 'The same six subjects give 3.68, 3.73 and 3.88 unweighted depending on the table. No table is official — the IB publishes no conversion formula.',
+      },
+      {
+        name: 'Check the weighted GPA',
+        text: 'Higher-level subjects add +1.0: with HL on the two 7s and one 6, the example above is 4.18 on the Crimson base.',
+      },
+      {
+        name: 'Quote the table with the GPA',
+        text: 'Report the table alongside the number — a GPA without its table is incomplete — and check the university’s own recalculation for applications.',
+      },
+    ],
+  },
 };
 
 /** N-question template HowTo (`/grading-scale/{n}-questions/`). */

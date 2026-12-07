@@ -26,6 +26,8 @@ import { UniversityCgpaTool } from './tools/UniversityCgpaTool';
 import { QuizGradeTool } from './tools/QuizGradeTool';
 import { TargetGpaTool } from './tools/TargetGpaTool';
 import { GpaConverterTool } from './tools/GpaConverterTool';
+import { HecCgpaTool } from './tools/HecCgpaTool';
+import { IbScoreTool } from './tools/IbScoreTool';
 import { GradeCalculator } from './GradeCalculator';
 import type { AssessmentItem } from '../types';
 import { CGPA_UNIVERSITY_PAGES } from '../data/cgpaUniversityPages';
@@ -72,6 +74,8 @@ const TOOLS: Record<string, React.ComponentType> = {
   'quiz-grade-calculator': QuizGradeTool,
   'target-gpa-calculator': TargetGpaTool,
   'gpa-converter': GpaConverterTool,
+  'cgpa-to-percentage/hec-pakistan': HecCgpaTool,
+  'ib-score-to-gpa-converter': IbScoreTool,
   'assignment-grade-calculator': TestGradeTool,
   'points-grade-calculator': TestGradeTool,
   'category-grade-calculator': () => (
@@ -237,6 +241,11 @@ const JOURNEY_STEPS: Record<string, { title: string; sub: string }[]> = {
     { title: 'Pick a conversion direction', sub: 'SGPA, CGPA, percent, or 4.0 GPA.' },
     { title: 'Enter the value to convert', sub: 'One field, one answer.' },
     { title: 'Check the university formula', sub: 'Before using it officially.' },
+  ],
+  'ib-score-to-gpa-converter': [
+    { title: 'Enter six subjects with levels', sub: 'Scores 1–7, HL or SL each.' },
+    { title: 'See the GPA under three tables', sub: 'The range is the honest answer.' },
+    { title: 'Quote the table with the GPA', sub: 'No table is official.' },
   ],
 };
 

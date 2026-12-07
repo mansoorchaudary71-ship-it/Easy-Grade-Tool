@@ -31,6 +31,16 @@ import {
   validateWrongCount,
 } from '../src/utils/gradeCalculations';
 import { GRADING_SCALES, GRADE_POINT_MAP, getToolKeyFromPath } from '../src/data/constants';
+import {
+  HEC_BANDS,
+  IB_TABLES,
+  hecLinearPercent,
+  hecPercentFor,
+  hecReverse,
+  ibTotalPoints,
+  ibUnweightedGpa,
+  ibWeightedGpa,
+} from '../src/utils/seasonalMath';
 
 let failed = 0;
 function eq(name: string, actual: unknown, expected: unknown) {
@@ -219,6 +229,26 @@ eq('miss: 12 questions A=1', maxWrongForMinPercent(12, 90), 1);
 eq('miss: 100% target allows 0', maxWrongForMinPercent(10, 100), 0);
 eq('miss: invalid target -> null', maxWrongForMinPercent(10, 101), null);
 eq('miss table skips F', buildMissTable(20, SCALE_STANDARD).map((r) => r.letter), ['A', 'B', 'C', 'D']);
+
+// HEC Pakistan band table (§13.1) — seasonal pages, Dec 2026
+eq('HEC band table has 11 rows', HEC_BANDS.length, 11);
+near('HEC 3.00 -> 71% (band floor, not 75%)', hecPercentFor(3.0) ?? -1, 71);
+near('HEC 3.50 -> 80%', hecPercentFor(3.5) ?? -1, 80);
+near('HEC 3.67 -> 85%', hecPercentFor(3.67) ?? -1, 85);
+near('HEC 2.50 -> 68%', hecPercentFor(2.5) ?? -1, 68);
+near('HEC linear 3.00 -> 75%', hecLinearPercent(3.0), 75);
+near('HEC linear 3.67 -> 91.75%', hecLinearPercent(3.67), 91.75);
+eq('HEC reverse 75% -> B+ range 3.01-3.33', [hecReverse(75).cgpaMin, hecReverse(75).cgpaMax], [3.01, 3.33]);
+near('HEC reverse 87.5% interpolates to 3.53', hecReverse(87.5).interpolated ?? -1, 3.5275, 1e-9);
+eq('HEC reverse below 50% -> F', hecReverse(45).gradeLabel, 'F');
+
+// IB score to GPA — seasonal pages, Dec 2026
+const ibEx = [7, 7, 6, 6, 6, 5];
+near('IB Crimson 7,7,6,6,6,5 -> 3.68', ibUnweightedGpa(ibEx, IB_TABLES[0]), 22.1 / 6, 0.005);
+near('IB plus/minus 7,7,6,6,6,5 -> 3.73', ibUnweightedGpa(ibEx, IB_TABLES[1]), 22.4 / 6, 0.005);
+near('IB letter-band 7,7,6,6,6,5 -> 3.88', ibUnweightedGpa(ibEx, IB_TABLES[2]), 23.3 / 6, 0.005);
+near('IB weighted HL+1.0 (Crimson) -> 4.18', ibWeightedGpa(ibEx, ['HL', 'HL', 'HL', 'SL', 'SL', 'SL'], IB_TABLES[0]), 25.1 / 6, 0.005);
+eq('IB total 7,7,6,6,6,5 -> 37 of 45', ibTotalPoints(ibEx, 0), 37);
 
 if (failed) {
   console.error(`\n${failed} check(s) failed`);

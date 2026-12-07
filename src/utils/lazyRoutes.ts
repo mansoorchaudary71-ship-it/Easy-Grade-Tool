@@ -60,8 +60,9 @@ export function preloadForPath(pathname: string): Promise<unknown> {
   if (p === '/contact') return loaders.contact();
   if (p === '/disclaimer') return loaders.disclaimer();
   if (p === '/final-exam-grade-calculator') return loaders.programmatic();
-  if (['/test-grade-calculator', '/grade-curve-calculator', '/letter-grade-calculator', '/average-grade-calculator', '/grading-scale', '/weighted-gpa-calculator', '/weighted-vs-unweighted-gpa', '/how-many-questions-can-i-miss', '/semester-gpa-calculator', '/cumulative-gpa-calculator', '/for-schools', '/blog'].includes(p)) return loaders.toolPage();
+  if (['/test-grade-calculator', '/grade-curve-calculator', '/letter-grade-calculator', '/average-grade-calculator', '/grading-scale', '/weighted-gpa-calculator', '/weighted-vs-unweighted-gpa', '/how-many-questions-can-i-miss', '/semester-gpa-calculator', '/cumulative-gpa-calculator', '/for-schools', '/blog', '/ib-score-to-gpa-converter'].includes(p)) return loaders.toolPage();
   if (p.startsWith('/blog/')) return loaders.toolPage();
   if (p.startsWith('/grading-scale/')) return loaders.toolPage();
+  if (p.startsWith('/cgpa-to-percentage/')) return loaders.toolPage();
   return Promise.resolve();
 }

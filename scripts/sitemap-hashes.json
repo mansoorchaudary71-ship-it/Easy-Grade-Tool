@@ -12,8 +12,8 @@
     "lastmod": "2026-11-30"
   },
   "/cgpa-to-percentage-calculator/": {
-    "hash": "3a0debcecab5d199",
-    "lastmod": "2026-11-30"
+    "hash": "64338e00aec7ccc0",
+    "lastmod": "2026-12-07"
   },
   "/tip-calculator/": {
     "hash": "e026adf8caa88ccc",
@@ -32,7 +32,7 @@
     "lastmod": "2026-11-04"
   },
   "/password-generator/": {
-    "hash": "6c3e509c4125db61",
+    "hash": "ddb179fcf5fef1ac",
     "lastmod": "2026-12-07"
   },
   "/about/": {
@@ -76,12 +76,12 @@
     "lastmod": "2026-11-04"
   },
   "/weighted-gpa-calculator/": {
-    "hash": "8093fad906c72d6a",
-    "lastmod": "2026-11-30"
+    "hash": "ae2288fcfa8e9b7d",
+    "lastmod": "2026-12-07"
   },
   "/semester-gpa-calculator/": {
-    "hash": "71db26e95735d71b",
-    "lastmod": "2026-11-30"
+    "hash": "97fdd0b2541a0e8c",
+    "lastmod": "2026-12-07"
   },
   "/cumulative-gpa-calculator/": {
     "hash": "35fd2829ca592e35",
@@ -169,6 +169,14 @@
   },
   "/gpa-converter/": {
     "hash": "915c4598ef988a93",
+    "lastmod": "2026-12-07"
+  },
+  "/cgpa-to-percentage/hec-pakistan/": {
+    "hash": "15a161790cfbfb77",
+    "lastmod": "2026-12-07"
+  },
+  "/ib-score-to-gpa-converter/": {
+    "hash": "b273172aca2cddfb",
     "lastmod": "2026-12-07"
   },
   "/cgpa-to-percentage/vtu/": {

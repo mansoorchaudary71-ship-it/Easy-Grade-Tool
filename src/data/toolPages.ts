@@ -16,6 +16,7 @@ import { buildCollegeGpaPage, buildHighSchoolGpaPage } from './schoolGpaPages';
 import { buildFinalPlannerPage } from './finalPlannerPage';
 import { buildCgpaUniversityPages } from './cgpaUniversityPages';
 import { COMPETITOR_GAP_PAGES } from './competitorGapPages';
+import { SEASONAL_PAGES } from './seasonalPages';
 import { applySeoExtras } from './seoExtras';
 import { applyOnPageSeo } from './onPageSeo';
 import { SCALE_PLUS_MINUS, SCALE_STANDARD, applyCurve, calculateTestGrade, computeStats, percentToLetter, roundTo } from '../utils/academicMath';
@@ -657,6 +658,7 @@ export const TOOL_PAGES: Record<string, ToolPageEntry> = {
   'college-gpa-calculator': buildCollegeGpaPage(),
   'final-grade-planner': buildFinalPlannerPage(),
   ...Object.fromEntries(COMPETITOR_GAP_PAGES.map((entry) => [entry.slug, entry] as const)),
+  ...Object.fromEntries(SEASONAL_PAGES.map((entry) => [entry.slug, entry] as const)),
   ...Object.fromEntries(buildCgpaUniversityPages().map((entry) => [entry.slug, entry] as const)),
   ...Object.fromEntries(GRADING_SCALE_SIZES.map((n) => {
     const entry = buildQuestionCountPage(n);

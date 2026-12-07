@@ -124,6 +124,7 @@ const FOOTER_EXTRA_ACADEMIC_LINKS: { label: string; title: string; path: string 
   { label: 'Points Grade Calculator', title: 'Points grade calculator — points to percent and letter', path: '/points-grade-calculator/' },
   { label: 'Category Grade Calculator', title: 'Category grade calculator — weighted course grades', path: '/category-grade-calculator/' },
   { label: 'GPA Converter', title: 'GPA converter — SGPA, CGPA and percent in one place', path: '/gpa-converter/' },
+  { label: 'IB Score to GPA', title: 'IB score to GPA converter — 1–7 to 4.0 scale', path: '/ib-score-to-gpa-converter/' },
   { label: 'For Schools', title: 'Embed free grade calculators on your school website', path: '/for-schools/' },
   { label: 'Blog', title: 'Grading guides and articles', path: '/blog/' },
   { label: 'Grade 30 Tests in 15 Minutes', title: 'How to grade a stack of 30 tests in 15 minutes', path: '/blog/how-to-grade-30-tests-in-15-minutes/' },
@@ -131,6 +132,9 @@ const FOOTER_EXTRA_ACADEMIC_LINKS: { label: string; title: string; path: string 
   { label: 'Grading Systems Explained', title: 'Grading systems explained: A–F, pass/fail, standards-based and more', path: '/blog/grading-systems-explained/' },
   { label: 'High School vs College GPA', title: 'High school GPA vs college GPA: what actually changes', path: '/blog/high-school-vs-college-gpa/' },
   { label: 'Easy Grade Calculator Guide', title: 'Easy grade calculator guide: formulas, half points and what-if grades', path: '/blog/easy-grade-calculator-guide/' },
+  // HEC Pakistan is a band-table page, not a university ordinance, so it is
+  // listed explicitly rather than generated from the university data below.
+  { label: 'HEC Pakistan CGPA to %', title: 'HEC Pakistan CGPA to percentage — band table', path: '/cgpa-to-percentage/hec-pakistan/' },
   // One link per verified university CGPA page, generated from the same data
   // as the pages so the footer can never drift out of sync with them.
   ...CGPA_UNIVERSITY_PAGES.map((u) => ({

@@ -90,6 +90,7 @@ export function buildWeightedGpaPage(): ToolPageEntry {
         heading: 'Which bonus points should you use?',
         paragraphs: [
           'Use the numbers your school publishes in its grading policy or course catalog. This calculator starts at 0.5 for honors and 1.0 for AP or IB because many schools use those values, but they are only starting points. Some schools use smaller bonuses, apply them only to certain courses or grades, or do not weight GPA at all.',
+          'IB students: the +1.0 here is the higher-level bonus. To turn IB subject scores (1–7) into a GPA in the first place, use the [IB score to GPA converter](/ib-score-to-gpa-converter/) — it shows all three published tables, because the IB publishes no official conversion.',
           'This calculator gives no bonus to a course graded F, because a bonus on a failing grade would reward a failed course. If your school handles that differently, your official GPA will differ from the result here.',
         ],
       },
@@ -554,6 +555,7 @@ export function buildSemesterGpaPage(): ToolPageEntry {
         heading: 'How to calculate your semester GPA',
         paragraphs: [
           'Convert each letter grade to grade points (A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0 and so on), multiply by the course credits to get quality points, add the quality points together and divide by the total credits. That is the whole formula: semester GPA = total quality points ÷ total credits.',
+          'A semester GPA on a 4.0 scale converts to a percentage differently by country. In Pakistan the HEC band table governs official equivalence — 3.00 is 71%, not 75% — see the [HEC CGPA to percentage calculator](/cgpa-to-percentage/hec-pakistan/).',
         ],
         bullets: [
           'Use final semester grades, not midterm estimates, for an official-style result.',

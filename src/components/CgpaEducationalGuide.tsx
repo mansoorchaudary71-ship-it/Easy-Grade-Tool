@@ -125,6 +125,15 @@ export const CgpaEducationalGuide: React.FC = () => {
     );
   }, [uniFilter]);
 
+  // HEC Pakistan is a 4.0-scale band-table page, not a 10-point university
+  // ordinance, so it is listed explicitly under the directory rather than
+  // generated from the university data. Shown when the filter is empty or
+  // matches HEC / Pakistan.
+  const showHecDirectoryRow = useMemo(() => {
+    const q = uniFilter.trim().toLowerCase();
+    return !q || q.includes('hec') || q.includes('pakistan') || q.includes('band');
+  }, [uniFilter]);
+
   return (
     <>
       {typeof window === 'undefined' && (
@@ -393,7 +402,9 @@ export const CgpaEducationalGuide: React.FC = () => {
           <p className="text-slate-600 leading-relaxed mb-4">
             <strong>Pakistan.</strong> Institutions regulated by the Higher Education Commission (HEC) — including
             NUST, LUMS, COMSATS, FAST-NUCES and UET — primarily use a 4.00 scale. Convert linearly: percentage =
-            CGPA × 25, so 3.36 CGPA is 84.00%.
+            CGPA × 25, so 3.36 CGPA is 84.00%. For official HEC equivalence, use the HEC band table instead of
+            the linear figure — 3.00 CGPA is 71% officially, not 75%:{' '}
+            <Link to="/cgpa-to-percentage/hec-pakistan/" className="underline">HEC CGPA to percentage calculator</Link>.
           </p>
           <p className="text-slate-600 leading-relaxed mb-4">
             <strong>United States and Canada.</strong> Universities in the United States and Canada primarily use a
@@ -477,6 +488,25 @@ export const CgpaEducationalGuide: React.FC = () => {
                     </td>
                   </tr>
                 ))}
+                {showHecDirectoryRow && (
+                  <tr className="hover:bg-slate-50/80 ">
+                    <td className="py-2.5 px-4 font-semibold text-slate-900 ">
+                      <Link to="/cgpa-to-percentage/hec-pakistan/" className="underline">HEC Pakistan (4.00 scale)</Link>
+                    </td>
+                    <td className="py-2.5 px-4 font-mono text-xs font-bold text-teal-700 whitespace-nowrap">
+                      Band table (§13.1)
+                    </td>
+                    <td className="py-2.5 px-4 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70 ">
+                        <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
+                        <span>Verified</span>
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-4 text-xs text-slate-600 leading-relaxed">
+                      HEC Policy Guidelines for Implementation of Uniform Semester System §13.1: each CGPA takes the minimum percentage of its band (3.00 = 71%).
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>

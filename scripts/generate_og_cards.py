@@ -81,6 +81,12 @@ for _m in re.finditer(
         f"{_formula}. Free converter with the university formula",
     )
 
+# Cards for the Dec 2026 seasonal pages (HEC Pakistan + IB converter).
+CARDS.update({
+    "og-cards/cgpa-to-percentage-hec-pakistan-1200x630.png": ("HEC Pakistan CGPA\nto Percentage", "HEC band table: 3.00 CGPA is 71%"),
+    "og-cards/ib-score-to-gpa-converter-1200x630.png": ("IB Score to GPA\nConverter", "Three published tables, one honest answer"),
+})
+
 def gradient(w, h, c1, c2):
     img = Image.new("RGB", (w, h), c1)
     px = img.load()

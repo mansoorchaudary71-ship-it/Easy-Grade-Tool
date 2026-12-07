@@ -281,6 +281,8 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
               <Route path="/points-grade-calculator" element={<CompToolPage slug="points-grade-calculator" />} />
               <Route path="/category-grade-calculator" element={<CompToolPage slug="category-grade-calculator" />} />
               <Route path="/gpa-converter" element={<CompToolPage slug="gpa-converter" />} />
+              <Route path="/ib-score-to-gpa-converter" element={<CompToolPage slug="ib-score-to-gpa-converter" />} />
+              <Route path="/cgpa-to-percentage/hec-pakistan" element={<CompToolPage slug="cgpa-to-percentage/hec-pakistan" />} />
               <Route path="/cgpa-to-percentage/:uni" element={<CgpaUniversityRoute ToolPage={CompToolPage} />} />
               <Route path="/weighted-vs-unweighted-gpa" element={<CompToolPage slug="weighted-vs-unweighted-gpa" />} />
               <Route path="/how-many-questions-can-i-miss" element={<CompToolPage slug="how-many-questions-can-i-miss" />} />
