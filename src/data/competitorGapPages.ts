@@ -919,9 +919,9 @@ const converterPage: ToolPageEntry = {
   path: '/gpa-converter/',
   navLabel: 'GPA converter',
   h1: 'GPA Converter — SGPA, CGPA, Percentage & 4.0 GPA',
-  title: 'GPA Converter — SGPA, CGPA & Percent in One Place',
+  title: 'GPA Converter — SGPA to Percentage, CGPA & 4.0 GPA',
   metaDescription:
-    'Free GPA converter: convert SGPA to percentage, percentage to 4.0 GPA, GPA to percentage and CGPA to percentage — with the formula shown for each.',
+    'SGPA 8.2 is 82% is 3.28 GPA — one value, three directions, worked. Convert SGPA, CGPA and percentage on 10.0, 5.0 and 4.0 scales, formula shown.',
   badge: 'All conversions',
   intro:
     'SGPA, CGPA, percentage and 4.0 GPA are four ways of writing the same achievement, and every application form seems to ask for a different one. This hub converts between all four with the formula shown each time — and says plainly where a university’s own formula overrules the generic conversion.',
@@ -982,6 +982,24 @@ const converterPage: ToolPageEntry = {
     ],
     takeaway: `The round trip returns exactly to ${convPct.toFixed(2)}% here, because 82 ÷ 25 = 3.28 exactly. That is not guaranteed: convert from unrounded values, or rounding at each step compounds — 82.4% becomes 3.30 GPA, and back again 82.50%. Round once, at the end.`,
   },
+  sectionsAfterExample: [
+    {
+      heading: 'The 5.0 scale: convert it to percentage and 4.0 GPA',
+      paragraphs: [
+        'The four conversions above cover the 10.0 and 4.0 scales. The 5.0 scale — the scale US high schools use for weighted GPAs, where an A in an honours or AP course can be worth more than 4.0 — converts the same way, with 20 percentage points per grade point instead of 25.',
+      ],
+      table: {
+        columns: ['5.0-scale GPA', 'Percentage (×20)', '4.0-scale GPA (÷5 × 4)'],
+        rows: [
+          ['4.15', '83.00%', '3.32'],
+          ['4.50', '90.00%', '3.60'],
+        ],
+      },
+      paragraphsAfterTable: [
+        'A 4.15 on a 5.0 scale is 83.00% (4.15 × 20) and 3.32 on a 4.0 scale (4.15 ÷ 5 × 4). A 4.50 is 90.00% and 3.60. These are straight-line estimates, like every conversion on this page: they assume each grade point is worth the same number of percentage points across the whole scale. A school that publishes its own 5.0-to-4.0 table overrules the estimate — use the university page for anything official, or the [CGPA to percentage calculator](/cgpa-to-percentage-calculator/) for the university ordinances.',
+      ],
+    },
+  ],
   faqs: [
     {
       question: 'How do I convert SGPA to percentage?',
@@ -1013,6 +1031,16 @@ const converterPage: ToolPageEntry = {
       answer:
         'No — convert from the unrounded value and round only the answer, to two decimals. Rounding 8.24 down to 8.2 first loses 0.4 percentage points before conversion, and converting back afterwards cannot recover them. Keep full precision through the calculation and round once, at the end.',
     },
+    {
+      question: 'What percentage is a 2.0 GPA?',
+      answer:
+        '50.00%. On a 4.0 scale each grade point is worth 25 percentage points, so 2.00 × 25 = 50.00%. A 2.0 GPA is a C average on the usual letter scale — passing, but below the 3.0 most programmes ask for.',
+    },
+    {
+      question: 'How do I convert a 5.0 GPA to a 4.0 GPA?',
+      answer:
+        'Divide by 5 and multiply by 4. A 4.15 on a 5.0 scale is 3.32 on a 4.0 scale (4.15 ÷ 5 × 4), and a 4.50 is 3.60. The same step gives the percentage first if you need it: multiply the 5.0 GPA by 20 (4.15 is 83.00%), then divide by 25. A school with its own 5.0-to-4.0 table overrules this estimate.',
+    },
   ],
   faqHeading: {
     eyebrow: 'GPA converter FAQs',
@@ -1028,6 +1056,7 @@ const converterPage: ToolPageEntry = {
     { path: '/cgpa-to-percentage/gtu/', label: 'GTU CGPA to %', blurb: 'Gujarat Technological University formula.' },
     { path: '/cgpa-to-percentage/sppu/', label: 'SPPU CGPA to %', blurb: 'Savitribai Phule Pune University formula.' },
     { path: '/gpa-to-letter-grade/', label: 'GPA to letter grade', blurb: 'Convert a GPA back to its letter grade.' },
+    { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'Credit-weighted GPA for college courses.' },
     { path: '/target-gpa-calculator/', label: 'Target GPA calculator', blurb: 'Plan the GPA your remaining credits must average.' },
   ],
 };

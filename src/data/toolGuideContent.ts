@@ -7,7 +7,7 @@
  * A run is [text] or [text, true] when the text is shown in bold.
  */
 
-export type GuideRun = [string] | [string, true];
+export type GuideRun = [string] | [string, true] | [string, 'link', string];
 
 export type GuideBlock =
   | { t: 'title'; text: string }
@@ -26,8 +26,8 @@ export interface ToolGuideContent {
   blocks: GuideBlock[];
 }
 
-/* ---- small authoring helpers: a run is a plain string, or [text, true] for bold ---- */
-type RunInput = string | [string, true];
+/* ---- small authoring helpers: a run is a plain string, [text, true] for bold, or [text, 'link', href] for an internal link ---- */
+type RunInput = string | [string, true] | [string, 'link', string];
 const toRuns = (xs: RunInput[]): GuideRun[] => xs.map((x) => (typeof x === 'string' ? ([x] as GuideRun) : (x as GuideRun)));
 const title = (text: string): GuideBlock => ({ t: 'title', text });
 const h2 = (text: string): GuideBlock => ({ t: 'h2', text });
@@ -426,6 +426,11 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       p(
         'Capping at the maximum hides what happens at the top: scores of 97 and 99 can both become 100 after a +5 curve. View the uncapped values first, then decide what your gradebook should record.',
+      ),
+      p(
+        'Deciding whether to curve at all is a separate question from which method to use — see ',
+        ['when to curve grades', 'link', '/blog/when-to-curve-grades/'],
+        ' for the signs a test needs a curve and the fairness checks to run first.',
       ),
 
       h2('Explaining a Curve to a Class Without Losing Trust'),

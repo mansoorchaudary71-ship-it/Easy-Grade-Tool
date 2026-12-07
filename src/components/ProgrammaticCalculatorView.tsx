@@ -14,6 +14,7 @@ import { GradeCalculator } from './GradeCalculator';
 import { BASE_CANONICAL_ORIGIN } from '../data/constants';
 import { FAQ, PAGE_FAQ_HEADINGS } from './FAQ';
 import { ToolContentGuide } from './ToolContentGuide';
+import { renderRichText } from '../utils/richText';
 import { solveFinalExam } from '../utils/finalExam';
 
 export interface ProgrammaticCalculatorViewProps {
@@ -278,7 +279,7 @@ export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProp
 
       <div className="programmatic-calc-wrapper w-full max-w-5xl mx-auto space-y-8">
         {/* Hero banner: same slate banner as every other tool page */}
-        <ToolHeading badge="Final Grade Calculator" title={entry.h1} description={entry.intentContext} />
+        <ToolHeading badge="Final Grade Calculator" title={entry.h1} description={renderRichText(entry.intentContext)} />
 
         {/* Interactive Workspace */}
         <section aria-label="Interactive Workspace" className="w-full">

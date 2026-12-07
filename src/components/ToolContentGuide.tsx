@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from './SlashLink';
 import { TOOL_GUIDE_CONTENT, ToolGuideKey, GuideRun, GuideBlock } from '../data/toolGuideContent';
 import { SemanticGuideImage } from './SemanticGuideImage';
 import { ContentSection } from './GuideShell';
@@ -13,7 +14,17 @@ const UL = 'list-disc pl-5 space-y-2 text-slate-600 leading-relaxed mb-4';
 
 const Runs: React.FC<{ runs: GuideRun[] }> = ({ runs }) => (
   <>
-    {runs.map((r, i) => (r[1] ? <strong key={i}>{r[0]}</strong> : <React.Fragment key={i}>{r[0]}</React.Fragment>))}
+    {runs.map((r, i) =>
+      r[1] === 'link' ? (
+        <Link key={i} to={(r as [string, 'link', string])[2]} className="underline">
+          {r[0]}
+        </Link>
+      ) : r[1] ? (
+        <strong key={i}>{r[0]}</strong>
+      ) : (
+        <React.Fragment key={i}>{r[0]}</React.Fragment>
+      ),
+    )}
   </>
 );
 

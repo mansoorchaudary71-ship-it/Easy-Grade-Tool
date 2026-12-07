@@ -199,6 +199,7 @@ export function buildCollegeGpaPage(): ToolPageEntry {
         heading: 'How college GPA is calculated',
         paragraphs: [
           'Convert each letter grade to grade points (A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0 and so on), multiply by the course’s credit hours to get quality points, add all quality points and divide by total credit hours. That quotient is the semester GPA. The cumulative GPA repeats the same calculation across every semester, so early semesters count just as much as later ones.',
+          'If a grade arrives on another scale — a percentage, an SGPA or a 5.0 GPA — the [GPA converter](/gpa-converter/) moves it between scales with the formula shown, so you can compare it with the 4.0-scale grades this calculator uses.',
         ],
         bullets: [
           'Credits decide weight: 4 credits of A beat 2 credits of A, twice over.',

@@ -182,9 +182,9 @@ export function buildCurveGuidePost(): ToolPageEntry {
     path: '/blog/when-to-curve-grades/',
     navLabel: 'When to curve grades',
     h1: 'When to Curve Grades: A Teacher’s Guide to the Five Methods',
-    title: 'When to Curve Grades — Five Methods & Fairness Checks',
+    title: 'When to Curve Grades: 5 Methods, Worked Examples',
     metaDescription:
-      'Should you curve that test? The signs it needs a curve, the five methods with real numbers, when to leave scores alone, and how to explain it.',
+      'The bell curve on real scores: 55 becomes 61, 85 becomes 89 — z-scores shown. Five methods, fairness checks, and when to leave grades alone.',
     badge: 'Teacher guide',
     schemaType: 'WebPage',
     intro:
@@ -209,6 +209,26 @@ export function buildCurveGuidePost(): ToolPageEntry {
         paragraphs: [
           `Take five raw scores — ${curveRaw.join(', ')} — with a class mean of ${curveMean}. Flat +5 gives ${curveFlat}: everyone gains equally and gaps are untouched. A bell curve set to an average of 75 and a spread of 10 gives ${curveBell}: the order is preserved, but the class is rebuilt onto the target distribution, and notice that the strongest score can come down as well as go up.`,
           'Top-score-to-100 would add 15 to everyone here (the best raw score is 85), the square-root curve lifts the bottom most (55 becomes about 74), and the target-average method adds exactly the gap between the current mean and your target. Same class, five different gradebooks: the method is the policy decision, not the arithmetic.',
+        ],
+      },
+      {
+        heading: 'The bell curve on these five scores, step by step',
+        paragraphs: [
+          'The five methods above state the bell-curve results without showing the working. Here is the working, on the same class: raw scores 55, 62, 70, 78, 85, class mean 70.',
+          'A bell curve rebuilds each score from its distance from the class mean. The distance is the z-score: z = (score − class mean) ÷ standard deviation. This class’s standard deviation is 10.75 (the spread of 55, 62, 70, 78 and 85 around their mean of 70). The rebuild targets a mean of 75 and a spread of 10: new score = 75 + 10 × z.',
+        ],
+        table: {
+          columns: ['Raw score', 'z-score', 'New score'],
+          rows: [
+            ['55', '−1.40', '61'],
+            ['62', '−0.74', '67.6'],
+            ['70', '0.00', '75'],
+            ['78', '+0.74', '82.4'],
+            ['85', '+1.40', '89'],
+          ],
+        },
+        paragraphsAfterTable: [
+          'The order is preserved — 55 stays the lowest, 85 stays the highest — but the gaps change: the 15-point gap between 70 and 85 becomes a 14-point gap between 75 and 89, and the 15-point gap between 55 and 70 becomes a 14-point gap between 61 and 75. The strongest score still rises here (85 → 89) because the target mean (75) sits above the class mean (70); a bell curve lowers a top score only when the target mean sits below the class’s own high scores. Try the same scores in the [grade curve calculator](/grade-curve-calculator/) to see the before-and-after table with letters.',
         ],
       },
       {
@@ -248,6 +268,16 @@ export function buildCurveGuidePost(): ToolPageEntry {
         question: 'What is the most common curve in schools?',
         answer:
           'Flat points and top-score-to-100 are the most common in K-12 and undergraduate teaching because they are easy to explain and never lower a score. Bell curves are more common in large university courses with a set distribution policy.',
+      },
+      {
+        question: 'Which grading curve works best for a large class?',
+        answer:
+          'The bell curve. It rescales the whole class onto a target average and spread, so it reshapes the distribution instead of adding the same points to everyone — that is what a large class with a set distribution policy needs. Flat points and top-score-to-100 are better for small classes, where the same lift for everyone is easier to explain. Whichever method you use, announce it with the grades.',
+      },
+      {
+        question: 'What criteria justify curving a test?',
+        answer:
+          'Four signs, all about the test rather than the students: the top score is far below the maximum (a best score of 72 out of 100 is the classic case); the class mean sits well below the same cohort’s usual mean on comparable tests; one question was missed by nearly everyone, including the strongest students; or the scores bunch so tightly that small raw gaps are deciding letters. If none of those holds, the test did its job and the scores should stand.',
       },
     ],
     related: [
@@ -428,6 +458,7 @@ export function buildHighSchoolVsCollegePost(): ToolPageEntry {
         heading: 'Why the same grades give different GPAs',
         paragraphs: [
           'Take five grades — A, B+, A, B, A — and compute them three ways. As an unweighted high school GPA they average 3.66. Add the usual honors (+0.5) and AP (+1.0) bonuses and the weighted high school GPA is 4.16. As a college GPA with credit hours 2/4/3/4/2 and no difficulty bonuses, the same letters give 3.55, because the credits — not the course labels — decide the weight. The letters never changed; only the weighting rules did.',
+          'To move a GPA between scales, use the [GPA converter](/gpa-converter/) — SGPA, CGPA, percentage and 4.0 GPA with the formula shown for each direction.',
         ],
       },
       {

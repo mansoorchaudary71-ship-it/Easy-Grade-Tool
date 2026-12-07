@@ -5,7 +5,8 @@ interface ToolHeadingProps {
   badge?: string;
   eyebrow?: string;
   title: React.ReactNode;
-  description?: string;
+  /** Banner sub-heading. Accepts rich text (renderRichText) so body links can live here. */
+  description?: React.ReactNode;
   copy?: string;
   action?: React.ReactNode;
   /** Optional extra content under the description (call-to-action buttons, quick facts). */

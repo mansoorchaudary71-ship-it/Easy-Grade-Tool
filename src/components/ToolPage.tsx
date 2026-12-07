@@ -3,7 +3,8 @@ import { ShieldCheck } from 'lucide-react';
 import { Link } from './SlashLink';
 import { ToolHeading } from './ToolHeading';
 import { SEO } from './SEO';
-import { TOOL_PAGES, ToolPageSlug, toolPageCanonical } from '../data/toolPages';
+import { TOOL_PAGES, ToolPageSection, ToolPageSlug, ToolPageTable, toolPageCanonical } from '../data/toolPages';
+import { renderRichText } from '../utils/richText';
 import { OG_IMAGES } from '../data/seoConfig';
 import { ACADEMIC_REVIEWER, CONTENT_REVIEWED_ON, SITE_OWNER } from '../data/siteIdentity';
 import { TestGradeTool } from './tools/TestGradeTool';
@@ -245,6 +246,74 @@ const CGPA_STEPS: { title: string; sub: string }[] = [
   { title: 'Use it for applications and forms', sub: 'Jobs, admissions, visas.' },
 ];
 
+/** Shared table markup (same classes as the lookup tables): a real <table> for snippet-style answers. */
+function renderTable(table: Pick<ToolPageTable, 'columns' | 'rows'>): React.ReactNode {
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-slate-200 ">
+      <table className="lookup-table w-full text-left text-sm border-collapse bg-white ">
+        <thead>
+          <tr className="bg-slate-50 text-slate-800 ">
+            {table.columns.map((c) => (
+              <th key={c} scope="col" className="px-4 py-2.5 font-bold">{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.join('|')} className="border-t border-slate-200 text-slate-900 ">
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="px-4 py-2 font-bold">{cell}</th>
+                ) : (
+                  <td key={i} className="px-4 py-2 font-mono tabular-nums">{cell}</td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** One content section (H2 + paragraphs, optional table, bullets, H3 subsections). */
+function SectionBlock({ section }: { section: ToolPageSection }): React.ReactNode {
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">{section.heading}</h2>
+      {section.paragraphs.map((para) => (
+        <p key={para} className="text-base text-slate-700 leading-relaxed m-0">{renderRichText(para)}</p>
+      ))}
+      {section.table && renderTable(section.table)}
+      {section.paragraphsAfterTable?.map((para) => (
+        <p key={para} className="text-base text-slate-700 leading-relaxed m-0">{renderRichText(para)}</p>
+      ))}
+      {section.bullets && (
+        <ul className="m-0 pl-5 list-disc text-base text-slate-700 space-y-1">
+          {section.bullets.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+      )}
+      {section.subsections?.map((sub) => (
+        <div key={sub.heading} className="space-y-2 pt-2">
+          <h3 className="text-lg font-semibold tracking-tight text-slate-900 m-0">{sub.heading}</h3>
+          {sub.paragraphs.map((para) => (
+            <p key={para} className="text-base text-slate-700 leading-relaxed m-0">{renderRichText(para)}</p>
+          ))}
+          {sub.bullets && (
+            <ul className="m-0 pl-5 list-disc text-base text-slate-700 space-y-1">
+              {sub.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export const ToolPage: React.FC<ToolPageProps> = ({ slug }) => {
   const entry = TOOL_PAGES[slug];
   const Tool: React.ComponentType | undefined = TOOLS[slug] ?? UNIVERSITY_TOOLS[slug];
@@ -289,30 +358,7 @@ export const ToolPage: React.FC<ToolPageProps> = ({ slug }) => {
         <section key={table.heading} aria-label={table.heading} className="max-w-4xl space-y-3">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">{table.heading}</h2>
           {table.intro && <p className="text-base text-slate-700 leading-relaxed m-0">{table.intro}</p>}
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 ">
-            <table className="lookup-table w-full text-left text-sm border-collapse bg-white ">
-              <thead>
-                <tr className="bg-slate-50 text-slate-800 ">
-                  {table.columns.map((c) => (
-                    <th key={c} scope="col" className="px-4 py-2.5 font-bold">{c}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.rows.map((row) => (
-                  <tr key={row.join('|')} className="border-t border-slate-200 text-slate-900 ">
-                    {row.map((cell, i) =>
-                      i === 0 ? (
-                        <th key={i} scope="row" className="px-4 py-2 font-bold">{cell}</th>
-                      ) : (
-                        <td key={i} className="px-4 py-2 font-mono tabular-nums">{cell}</td>
-                      )
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {renderTable(table)}
         </section>
       ))}
 
@@ -321,34 +367,7 @@ export const ToolPage: React.FC<ToolPageProps> = ({ slug }) => {
       ) : (
         <div className="max-w-4xl space-y-8">
           {entry.sections.map((section) => (
-            <section key={section.heading} className="space-y-3">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">{section.heading}</h2>
-              {section.paragraphs.map((para) => (
-                <p key={para} className="text-base text-slate-700 leading-relaxed m-0">{para}</p>
-              ))}
-              {section.bullets && (
-                <ul className="m-0 pl-5 list-disc text-base text-slate-700 space-y-1">
-                  {section.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              )}
-              {section.subsections?.map((sub) => (
-                <div key={sub.heading} className="space-y-2 pt-2">
-                  <h3 className="text-lg font-semibold tracking-tight text-slate-900 m-0">{sub.heading}</h3>
-                  {sub.paragraphs.map((para) => (
-                    <p key={para} className="text-base text-slate-700 leading-relaxed m-0">{para}</p>
-                  ))}
-                  {sub.bullets && (
-                    <ul className="m-0 pl-5 list-disc text-base text-slate-700 space-y-1">
-                      {sub.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </section>
+            <SectionBlock key={section.heading} section={section} />
           ))}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
             <h2 className="text-xl font-bold tracking-tight text-slate-900 m-0">{entry.example.heading}</h2>
@@ -363,6 +382,9 @@ export const ToolPage: React.FC<ToolPageProps> = ({ slug }) => {
             </dl>
             <p className="text-sm text-slate-700 m-0">{entry.example.takeaway}</p>
           </section>
+          {entry.sectionsAfterExample?.map((section) => (
+            <SectionBlock key={section.heading} section={section} />
+          ))}
         </div>
       )}
 

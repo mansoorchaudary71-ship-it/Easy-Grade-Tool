@@ -51,6 +51,10 @@ export interface ToolPageSection {
   bullets?: string[];
   /** Optional H3 blocks rendered under the section's H2 (used by long blog guides). */
   subsections?: ToolPageSubsection[];
+  /** Optional data table rendered after `paragraphs` (and before `paragraphsAfterTable`). No heading: the section's H2 is the heading. */
+  table?: Pick<ToolPageTable, 'columns' | 'rows'>;
+  /** Optional paragraphs rendered after `table`, so a closing paragraph can follow the table. */
+  paragraphsAfterTable?: string[];
 }
 
 /** A simple data table rendered as a real <table> (good for lookups and snippet-style answers). */
@@ -79,6 +83,8 @@ export interface ToolPageEntry {
   keywords: string[];
   featureList: string[];
   sections: ToolPageSection[];
+  /** Optional sections rendered after the worked-example block and before the "Charts and examples" gallery. */
+  sectionsAfterExample?: ToolPageSection[];
   /** Use 'WebPage' for pages without an interactive tool (guides). Defaults to WebApplication. */
   schemaType?: 'WebApplication' | 'WebPage';
   /** Optional lookup tables shown right after the tool. */
