@@ -250,6 +250,7 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       { path: '/final-exam-grade-calculator/', label: 'Final exam calculator', blurb: 'Find the exam score you need for your target grade.' },
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent, letter and GPA points on common scales.' },
       { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'Curve a whole class of test scores five ways.' },
+      { path: '/blog/how-to-grade-30-tests-in-15-minutes/', label: 'How to grade 30 tests in 15 minutes', blurb: 'Turn a stack of tests into lookups and finish in minutes.' },
     ],
   },
 
@@ -371,6 +372,7 @@ const CORE_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'See the cutoffs behind each letter.' },
       { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Turn curved scores into a course grade.' },
       { path: '/', label: 'Quick Grade chart', blurb: 'Print a score chart for a stack of tests.' },
+      { path: '/blog/when-to-curve-grades/', label: 'When to curve grades', blurb: 'Pick the right method for your class, or skip curving.' },
     ],
   },
 

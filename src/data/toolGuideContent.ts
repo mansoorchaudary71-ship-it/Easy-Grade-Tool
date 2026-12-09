@@ -84,7 +84,9 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
 
       h2('What to do next'),
       p(
-        'If your course is split into weighted categories, build the course percentage with the category grade calculator. If you need to know the score required on the final exam, use the final exam grade calculator. If a single test carries bonus points or a penalty, use the test grade calculator. And when the whole test is counted by questions, the EZ grader chart on the homepage lists every score at once.',
+        'If your course is split into weighted categories, build the course percentage with the ',
+        ['category grade calculator', 'link', '/category-grade-calculator/'],
+        '. If you need to know the score required on the final exam, use the final exam grade calculator. If a single test carries bonus points or a penalty, use the test grade calculator. And when the whole test is counted by questions, the EZ grader chart on the homepage lists every score at once.',
       ),
 
     ],

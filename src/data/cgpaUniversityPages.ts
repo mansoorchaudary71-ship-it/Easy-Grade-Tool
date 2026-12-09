@@ -45,7 +45,7 @@ function descriptor(name: string): string {
 }
 
 export function buildCgpaUniversityPages(): ToolPageEntry[] {
-  return CGPA_UNIVERSITY_PAGES.map((uni) => {
+  return CGPA_UNIVERSITY_PAGES.map((uni, idx) => {
     const short = shortName(uni.name);
     const compact = titleShort(uni.name);
     const idWords = uni.id.replace(/-/g, ' ');
@@ -54,6 +54,11 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
       label: `${cgpa.toFixed(1)} CGPA`,
       value: `${uni.compute(cgpa).toFixed(2)}%`,
     }));
+    const prevUni = idx > 0 ? CGPA_UNIVERSITY_PAGES[idx - 1] : null;
+    const nextUni = idx < CGPA_UNIVERSITY_PAGES.length - 1 ? CGPA_UNIVERSITY_PAGES[idx + 1] : null;
+    const neighbourRelated: ToolPageEntry['related'] = [];
+    if (prevUni) neighbourRelated.push({ path: `/cgpa-to-percentage/${prevUni.id}/`, label: `${titleShort(prevUni.name)} CGPA to %`, blurb: `${shortName(prevUni.name)} CGPA to percentage formula.` });
+    if (nextUni) neighbourRelated.push({ path: `/cgpa-to-percentage/${nextUni.id}/`, label: `${titleShort(nextUni.name)} CGPA to %`, blurb: `${shortName(nextUni.name)} CGPA to percentage formula.` });
     // Titles are capped at 65 characters by the launch checks. The compact
     // name plus formula fits everywhere except piecewise formulas, where the
     // parenthetical descriptor keeps the title short and distinct instead.
@@ -152,6 +157,7 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
         ctaText: `Convert ${short} CGPA`,
       },
       related: [
+        ...neighbourRelated,
         { path: '/cgpa-to-percentage-calculator/', label: 'CGPA to percentage calculator', blurb: 'Every university and scale in one converter.' },
         { path: '/gpa-converter/', label: 'GPA converter', blurb: 'SGPA, CGPA, percentage and 4.0 GPA in one place.' },
         { path: '/semester-gpa-calculator/', label: 'Semester GPA calculator', blurb: 'One semester of courses, grades and credits.' },

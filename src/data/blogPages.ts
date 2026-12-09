@@ -50,6 +50,13 @@ export function buildBlogIndexPage(): ToolPageEntry {
           'Every guide ends at the calculator it describes. The EZ Grader chart, weighted GPA calculator, grade curve calculator and the rest of the suite are free, need no sign-up, and run entirely in your browser.',
         ],
       },
+      {
+        heading: 'How to use these guides',
+        paragraphs: [
+          'Read the guide that matches the question in front of you, then open the calculator it links to and try your own numbers. Every worked example uses the same arithmetic as the tool beside it, so the answer on the page and the answer from the calculator always agree.',
+          'New guides appear when a tool is added or when the same question keeps arriving by email. If a guide and its calculator ever disagree, the methodology and corrections policy on the About page explains how to report it.',
+        ],
+      },
     ],
     example: {
       heading: 'From the latest guide',
@@ -79,13 +86,13 @@ export function buildBlogIndexPage(): ToolPageEntry {
       },
     ],
     related: [
-      { path: '/blog/how-to-grade-30-tests-in-15-minutes/', label: 'How to Grade a Stack of 30 Tests in 15 Minutes', blurb: 'The chart-first workflow that turns grading into lookup.' },
-      { path: '/blog/when-to-curve-grades/', label: 'When to Curve Grades: A Teacher’s Guide', blurb: 'Five methods, the fairness checks, and when to leave scores alone.' },
-      { path: '/blog/grading-systems-explained/', label: 'Grading Systems Explained', blurb: 'A–F, pass/fail, standards-based and ungrading, compared.' },
-      { path: '/blog/high-school-vs-college-gpa/', label: 'High School GPA vs College GPA', blurb: 'Credits, weighting and what changes after graduation.' },
-      { path: '/blog/easy-grade-calculator-guide/', label: 'Easy Grade Calculator Guide', blurb: 'Formulas, half points, what-if grades and quick answers.' },
-      { path: '/for-schools/', label: 'For Schools: free embeds', blurb: 'Put these calculators on your own school website.' },
-      { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors and AP/IB bonuses, side-by-side results.' },
+      { path: '/blog/how-to-grade-30-tests-in-15-minutes/', label: 'How to Grade a Stack of 30 Tests in 15 Minutes', blurb: 'Build the chart once, then grade the whole stack by lookup.' },
+      { path: '/blog/when-to-curve-grades/', label: 'When to Curve Grades: A Teacher’s Guide', blurb: 'Five ways to curve, and the checks to run first.' },
+      { path: '/blog/grading-systems-explained/', label: 'Grading Systems Explained', blurb: 'Compare A–F, pass/fail and standards-based side by side.' },
+      { path: '/blog/high-school-vs-college-gpa/', label: 'High School GPA vs College GPA', blurb: 'What changes after graduation, and why GPAs shift.' },
+      { path: '/blog/easy-grade-calculator-guide/', label: 'Easy Grade Calculator Guide', blurb: 'The formulas behind the everyday grading tools.' },
+      { path: '/for-schools/', label: 'For Schools: free embeds', blurb: 'Free embeds for your school website.' },
+      { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors and AP bonuses, weighted, side by side.' },
     ],
   };
 }
@@ -172,6 +179,8 @@ export function buildGradeFasterPost(): ToolPageEntry {
       { path: '/grading-scale/', label: 'Printable grading charts', blurb: 'Ready-made charts for common test lengths.' },
       { path: '/blog/when-to-curve-grades/', label: 'When to Curve Grades', blurb: 'The companion guide: five methods and fairness checks.' },
       { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'Apply a curve to the whole class at once.' },
+      { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Score one test from points earned and points possible.' },
+      { path: '/blog/grading-systems-explained/', label: 'Grading Systems Explained', blurb: 'How A–F, pass/fail and standards-based grading differ.' },
     ],
   };
 }
@@ -512,6 +521,8 @@ export function buildHighSchoolVsCollegePost(): ToolPageEntry {
       { path: '/college-gpa-calculator/', label: 'College GPA calculator', blurb: 'Credit-weighted GPA for college courses.' },
       { path: '/cumulative-gpa-calculator/', label: 'Cumulative GPA calculator', blurb: 'Combine semesters into one GPA.' },
       { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors and AP/IB bonuses.' },
+      { path: '/blog/grading-systems-explained/', label: 'Grading Systems Explained', blurb: 'Every grading system, graded on the same scores.' },
+      { path: '/blog/easy-grade-calculator-guide/', label: 'Easy Grade Calculator Guide', blurb: 'Grade formulas, half points and what-if scores, explained.' },
     ],
   };
 }
@@ -788,6 +799,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
       { path: '/final-grade-planner/', label: 'Final exam planner', blurb: 'What each class needs on the final to reach a target.' },
       { path: '/cgpa-to-percentage-calculator/', label: 'CGPA to percentage', blurb: 'Formulas for 10-point CGPA conversions.' },
       { path: '/blog/how-to-grade-30-tests-in-15-minutes/', label: 'How to Grade a Stack of 30 Tests in 15 Minutes', blurb: 'The chart-first workflow that turns grading into lookup.' },
+      { path: '/blog/when-to-curve-grades/', label: 'When to Curve Grades', blurb: 'Curve a class fairly: five methods, when each fits.' },
     ],
   };
 }

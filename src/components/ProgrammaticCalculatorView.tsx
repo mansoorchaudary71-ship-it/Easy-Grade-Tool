@@ -374,6 +374,12 @@ export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProp
             >
               Quick Grade Chart
             </Link>
+            <Link
+              to="/blog/easy-grade-calculator-guide"
+              className="inline-flex items-center min-h-[48px] px-5 py-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-all shadow-2xs"
+            >
+              Grade Calculator Guide
+            </Link>
           </div>
         </nav>
       </div>

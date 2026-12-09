@@ -905,6 +905,7 @@ const categoryPage: ToolPageEntry = {
     { path: '/assignment-grade-calculator/', label: 'Assignment grade calculator', blurb: 'Late penalties and extra credit included.' },
     { path: '/final-grade-planner/', label: 'Final grade planner', blurb: 'What each final exam needs across all classes.' },
     { path: '/target-gpa-calculator/', label: 'Target GPA calculator', blurb: 'Plan the GPA your remaining credits must average.' },
+    { path: '/blog/easy-grade-calculator-guide/', label: 'Easy grade calculator guide', blurb: 'The full guide to grade formulas, half points and what-if planning.' },
   ],
 };
 
