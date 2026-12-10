@@ -297,6 +297,156 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
     ],
   },
+  '/what-if-grade-calculator': {
+    name: 'How to Work Out What Happens to Your Grade If You Score a Certain Mark',
+    description:
+      'Simulate your final course grade for any score on the work that is still to come, from your current grade and the remaining weight.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter your current grade',
+        text: 'Read the percentage you hold now from your gradebook, or work it out with the weighted grade calculator.',
+      },
+      {
+        name: 'Enter the weight of the work still to come',
+        text: 'Add up the syllabus weights of everything not yet graded. If the final is the only work left and it counts 25%, the remaining weight is 25.',
+      },
+      {
+        name: 'Try a hypothetical score',
+        text: 'Type any score, or read the scenario table for 60, 70, 80, 90 and 100.',
+        formula: 'Final grade = current grade × (1 − remaining weight) + hypothetical score × remaining weight',
+      },
+      {
+        name: 'Read the grade and letter for each scenario',
+        text: 'Check the 100% row first: if even a perfect score does not reach your target, the target is out of reach on graded work alone and the honest goal is the highest grade the table shows.',
+      },
+    ],
+  },
+  '/extra-credit-calculator': {
+    name: 'How to Calculate a Grade With Extra Credit',
+    description:
+      'Add bonus points to a test or assignment grade and see the new percentage, the gain, and the points still needed for the next letter.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Enter the points earned and the points possible',
+        text: 'Type the score before extra credit, for example 42 earned out of 50 possible.',
+      },
+      {
+        name: 'Enter the extra-credit points',
+        text: 'Add the bonus points your teacher offered. They are added to the points earned; the points possible stay the same.',
+        formula: 'New grade = (points earned + bonus points) ÷ points possible × 100',
+      },
+      {
+        name: 'Check the cap',
+        text: 'If your teacher caps the recorded grade at 100%, leave the cap switch on — the calculator shows the capped grade and the uncapped value beside it.',
+      },
+      {
+        name: 'Read the points to the next letter',
+        text: 'The calculator shows how many more bonus points the next letter needs, so you can tell whether the bonus on offer is enough.',
+      },
+    ],
+  },
+  '/drop-lowest-score-calculator': {
+    name: 'How to Calculate an Average After Dropping the Lowest Score',
+    description:
+      'Average a set of equally-weighted scores with the lowest one or two removed, and see exactly how many points the drop is worth.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter the scores in one set',
+        text: 'Type the scores from one equally-weighted set — quizzes, homework or labs — one row each.',
+      },
+      {
+        name: 'Choose how many scores to drop',
+        text: 'Drop one score, or two if your teacher’s policy allows it, and compare the gain either way.',
+        formula: 'New average = sum of the remaining scores ÷ number of remaining scores',
+      },
+      {
+        name: 'Compare the average before and after',
+        text: 'The calculator shows the average of all scores, the dropped scores, and the average of what remains, with the gain in percentage points.',
+      },
+      {
+        name: 'Check whether the drop matters',
+        text: 'A gain near zero means the lowest score was close to the rest; a gain of several points means one score was far below the others.',
+      },
+    ],
+  },
+  '/zero-impact-calculator': {
+    name: 'How to Work Out How Much a Zero Affects Your Grade',
+    description:
+      'Calculate the grade after a zero on missed work from your current average and the missed work’s weight, and the score needed to recover.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter your current average',
+        text: 'Read the average you hold now from your gradebook.',
+      },
+      {
+        name: 'Enter the weight of the missed work',
+        text: 'Find the weight in your syllabus. A missed test worth 15% costs far more than missed homework worth 5%.',
+        formula: 'Grade after the zero = current average × (1 − missed weight)',
+      },
+      {
+        name: 'Read the points lost',
+        text: 'The loss is your current average times the weight. At 88% with 15% missed, the loss is 13.2 points and the grade falls to 74.8%.',
+      },
+      {
+        name: 'Find the recovery score',
+        text: 'Enter the next assignment’s weight and the target average to see the score that gets the grade back — or the honest flag when one assignment alone cannot do it.',
+      },
+    ],
+  },
+  '/points-needed-for-an-a-calculator': {
+    name: 'How to Work Out the Points You Need for an A',
+    description:
+      'Solve for the exact score the next assessment needs from the points you have banked, the points they were out of, and the next assessment’s points.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter the points you have banked',
+        text: 'Type the points earned so far and the points they were out of, for example 355 earned out of 400 possible.',
+      },
+      {
+        name: 'Enter the next assessment’s points',
+        text: 'Type how many points the next test or assignment is worth.',
+      },
+      {
+        name: 'Pick the target grade',
+        text: 'Choose a target percentage — 90% for an A, or any other value.',
+        formula: 'Required score = (target × total points − points banked) ÷ next assessment points',
+      },
+      {
+        name: 'Read the verdict',
+        text: 'Secured means the target holds even with 0 on the next assessment. Possible means the required score is between 0% and 100%. Impossible means it is above 100% — the calculator shows the highest grade a perfect score can reach instead.',
+      },
+    ],
+  },
+  '/semester-grade-calculator': {
+    name: 'How to Calculate a Semester Grade From Quarter Grades',
+    description:
+      'Combine quarter or term grades with their weights into one semester grade, leaving future terms blank so they are never counted as zero.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter each term’s grade and weight',
+        text: 'Add one row per quarter, semester or trimester, with its grade and its weight in the final grade.',
+      },
+      {
+        name: 'Leave future terms blank',
+        text: 'A term that has not happened yet stays blank. It is left out of the average instead of counting as a zero.',
+        formula: 'Semester grade = sum of (term grade × term weight) ÷ sum of the weights of graded terms',
+      },
+      {
+        name: 'Read the semester grade so far',
+        text: 'The calculator shows the weighted grade across the graded terms and how much weight is still ungraded.',
+      },
+      {
+        name: 'Check what the remaining terms need',
+        text: 'The calculator shows the average the remaining terms need to finish at 90, 85 and 80%, so you can see which targets are realistic.',
+      },
+    ],
+  },
   '/how-many-questions-can-i-miss': {
     name: 'How to Work Out How Many Questions You Can Miss',
     description: 'Work out how many questions you can miss on a test and still hold your target grade.',

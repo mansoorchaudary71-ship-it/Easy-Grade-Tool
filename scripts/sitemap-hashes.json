@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "dd8420a47b431fd1",
-    "lastmod": "2026-11-30"
+    "hash": "413e77f22613774e",
+    "lastmod": "2026-12-10"
   },
   "/grade-calculator/": {
     "hash": "f542c04b646cc07b",
@@ -24,16 +24,16 @@
     "lastmod": "2026-11-04"
   },
   "/loan-calculator/": {
-    "hash": "23e9feab1a4f9baf",
-    "lastmod": "2026-12-07"
+    "hash": "9715a2c4b1fd5abe",
+    "lastmod": "2026-12-10"
   },
   "/mortgage-calculator/": {
     "hash": "ada9b97bf7fc9f77",
     "lastmod": "2026-11-04"
   },
   "/password-generator/": {
-    "hash": "aaf36c8e14510271",
-    "lastmod": "2026-12-09"
+    "hash": "d8c6d86b925757db",
+    "lastmod": "2026-12-10"
   },
   "/about/": {
     "hash": "c602ab7b750749c6",
@@ -146,6 +146,30 @@
   "/final-grade-planner/": {
     "hash": "0dc15d5cc75dd892",
     "lastmod": "2026-11-30"
+  },
+  "/what-if-grade-calculator/": {
+    "hash": "f04d7a352226a328",
+    "lastmod": "2026-12-10"
+  },
+  "/extra-credit-calculator/": {
+    "hash": "f651e7098f0f700b",
+    "lastmod": "2026-12-10"
+  },
+  "/drop-lowest-score-calculator/": {
+    "hash": "6e0061b560a76de1",
+    "lastmod": "2026-12-10"
+  },
+  "/zero-impact-calculator/": {
+    "hash": "10c3c73ccc34914d",
+    "lastmod": "2026-12-10"
+  },
+  "/points-needed-for-an-a-calculator/": {
+    "hash": "9834c0e13e2987aa",
+    "lastmod": "2026-12-10"
+  },
+  "/semester-grade-calculator/": {
+    "hash": "0206efa2d92008e0",
+    "lastmod": "2026-12-10"
   },
   "/target-gpa-calculator/": {
     "hash": "aa402e515e6771dc",

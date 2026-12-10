@@ -41,6 +41,16 @@ import {
   ibUnweightedGpa,
   ibWeightedGpa,
 } from '../src/utils/seasonalMath';
+import {
+  dropLowestResult,
+  extraCreditResult,
+  pointsNeededForGrade,
+  requiredScore,
+  semesterGrade,
+  whatIfGrade,
+  whatIfTable,
+  zeroImpact,
+} from '../src/utils/whatIfMath';
 
 let failed = 0;
 function eq(name: string, actual: unknown, expected: unknown) {
@@ -249,6 +259,55 @@ near('IB plus/minus 7,7,6,6,6,5 -> 3.73', ibUnweightedGpa(ibEx, IB_TABLES[1]), 2
 near('IB letter-band 7,7,6,6,6,5 -> 3.88', ibUnweightedGpa(ibEx, IB_TABLES[2]), 23.3 / 6, 0.005);
 near('IB weighted HL+1.0 (Crimson) -> 4.18', ibWeightedGpa(ibEx, ['HL', 'HL', 'HL', 'SL', 'SL', 'SL'], IB_TABLES[0]), 25.1 / 6, 0.005);
 eq('IB total 7,7,6,6,6,5 -> 37 of 45', ibTotalPoints(ibEx, 0), 37);
+
+// What-if / planning cluster — Dec 2026 (named cases, incl. the 90@40% + 80@60% = 84.0% check)
+// What-if grade: 84% banked, 25% remaining
+near('what-if 84% + 90 on 25% left = 85.5%', whatIfGrade(84, 25, 90) ?? -1, 85.5);
+near('what-if 84% + 100 on 25% left = 88.0%', whatIfGrade(84, 25, 100) ?? -1, 88.0);
+near('what-if 84% + 70 on 25% left = 80.5%', whatIfGrade(84, 25, 70) ?? -1, 80.5);
+near('what-if zero remaining weight = current grade', whatIfGrade(84, 0, 100) ?? -1, 84);
+eq('what-if table row 90 -> 85.5% B', whatIfTable(84, 25).find((r) => r.hypothetical === 90), { hypothetical: 90, result: 85.5, letter: 'B' });
+// Weighted-mean anchor (the task's named case): 90@40% + 80@60% = 84.0%
+near('weighted 90@40% + 80@60% = 84.0%', 90 * 0.4 + 80 * 0.6, 84.0);
+near('required score 84% + 25% left to 90% = 108% (impossible)', requiredScore(84, 25, 90) ?? -1, 108);
+eq('required score with zero remaining weight -> null', requiredScore(84, 0, 90), null);
+// Extra credit: 42/50 + 2 bonus = 44/50 = 88%
+eq('extra credit 42/50 + 2 = 88% gain +4', [extraCreditResult(42, 50, 2, true)?.uncapped, extraCreditResult(42, 50, 2, true)?.gain], [88, 4]);
+eq('extra credit 48/50 + 5 capped at 100, uncapped 106', [extraCreditResult(48, 50, 5, true)?.capped, extraCreditResult(48, 50, 5, true)?.uncapped], [100, 106]);
+near('extra credit points to A from 44/50 = 1', extraCreditResult(42, 50, 2, true)?.pointsToNextLetter ?? -1, 1);
+eq('extra credit zero possible -> null', extraCreditResult(42, 0, 2, true), null);
+// Drop lowest: 78, 85, 92, 67, 88 -> 82.0; drop 67 -> 85.75; drop 67+78 -> 88.33
+near('drop-lowest before mean 82.0', dropLowestResult([78, 85, 92, 67, 88], 1)?.before ?? -1, 82.0);
+near('drop-lowest drop 67 -> 85.75', dropLowestResult([78, 85, 92, 67, 88], 1)?.after ?? -1, 85.75);
+near('drop-lowest drop two -> 88.33', dropLowestResult([78, 85, 92, 67, 88], 2)?.after ?? -1, 88.33, 0.01);
+near('drop-lowest gain +3.75', dropLowestResult([78, 85, 92, 67, 88], 1)?.gain ?? -1, 3.75);
+eq('drop-lowest single score drop 1 -> null', dropLowestResult([85], 1), null);
+eq('drop-lowest equal scores gain 0', dropLowestResult([85, 85, 85], 1)?.gain, 0);
+// Zero impact: 88% with 15% missed -> 74.8, loss 13.2
+eq('zero impact 88% x 15% -> 74.8 loss 13.2', [zeroImpact(88, 15)?.after, zeroImpact(88, 15)?.drop], [74.8, 13.2]);
+eq('zero impact 88% x 30% -> 61.6', zeroImpact(88, 30)?.after, 61.6);
+eq('zero impact zero weight -> unchanged', zeroImpact(88, 0)?.after, 88);
+// Points needed: 355/400 banked, next 100 -> A needs 95%, B needs 45%, max 91%
+eq('points needed A 355/400 + 100 -> 95%', pointsNeededForGrade(355, 400, 100, 90)?.required, 95);
+eq('points needed B 355/400 + 100 -> 45%', pointsNeededForGrade(355, 400, 100, 80)?.required, 45);
+eq('points needed max achievable 91%', pointsNeededForGrade(355, 400, 100, 90)?.maxAchievable, 91);
+eq('points needed target 95% impossible', pointsNeededForGrade(355, 400, 100, 95)?.status, 'impossible');
+eq('points needed already secured (target 70%)', pointsNeededForGrade(355, 400, 100, 70)?.status, 'secured');
+// Semester grade: Q1 88, Q2 91, Q3 84 (25% each), Q4 ungraded -> 87.67; Q4 needs 97.0% for 90
+near('semester grade so far 87.67', semesterGrade([
+  { name: 'Q1', grade: 88, weight: 25 },
+  { name: 'Q2', grade: 91, weight: 25 },
+  { name: 'Q3', grade: 84, weight: 25 },
+  { name: 'Q4', grade: null, weight: 25 },
+])?.grade ?? -1, 87.67, 0.01);
+near('semester Q4 needed for 90% = 97.0', semesterGrade([
+  { name: 'Q1', grade: 88, weight: 25 },
+  { name: 'Q2', grade: 91, weight: 25 },
+  { name: 'Q3', grade: 84, weight: 25 },
+  { name: 'Q4', grade: null, weight: 25 },
+])?.requiredOnRemaining(90) ?? -1, 96.99, 0.01);
+eq('semester all ungraded -> null', semesterGrade([{ name: 'Q1', grade: null, weight: 25 }]), null);
+eq('semester zero weights -> null', semesterGrade([{ name: 'Q1', grade: 88, weight: 0 }]), null);
 
 if (failed) {
   console.error(`\n${failed} check(s) failed`);

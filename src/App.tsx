@@ -275,6 +275,12 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
               <Route path="/high-school-gpa-calculator" element={<CompToolPage slug="high-school-gpa-calculator" />} />
               <Route path="/college-gpa-calculator" element={<CompToolPage slug="college-gpa-calculator" />} />
               <Route path="/final-grade-planner" element={<CompToolPage slug="final-grade-planner" />} />
+              <Route path="/what-if-grade-calculator" element={<CompToolPage slug="what-if-grade-calculator" />} />
+              <Route path="/extra-credit-calculator" element={<CompToolPage slug="extra-credit-calculator" />} />
+              <Route path="/drop-lowest-score-calculator" element={<CompToolPage slug="drop-lowest-score-calculator" />} />
+              <Route path="/zero-impact-calculator" element={<CompToolPage slug="zero-impact-calculator" />} />
+              <Route path="/points-needed-for-an-a-calculator" element={<CompToolPage slug="points-needed-for-an-a-calculator" />} />
+              <Route path="/semester-grade-calculator" element={<CompToolPage slug="semester-grade-calculator" />} />
               <Route path="/target-gpa-calculator" element={<CompToolPage slug="target-gpa-calculator" />} />
               <Route path="/quiz-grade-calculator" element={<CompToolPage slug="quiz-grade-calculator" />} />
               <Route path="/assignment-grade-calculator" element={<CompToolPage slug="assignment-grade-calculator" />} />

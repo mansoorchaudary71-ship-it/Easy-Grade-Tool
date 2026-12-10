@@ -22,6 +22,12 @@ import { GpaLetterTool } from './tools/GpaLetterTool';
 import type { SemesterGpaRow } from './tools/SemesterGpaTool';
 import type { WeightedGpaRow } from './tools/WeightedGpaTool';
 import { FinalPlannerTool } from './tools/FinalPlannerTool';
+import { WhatIfTool } from './tools/WhatIfTool';
+import { ExtraCreditTool } from './tools/ExtraCreditTool';
+import { DropLowestTool } from './tools/DropLowestTool';
+import { ZeroImpactTool } from './tools/ZeroImpactTool';
+import { PointsNeededTool } from './tools/PointsNeededTool';
+import { SemesterGradeTool } from './tools/SemesterGradeTool';
 import { UniversityCgpaTool } from './tools/UniversityCgpaTool';
 import { QuizGradeTool } from './tools/QuizGradeTool';
 import { TargetGpaTool } from './tools/TargetGpaTool';
@@ -68,6 +74,12 @@ const TOOLS: Record<string, React.ComponentType> = {
     />
   ),
   'final-grade-planner': FinalPlannerTool,
+  'what-if-grade-calculator': WhatIfTool,
+  'extra-credit-calculator': ExtraCreditTool,
+  'drop-lowest-score-calculator': DropLowestTool,
+  'zero-impact-calculator': ZeroImpactTool,
+  'points-needed-for-an-a-calculator': PointsNeededTool,
+  'semester-grade-calculator': SemesterGradeTool,
   // Competitor-gap pages (2026-10-28). Assignment and points reuse the
   // test-grade tool: both are points-based grading with different framing
   // copy, and the tool already carries bonus and penalty inputs.
@@ -186,6 +198,36 @@ const JOURNEY_STEPS: Record<string, { title: string; sub: string }[]> = {
     { title: 'Enter your classes and targets', sub: 'Up to 10 classes at once.' },
     { title: 'See what each class needs', sub: 'Per-class required scores.' },
     { title: 'Spot impossible targets early', sub: 'Flagged honestly, not hidden.' },
+  ],
+  'what-if-grade-calculator': [
+    { title: 'Enter your current grade', sub: 'And how much weight is left.' },
+    { title: 'Try any score on the rest', sub: '70, 80, 90 or 100 — or your own.' },
+    { title: 'See the final grade for each', sub: 'With the letter, side by side.' },
+  ],
+  'extra-credit-calculator': [
+    { title: 'Enter points earned and possible', sub: 'Plus the bonus points.' },
+    { title: 'See the new grade and the gain', sub: 'Capped at 100 if your teacher caps.' },
+    { title: 'Check the points to the next letter', sub: 'So you know if the bonus is enough.' },
+  ],
+  'drop-lowest-score-calculator': [
+    { title: 'Enter your scores', sub: 'One equally-weighted set.' },
+    { title: 'Pick drop one or drop two', sub: 'Compare the gain either way.' },
+    { title: 'See the average before and after', sub: 'With the gain in points.' },
+  ],
+  'zero-impact-calculator': [
+    { title: 'Enter your current average', sub: 'And the missed work’s weight.' },
+    { title: 'See the grade after the zero', sub: 'And the points it costs.' },
+    { title: 'Find the recovery score', sub: 'What the next assignment needs.' },
+  ],
+  'points-needed-for-an-a-calculator': [
+    { title: 'Enter the points you have banked', sub: 'Earned and possible so far.' },
+    { title: 'Enter the next assessment’s points', sub: 'How much is still to come.' },
+    { title: 'See the exact score for an A', sub: 'And for B, C and D too.' },
+  ],
+  'semester-grade-calculator': [
+    { title: 'Enter each term’s grade and weight', sub: 'Quarters, semesters or trimesters.' },
+    { title: 'Leave future terms blank', sub: 'They are left out, never zero.' },
+    { title: 'See the grade so far', sub: 'And what the rest needs for an A.' },
   ],
   'how-many-questions-can-i-miss': [
     { title: 'Pick your test size', sub: 'Any number of questions.' },

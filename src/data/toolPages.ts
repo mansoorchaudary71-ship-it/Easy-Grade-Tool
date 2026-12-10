@@ -14,6 +14,7 @@ import {
 import { buildGpaToLetterPage, buildLetterToGpaPage } from './gpaLetterPages';
 import { buildCollegeGpaPage, buildHighSchoolGpaPage } from './schoolGpaPages';
 import { buildFinalPlannerPage } from './finalPlannerPage';
+import { WHAT_IF_PAGES } from './whatIfPages';
 import { buildCgpaUniversityPages } from './cgpaUniversityPages';
 import { COMPETITOR_GAP_PAGES } from './competitorGapPages';
 import { SEASONAL_PAGES } from './seasonalPages';
@@ -659,6 +660,7 @@ export const TOOL_PAGES: Record<string, ToolPageEntry> = {
   'high-school-gpa-calculator': buildHighSchoolGpaPage(),
   'college-gpa-calculator': buildCollegeGpaPage(),
   'final-grade-planner': buildFinalPlannerPage(),
+  ...Object.fromEntries(WHAT_IF_PAGES.map((entry) => [entry.slug, entry] as const)),
   ...Object.fromEntries(COMPETITOR_GAP_PAGES.map((entry) => [entry.slug, entry] as const)),
   ...Object.fromEntries(SEASONAL_PAGES.map((entry) => [entry.slug, entry] as const)),
   ...Object.fromEntries(buildCgpaUniversityPages().map((entry) => [entry.slug, entry] as const)),

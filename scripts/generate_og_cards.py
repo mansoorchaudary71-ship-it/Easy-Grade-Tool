@@ -87,6 +87,16 @@ CARDS.update({
     "og-cards/ib-score-to-gpa-converter-1200x630.png": ("IB Score to GPA\nConverter", "Three published tables, one honest answer"),
 })
 
+# Cards for the Dec 2026 what-if / planning cluster.
+CARDS.update({
+    "og-cards/what-if-grade-calculator-1200x630.png": ("What-If Grade\nCalculator", "What happens to your grade if you score 70, 80, 90 or 100?"),
+    "og-cards/extra-credit-calculator-1200x630.png": ("Extra Credit\nCalculator", "How much bonus points move your grade"),
+    "og-cards/drop-lowest-score-calculator-1200x630.png": ("Drop Lowest Score\nCalculator", "Average before and after dropping the lowest score"),
+    "og-cards/zero-impact-calculator-1200x630.png": ("Zero Impact\nCalculator", "How much a zero drops your grade"),
+    "og-cards/points-needed-for-an-a-calculator-1200x630.png": ("Points Needed\nfor an A Calculator", "The exact score the next test needs for an A"),
+    "og-cards/semester-grade-calculator-1200x630.png": ("Semester Grade\nCalculator", "Quarters and terms combined into one grade"),
+})
+
 def gradient(w, h, c1, c2):
     img = Image.new("RGB", (w, h), c1)
     px = img.load()
