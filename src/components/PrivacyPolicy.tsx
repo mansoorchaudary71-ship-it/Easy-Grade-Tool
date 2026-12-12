@@ -6,8 +6,6 @@ import {
   Mail,
   Laptop,
   Database,
-  Trash2,
-  FileText,
   CheckCircle2,
 } from 'lucide-react';
 import { SEO } from './SEO';
@@ -34,7 +32,7 @@ export const PrivacyPolicy: React.FC = () => {
       <ToolHeading
         badge="Legal & Privacy"
         title="Privacy Policy"
-        description="Transparent disclosure of how our calculation suite operates locally in your browser and how voluntary form submissions are processed and stored."
+        description="How the calculators run locally in your browser, how the email contact forms work, and how Google Analytics is used on this site."
         hideSteps
       />
 
@@ -49,7 +47,7 @@ export const PrivacyPolicy: React.FC = () => {
               <span>Core Privacy Architecture</span>
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
-              Easy Grade Tool is designed to provide powerful, immediate academic tools while maintaining complete transparency. Calculations execute directly within your browser, while voluntary communications (such as newsletter subscriptions and support tickets) are handled securely on our server with defined retention limits.
+              Easy Grade Tool is designed to provide powerful, immediate academic tools while maintaining complete transparency. Calculations execute directly within your browser. The site has no server or database: contact forms open your own email app, and Google Analytics counts visits as disclosed below.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
@@ -63,9 +61,9 @@ export const PrivacyPolicy: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-white/70 border border-slate-200/60 shadow-xs">
                 <Database className="w-5 h-5 text-blue-600 mb-2" aria-hidden="true" />
-                <h3 className="text-sm font-bold text-slate-800 ">Voluntary Submissions</h3>
+                <h3 className="text-sm font-bold text-slate-800 ">Email-Only Contact</h3>
                 <p className="text-xs text-slate-600 font-medium mt-1">
-                  When you submit a newsletter subscription, feedback message, or issue report, only your submitted details are stored on our server.
+                  The footer forms open a prefilled email in your own mail app. Nothing is sent until you press send there, and we receive only that email.
                 </p>
               </div>
 
@@ -103,223 +101,82 @@ export const PrivacyPolicy: React.FC = () => {
               </div>
             </div>
 
-            {/* 2. Voluntary Data Submissions */}
+            {/* 2. Email forms (static site: no backend) */}
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">2</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Data Collection Points: What Is Sent to Our Server and Stored</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Contact Forms: Email Only, No Server</h2>
               </div>
               <p className="text-slate-600 leading-relaxed mb-4">
-                We only receive and store personal data when you explicitly and voluntarily submit information through our interactive forms. The following section audits every data collection point and backend endpoint in our application:
+                Easy Grade Tool is a static website with no application server and no database.
+                The subscribe, contact, report-an-issue and request-a-feature forms in the footer
+                do not send anything to a server: they open your own email app with a prefilled
+                message addressed to {CONTACT_EMAIL}, and nothing is delivered until you press
+                send in that app. What we receive is simply the email you choose to send, kept in
+                that mailbox so we can reply and fix reported errors.
               </p>
-
-              <div className="space-y-4">
-                {/* 2.1 Newsletter */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/70 border border-slate-200/60 ">
-                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-2">
-                    <Mail className="w-4 h-4 text-teal-600 " />
-                    <span>A. Newsletter &amp; Product Updates (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">POST /api/subscribe</code>)</span>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2">
-                    When you subscribe to academic updates via the newsletter form in the footer, your submission is transmitted over an encrypted HTTPS connection to our backend server.
-                  </p>
-                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-600 ">
-                    <li><strong>Data Collected &amp; Stored:</strong> Your submitted email address, submission timestamp, and a generated subscriber identifier.</li>
-                    <li><strong>Purpose:</strong> To send email notifications regarding new calculators, updated grading scale ordinances, or major academic feature releases.</li>
-                    <li><strong>Third-Party Email Relay:</strong> If transactional email delivery is enabled, messages are relayed securely via our transactional email provider (Resend API) solely to transmit the requested message.</li>
-                  </ul>
-                </div>
-
-                {/* 2.2 Contact / Feedback */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/70 border border-slate-200/60 ">
-                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-2">
-                    <FileText className="w-4 h-4 text-blue-600 " />
-                    <span>B. Contact &amp; Feedback Form (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">POST /api/contact</code>)</span>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2">
-                    When you contact our development team through the Contact &amp; Feedback modal, your message is transmitted to our server for human review.
-                  </p>
-                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-600 ">
-                    <li><strong>Data Collected &amp; Stored:</strong> Your name (or &quot;Anonymous Learner&quot; if left blank), email address, subject line, feedback category, message text, optional numerical rating, submission timestamp, and browser User-Agent string.</li>
-                    <li><strong>Purpose:</strong> To respond to your support request, provide calculation assistance, and review user feedback.</li>
-                  </ul>
-                </div>
-
-                {/* 2.3 Report an Issue */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/70 border border-slate-200/60 ">
-                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-2">
-                    <ShieldCheck className="w-4 h-4 text-rose-600 " />
-                    <span>C. Calculation Discrepancy &amp; Bug Report (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">POST /api/report-issue</code>)</span>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2">
-                    When you flag a formula discrepancy or software bug via the Report Issue modal:
-                  </p>
-                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-600 ">
-                    <li><strong>Data Collected &amp; Stored:</strong> Target calculator name, issue title, issue description, expected result, actual result, reporter email (if provided), generated ticket ID, and timestamp.</li>
-                    <li><strong>Purpose:</strong> To debug formula edge cases, correct institution grading scales, and notify you when the issue is resolved.</li>
-                  </ul>
-                </div>
-
-                {/* 2.4 Feature Suggestion */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/70 border border-slate-200/60 ">
-                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-2">
-                    <Laptop className="w-4 h-4 text-teal-600 " />
-                    <span>D. Feature Suggestions (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">POST /api/suggest-feature</code>)</span>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Collects the suggested feature name, category, description, optional email address, and timestamp to prioritize upcoming tools on our public roadmap.
-                  </p>
-                </div>
-
-                {/* 2.5 Operational & Status Endpoints */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/70 border border-slate-200/60 ">
-                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-2">
-                    <Database className="w-4 h-4 text-slate-600 " />
-                    <span>E. Operational &amp; Analytics Endpoints</span>
-                  </h3>
-                  <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 ">
-                    <li><strong>System Health &amp; Stats (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">GET /api/health</code>, <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">GET /api/stats</code>):</strong> Public diagnostic queries that return server uptime, active calculator count, and aggregate submission totals. These endpoints never return individual student data or personal records.</li>
-                    <li><strong>Anonymous Share Counter (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">POST /api/share</code>):</strong> Increments an anonymous integer counter when users click the share button. No user identifier or IP address is stored with the counter.</li>
-                    <li><strong>Backup Verification (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">POST /api/backup-data</code>):</strong> Validates the item count of a user&apos;s client-side data export payload; calculation data is not retained on the server.</li>
-                  </ul>
-                </div>
-              </div>
             </div>
 
-            {/* 3. Storage Location & Security */}
+            {/* 3. Analytics */}
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">3</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Where Submitted Data Is Stored &amp; How It Is Protected</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Analytics: Google Analytics</h2>
               </div>
-              <p className="text-slate-600 leading-relaxed mb-3">
-                Voluntary form submissions are stored securely in dedicated JSON files located within the application&apos;s protected server directory (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">server-data/</code>) on our hosting server:
-              </p>
-              <ul className="list-disc pl-6 space-y-1.5 text-slate-600 text-xs sm:text-sm mb-4">
-                <li><code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">subscribers.json</code>: Stores newsletter subscriber records (email, timestamp, subscription ID).</li>
-                <li><code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">contacts.json</code>: Stores contact, feedback, and support inquiries.</li>
-                <li><code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">issues.json</code>: Stores calculation bug tickets and formula error reports.</li>
-                <li><code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">suggestions.json</code>: Stores community tool suggestions.</li>
-              </ul>
-              <p className="text-slate-600 leading-relaxed text-xs sm:text-sm">
-                <strong>Technical Security Measures:</strong> All transmissions are encrypted using standard TLS/HTTPS. All text inputs are sanitized to strip malicious control characters and HTML injection. Submission endpoints are protected by rate limiting (default 15 requests per 5 minutes per connection) to prevent automated abuse and denial-of-service attempts.
+              <p className="text-slate-600 leading-relaxed mb-4">
+                This site uses Google Analytics (measurement ID G-H9RJ2Q89XF, loaded from
+                googletagmanager.com after the page paints) to count visits and see which
+                calculators are used. Google Analytics may set cookies in your browser and
+                receives standard visit data such as the pages you view, your approximate
+                location, device and browser type, and IP address, under Google&apos;s own
+                privacy policy. It does not receive the grades, scores or names you type into
+                the calculators — those never leave your browser. There are no ads and no
+                cross-site advertising identifiers on this site. You can block analytics with
+                your browser&apos;s tracking protection or an ad blocker and every calculator
+                will still work.
               </p>
             </div>
 
-            {/* 4. Data Retention */}
+            {/* 4. Cookies and Local Storage */}
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">4</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Data Retention Policy</h2>
-              </div>
-              <div className="w-full">
-                <table className="block sm:table w-full text-left text-xs sm:text-sm border-collapse">
-                  <thead className="hidden sm:table-header-group">
-                    <tr className="border-b border-slate-200 text-slate-900 font-bold">
-                      <th className="py-2.5 pr-4">Data Type</th>
-                      <th className="py-2.5 px-4">Storage File</th>
-                      <th className="py-2.5 px-4">Retention Period</th>
-                      <th className="py-2.5 pl-4">Trigger for Deletion</th>
-                    </tr>
-                  </thead>
-                  <tbody className="block sm:table-row-group sm:divide-y divide-slate-200/60 text-slate-600 ">
-                    <tr className="block sm:table-row rounded-xl sm:rounded-none border border-slate-200 sm:border-0 p-3 sm:p-0 mb-3 sm:mb-0">
-                      <td data-label="Data Type" className="block sm:table-cell py-1 sm:py-2.5 sm:pr-4 font-semibold text-slate-800 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Newsletter Email</td>
-                      <td data-label="Storage File" className="block sm:table-cell py-1 sm:py-2.5 sm:px-4 font-mono text-xs before:content-[attr(data-label)] before:mr-2 before:font-sans before:font-bold before:text-slate-900 sm:before:content-none">subscribers.json</td>
-                      <td data-label="Retention Period" className="block sm:table-cell py-1 sm:py-2.5 sm:px-4 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Until unsubscribed</td>
-                      <td data-label="Trigger for Deletion" className="block sm:table-cell py-1 sm:py-2.5 sm:pl-4 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Unsubscribe request or deletion inquiry</td>
-                    </tr>
-                    <tr className="block sm:table-row rounded-xl sm:rounded-none border border-slate-200 sm:border-0 p-3 sm:p-0 mb-3 sm:mb-0">
-                      <td data-label="Data Type" className="block sm:table-cell py-1 sm:py-2.5 sm:pr-4 font-semibold text-slate-800 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Contact / Feedback</td>
-                      <td data-label="Storage File" className="block sm:table-cell py-1 sm:py-2.5 sm:px-4 font-mono text-xs before:content-[attr(data-label)] before:mr-2 before:font-sans before:font-bold before:text-slate-900 sm:before:content-none">contacts.json</td>
-                      <td data-label="Retention Period" className="block sm:table-cell py-1 sm:py-2.5 sm:px-4 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Up to 12 months</td>
-                      <td data-label="Trigger for Deletion" className="block sm:table-cell py-1 sm:py-2.5 sm:pl-4 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Support inquiry resolution or user request</td>
-                    </tr>
-                    <tr className="block sm:table-row rounded-xl sm:rounded-none border border-slate-200 sm:border-0 p-3 sm:p-0 mb-3 sm:mb-0">
-                      <td data-label="Data Type" className="block sm:table-cell py-1 sm:py-2.5 sm:pr-4 font-semibold text-slate-800 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Issue Reports</td>
-                      <td data-label="Storage File" className="block sm:table-cell py-1 sm:py-2.5 sm:px-4 font-mono text-xs before:content-[attr(data-label)] before:mr-2 before:font-sans before:font-bold before:text-slate-900 sm:before:content-none">issues.json</td>
-                      <td data-label="Retention Period" className="block sm:table-cell py-1 sm:py-2.5 sm:px-4 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Until formula is fixed</td>
-                      <td data-label="Trigger for Deletion" className="block sm:table-cell py-1 sm:py-2.5 sm:pl-4 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Bug resolution or verification</td>
-                    </tr>
-                    <tr className="block sm:table-row rounded-xl sm:rounded-none border border-slate-200 sm:border-0 p-3 sm:p-0 mb-3 sm:mb-0">
-                      <td data-label="Data Type" className="block sm:table-cell py-1 sm:py-2.5 sm:pr-4 font-semibold text-slate-800 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Feature Suggestions</td>
-                      <td data-label="Storage File" className="block sm:table-cell py-1 sm:py-2.5 sm:px-4 font-mono text-xs before:content-[attr(data-label)] before:mr-2 before:font-sans before:font-bold before:text-slate-900 sm:before:content-none">suggestions.json</td>
-                      <td data-label="Retention Period" className="block sm:table-cell py-1 sm:py-2.5 sm:px-4 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Roadmap lifecycle</td>
-                      <td data-label="Trigger for Deletion" className="block sm:table-cell py-1 sm:py-2.5 sm:pl-4 before:content-[attr(data-label)] before:mr-2 before:font-bold before:text-slate-900 sm:before:content-none">Feature launch or user request</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* 5. How to Unsubscribe and Delete Data */}
-            <div>
-              <div className="flex items-center gap-2 mb-3">
-                <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">5</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">How to Unsubscribe, Access, or Delete Your Data</h2>
-              </div>
-              <p className="text-slate-600 leading-relaxed mb-4">
-                You maintain complete ownership of your personal information. You have the right to request access to the data we hold regarding your email address, request corrections, or request permanent deletion of all records associated with you.
-              </p>
-              <div className="p-5 rounded-2xl bg-teal-100/80 border border-teal-200/80 space-y-3">
-                <div className="flex items-start gap-3">
-                  <Trash2 className="w-5 h-5 text-teal-700 shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="text-sm font-bold text-teal-900 ">Step-by-Step Data Removal Request</h3>
-                    <p className="text-xs sm:text-sm text-teal-800/90 leading-relaxed mt-1">
-                      To unsubscribe from email communications or permanently delete your contact history from our server storage:
-                    </p>
-                    <ol className="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-teal-800/90 mt-2">
-                      <li>Send an email to <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline hover:text-teal-950 ">{CONTACT_EMAIL}</a>.</li>
-                      <li>Use the subject line: <code className="font-mono bg-teal-100 px-1 py-0.5 rounded font-bold">Data Deletion Request</code> or <code className="font-mono bg-teal-100 px-1 py-0.5 rounded font-bold">Unsubscribe</code>.</li>
-                      <li>Specify the email address you wish to have removed.</li>
-                    </ol>
-                    <p className="text-xs text-teal-800/80 font-medium mt-2">
-                      Our engineering team will purge your record from <code className="font-mono">subscribers.json</code>, <code className="font-mono">contacts.json</code>, and related files within <strong>3 business days</strong> and confirm completion via reply email without charging any fee.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 6. Cookies and Local Storage */}
-            <div>
-              <div className="flex items-center gap-2 mb-3">
-                <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">6</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Browser Storage &amp; Cookies</h2>
               </div>
               <p className="text-slate-600 leading-relaxed mb-3">
-                This application does <strong>not</strong> use tracking cookies, cross-site advertising identifiers, or third-party marketing beacons. We use standard browser <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded font-mono">localStorage</code> solely to preserve your non-sensitive interface preferences across visits:
+                Apart from the Google Analytics cookies described above, we use browser{' '}
+                <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded font-mono">localStorage</code>{' '}
+                on your own device to remember interface preferences and calculator entries
+                (for example a saved GPA course list) between visits. That data stays in your
+                browser; it is not uploaded. Fonts are self-hosted, so no font requests go to
+                Google. A service worker caches the site&apos;s static files on your device so
+                the calculators work offline.
               </p>
-              <ul className="list-disc pl-6 space-y-1.5 text-slate-600 text-xs sm:text-sm">
-                <li><strong>Theme Mode:</strong> Stores your light, dark, or system appearance preference.</li>
-                <li><strong>Active Tool Tab:</strong> Preserves the active calculator sub-tab for your immediate session convenience.</li>
-              </ul>
               <p className="text-slate-600 leading-relaxed text-xs sm:text-sm mt-3">
-                You can purge all browser-stored data at any time through your web browser&apos;s site settings or by using the &quot;Clear Cache&quot; option in our website footer.
+                You can clear all browser-stored data at any time through your browser&apos;s
+                site settings.
               </p>
             </div>
 
-            {/* 7. Third-Party Network Services (Google Fonts & PWA) */}
+            {/* 5. Deletion */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">7</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Third-Party Network Requests &amp; Offline PWA</h2>
+                <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">5</span>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Unsubscribe, Access, or Delete Your Data</h2>
               </div>
-              <div className="space-y-3 text-slate-600 leading-relaxed text-xs sm:text-sm">
-                <p>
-                  <strong>Google Fonts:</strong> To provide legible, high-performance typography, our site loads the Plus Jakarta Sans and Inter font families from Google&apos;s Content Delivery Network (<code className="font-mono text-xs">fonts.googleapis.com</code> and <code className="font-mono text-xs">fonts.gstatic.com</code>). When your browser downloads font files, standard HTTP request metadata (your IP address and browser User-Agent) is transmitted to Google LLC as necessary to serve web assets. No calculation inputs, grades, or personal identifiers are ever transmitted to Google.
-                </p>
-                <p>
-                  <strong>Progressive Web App (PWA) Offline Caching:</strong> We register a local service worker that caches the application&apos;s static HTML, JavaScript bundles, CSS stylesheets, and icon assets on your device. This allows all calculators to function seamlessly offline without an active internet connection. The service worker executes entirely on your device and transmits zero analytics or telemetry.
-                </p>
-              </div>
+              <p className="text-slate-600 leading-relaxed mb-4">
+                To unsubscribe from updates, or to have an email you sent us deleted, email{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>{' '}
+                with the subject &quot;Unsubscribe&quot; or &quot;Data Deletion Request&quot; and
+                the email address concerned. We will delete the matching messages from the
+                mailbox and confirm by reply.
+              </p>
             </div>
 
-            {/* 8. Contact Information */}
+            {/* 6. Contact Information */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">8</span>
+                <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">6</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Contact Email &amp; Inquiries</h2>
               </div>
               <p className="text-slate-600 leading-relaxed mb-4 text-xs sm:text-sm">
@@ -344,7 +201,7 @@ export const PrivacyPolicy: React.FC = () => {
 
             {/* Last Updated line updated to today */}
             <div className="pt-6 border-t border-slate-200/60 text-xs font-mono text-slate-600 ">
-              Last updated: October 4, 2026. Effective immediately for all visitors worldwide.
+              Last updated: December 12, 2026. Effective immediately for all visitors worldwide.
             </div>
           </article>
         </div>

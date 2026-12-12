@@ -94,18 +94,18 @@ export const HOME_FAQS: FAQItem[] = [
       'Subtract the wrong answers from the number of questions, divide by the number of questions and multiply by 100. Missing 3 questions on a 25-question test gives 22 ÷ 25 × 100 = 88%.',
   },
   {
-    id: 'home-spelling-variants',
+    id: 'home-extra-credit-over-100',
     category: 'quick-grade',
-    question: 'Is EasyGradeCalculator the same as EasyGrade, EasyGrader or EZgrade?',
+    question: 'Can a grade go above 100% with extra credit?',
     answer:
-      'Yes. These are different spellings of one free grading tool. Teachers who type ez grade and students who look for an easy grades calculator all want the same thing: a chart that turns the number of questions on a test into percentages and letter grades.',
+      'Yes, if bonus points push the points earned past the points possible: 55 out of 50 is 110%. The chart itself stops at 100%, so use the test grade calculator for scores with bonus points, and check whether your school caps grades at 100%.',
   },
   {
-    id: 'home-free-online',
+    id: 'home-weighted-categories',
     category: 'quick-grade',
-    question: 'Is there a free easy grader online?',
+    question: 'How do weighted categories change a course grade?',
     answer:
-      'Yes. This is a free easy grader online with nothing to install, no account and no limit on how many tests are checked. It also turns up as an online easy grader, an easy online grader or an easy grader free online, and it works as a free EZ grader on a phone as well as a laptop. Students who ask for an EZ grader free of charge, an EZ grader online free or an online easy grader free of sign-ups land on the same page.',
+      'Each category counts by its syllabus weight, not by how many assignments it has. If homework is 20% of the grade at 95% and tests are 80% at 80%, the course grade is 0.20 × 95 + 0.80 × 80 = 83%. The grade calculator on this site works this out category by category.',
   },
   {
     id: 'home-free-grader',
@@ -115,25 +115,25 @@ export const HOME_FAQS: FAQItem[] = [
       'Yes. This page runs in the browser, so scores can be checked straight away. For anyone who wants a free grading calculator or a grading calculator free of subscriptions, the main tools are the test-size chart, the weighted grade calculator and the GPA calculator.',
   },
   {
-    id: 'home-teacher-tool',
+    id: 'home-curve-grades',
     category: 'teachers',
-    question: 'Is this a grade calculator for teachers and a teacher grading tool?',
+    question: 'When should a teacher curve grades?',
     answer:
-      'Yes. Teachers use it as a grading calculator for teachers with a stack of papers, as a teacher grade calculator for a class list and as a teacher grading calculator for quizzes. Some describe it as a teachers grading calculator or a teacher easy grader, others as a grading helper. A teacher calculator for grades and a teacher percentage calculator both come down to the same chart and the same percentage formula.',
+      'A curve fits when a test turned out harder than intended and scores bunch well below the usual range. Adding a flat number of points keeps the gaps between students; a square-root curve helps low scores most. Decide the method before seeing names, and apply it to the whole class the same way.',
   },
   {
-    id: 'home-quick-names',
+    id: 'home-drop-lowest',
     category: 'quick-grade',
-    question: 'Is this the same as QuickGrade, a quick grader or quick grading?',
+    question: 'How much does dropping the lowest score help?',
     answer:
-      'Yes. Whether it is called a quick grader, an easy quick grader or quick grading, the idea is the same: enter the number of questions and read the grade for each wrong-answer count. A QuickGrade calculator needs no setup.',
+      'It depends how far the lowest score sits below the rest. Scores of 70, 85, 90 and 95 average 85; dropping the 70 lifts the average to 90. The drop lowest score calculator on this site shows the before-and-after average for your own scores.',
   },
   {
-    id: 'home-calculator-names',
+    id: 'home-needed-on-final',
     category: 'quick-grade',
-    question: 'Can it be used as an easy grader calculator or an EZ grader calculator?',
+    question: 'How do I work out what I need on the final exam?',
     answer:
-      'Yes. An easy grader calculator, an EZ grader calculator and an EZ grade calculator are the same tool, and so are an easy grading calculator, an online grading calculator and an online grader calculator. It is also a calculator for grading any test, a grades calculator, a grade checker for a single score and a grade calculator easy enough to use between classes. People who type ezgrader online, online ezgrader or grade calculator ez grader get the same chart.',
+      'Banked points are your current grade times the share already graded. Needed score = (target − banked) ÷ final weight. At 84% with a 25% final, an A (90%) needs (90 − 63) ÷ 0.25 = 108%, which is out of reach; the final exam grade calculator shows the highest grade still possible.',
   },
   {
     id: 'home-half-points',

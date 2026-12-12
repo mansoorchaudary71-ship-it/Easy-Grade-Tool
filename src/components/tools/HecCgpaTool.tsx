@@ -101,7 +101,7 @@ export const HecCgpaTool: React.FC = () => {
               </p>
               <p className="m-0 text-sm text-slate-700">
                 {forward.band
-                  ? `Grade ${forward.band.grade}: CGPA ${forward.band.cgpaMin.toFixed(2)}–${forward.band.cgpaMax.toFixed(2)} takes the band minimum, ${forward.hec !== null ? `${forward.hec}%` : 'below 50%'}.`
+                  ? `Grade ${forward.band.grade}: CGPA ${forward.band.cgpaMin.toFixed(2)}–${forward.band.cgpaMax.toFixed(2)} takes the band minimum, ${forward.hec !== null ? `${forward.hec}%` : 'below 50%'}.${roundTo(cgpa, 2) !== cgpa ? ` Your CGPA is rounded to ${roundTo(cgpa, 2).toFixed(2)} for the band lookup, because the HEC bands are 2-decimal ranges.` : ''}`
                   : 'No HEC band covers this value — the D band starts at 0.10.'}
               </p>
               <p className="m-0 text-sm text-slate-600">Use this number on official forms, HEC attestation and FPSC/CSS applications.</p>
@@ -110,7 +110,7 @@ export const HecCgpaTool: React.FC = () => {
               <p className="m-0 text-sm font-bold text-slate-900">Linear estimate (CGPA × 25)</p>
               <p className="m-0 text-4xl font-bold text-slate-900">{roundTo(forward.linear, 2)}%</p>
               <p className="m-0 text-sm text-slate-700">
-                {cgpa.toFixed(2)} × 25 = {roundTo(forward.linear, 2)}%. The everyday estimate — not the HEC rule.
+                {cgpa} × 25 = {roundTo(forward.linear, 2)}%. The everyday estimate — not the HEC rule.
               </p>
               <p className="m-0 text-sm text-slate-600">Commonly accepted for job applications and everyday comparison, but it is an estimate.</p>
             </div>
@@ -139,7 +139,16 @@ export const HecCgpaTool: React.FC = () => {
         )}
       </div>
       <p className="text-sm text-slate-500 m-0">
-        HEC&apos;s band table is the official equivalence for Pakistani universities. For any other scale,
+        HEC&apos;s band table is the official equivalence for Pakistani universities, from HEC&apos;s{' '}
+        <a
+          href="https://www.hec.gov.pk/english/services/universities/Pages/NCES.aspx"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline"
+        >
+          Policy Guidelines for the Implementation of Uniform Semester System
+        </a>
+        . For any other scale,
         use the{' '}
         <Link to="/cgpa-to-percentage-calculator/" className="underline">CGPA to percentage calculator</Link>{' '}
         — it follows each university&apos;s own published formula.

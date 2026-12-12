@@ -209,7 +209,7 @@ export const SEO_ROUTES: Record<ToolKey, RouteSeoConfig> = {
   quick: {
     title: 'Grade Calculator — EZ Grader Chart for Teachers',
     description:
-      'Free EZ grader and grade calculator for teachers. Enter the number of questions to see every score and letter grade, then print the chart or save a PDF.',
+      'Free grade calculator for weighted categories and points: enter scores and weights to see your current course percentage, letter grade and what you need next.',
     canonicalPath: '/grade-calculator/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/grade-calculator/`,
     ogImagePlaceholder: OG_IMAGE_PLACEHOLDERS.quick,

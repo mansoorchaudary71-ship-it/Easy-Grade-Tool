@@ -60,6 +60,7 @@ const PERSONAS: Persona[] = [
       { label: 'Grading scale charts', path: '/grading-scale/' },
       { label: 'Grade curve calculator', path: '/grade-curve-calculator/' },
       { label: 'How many questions can I miss?', path: '/how-many-questions-can-i-miss/' },
+      { label: 'Grading guides and blog', path: '/blog/' },
     ],
   },
   {
@@ -213,8 +214,8 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
       {/* Outcome ticker: verified results and facts, scrolling under the hero */}
       <div className="nova-ticker" aria-label="Example results">
         <div className="nova-ticker-track">
-          <span>17 out of 20 = 85% — a B&nbsp;&nbsp;•&nbsp;&nbsp;3.60 semester GPA, worked example&nbsp;&nbsp;•&nbsp;&nbsp;0 sign-ups&nbsp;&nbsp;•&nbsp;&nbsp;0 student data stored&nbsp;&nbsp;•&nbsp;&nbsp;Print or save as PDF&nbsp;&nbsp;•&nbsp;&nbsp;76 free pages&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-          <span aria-hidden="true">17 out of 20 = 85% — a B&nbsp;&nbsp;•&nbsp;&nbsp;3.60 semester GPA, worked example&nbsp;&nbsp;•&nbsp;&nbsp;0 sign-ups&nbsp;&nbsp;•&nbsp;&nbsp;0 student data stored&nbsp;&nbsp;•&nbsp;&nbsp;Print or save as PDF&nbsp;&nbsp;•&nbsp;&nbsp;76 free pages&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+          <span>17 out of 20 = 85% — a B&nbsp;&nbsp;•&nbsp;&nbsp;3.60 semester GPA, worked example&nbsp;&nbsp;•&nbsp;&nbsp;0 sign-ups&nbsp;&nbsp;•&nbsp;&nbsp;0 student data stored&nbsp;&nbsp;•&nbsp;&nbsp;Print or save as PDF&nbsp;&nbsp;•&nbsp;&nbsp;93 free pages&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+          <span aria-hidden="true">17 out of 20 = 85% — a B&nbsp;&nbsp;•&nbsp;&nbsp;3.60 semester GPA, worked example&nbsp;&nbsp;•&nbsp;&nbsp;0 sign-ups&nbsp;&nbsp;•&nbsp;&nbsp;0 student data stored&nbsp;&nbsp;•&nbsp;&nbsp;Print or save as PDF&nbsp;&nbsp;•&nbsp;&nbsp;93 free pages&nbsp;&nbsp;•&nbsp;&nbsp;</span>
         </div>
       </div>
 
@@ -488,7 +489,7 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
       <section aria-labelledby={`${baseId}-escape`} className="cs-section pb-2">
         <div className="nova2-escape">
           <h2 id={`${baseId}-escape`} className="cs-h2">Looking for a specific calculator?</h2>
-          <p>Search every tool by name — faster than browsing the shelves.</p>
+          <p>Search every tool by name — faster than browsing the shelves. Prefer to read first? The <Link to="/blog/" className="font-semibold underline">grading guides and blog</Link> explain grading systems, curves and GPA in plain language.</p>
           {onOpenCommandPalette ? (
             <button type="button" onClick={onOpenCommandPalette} className="cs-btn cs-btn-primary">
               Search calculators (Ctrl+K)

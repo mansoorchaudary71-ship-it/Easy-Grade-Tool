@@ -22,7 +22,7 @@ export function getEducationalGuideSchema(
 ) {
   const cleanOrigin = canonicalOrigin.replace(/\/+$/, '');
   const isWeighted = routePath.replace(/\/+$/, '') === '/grade-calculator';
-  const normalizedPath = isWeighted ? '/grade-calculator' : '/';
+  const normalizedPath = isWeighted ? '/grade-calculator/' : '/';
   const url = `${cleanOrigin}${normalizedPath}`;
 
   return {
@@ -30,10 +30,10 @@ export function getEducationalGuideSchema(
     '@type': 'Article',
     '@id': `${url}#educational-guide`,
     headline: isWeighted
-      ? 'Weighted Grade Calculator: How to Calculate Weighted Grades'
+      ? 'Grade Calculator — EZ Grader Chart for Teachers'
       : 'Easy Grade Calculator: Grading Percentage & Grade Calculator Guide',
     name: isWeighted
-      ? 'Weighted Grade Calculator: How to Calculate Weighted Grades'
+      ? 'Grade Calculator — EZ Grader Chart for Teachers'
       : 'Easy Grade Calculator: Grading Percentage & Grade Calculator Guide',
     description: isWeighted
       ? 'Guide to weighted grade calculation, how final exam weight affects your course grade, and how to work out the score you need on the final exam.'

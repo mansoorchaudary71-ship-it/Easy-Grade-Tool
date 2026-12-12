@@ -15,7 +15,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   '/easy-grade-calculator/weighted-grade-calculator': '/grade-calculator/',
   '/easy-grade-calculator/test-score': '/test-grade-calculator/',
   '/easy-grade-calculator/gpa': '/gpa-calculator/',
-  '/easy-grade-calculator/semester-gpa-calculator': '/gpa-calculator/',
+  '/easy-grade-calculator/semester-gpa-calculator': '/semester-gpa-calculator/',
   '/easy-grade-calculator': '/grade-calculator/',
   // Short aliases
   '/gpa': '/gpa-calculator/',

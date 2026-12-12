@@ -14,6 +14,7 @@ import {
   CGPA_UNIVERSITIES,
   computeCgpaToPercentage,
 } from '../data/cgpaUniversities';
+import { CGPA_UNIVERSITY_PAGES } from '../data/cgpaUniversityPages';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
 import { BASE_CANONICAL_ORIGIN, CONTACT_EMAIL } from '../data/seoConfig';
@@ -431,6 +432,40 @@ export const CgpaEducationalGuide: React.FC = () => {
             a German 1–6 mark with any formula on this page.
           </p>
 
+          {/* In-content index of every university page (mass audit 2026-12-12):
+              the hub previously linked only 2 of the 26 pages in content and
+              the rest hung off a prev/next daisy chain up to depth 22. */}
+          <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 mt-8 mb-3 tracking-tight">
+            CGPA to Percentage by University
+          </h2>
+          <p className="text-slate-600 leading-relaxed mb-4 text-sm sm:text-base">
+            Each university converts CGPA with its own published formula. Open your
+            university&apos;s page for its exact rule, worked examples and a converter
+            that applies that rule only:
+          </p>
+          <nav aria-label="CGPA to percentage calculators by university" className="mb-8">
+            <ul className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {CGPA_UNIVERSITY_PAGES.map((uni) => (
+                <li key={uni.id} className="m-0">
+                  <Link
+                    to={`/cgpa-to-percentage/${uni.id}/`}
+                    className="flex min-h-[48px] items-center rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-teal-800 no-underline hover:border-teal-600"
+                  >
+                    {uni.name} CGPA to percentage calculator
+                  </Link>
+                </li>
+              ))}
+              <li className="m-0">
+                <Link
+                  to="/cgpa-to-percentage/hec-pakistan/"
+                  className="flex min-h-[48px] items-center rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-teal-800 no-underline hover:border-teal-600"
+                >
+                  HEC Pakistan CGPA to percentage calculator (4.0 band table)
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
           {/* Searchable University Formula Directory */}
           <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 mt-8 mb-3 tracking-tight">
             University-Specific CGPA Conversion Directory &amp; Verification Status
@@ -468,7 +503,13 @@ export const CgpaEducationalGuide: React.FC = () => {
                 {filteredUniversities.map((uni) => (
                   <tr key={uni.id} className="hover:bg-slate-50/80 ">
                     <td className="py-2.5 px-4 font-semibold text-slate-900 ">
-                      {uni.name}
+                      {uni.verified && uni.id !== 'normal' ? (
+                        <Link to={`/cgpa-to-percentage/${uni.id}/`} className="underline">
+                          {uni.name}
+                        </Link>
+                      ) : (
+                        uni.name
+                      )}
                     </td>
                     <td className="py-2.5 px-4 font-mono text-xs font-bold text-teal-700 whitespace-nowrap">
                       {uni.formulaLabel}

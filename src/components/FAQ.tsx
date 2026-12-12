@@ -543,13 +543,6 @@ export const TOOL_FAQS: Record<ToolKey, ToolFaqConfig> = {
           'Quality points are grade points multiplied by credits. For a 3-credit course on the 4.0 scale: A (4.0) = 12, A- (3.7) = 11.1, B+ (3.3) = 9.9, B (3.0) = 9, B- (2.7) = 8.1, C+ (2.3) = 6.9, C (2.0) = 6, D (1.0) = 3 and F (0.0) = 0.',
       },
       {
-        id: 'weighted-vs-unweighted-gpa',
-        category: 'gpa',
-        question: 'What is the difference between weighted and unweighted GPA?',
-        answer:
-          'An unweighted GPA is calculated on a standard 4.0 scale where course difficulty is not considered (an A in a standard class and an A in an advanced course both equate to 4.0). A weighted GPA assigns additional weight (often up to 5.0) to advanced, AP, IB, or Honors courses to reflect increased academic challenge and effort.',
-      },
-      {
         id: 'quality-points-explained',
         category: 'gpa',
         question: 'What are quality points and how are they calculated?',

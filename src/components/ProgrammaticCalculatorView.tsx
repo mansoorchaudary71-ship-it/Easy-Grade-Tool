@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Link } from './SlashLink';
 import { ToolHeading } from './ToolHeading';
+import { PageByline } from './PageByline';
 import { Target, GraduationCap } from 'lucide-react';
 import {
   resolveProgrammaticSeo,
@@ -280,6 +281,7 @@ export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProp
       <div className="programmatic-calc-wrapper w-full max-w-5xl mx-auto space-y-8">
         {/* Hero banner: same slate banner as every other tool page */}
         <ToolHeading badge="Final Grade Calculator" title={entry.h1} description={renderRichText(entry.intentContext)} />
+        <PageByline path="/final-exam-grade-calculator/" className="max-w-4xl text-sm text-slate-500 -mt-4 m-0" />
 
         {/* Interactive Workspace */}
         <section aria-label="Interactive Workspace" className="w-full">
@@ -288,7 +290,7 @@ export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProp
               <FinalExamTargetSolver setToast={setToast} />
 
               <div className="pt-2 pb-6 flex items-center justify-between text-xs text-slate-500 font-mono">
-                <span>Want to break down your grades by category? Use the full course syllabus solver below:</span>
+                <span>Separate tool: break your current grade down by category below. It starts from the same example (84% coursework, 25% final, 90% target) but keeps its own inputs, so edit it independently of the solver above.</span>
               </div>
 
               <GradeCalculator
@@ -298,6 +300,8 @@ export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProp
                 initialMode={entry.mode}
                 initialScale={entry.scale}
                 initialCourseName={entry.courseName}
+                initialTargetGrade="90"
+                initialFinalWeight="25"
                 hideHeading={true}
                 hideSeo={true}
               />

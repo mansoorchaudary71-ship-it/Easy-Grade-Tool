@@ -58,7 +58,7 @@ export const AboutMethodology: React.FC = () => {
               Grading policies vary dramatically across schools, departments, and professors. Some syllabi use pure point totals; others assign percentage weights to exams, lab work, and homework; and colleges evaluate transcripts using weighted GPA credit hours.
             </p>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
-              We created <strong>Easy Grade Tool</strong> to provide students, parents, and educators with an immediate, mathematically rigorous, and tracker-free toolset—including our <Link to="/" className="text-teal-700 font-semibold underline hover:text-teal-600">Quick Grade Chart</Link>, <Link to="/grade-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Weighted Grade Calculator</Link>, <Link to="/gpa-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">4.0 GPA Calculator</Link>, and <Link to="/cgpa-to-percentage-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">CGPA to Percentage Calculator</Link>. Every formula on this site is documented below and covered by our <Link to="/privacy" className="text-teal-700 font-semibold underline hover:text-teal-600">Client-Side Privacy Policy</Link>.
+              We created <strong>Easy Grade Tool</strong> to provide students, parents, and educators with an immediate, mathematically rigorous toolset—including our <Link to="/" className="text-teal-700 font-semibold underline hover:text-teal-600">Quick Grade Chart</Link>, <Link to="/grade-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Weighted Grade Calculator</Link>, <Link to="/gpa-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">4.0 GPA Calculator</Link>, and <Link to="/cgpa-to-percentage-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">CGPA to Percentage Calculator</Link>. Every formula on this site is documented below and covered by our <Link to="/privacy" className="text-teal-700 font-semibold underline hover:text-teal-600">Client-Side Privacy Policy</Link>.
             </p>
           </section>
 
@@ -71,7 +71,7 @@ export const AboutMethodology: React.FC = () => {
               Easy Grade Tool is built and maintained by{' '}
               {SITE_OWNER ? <><strong>{SITE_OWNER.name}</strong> ({SITE_OWNER.jobTitle.toLowerCase()})</> : <>the <strong>Easy Grade Tool team</strong></>}.
               {ACADEMIC_REVIEWER ? ` Grading methodology is reviewed by ${ACADEMIC_REVIEWER.name}, ${ACADEMIC_REVIEWER.credential}.` : ''}{' '}
-              The site has no ads, no accounts and no tracking; calculations run in your browser.
+              The site has no ads and no accounts; calculations run in your browser. It does use Google Analytics to count visits, as disclosed in the privacy policy — calculator inputs are never sent anywhere.
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-relaxed text-slate-600 ">
               <li>Every formula is written as a plain function and checked by automated tests before each release, including the worked examples printed on the calculator pages.</li>
@@ -354,19 +354,19 @@ export const AboutMethodology: React.FC = () => {
                   Trust, Authority &amp; Contact
                 </span>
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900 m-0">
-                  4. Author &amp; Engineering Team
+                  4. Author &amp; Maintainer
                 </h2>
               </div>
             </div>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              <strong>Easy Grade Tool</strong> is actively designed and maintained by a dedicated software engineer specializing in offline-first web technologies, mathematical algorithms, and student utility tools.
+              <strong>Easy Grade Tool</strong> is designed and maintained by Muhammad Mansoor Haidar, its owner and developer. There is no separate engineering or editorial team: the same person builds the calculators, checks the formulas and answers correction emails.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-white/80 border border-slate-200/60 space-y-1">
                 <div className="text-xs font-mono text-slate-500 uppercase tracking-wider">Maintainer &amp; Support</div>
-                <div className="font-bold text-sm text-slate-900 ">Engineering &amp; Editorial Team</div>
+                <div className="font-bold text-sm text-slate-900 ">Muhammad Mansoor Haidar — owner and developer</div>
                 <div className="text-xs text-slate-600 font-medium">
                   Direct communication: <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal-600 hover:underline font-semibold break-all">{CONTACT_EMAIL}</a>
                 </div>

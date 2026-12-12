@@ -10,6 +10,9 @@ import { SITE_OWNER } from '../data/siteIdentity.ts';
 /** About, privacy, terms and the 404 page are not articles. */
 const NON_ARTICLE_PATHS = new Set([
   '/about', '/privacy', '/terms', '/methodology', '/about-methodology', '/privacy-policy', '/terms-of-service', '/404',
+  // Contact/disclaimer are trust pages and /blog/ is an index, not articles
+  // (mass audit 2026-12-12). Blog posts (/blog/<slug>/) keep BlogPosting.
+  '/contact', '/disclaimer', '/blog',
 ]);
 
 function cleanPath(pathOrUrl: string): string {
@@ -24,7 +27,8 @@ export function shouldHaveArticle(pathOrUrl: string): boolean {
 /** Longer, guide-style headlines that the two hub pages already used before this round. */
 const HEADLINE_OVERRIDES: Record<string, string> = {
   '/': 'Easy Grade Calculator: Grading Percentage & Grade Calculator Guide',
-  '/grade-calculator': 'Weighted Grade Calculator: How to Calculate Weighted Grades',
+  // /grade-calculator/ uses its own title: the old "Weighted Grade
+  // Calculator..." override named a different page (mass audit 2026-12-12).
 };
 
 function absolute(url: string): string {

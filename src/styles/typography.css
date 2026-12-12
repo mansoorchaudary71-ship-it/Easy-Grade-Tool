@@ -82,7 +82,7 @@ html .elev-chrome input[type="text"].header-search-field {
 }
 
 /* 7. Keyboard focus inside the header uses the blue ring (the tools keep the site-wide ring) */
-.elev-chrome :focus-visible { outline: none; }
+.elev-chrome :focus-visible { outline: 2px solid #2457F5; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(36, 87, 245, 0.25); }
 
 @media print {
   body { letter-spacing: normal; }

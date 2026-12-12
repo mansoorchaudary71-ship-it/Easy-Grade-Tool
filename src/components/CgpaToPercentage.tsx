@@ -30,6 +30,7 @@ import {
   getUniversityById,
 } from '../data/cgpaUniversities';
 import { ToolHeading } from './ToolHeading';
+import { PageByline } from './PageByline';
 import { SEO } from './SEO';
 import { SEO_ROUTES } from '../data/seoConfig';
 import { AmbientAura } from './AmbientAura';
@@ -54,7 +55,7 @@ const SCALES: { value: CgpaScale; label: string; badge: string; multiplierNote: 
     value: 10.0,
     label: '10.0 Scale',
     badge: 'India / UGC / CBSE',
-    multiplierNote: 'Supports 30+ university-specific ordinances & × 9.5 standard',
+    multiplierNote: 'Supports 25 verified university formulas, the HEC Pakistan band table & × 9.5 standard',
   },
   {
     value: 5.0,
@@ -525,11 +526,12 @@ export const CgpaToPercentage: React.FC<CgpaToPercentageProps> = ({
       )}
       {!hideHeading && (
         <ToolHeading
-          badge="30+ University Formulas • 10.0 / 5.0 / 4.0 Scales"
+          badge="25 University Formulas + HEC Pakistan • 10.0 / 5.0 / 4.0 Scales"
           title="CGPA to Percentage Calculator"
           description="This CGPA to percentage calculator converts your 10.0, 5.0, or 4.0 scale CGPA into an exact percentage using verified university ordinances (VTU, Mumbai University, MAKAUT, GTU, SPPU, Anna University, BHU) or standard UGC/CBSE multipliers."
         />
       )}
+      {!hideHeading && <PageByline path="/cgpa-to-percentage-calculator/" className="max-w-4xl text-sm text-slate-500 -mt-6 mb-6 m-0" />}
 
       {/* PART 1: MAIN CGPA TO PERCENTAGE CALCULATOR (Uniformed UI/UX Container) */}
       <div className="relative tool-layout font-sans" data-print-area data-print-title="CGPA to Percentage Conversion">

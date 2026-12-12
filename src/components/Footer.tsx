@@ -25,7 +25,6 @@ import {
   Send,
   CheckCircle2,
   FileText,
-  Loader2,
   MessageSquare,
   Bug,
   PlusCircle,
@@ -39,7 +38,6 @@ import { isSamePath } from '../utils/paths';
 import { ToolKey } from '../types';
 import { preloadTool } from '../utils/toolPreloader';
 import { SITE_URL } from '../data/seoConfig';
-import { submitForm } from '../utils/formSubmit';
 import { Logo } from './Logo';
 
 export interface FooterProps {
@@ -167,7 +165,6 @@ export const Footer: React.FC<FooterProps> = ({
 
   // Newsletter subscribe form state
   const [subscribeEmail, setSubscribeEmail] = useState<string>('');
-  const [subscribeLoading, setSubscribeLoading] = useState<boolean>(false);
   const [subscribeMessage, setSubscribeMessage] = useState<{ text: string; isError?: boolean } | null>(null);
   // Long footer link columns show a few links first and expand with the "More" button
   // undefined = automatic (collapsed, or open when the visitor is on a hidden link); true/false = the visitor's own choice
@@ -183,7 +180,6 @@ export const Footer: React.FC<FooterProps> = ({
   const [contactEmail, setContactEmail] = useState<string>('');
   const [contactSubject, setContactSubject] = useState<string>('General Feedback');
   const [contactMessage, setContactMessage] = useState<string>('');
-  const [contactLoading, setContactLoading] = useState<boolean>(false);
   const [contactSuccess, setContactSuccess] = useState<string | null>(null);
   const [contactError, setContactError] = useState<string | null>(null);
 
@@ -192,7 +188,6 @@ export const Footer: React.FC<FooterProps> = ({
   const [issueTitle, setIssueTitle] = useState<string>('');
   const [issueDescription, setIssueDescription] = useState<string>('');
   const [issueEmail, setIssueEmail] = useState<string>('');
-  const [issueLoading, setIssueLoading] = useState<boolean>(false);
   const [issueSuccess, setIssueSuccess] = useState<string | null>(null);
   const [issueError, setIssueError] = useState<string | null>(null);
 
@@ -201,7 +196,6 @@ export const Footer: React.FC<FooterProps> = ({
   const [featureCategory, setFeatureCategory] = useState<string>('New Grading Scale');
   const [featureDescription, setFeatureDescription] = useState<string>('');
   const [featureEmail, setFeatureEmail] = useState<string>('');
-  const [featureLoading, setFeatureLoading] = useState<boolean>(false);
   const [featureSuccess, setFeatureSuccess] = useState<string | null>(null);
   const [featureError, setFeatureError] = useState<string | null>(null);
 
@@ -303,12 +297,14 @@ export const Footer: React.FC<FooterProps> = ({
     };
   }, [activeModal]);
 
-  // API Base resolution (supports custom backend or default relative /api)
-  const API_BASE = (
-    (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_URL) ||
-    (typeof process !== 'undefined' && process?.env?.VITE_API_URL) ||
-    ''
-  ).replace(/\/+$/, '');
+  // The site is static (GitHub Pages): there is no /api backend and no form
+  // relay configured, so these forms can never POST anywhere (mass audit
+  // 2026-12-12, H2). They compose a prefilled email to CONTACT_EMAIL in the
+  // visitor's own mail app instead — the one delivery path that works, with
+  // no fake success state.
+  const openMailto = (subject: string, body: string) => {
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   const saveLocalOfflineSubmission = (key: string, item: any) => {
     try {
@@ -332,153 +328,79 @@ export const Footer: React.FC<FooterProps> = ({
     }
   };
 
-  // 1. Working Newsletter Subscribe button (connected to backend POST /api/subscribe)
-  const handleSubscribe = async (e: React.FormEvent) => {
+  // 1. Newsletter subscribe: opens a prefilled email (static hosting, no backend)
+  const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = subscribeEmail.trim();
-
     if (!clean) {
       setSubscribeMessage({ text: 'Please enter your email address to subscribe.', isError: true });
       if (setToast) setToast('Please enter your email address.');
       return;
     }
-
     if (!clean.includes('@') || !clean.includes('.')) {
       setSubscribeMessage({ text: 'Please enter a valid email format (e.g. name@school.edu).', isError: true });
       if (setToast) setToast('Please enter a valid email format.');
       return;
     }
-
-    setSubscribeLoading(true);
-    setSubscribeMessage(null);
-
-    try {
-      const result = await submitForm('subscribe', { email: clean }, API_BASE);
-      if (result.ok) {
-        setSubscribeMessage({ text: result.message || 'Subscribed! Thank you.', isError: false });
-        setSubscribeEmail('');
-        if (setToast) setToast('Subscribed to Easy Grade updates!');
-      } else {
-        setSubscribeMessage({ text: `We could not send that right now. Please email ${CONTACT_EMAIL} directly.`, isError: true });
-        if (setToast) setToast('Could not subscribe right now.');
-      }
-    } finally {
-      setSubscribeLoading(false);
-    }
+    openMailto(
+      'Subscribe to Easy Grade Tool updates',
+      `Please add ${clean} to the Easy Grade Tool updates list.`
+    );
+    setSubscribeMessage({
+      text: `Your email app should open with a prefilled message to ${CONTACT_EMAIL} — press send there to subscribe.`,
+      isError: false,
+    });
   };
 
-  // 2. Working Contact Form button (connected to backend POST /api/contact)
-  const handleContactSubmit = async (e: React.FormEvent) => {
+  // 2. Contact & feedback: opens a prefilled email
+  const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactEmail.trim() || !contactMessage.trim()) {
       setContactError('Please enter both your email address and a message.');
       return;
     }
-
-    setContactLoading(true);
     setContactError(null);
-    setContactSuccess(null);
-
-    const payload = {
-      name: contactName,
-      email: contactEmail,
-      subject: contactSubject,
-      message: contactMessage,
-      category: contactSubject,
-    };
-
-    try {
-      const result = await submitForm('contact', payload, API_BASE);
-      if (result.ok) {
-        setContactSuccess(result.message || 'Thank you! Your message was sent to our team.');
-        setContactMessage('');
-        if (setToast) setToast('Message sent successfully!');
-        setTimeout(() => {
-          setActiveModal(null);
-          setContactSuccess(null);
-        }, 2200);
-      } else {
-        setContactError(`We could not send that right now. Please email ${CONTACT_EMAIL} directly.`);
-      }
-    } finally {
-      setContactLoading(false);
-    }
+    openMailto(
+      `Easy Grade Tool — ${contactSubject}`,
+      `${contactMessage}\n\nFrom: ${contactName.trim() || '(no name given)'} <${contactEmail.trim()}>`
+    );
+    setContactSuccess(
+      `Your email app should open with this message addressed to ${CONTACT_EMAIL} — press send there to deliver it.`
+    );
   };
 
-  // 3. Working Report Issue button (connected to backend POST /api/report-issue)
-  const handleReportIssueSubmit = async (e: React.FormEvent) => {
+  // 3. Report an issue: opens a prefilled email
+  const handleReportIssueSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!issueDescription.trim()) {
       setIssueError('Please provide details about the issue or calculation discrepancy.');
       return;
     }
-
-    setIssueLoading(true);
     setIssueError(null);
-    setIssueSuccess(null);
-
-    const payload = {
-      tool: issueTool,
-      title: issueTitle || `${issueTool} Issue`,
-      description: issueDescription,
-      email: issueEmail,
-    };
-
-    try {
-      const result = await submitForm('report-issue', payload, API_BASE);
-      if (result.ok) {
-        setIssueSuccess(result.message || 'Thank you! Your report was sent.');
-        setIssueDescription('');
-        setIssueTitle('');
-        if (setToast) setToast('Bug report submitted!');
-        setTimeout(() => {
-          setActiveModal(null);
-          setIssueSuccess(null);
-        }, 2200);
-      } else {
-        setIssueError(`We could not send that right now. Please email ${CONTACT_EMAIL} directly.`);
-      }
-    } finally {
-      setIssueLoading(false);
-    }
+    openMailto(
+      `Easy Grade Tool issue — ${issueTool}${issueTitle.trim() ? `: ${issueTitle.trim()}` : ''}`,
+      `${issueDescription}\n\nTool: ${issueTool}${issueEmail.trim() ? `\nReply to: ${issueEmail.trim()}` : ''}`
+    );
+    setIssueSuccess(
+      `Your email app should open with this report addressed to ${CONTACT_EMAIL} — press send there to deliver it.`
+    );
   };
 
-  // 4. Working Suggest Feature button (connected to backend POST /api/suggest-feature)
-  const handleSuggestFeatureSubmit = async (e: React.FormEvent) => {
+  // 4. Request a feature: opens a prefilled email
+  const handleSuggestFeatureSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!featureName.trim() || !featureDescription.trim()) {
       setFeatureError('Please provide both a name and a description for your feature request.');
       return;
     }
-
-    setFeatureLoading(true);
     setFeatureError(null);
-    setFeatureSuccess(null);
-
-    const payload = {
-      featureName: featureName.trim(),
-      category: featureCategory,
-      description: featureDescription.trim(),
-      email: featureEmail.trim(),
-    };
-
-    try {
-      const result = await submitForm('suggest-feature', payload, API_BASE);
-      if (result.ok) {
-        setFeatureSuccess(result.message || 'Thank you! Your feature idea was sent.');
-        setFeatureName('');
-        setFeatureDescription('');
-        if (setToast) setToast('Feature request sent!');
-        setTimeout(() => {
-          setActiveModal(null);
-          setFeatureSuccess(null);
-        }, 2200);
-      } else {
-        setFeatureError(`We could not send that right now. Please email ${CONTACT_EMAIL} directly.`);
-      }
-    } finally {
-      setFeatureLoading(false);
-    }
+    openMailto(
+      `Easy Grade Tool feature request — ${featureName.trim()}`,
+      `${featureDescription.trim()}\n\nCategory: ${featureCategory}${featureEmail.trim() ? `\nReply to: ${featureEmail.trim()}` : ''}`
+    );
+    setFeatureSuccess(
+      `Your email app should open with this request addressed to ${CONTACT_EMAIL} — press send there to deliver it.`
+    );
   };
 
   // 7. Working Copy Email button
@@ -557,7 +479,7 @@ export const Footer: React.FC<FooterProps> = ({
     <>
       <footer className="site-footer relative mt-16 mb-4 mx-3 sm:mx-6 rounded-[28px] overflow-hidden font-sans" aria-label="Site footer">
         <style dangerouslySetInnerHTML={{ __html: FOOTER_PREMIUM_CSS }} />
-        {/* Newsletter band (Coursera-style pale-blue strip above the link columns). Backed by POST /api/subscribe */}
+        {/* Newsletter band (Coursera-style pale-blue strip above the link columns). Subscribe opens a prefilled email — static hosting has no backend. */}
         <section aria-label="Newsletter" className="cs-news">
           <div className="cs-container">
           <div className="cs-news-card">
@@ -588,18 +510,11 @@ export const Footer: React.FC<FooterProps> = ({
                   autoComplete="email"
                   className="cs-input min-w-0 flex-1"
                 />
-                <button type="submit" disabled={subscribeLoading} className="cs-btn cs-btn-primary">
-                  {subscribeLoading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                      <span>Subscribing...</span>
-                    </>
-                  ) : (
-                    <>
+                <button type="submit" className="cs-btn cs-btn-primary">
+                  <>
                       <span>Subscribe</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </>
-                  )}
                 </button>
               </form>
               <p className="cs-news-fine">
@@ -778,7 +693,7 @@ export const Footer: React.FC<FooterProps> = ({
                         setActiveModal('reportIssue');
                       }}
                       className={linkCls}
-                      title="Report a calculation error or UI bug directly to backend ticket system"
+                      title="Report a calculation error or UI bug by email"
                     >
                       Report an Issue
                     </button>
@@ -897,7 +812,7 @@ export const Footer: React.FC<FooterProps> = ({
       </footer>
 
       {/* ========================================================================= */}
-      {/* MODAL 1: CONTACT & FEEDBACK (Submits to POST /api/contact) */}
+      {/* MODAL 1: CONTACT & FEEDBACK (opens a prefilled email) */}
       {/* ========================================================================= */}
       {activeModal === 'contact' && (
         <div
@@ -946,7 +861,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <div className="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h4 className="text-sm font-bold text-slate-900 ">Message Sent!</h4>
+                <h4 className="text-sm font-bold text-slate-900 ">Almost there</h4>
                 <p className="text-xs text-slate-600 max-w-sm mx-auto">{contactSuccess}</p>
               </div>
             ) : (
@@ -1051,20 +966,13 @@ export const Footer: React.FC<FooterProps> = ({
                     </button>
                     <button
                       type="submit"
-                      disabled={contactLoading}
+                     
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full transition-all cursor-pointer shadow-xs disabled:opacity-60"
                     >
-                      {contactLoading ? (
-                        <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          <span>Sending...</span>
-                        </>
-                      ) : (
-                        <>
+                      <>
                           <Send className="w-3.5 h-3.5" />
-                          <span>Send Message</span>
+                          <span>Send via email</span>
                         </>
-                      )}
                     </button>
                   </div>
                 </div>
@@ -1075,7 +983,7 @@ export const Footer: React.FC<FooterProps> = ({
       )}
 
       {/* ========================================================================= */}
-      {/* MODAL 2: REPORT ISSUE / BUG (Submits to POST /api/report-issue) */}
+      {/* MODAL 2: REPORT ISSUE / BUG (opens a prefilled email) */}
       {/* ========================================================================= */}
       {activeModal === 'reportIssue' && (
         <div
@@ -1118,7 +1026,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <div className="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h4 className="text-sm font-bold text-slate-900 ">Issue Logged!</h4>
+                <h4 className="text-sm font-bold text-slate-900 ">Almost there</h4>
                 <p className="text-xs text-slate-600 max-w-sm mx-auto">{issueSuccess}</p>
               </div>
             ) : (
@@ -1212,20 +1120,13 @@ export const Footer: React.FC<FooterProps> = ({
                   </button>
                   <button
                     type="submit"
-                    disabled={issueLoading}
+                   
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full transition-all cursor-pointer shadow-xs disabled:opacity-60"
                   >
-                    {issueLoading ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Logging...</span>
-                      </>
-                    ) : (
-                      <>
+                    <>
                         <Bug className="w-3.5 h-3.5" />
-                        <span>Submit Ticket</span>
+                        <span>Report via email</span>
                       </>
-                    )}
                   </button>
                 </div>
               </form>
@@ -1235,7 +1136,7 @@ export const Footer: React.FC<FooterProps> = ({
       )}
 
       {/* ========================================================================= */}
-      {/* MODAL 3: REQUEST A FEATURE (Submits to POST /api/suggest-feature) */}
+      {/* MODAL 3: REQUEST A FEATURE (opens a prefilled email) */}
       {/* ========================================================================= */}
       {activeModal === 'suggestFeature' && (
         <div
@@ -1278,7 +1179,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <div className="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h4 className="text-sm font-bold text-slate-900 ">Feature Submitted!</h4>
+                <h4 className="text-sm font-bold text-slate-900 ">Almost there</h4>
                 <p className="text-xs text-slate-600 max-w-sm mx-auto">{featureSuccess}</p>
               </div>
             ) : (
@@ -1371,20 +1272,13 @@ export const Footer: React.FC<FooterProps> = ({
                   </button>
                   <button
                     type="submit"
-                    disabled={featureLoading}
+                   
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full transition-all cursor-pointer shadow-xs disabled:opacity-60"
                   >
-                    {featureLoading ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Submitting...</span>
-                      </>
-                    ) : (
-                      <>
+                    <>
                         <Send className="w-3.5 h-3.5" />
-                        <span>Submit Idea</span>
+                        <span>Send via email</span>
                       </>
-                    )}
                   </button>
                 </div>
               </form>

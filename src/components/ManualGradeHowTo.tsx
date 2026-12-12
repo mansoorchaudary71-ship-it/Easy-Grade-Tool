@@ -92,7 +92,7 @@ export function getHowToSchema(
   routePath: string = '/'
 ) {
   const cleanOrigin = canonicalOrigin.replace(/\/+$/, '');
-  const normalizedPath = routePath === '/grade-calculator' ? '/grade-calculator' : '/';
+  const normalizedPath = routePath.replace(/\/+$/, '') === '/grade-calculator' ? '/grade-calculator/' : '/';
   const url = `${cleanOrigin}${normalizedPath}`;
 
   return {

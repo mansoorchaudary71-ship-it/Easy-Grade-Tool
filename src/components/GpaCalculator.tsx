@@ -4,6 +4,7 @@ import { Plus, X, Download, Printer } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { ToolHeading } from './ToolHeading';
+import { PageByline } from './PageByline';
 import { SEO } from './SEO';
 import { INITIAL_COURSES } from '../data/constants';
 import { CourseItem } from '../types';
@@ -234,6 +235,7 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
           description="Use our free projected GPA calculator to enter your courses and credit hours and see your semester and overall GPA before grades post."
         />
       )}
+      {!hideHeading && <PageByline path="/gpa-calculator/" className="max-w-4xl text-sm text-slate-500 -mt-6 mb-6 m-0" />}
 
       <div className="relative tool-layout font-sans" data-print-area data-print-title="GPA Calculation Report">
         <AmbientAura />
@@ -308,6 +310,25 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
                 />
               </div>
             </div>
+            {(() => {
+              const priorGpa = Number(priorCumulativeGpa);
+              const priorCredits = Number(priorCreditsEarned);
+              const gpaEntered = priorCumulativeGpa.trim() !== '';
+              const creditsEntered = priorCreditsEarned.trim() !== '';
+              const gpaInvalid = gpaEntered && (isNaN(priorGpa) || priorGpa < 0 || priorGpa > 4.33);
+              const creditsInvalid = creditsEntered && (isNaN(priorCredits) || priorCredits <= 0);
+              const incomplete = (gpaEntered && !creditsEntered) || (creditsEntered && !gpaEntered);
+              if (!gpaInvalid && !creditsInvalid && !incomplete) return null;
+              return (
+                <p role="alert" className="m-0 text-sm font-semibold text-rose-700">
+                  {gpaInvalid
+                    ? 'Prior cumulative GPA must be between 0 and 4.33 — it is not included in the cumulative GPA until it is fixed.'
+                    : creditsInvalid
+                      ? 'Prior credits earned must be a number above 0 — the prior history is not included until it is fixed.'
+                      : 'Enter both prior GPA and prior credits to include your history in the cumulative GPA.'}
+                </p>
+              );
+            })()}
           </div>
 
           {/* Courses Section Divider with Increased Vertical Margin */}
@@ -770,7 +791,7 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
                 Need to Convert a 10.0, 5.0, or 4.0 CGPA to Percentage?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Use our dedicated <strong>CGPA to Percentage Calculator</strong> with 30+ verified Indian and international university ordinances (VTU, Mumbai University, MAKAUT, GTU, SPPU, Anna University, BHU, and CBSE × 9.5).
+                Use our dedicated <strong>CGPA to Percentage Calculator</strong> with 25 verified university and board formulas plus the HEC Pakistan band table (VTU, Mumbai University, MAKAUT, GTU, SPPU, Anna University, BHU, and CBSE × 9.5).
               </p>
             </div>
             <Link

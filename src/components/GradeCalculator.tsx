@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { gradeTone } from '../utils/gradeTone';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { ToolHeading } from './ToolHeading';
+import { PageByline } from './PageByline';
 import { SEO } from './SEO';
 import { AssessmentItem, CalculationMode, GradingScaleType } from '../types';
 import { INITIAL_ASSESSMENTS } from '../data/constants';
@@ -29,6 +30,9 @@ export interface GradeCalculatorProps {
   initialMode?: CalculationMode;
   initialScale?: GradingScaleType;
   initialCourseName?: string;
+  /** Target-final simulator defaults (final-exam page passes its solver's 90 / 25 so both tools agree). */
+  initialTargetGrade?: string;
+  initialFinalWeight?: string;
   hideHeading?: boolean;
   /**
    * Set when a parent already renders <SEO> for this page. On / and /grade-calculator this component
@@ -108,6 +112,8 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
   initialMode,
   initialScale = 'standard',
   initialCourseName,
+  initialTargetGrade,
+  initialFinalWeight,
   hideHeading = false,
   hideSeo = false,
 }) => {
@@ -123,8 +129,8 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
   const [mode, setMode] = useState<'weighted' | 'points'>(() => (initialMode === 'points' ? 'points' : 'weighted'));
   const [scaleType, setScaleType] = useState<GradingScaleType>(initialScale);
   const [courseName] = useState<string>(initialCourseName || '');
-  const [targetGrade, setTargetGrade] = useState<string>('90');
-  const [finalWeight, setFinalWeight] = useState<string>('20');
+  const [targetGrade, setTargetGrade] = useState<string>(initialTargetGrade ?? '90');
+  const [finalWeight, setFinalWeight] = useState<string>(initialFinalWeight ?? '20');
 
   const [items, setItems] = useState<AssessmentItem[]>(() => {
     if (initialItems && initialItems.length > 0) return initialItems;
@@ -271,11 +277,11 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
   const heading = (
     <ToolHeading
       badge={calcTab === 'quick-chart' ? 'Quick Grade' : 'Grade Calculator'}
-      title={calcTab === 'quick-chart' ? 'EZ Grader Chart & Easy Grade Calculator' : 'Grade Calculator — EZ Grader Chart for Teachers'}
+      title={calcTab === 'quick-chart' ? 'EZ Grader Chart & Easy Grade Calculator' : 'Grade Calculator'}
       description={
         calcTab === 'quick-chart'
           ? 'Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.'
-          : 'Grade any test or paper: enter the points earned and the points possible to see the percentage and letter grade, or build the EZ grader chart for the whole test.'
+          : 'Work out your course grade from weighted categories or total points: enter each score with its weight to see your current percentage, letter grade and what you need on the final.'
       }
     >
       {bannerChildren}
@@ -305,6 +311,14 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
           </div>
         </div>
       ) : heading)}
+
+      {!hideHeading && (
+        <PageByline
+          path={isHomeRoute ? '/' : '/grade-calculator/'}
+          className="max-w-4xl text-sm text-slate-500 mb-6 m-0"
+        />
+      )}
+
 
       {calcTab === 'quick-chart' ? (
         <div id="panel-quick-chart" className="w-full max-w-full pt-1">

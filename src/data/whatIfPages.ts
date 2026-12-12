@@ -136,6 +136,8 @@ const whatIfPage: ToolPageEntry = {
     { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'See which category is dragging the current grade down.' },
     { path: '/points-needed-for-an-a-calculator/', label: 'Points needed for an A', blurb: 'The exact points the next assessment needs.' },
     { path: '/semester-grade-calculator/', label: 'Semester grade calculator', blurb: 'Combine whole terms into one semester grade.' },
+    { path: '/drop-lowest-score-calculator/', label: 'Drop lowest score calculator', blurb: 'How much dropping your worst score lifts the average.' },
+    { path: '/zero-impact-calculator/', label: 'Zero impact calculator', blurb: 'What one zero does to your grade, and how to recover.' },
   ],
 };
 
@@ -373,6 +375,7 @@ const dropLowestPage: ToolPageEntry = {
     { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Grade a single test with bonus points and penalties.' },
     { path: '/what-if-grade-calculator/', label: 'What-if grade calculator', blurb: 'Simulate the next score before it is graded.' },
     { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Average each category, then weight them together.' },
+    { path: '/zero-impact-calculator/', label: 'Zero impact calculator', blurb: 'What a zero does when it cannot be dropped.' },
   ],
 };
 
@@ -496,6 +499,7 @@ const zeroImpactPage: ToolPageEntry = {
     { path: '/points-needed-for-an-a-calculator/', label: 'Points needed for an A', blurb: 'The exact points the next assessment needs.' },
     { path: '/average-grade-calculator/', label: 'Average grade calculator', blurb: 'Average the scores that remain.' },
     { path: '/semester-grade-calculator/', label: 'Semester grade calculator', blurb: 'See the zero’s effect across a whole semester.' },
+    { path: '/drop-lowest-score-calculator/', label: 'Drop lowest score calculator', blurb: 'Whether dropping the zero is allowed to save the average.' },
   ],
 };
 

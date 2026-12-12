@@ -161,9 +161,9 @@ export const GpaLetterTool: React.FC<GpaLetterToolProps> = ({ defaultDirection =
       </section>
 
       <section aria-label="Grade point table" className="max-w-4xl">
-        <h3 className="text-base font-bold text-slate-900 m-0 mb-2">
+        <h2 className="text-base font-bold text-slate-900 m-0 mb-2">
           {scaleKey === 'plus' ? 'Plus / minus' : 'A–F'} scale: letter to grade points
-        </h3>
+        </h2>
         <div className="overflow-x-auto rounded-2xl border border-slate-200 ">
           <table className="w-full text-left text-sm border-collapse bg-white ">
             <thead>

@@ -248,6 +248,7 @@ export function buildWeightedGpaPage(): ToolPageEntry {
       { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper with the EZ grader chart.' },
       { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Build a course percentage from weighted categories.' },
       { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test score into the letter grade behind a GPA.' },
+      { path: '/ib-score-to-gpa-converter/', label: 'IB score to GPA converter', blurb: 'Turn IB subject scores (1–7) into a 4.0 GPA first.' },
     ],
   };
 }
@@ -323,6 +324,13 @@ export function buildWeightedVsUnweightedPage(): ToolPageEntry {
           'The two numbers can rank two students in opposite orders, and that is the clearest proof that they measure different things. Take two students with four courses each. The first takes four regular courses and earns four As: unweighted 4.00, weighted 4.00. The second takes four AP courses with a 1.0 bonus and earns two As and two Bs: unweighted ' +
             `${((4.0 + 4.0 + 3.0 + 3.0) / 4).toFixed(2)}, weighted ${((5.0 + 5.0 + 4.0 + 4.0) / 4).toFixed(2)}.`,
           'Read the weighted column and the second student wins; read the unweighted column and the first student wins. Neither ranking is dishonest — the weighted column rewards course difficulty, the unweighted column rewards raw grades. A college that recalculates GPAs on its own table is, in effect, choosing which of those two stories to believe, which is why the same transcript can look stronger at one college than at another.',
+        ],
+      },
+      {
+        heading: 'Checking which GPA your school actually reports',
+        paragraphs: [
+          'If you are not sure which number your school uses, look for three clues. First, the scale printed beside the GPA: anything described as out of 5.0, or a value above 4.0, must include bonuses. Second, the course list: if honors and AP classes carry extra points in the school handbook, the headline GPA almost certainly includes them. Third, ask the registrar which figure is sent to colleges and scholarship programmes, because that official figure is the one applications should quote.',
+          'Keep a note of the bonus table your school uses, too. When a college recalculates your GPA it works from the transcript grades, so being able to state your unweighted average and your course levels separately makes that conversation straightforward.',
         ],
       },
     ],
@@ -675,6 +683,8 @@ export function buildSemesterGpaPage(): ToolPageEntry {
       { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Turn a test score into the letter you enter here.' },
       { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'See how a curve changes the letters behind a semester GPA.' },
       { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Build a course percentage from weighted categories first.' },
+      { path: '/weighted-vs-unweighted-gpa/', label: 'Weighted vs unweighted GPA', blurb: 'Why one transcript can legitimately show two GPA numbers.' },
+      { path: '/ib-score-to-gpa-converter/', label: 'IB score to GPA converter', blurb: 'Convert IB 1–7 subject scores to GPA points.' },
     ],
   };
 }

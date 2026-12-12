@@ -774,7 +774,7 @@ export function buildHowToSchema(
   data: PageHowToData
 ) {
   const cleanOrigin = canonicalOrigin.replace(/\/+$/, '');
-  const normalized = cleanPath === '/' ? '' : cleanPath.replace(/\/+$/, '');
+  const normalized = cleanPath === '/' ? '/' : `${cleanPath.replace(/\/+$/, '')}/`;
   const url = `${cleanOrigin}${normalized}`;
   return {
     '@context': 'https://schema.org',

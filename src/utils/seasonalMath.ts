@@ -41,12 +41,19 @@ export const HEC_BANDS: HecBand[] = [
   { grade: 'F', cgpaMin: 0, cgpaMax: 0, percent: 0 },
 ];
 
-/** The band a CGPA falls in. CGPA 0 is F; anything below 0.10 (other than 0) has no band. */
+/**
+ * The band a CGPA falls in. CGPA 0 is F; anything below 0.10 (other than 0)
+ * has no band. The published bands are 2-decimal ranges (A- ends 3.66, A
+ * starts 3.67), so a 3-decimal input like 3.665 is rounded to 2 decimals
+ * (3.67) before lookup — otherwise it falls in the gap between bands and
+ * was wrongly reported as "Below 50%" (mass audit 2026-12-12, M1).
+ */
 export function hecBandFor(cgpa: number): HecBand | null {
-  if (cgpa === 0) return HEC_BANDS[10];
+  const rounded = Math.round((cgpa + Number.EPSILON) * 100) / 100;
+  if (rounded === 0) return HEC_BANDS[10];
   for (const band of HEC_BANDS) {
     if (band.grade === 'F') continue;
-    if (cgpa >= band.cgpaMin && cgpa <= band.cgpaMax) return band;
+    if (rounded >= band.cgpaMin && rounded <= band.cgpaMax) return band;
   }
   return null;
 }
