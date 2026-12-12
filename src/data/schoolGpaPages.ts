@@ -227,6 +227,13 @@ export function buildCollegeGpaPage(): ToolPageEntry {
         ],
       },
       {
+        heading: 'Incompletes, repeats and grade forgiveness',
+        paragraphs: [
+          'An incomplete grade is a placeholder, not a result: most catalogs give a deadline — often the end of the following term — after which the incomplete converts to an F or another default grade if the missing work never arrives. Until it resolves, advisors usually treat it as zero in planning even when the transcript does not, because a converted F lands in the cumulative average with full credit weight.',
+          'Repeating a course is the other lever students reach for, and its value depends entirely on the forgiveness rule. Under grade replacement, only the newer attempt counts and a repeated F-to-B can repair a semester; under averaging, both attempts stay and the same repeat buys roughly half as much. Some schools cap how many credits can be forgiven, restrict replacement to grades below a C, or keep the original grade visible for graduate-school recalculation. Read the repeat policy before re-enrolling — the calculator above can model either rule by including the course once (replacement) or twice (averaging).',
+        ],
+      },
+      {
         heading: 'Transfer GPA: what moves with you',
         paragraphs: [
           'Transfer credits usually move as credits earned toward the degree, but the GPA at the new school is usually computed from courses taken there, not imported from the old transcript. That means a transfer student often starts with a fresh GPA at the new institution while keeping the credits. Policies differ — some programs factor transfer grades into program GPA — so the receiving school’s catalog, not a general rule, decides.',

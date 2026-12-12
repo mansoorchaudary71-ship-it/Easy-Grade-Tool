@@ -791,7 +791,7 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
                 Need to Convert a 10.0, 5.0, or 4.0 CGPA to Percentage?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Use our dedicated <strong>CGPA to Percentage Calculator</strong> with 25 verified university and board formulas plus the HEC Pakistan band table (VTU, Mumbai University, MAKAUT, GTU, SPPU, Anna University, BHU, and CBSE × 9.5).
+                Use our dedicated <strong>CGPA to Percentage Calculator</strong> with 25 university and board pages citing official sources, plus the HEC Pakistan band table (VTU, Mumbai University, MAKAUT, GTU, SPPU, Anna University, BHU, and CBSE × 9.5).
               </p>
             </div>
             <Link

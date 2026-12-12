@@ -58,7 +58,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
     sourceNote:
-      'Confirmed from VTU CBCS academic regulations (2015, 2017, 2018 & 2021 schemes): Percentage = (CGPA − 0.75) × 10.',
+      'VTU publishes Percentage = (CGPA − 0.75) × 10 as the standard formula for the 2015, 2017 and 2018 schemes only. Later-scheme students should confirm the conversion in their scheme regulations.',
     verified: true,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
@@ -73,7 +73,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     inverse: (pct: number) =>
       pct <= 11 ? 0 : Math.min(10, Math.max(0, (pct - 11) / 7.1)),
     sourceNote:
-      'Confirmed from University of Mumbai CBSGS/CBCS circular for general UG/PG programmes: Percentage = (7.1 × CGPA) + 11.',
+      'University of Mumbai CBCS-era formula for general UG/PG programmes: Percentage = (7.1 × CGPA) + 11, rounded up to the next full integer. A 2026 conversion circular is listed by the university; current students should confirm the method their college certifies.',
     verified: true,
     stepExplanation: (cgpa, res) =>
       `(7.1 × ${cgpa}) + 11 = ${(7.1 * cgpa).toFixed(2)} + 11 = ${res.toFixed(2)}%`,
@@ -112,7 +112,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
     sourceNote:
-      'Confirmed from SPPU Circular No. 322/2020 & FE 2019 CBCS Rulebook: Percentage = (CGPA − 0.75) × 10 (check marksheet back for batch-specific rules).',
+      'SPPU Circular 332/2020 sets a different conversion equation for each final grade band; (CGPA − 0.75) × 10 is the A-band equation and is exact only within that band. See the SPPU page for the band equations.',
     verified: true,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
@@ -141,8 +141,8 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
     sourceNote:
-      'Confirmed from AICTE model curriculum & technical equivalence norm: Percentage = (CGPA − 0.75) × 10 (or × 9.5 where specified by scholarship portals).',
-    verified: true,
+      'Estimate only: no general AICTE CGPA-to-percentage equivalence norm could be verified from AICTE publications. AICTE does not award degrees — the awarding university ordinance governs.',
+    verified: false,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
   },
@@ -150,14 +150,13 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     id: 'aktu',
     name: 'AKTU (Dr. A.P.J. Abdul Kalam Technical University)',
     group: 'Other Universities',
-    formulaLabel: '(CGPA − 0.75) × 10',
-    compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
-    inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
+    formulaLabel: 'CGPA × 10',
+    compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
+    inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from AKTU undergraduate CBCS ordinance: Percentage = (CGPA − 0.75) × 10.',
+      'AKTU B.Tech CBCS Ordinance (2016-17), clause 15: Percentage = CGPA × 10. Programme-dependent: the MBA (Integrated) ordinance instead uses (CGPA − 0.75) × 10 — see the AKTU page.',
     verified: true,
-    stepExplanation: (cgpa, res) =>
-      `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
+    stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
   {
     id: 'amie',
@@ -191,8 +190,8 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
     sourceNote:
-      'Confirmed from Sant Gadge Baba Amravati University (SGBAU) CBCS direction: Percentage = (CGPA − 0.75) × 10.',
-    verified: true,
+      'Estimate only: no university-wide SGBAU conversion equation could be verified from official SGBAU documents; programme directions differ. Ask the university for a conversion certificate for official use.',
+    verified: false,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
   },
@@ -230,7 +229,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     inverse: (pct: number) =>
       pct <= 0 ? 0 : Math.min(10, Math.max(0, (pct + 4.5) / 10)),
     sourceNote:
-      'Confirmed from Banaras Hindu University official transcript ordinance printed on marksheets: Percentage = (10 × CGPA) − 4.5.',
+      'Programme-dependent at BHU: the B.A. LL.B. (Hons.) ordinances print Percentage = (10 × CGPA) − 4.5, while Faculty of Science B.Sc. (Hons.) ordinances print Percentage = 10 × CGPA. Check your programme ordinance.',
     verified: true,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} × 10) − 4.5 = ${(cgpa * 10).toFixed(2)} − 4.5 = ${res.toFixed(2)}%`,
@@ -239,14 +238,13 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     id: 'bangalore-university',
     name: 'Bangalore University',
     group: 'Other Universities',
-    formulaLabel: '(CGPA − 0.75) × 10',
-    compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
-    inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
+    formulaLabel: 'CGPA × 10',
+    compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
+    inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from Bangalore University CBCS regulations: Percentage = (CGPA − 0.75) × 10.',
-    verified: true,
-    stepExplanation: (cgpa, res) =>
-      `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
+      'Estimate only: Bangalore University regulations declare aggregate percentage alongside CGPA and place CGPA 7.00–<8.00 with 70–<80%, but no BU-wide conversion circular could be verified. Use the aggregate percentage printed on your result.',
+    verified: false,
+    stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
   {
     id: 'bharathiar-university',
@@ -281,8 +279,8 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from BITS Pilani academic transcript equivalence guidelines: Percentage = CGPA × 10.',
-    verified: true,
+      'Estimate only: BITS Pilani Academic Regulations publish no CGPA-to-percentage conversion. CGPA × 10 is shown only as a labelled estimate for external forms that demand a percentage.',
+    verified: false,
     stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
   {
@@ -341,8 +339,8 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
     sourceNote:
-      'Confirmed from BAMU Faculty of Engineering and Technology ordinance (2014–15 onward): Percentage = (CGPA − 0.75) × 10.',
-    verified: true,
+      'Estimate only: no BAMU conversion formula could be verified from official BAMU documents, and secondary sources conflict. Get a conversion certificate from the university for official use.',
+    verified: false,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
   },
@@ -350,14 +348,14 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     id: 'jntu',
     name: 'JNTU (JNTUH / JNTUK / JNTUA)',
     group: 'Other Universities',
-    formulaLabel: '(CGPA − 0.75) × 10',
-    compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
-    inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
+    formulaLabel: '(CGPA − 0.5) × 10',
+    compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.5) * 10)),
+    inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.5)),
     sourceNote:
-      'Confirmed from JNTU academic regulations for B.Tech/M.Tech programmes: Percentage = (CGPA − 0.75) × 10.',
-    verified: true,
+      'JNTU Kakinada R23 B.Tech regulations (admissions from 2023-24): Percentage = (CGPA − 0.5) × 10. JNTUH and JNTUA are separate universities with their own regulations — confirm your regulation before official use.',
+    verified: false,
     stepExplanation: (cgpa, res) =>
-      `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
+      `(${cgpa} − 0.50) × 10 = ${(cgpa - 0.5).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
   },
   {
     id: 'ktu',
@@ -415,8 +413,8 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from SPPU Board of Examinations equivalence circular for specific engineering cohorts: Percentage = CGPA × 10.',
-    verified: true,
+      'Not an SPPU rule: no official SPPU document authorises a direct × 10 conversion for an engineering cohort. SPPU Circular 332/2020 band equations govern — × 10 overstates the percentage by about 7–8 points.',
+    verified: false,
     stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
   {

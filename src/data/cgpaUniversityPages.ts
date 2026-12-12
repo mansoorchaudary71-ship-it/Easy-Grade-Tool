@@ -1,4 +1,5 @@
 import { CGPA_UNIVERSITIES } from './cgpaUniversities';
+import { CGPA_UNIVERSITY_CONTENT } from './cgpaUniversityContent';
 import type { ToolPageEntry } from './toolPages';
 
 /**
@@ -13,10 +14,10 @@ import type { ToolPageEntry } from './toolPages';
  * compute()/inverse() functions from cgpaUniversities.ts.
  */
 
-const EXAMPLE_CGPAS = [8.5, 9.0, 7.5];
+const EXAMPLE_CGPAS = [8.5, 9.0, 7.5]; // fallback; per-university values live in cgpaUniversityContent.ts
 
 export const CGPA_UNIVERSITY_PAGES = CGPA_UNIVERSITIES.filter(
-  (u) => u.verified && u.id !== 'normal',
+  (u) => u.id !== 'normal' && (u.verified || CGPA_UNIVERSITY_CONTENT[u.id]),
 );
 
 function shortName(name: string): string {
@@ -49,8 +50,9 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
     const short = shortName(uni.name);
     const compact = titleShort(uni.name);
     const idWords = uni.id.replace(/-/g, ' ');
+    const content = CGPA_UNIVERSITY_CONTENT[uni.id];
     const ex85 = uni.compute(8.5);
-    const examples = EXAMPLE_CGPAS.map((cgpa) => ({
+    const examples = (content?.exampleCgps ?? EXAMPLE_CGPAS).map((cgpa) => ({
       label: `${cgpa.toFixed(1)} CGPA`,
       value: `${uni.compute(cgpa).toFixed(2)}%`,
     }));
@@ -79,7 +81,9 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
         ? 'CGPA 7 or above: 7.4 times CGPA plus 12; below 7: 7.1 times CGPA plus 12'
         : uni.formulaLabel;
     // Threshold 170, not 175, leaves margin for any escaping.
-    const longMeta = `${metaName} CGPA to percentage: ${metaFormula}. For example, 8.5 CGPA = ${ex85.toFixed(2)}%. Free converter with the university's formula.`;
+    const longMeta = uni.verified
+      ? `${metaName} CGPA to percentage: ${metaFormula}. For example, 8.5 CGPA = ${ex85.toFixed(2)}%. Free converter with the university's formula.`
+      : `${metaName} CGPA to percentage: no official conversion rule verified. Labelled estimate ${metaFormula}; 8.5 CGPA = ${ex85.toFixed(2)}%. Sources cited.`;
     const metaDescription =
       longMeta.length <= 170
         ? longMeta
@@ -92,7 +96,7 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
       title,
       metaDescription,
       badge: 'CGPA conversion',
-      intro: `${uni.name} converts CGPA to percentage with the formula ${uni.formulaLabel}. Enter any CGPA below and the converter applies exactly that formula — for example, 8.5 CGPA gives ${ex85.toFixed(2)}%. ${uni.sourceNote}`,
+      intro: content?.intro ?? `${uni.name} converts CGPA to percentage with the formula ${uni.formulaLabel}. Enter any CGPA below and the converter applies exactly that formula — for example, 8.5 CGPA gives ${ex85.toFixed(2)}%. ${uni.sourceNote}`,
       keywords: [
         `${idWords} cgpa to percentage`,
         `${short.toLowerCase()} cgpa to percentage`,
@@ -100,56 +104,23 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
         'cgpa to percentage',
       ],
       featureList: [
-        `The university’s own formula: ${uni.formulaLabel}`,
+        uni.verified
+          ? `The verified conversion: ${uni.formulaLabel}`
+          : `Labelled estimate: ${uni.formulaLabel} — no official rule verified`,
         'Any CGPA from 0 to 10, converted instantly',
         'Inverse check: percentage back to CGPA',
-        'Free, no sign-up, nothing uploaded',
+        'Official sources cited on this page',
       ],
-      sections: [
-        {
-          heading: `What is the ${short} CGPA to percentage formula?`,
-          paragraphs: [
-            `The formula is ${uni.formulaLabel}. ${uni.sourceNote}`,
-            'Apply it directly: subtract, multiply or scale exactly as written, and the result is the percentage. The converter below does that arithmetic for any CGPA you enter, so a single formula covers every score from 0 to 10.',
-          ],
-        },
-        {
-          heading: 'How to use this conversion',
-          paragraphs: [
-            'Enter your CGPA as printed on your marks card — usually to two decimal places — and read the percentage. If a form asks for CGPA instead of percentage, use the inverse check in the result: it converts the percentage back to CGPA with the same ordinance, so the two directions always agree.',
-          ],
-          bullets: [
-            'Use the CGPA exactly as your university prints it; do not round it first.',
-            'Percentages above 100 are capped at 100, and negative results at 0, by the formula itself.',
-            'For an official transcript, confirm the current ordinance with the university — ordinances change, and the note above states the source this page follows.',
-          ],
-        },
-      ],
+      sections: content?.sections ?? [],
       example: {
         heading: `Worked example: ${short} CGPA to percentage`,
         scenario: `Three CGPA values converted with ${uni.formulaLabel}.`,
         rows: examples,
-        takeaway: `The same formula covers every score: change the CGPA and the percentage follows ${uni.formulaLabel}.`,
+        takeaway: uni.verified
+          ? `Change the CGPA and the percentage follows ${uni.formulaLabel} — the conversion this page documents from official sources.`
+          : `These values use the labelled estimate ${uni.formulaLabel}; no official ${short} conversion rule could be verified, so confirm with the university before official use.`,
       },
-      faqs: [
-        {
-          question: `What is the ${short} CGPA to percentage formula?`,
-          answer: `The formula is ${uni.formulaLabel}. ${uni.sourceNote}`,
-        },
-        {
-          question: `What percentage is 8.5 CGPA at ${short}?`,
-          answer: `8.5 CGPA converts to ${ex85.toFixed(2)}% at ${uni.name} using ${uni.formulaLabel}.`,
-        },
-        {
-          question: `How do I convert a percentage back to ${short} CGPA?`,
-          answer: `Use the inverse of the same formula in the converter’s result check, or use the main CGPA to percentage calculator with the ${uni.name} option selected.`,
-        },
-        {
-          question: 'My university is not listed here. What should I use?',
-          answer:
-            `Use the main CGPA to percentage calculator: it covers more institutions, and where an institution has no verified ordinance it says so and falls back transparently to the standard × 9.5 estimate instead of presenting a guess as a rule. For ${uni.name}, the verified formula on this page is ${uni.formulaLabel}.`,
-        },
-      ],
+      faqs: content?.faqs ?? [],
       faqHeading: {
         eyebrow: 'CGPA conversion FAQs',
         title: `${short} CGPA questions`,

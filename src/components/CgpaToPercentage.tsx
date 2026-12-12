@@ -55,7 +55,7 @@ const SCALES: { value: CgpaScale; label: string; badge: string; multiplierNote: 
     value: 10.0,
     label: '10.0 Scale',
     badge: 'India / UGC / CBSE',
-    multiplierNote: 'Supports 25 verified university formulas, the HEC Pakistan band table & × 9.5 standard',
+    multiplierNote: 'Supports 25 university pages with cited official sources, the HEC Pakistan band table & × 9.5 standard',
   },
   {
     value: 5.0,

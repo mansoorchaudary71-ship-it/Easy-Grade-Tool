@@ -594,6 +594,13 @@ export function buildSemesterGpaPage(): ToolPageEntry {
         ],
       },
       {
+        heading: 'Planning the semester before grades exist',
+        paragraphs: [
+          'The most useful semester GPA calculation happens before any grade is final. Enter the courses you are actually taking with realistic target grades, then change one grade at a time: the course whose letter moves the result most is almost always the highest-credit course, not the hardest one. That sensitivity check tells you where an extra hour of revision buys the largest GPA movement, and which course can absorb a bad week without sinking the term.',
+          'Run the pessimistic version too. Drop every target by one letter step and see whether the semester still clears your scholarship, probation or program threshold. If the pessimistic run fails, the plan has no slack and the first midterm matters more than the final; if it passes comfortably, you can afford to protect the high-credit course and let a low-credit elective ride. Either way, the decision comes from your own credit map, not from a generic target.',
+        ],
+      },
+      {
         heading: 'What semester GPA do you need?',
         paragraphs: [
           'Work backwards from your goal. If your cumulative GPA is below your target, the semester GPA you need is higher than the target, because the new credits are averaged with everything before them. The cumulative calculator shows the combined result for any semester GPA you try, so you can test targets before the semester starts.',

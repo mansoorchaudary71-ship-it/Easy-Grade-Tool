@@ -383,7 +383,7 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
             <Link to="/high-school-gpa-calculator/"><strong>High-school &amp; college GPA calculators</strong><span>Built for each system&apos;s own rules, with worked examples.</span></Link>
           </li>
           <li>
-            <Link to="/cgpa-to-percentage-calculator/"><strong>Per-university CGPA converters</strong><span>25 verified university formulas, no invented conversions.</span></Link>
+            <Link to="/cgpa-to-percentage-calculator/"><strong>Per-university CGPA converters</strong><span>25 university converters with cited official sources, no invented conversions.</span></Link>
           </li>
         </ul>
       </section>

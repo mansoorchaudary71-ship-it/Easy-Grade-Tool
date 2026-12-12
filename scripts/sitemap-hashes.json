@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "05c832452de44fe0",
+    "hash": "9066f68c0bc4c2d3",
     "lastmod": "2026-12-12"
   },
   "/grade-calculator/": {
@@ -8,11 +8,11 @@
     "lastmod": "2026-12-12"
   },
   "/gpa-calculator/": {
-    "hash": "adf877c4978154d7",
+    "hash": "838c132b17517372",
     "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage-calculator/": {
-    "hash": "f89809ebbf28c11d",
+    "hash": "11f1f3a7dea7f7e0",
     "lastmod": "2026-12-12"
   },
   "/tip-calculator/": {
@@ -80,7 +80,7 @@
     "lastmod": "2026-12-12"
   },
   "/semester-gpa-calculator/": {
-    "hash": "6860a2859d219b9f",
+    "hash": "1cd61fe8e99ef0a0",
     "lastmod": "2026-12-12"
   },
   "/cumulative-gpa-calculator/": {
@@ -128,7 +128,7 @@
     "lastmod": "2026-11-30"
   },
   "/gpa-to-letter-grade/": {
-    "hash": "1b5c1f46ad1557b5",
+    "hash": "66352c2c917931fb",
     "lastmod": "2026-12-12"
   },
   "/letter-grade-to-gpa/": {
@@ -140,8 +140,8 @@
     "lastmod": "2026-11-30"
   },
   "/college-gpa-calculator/": {
-    "hash": "6b33c163f1ea527c",
-    "lastmod": "2026-12-07"
+    "hash": "22077dd51098f6c4",
+    "lastmod": "2026-12-12"
   },
   "/final-grade-planner/": {
     "hash": "85197e7af499723a",
@@ -204,104 +204,104 @@
     "lastmod": "2026-12-07"
   },
   "/cgpa-to-percentage/vtu/": {
-    "hash": "b05cff904eef39da",
-    "lastmod": "2026-12-09"
+    "hash": "f1aba8bc11693d75",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/mumbai-university/": {
-    "hash": "3b1a9607ee916a45",
-    "lastmod": "2026-12-09"
+    "hash": "f67e8655766c8a27",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/makaut/": {
-    "hash": "eaba3fdf3701c10b",
-    "lastmod": "2026-12-09"
+    "hash": "ed20db2e685b9d84",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/gtu/": {
-    "hash": "f608563614f230fd",
-    "lastmod": "2026-12-09"
+    "hash": "8174a287cd63adae",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/sppu/": {
-    "hash": "01dd6a0751e288e2",
-    "lastmod": "2026-12-09"
+    "hash": "dcceea75d55e41f1",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/aicte/": {
-    "hash": "95ddc935d79e09c3",
-    "lastmod": "2026-12-09"
+    "hash": "a28ccbc85666e531",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/aktu/": {
-    "hash": "b96065a7866cd3d2",
-    "lastmod": "2026-12-09"
+    "hash": "7de187516cc55f91",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/amity-university/": {
-    "hash": "8eee8ad2054b18a8",
-    "lastmod": "2026-12-09"
+    "hash": "ffc6eb8c5a85ab31",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/amravati-university/": {
-    "hash": "187af5b67905211a",
-    "lastmod": "2026-12-09"
+    "hash": "84b5a34ec8186de5",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/anna-university/": {
-    "hash": "4340e69a46977ae9",
-    "lastmod": "2026-12-09"
+    "hash": "5c84be6c7676a229",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/bhu/": {
-    "hash": "e660793be640d615",
-    "lastmod": "2026-12-09"
+    "hash": "39bb0daabaabeb1c",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/bangalore-university/": {
-    "hash": "fc040bc5bf40f05f",
-    "lastmod": "2026-12-09"
+    "hash": "c06f37e86170e9f6",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/bput/": {
-    "hash": "fe08ae27d8015bd3",
-    "lastmod": "2026-12-09"
+    "hash": "e3e51711eaef47e7",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/bits-pilani/": {
-    "hash": "33d032d4b9e9c67a",
-    "lastmod": "2026-12-09"
+    "hash": "2272778b0f16aef0",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/cbse/": {
-    "hash": "678f2e25c787bdc4",
-    "lastmod": "2026-12-09"
+    "hash": "613f86cf9698f036",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/delhi-university/": {
-    "hash": "881951c10098c2c8",
-    "lastmod": "2026-12-09"
+    "hash": "fcf6703fc6fbf112",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/delhi-university-cbcs/": {
-    "hash": "be4a82e2656f0f49",
-    "lastmod": "2026-12-09"
+    "hash": "6415f3cfd8d3a3a9",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/bamu/": {
-    "hash": "b8194af18dcee8a9",
-    "lastmod": "2026-12-09"
+    "hash": "0526357eca5ea6c3",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/jntu/": {
-    "hash": "2707c6f73b337835",
-    "lastmod": "2026-12-09"
+    "hash": "6cc3465220ae40f1",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/ktu/": {
-    "hash": "31ff29b31aa107be",
-    "lastmod": "2026-12-09"
+    "hash": "e7d76318bbec2a9a",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/mumbai-university-eng/": {
-    "hash": "bb9a4453b154c79c",
-    "lastmod": "2026-12-09"
+    "hash": "0d473326e446a38b",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/pune-university-direct/": {
-    "hash": "c3b3216a751a6207",
-    "lastmod": "2026-12-09"
+    "hash": "8d18cddec5775caf",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/rgpv/": {
-    "hash": "945ca17057507330",
-    "lastmod": "2026-12-09"
+    "hash": "274312ae553062fa",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/srm-university/": {
-    "hash": "06f918520fc2f311",
-    "lastmod": "2026-12-09"
+    "hash": "d02d9a984a900f4f",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/vit/": {
-    "hash": "1fd4c7daff0cf474",
-    "lastmod": "2026-12-09"
+    "hash": "f5c21c3e7928ee4e",
+    "lastmod": "2026-12-12"
   },
   "/grading-scale/5-questions/": {
     "hash": "e203dddb9c3413a0",

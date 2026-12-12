@@ -56,6 +56,13 @@ export function buildGpaToLetterPage(): ToolPageEntry {
     ],
     sections: [
       {
+        heading: 'Why a GPA rarely equals one letter exactly',
+        paragraphs: [
+          'A transcript GPA is an average of many course grades, so it almost never lands precisely on a table value like 3.70 or 3.00. A student with A, A-, B+ and B across four courses holds a GPA somewhere inside the B+ to A- interval, and forcing that average into a single letter throws away information the average was carrying. Applications that ask for a letter usually accept the GPA itself, or the nearest letter with the GPA beside it — both are more truthful than a rounded letter standing alone.',
+          'The interval also tells you how much room you have. A 3.68 sits two hundredths below A- territory, so one strong course can pull the average across the boundary; a 3.45 sits mid-interval, where the same course changes the number without changing the neighbourhood. Read the distance to the next point value, not just the letters on either side, before deciding what a coming semester needs to deliver.',
+        ],
+      },
+      {
         heading: 'GPA to letter grade: the direct answer',
         paragraphs: [
           'A GPA converts to a letter by matching it against the grade-point table for your scale. A 3.70 GPA is an A- on the plus/minus scale, and a 4.00 is an A. A GPA between two point values, such as 3.50 between B+ (3.30) and A- (3.70), has no single letter: the honest answer is the interval, not a letter.',
