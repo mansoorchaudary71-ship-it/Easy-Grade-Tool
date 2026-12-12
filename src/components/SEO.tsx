@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
-import { BASE_CANONICAL_ORIGIN, OG_IMAGES, CONTACT_EMAIL, SITE_LAUNCH_DATE, SITE_LAST_MODIFIED } from '../data/seoConfig';
+import { BASE_CANONICAL_ORIGIN, OG_IMAGES, CONTACT_EMAIL, SITE_LAUNCH_DATE } from '../data/seoConfig';
+import { getPageDatePublishedIso, getPageLastModifiedIso, normalizePagePath } from '../data/pageDates';
 import { buildArticleSchema, shouldHaveArticle } from '../utils/articleSchema';
 
 export interface SEOProps {
@@ -159,8 +160,20 @@ export const SEO: React.FC<SEOProps> = ({
         inLanguage: 'en-US',
         isAccessibleForFree: true,
         description,
-        datePublished: SITE_LAUNCH_DATE,
-        dateModified: SITE_LAST_MODIFIED,
+        // Honest per-page dates (pageDates.ts): dateModified is the page's real
+        // last-change date, identical to its sitemap lastmod. datePublished is
+        // only claimed where the true ship date is known (homepage = launch).
+        ...(() => {
+          const published =
+            normalizePagePath(resolvedCanonical) === '/'
+              ? SITE_LAUNCH_DATE
+              : getPageDatePublishedIso(resolvedCanonical);
+          const modified = getPageLastModifiedIso(resolvedCanonical);
+          return {
+            ...(published ? { datePublished: published } : {}),
+            ...(modified ? { dateModified: modified } : {}),
+          };
+        })(),
         author: {
           '@type': 'Organization',
           name: 'Easy Grade Tool',

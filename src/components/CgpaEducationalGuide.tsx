@@ -16,12 +16,8 @@ import {
 } from '../data/cgpaUniversities';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
-import {
-  BASE_CANONICAL_ORIGIN,
-  SITE_LAUNCH_DATE,
-  SITE_LAST_MODIFIED,
-  CONTACT_EMAIL,
-} from '../data/seoConfig';
+import { BASE_CANONICAL_ORIGIN, CONTACT_EMAIL } from '../data/seoConfig';
+import { getPageDatePublishedIso, getPageLastModifiedIso } from '../data/pageDates';
 import { preloadTool } from '../utils/toolPreloader';
 import { GUIDE_IMAGES } from '../data/guideImages';
 import { SemanticGuideImage } from './SemanticGuideImage';
@@ -38,8 +34,15 @@ export function getCgpaHowToSchema(canonicalOrigin: string = BASE_CANONICAL_ORIG
     description:
       'Step-by-step academic instructions for converting Cumulative Grade Point Average (CGPA) into an equivalent percentage using standard UGC/CBSE multipliers or university-specific ordinances.',
     totalTime: 'PT1M',
-    datePublished: SITE_LAUNCH_DATE,
-    dateModified: SITE_LAST_MODIFIED,
+    // Honest per-page dates (pageDates.ts).
+    ...(() => {
+      const published = getPageDatePublishedIso('/cgpa-to-percentage-calculator/');
+      const modified = getPageLastModifiedIso('/cgpa-to-percentage-calculator/');
+      return {
+        ...(published ? { datePublished: published } : {}),
+        ...(modified ? { dateModified: modified } : {}),
+      };
+    })(),
     author: {
       '@type': 'Organization',
       name: 'Easy Grade Tool',

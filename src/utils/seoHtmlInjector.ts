@@ -7,8 +7,8 @@ import {
   BASE_CANONICAL_ORIGIN,
   CONTACT_EMAIL,
   SITE_LAUNCH_DATE,
-  SITE_LAST_MODIFIED,
 } from '../data/seoConfig.ts';
+import { getPageDatePublishedIso, getPageLastModifiedIso, normalizePagePath } from '../data/pageDates.ts';
 import { resolveProgrammaticSeo, PROGRAMMATIC_SEO_REGISTRY } from '../data/programmaticSeoData.ts';
 import { SITE_OWNER } from '../data/siteIdentity.ts';
 import { buildArticleSchema, shouldHaveArticle } from './articleSchema.ts';
@@ -385,8 +385,18 @@ export function injectRouteSeoIntoHtml(rawHtml: string, rawPath: string): string
     inLanguage: 'en-US',
     isAccessibleForFree: true,
     description: config.description,
-    datePublished: SITE_LAUNCH_DATE,
-    dateModified: SITE_LAST_MODIFIED,
+    // Honest per-page dates (pageDates.ts): dateModified is the page's real
+    // last-change date, identical to its sitemap lastmod. datePublished is
+    // only claimed where the true ship date is known (homepage = launch).
+    ...(() => {
+      const published =
+        normalizePagePath(cleanPath) === '/' ? SITE_LAUNCH_DATE : getPageDatePublishedIso(cleanPath);
+      const modified = getPageLastModifiedIso(cleanPath);
+      return {
+        ...(published ? { datePublished: published } : {}),
+        ...(modified ? { dateModified: modified } : {}),
+      };
+    })(),
     author: SITE_OWNER
       ? {
           '@type': 'Person',

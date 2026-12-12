@@ -1,4 +1,5 @@
-import { BASE_CANONICAL_ORIGIN, SITE_LAUNCH_DATE, SITE_LAST_MODIFIED } from '../data/seoConfig.ts';
+import { BASE_CANONICAL_ORIGIN, SITE_LAUNCH_DATE } from '../data/seoConfig.ts';
+import { getPageDatePublishedIso, getPageLastModifiedIso } from '../data/pageDates.ts';
 import { SITE_OWNER } from '../data/siteIdentity.ts';
 
 /**
@@ -54,8 +55,15 @@ export function buildArticleSchema({ url, title, description, image }: ArticleSc
     url,
     inLanguage: 'en-US',
     isAccessibleForFree: true,
-    datePublished: SITE_LAUNCH_DATE,
-    dateModified: SITE_LAST_MODIFIED,
+    // Honest per-page dates (pageDates.ts); homepage keeps the launch date.
+    ...(() => {
+      const published = path === '/' ? SITE_LAUNCH_DATE : getPageDatePublishedIso(url);
+      const modified = getPageLastModifiedIso(url);
+      return {
+        ...(published ? { datePublished: published } : {}),
+        ...(modified ? { dateModified: modified } : {}),
+      };
+    })(),
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     isPartOf: { '@id': `${BASE_CANONICAL_ORIGIN}/#website` },
     image: [absolute(image)],

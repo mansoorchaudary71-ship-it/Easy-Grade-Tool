@@ -33,6 +33,13 @@ function extractMainContent(html: string): string {
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+    // The visible "Last updated <date>" byline is derived FROM this file's
+    // lastmod (see src/data/pageDates.ts), so it must not feed back into the
+    // content hash — otherwise correcting the displayed date would itself
+    // count as a content change and bump every page's lastmod to build day.
+    // (Legal pages write "Last updated: <date>" with a colon; that real
+    // policy date is content and still hashes.)
+    .replace(/Last updated (?:<!-- -->)?[A-Z][a-z]+ \d{1,2}, \d{4}/g, 'Last updated <date>')
     .replace(/\s+/g, ' ')
     .trim();
 }

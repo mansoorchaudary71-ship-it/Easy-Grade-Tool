@@ -1,4 +1,5 @@
-import { SITE_LAUNCH_DATE, SITE_LAST_MODIFIED, CONTACT_EMAIL } from './seoConfig.ts';
+import { SITE_LAUNCH_DATE, CONTACT_EMAIL } from './seoConfig.ts';
+import { getPageDatePublishedIso, getPageLastModifiedIso, normalizePagePath } from './pageDates.ts';
 
 /**
  * Per-page HowTo structured data (Phase 2/3 SEO, 2026-11-28).
@@ -782,8 +783,16 @@ export function buildHowToSchema(
     name: data.name,
     description: data.description,
     inLanguage: 'en-US',
-    datePublished: SITE_LAUNCH_DATE,
-    dateModified: SITE_LAST_MODIFIED,
+    // Honest per-page dates (pageDates.ts); homepage keeps the launch date.
+    ...(() => {
+      const published =
+        normalizePagePath(cleanPath) === '/' ? SITE_LAUNCH_DATE : getPageDatePublishedIso(cleanPath);
+      const modified = getPageLastModifiedIso(cleanPath);
+      return {
+        ...(published ? { datePublished: published } : {}),
+        ...(modified ? { dateModified: modified } : {}),
+      };
+    })(),
     author: {
       '@type': 'Organization',
       name: 'Easy Grade Tool',

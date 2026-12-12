@@ -14,7 +14,8 @@ import {
   HelpCircle,
   Sparkles,
 } from 'lucide-react';
-import { BASE_CANONICAL_ORIGIN, SITE_LAUNCH_DATE, SITE_LAST_MODIFIED, CONTACT_EMAIL } from '../data/seoConfig';
+import { BASE_CANONICAL_ORIGIN, SITE_LAUNCH_DATE, CONTACT_EMAIL } from '../data/seoConfig';
+import { getPageDatePublishedIso, getPageLastModifiedIso } from '../data/pageDates';
 
 export interface HowToStepData {
   id: string;
@@ -102,8 +103,15 @@ export function getHowToSchema(
     description:
       'Step-by-step instructions on how to manually calculate your course grade, weighted average, and final exam score using standard academic grading formulas.',
     inLanguage: 'en-US',
-    datePublished: SITE_LAUNCH_DATE,
-    dateModified: SITE_LAST_MODIFIED,
+    // Honest per-page dates (pageDates.ts); homepage keeps the launch date.
+    ...(() => {
+      const published = normalizedPath === '/' ? SITE_LAUNCH_DATE : getPageDatePublishedIso(normalizedPath);
+      const modified = getPageLastModifiedIso(normalizedPath);
+      return {
+        ...(published ? { datePublished: published } : {}),
+        ...(modified ? { dateModified: modified } : {}),
+      };
+    })(),
     author: {
       '@type': 'Organization',
       name: 'Easy Grade Tool',

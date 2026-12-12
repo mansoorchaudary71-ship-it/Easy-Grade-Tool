@@ -7,6 +7,7 @@ import { TOOL_PAGES, ToolPageSection, ToolPageSlug, ToolPageTable, toolPageCanon
 import { renderRichText } from '../utils/richText';
 import { OG_IMAGES } from '../data/seoConfig';
 import { ACADEMIC_REVIEWER, CONTENT_REVIEWED_ON, SITE_OWNER } from '../data/siteIdentity';
+import { getPageLastModified } from '../data/pageDates';
 import { TestGradeTool } from './tools/TestGradeTool';
 import { GradeCurveTool } from './tools/GradeCurveTool';
 import { LetterGradeTool } from './tools/LetterGradeTool';
@@ -395,8 +396,11 @@ export const ToolPage: React.FC<ToolPageProps> = ({ slug }) => {
       />
 
       <p className="max-w-4xl text-sm text-slate-500 -mt-6 m-0">
-        {SITE_OWNER ? <>By <span className="font-semibold text-slate-700 ">{SITE_OWNER.name}</span>, {SITE_OWNER.jobTitle.toLowerCase()} · </> : null}
-        Last updated {formatDate(CONTENT_REVIEWED_ON)}
+        {SITE_OWNER ? <>By <span className="font-semibold text-slate-700 ">{SITE_OWNER.name}</span>, {SITE_OWNER.jobTitle.toLowerCase()}{getPageLastModified(entry.path) ? ' · ' : null}</> : null}
+        {/* Per-page real last-change date (pageDates.ts), identical to the
+            sitemap lastmod and schema dateModified. Omitted, never faked,
+            when no date is recorded for the page. */}
+        {getPageLastModified(entry.path) ? <>Last updated {formatDate(getPageLastModified(entry.path)!)}</> : null}
       </p>
 
       {(entry.questions || Tool) && (

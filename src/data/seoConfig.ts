@@ -20,10 +20,15 @@ export interface RouteSeoConfig {
 }
 
 /**
- * Single source of truth for platform launch and structured data timestamps (ISO 8601).
- * SITE_LAUNCH_DATE represents the initial platform publication date.
- * SITE_LAST_MODIFIED represents the date of the latest content, formula, and methodology review. It is derived
- * from CONTENT_REVIEWED_ON (siteIdentity.ts), so schema dateModified, the page byline and the sitemap fallback agree.
+ * Platform launch timestamp (ISO 8601). Used as the homepage's schema
+ * `datePublished`; per-page publish dates live in pageDates.ts.
+ *
+ * SITE_LAST_MODIFIED is the content/formula review date derived from
+ * CONTENT_REVIEWED_ON (siteIdentity.ts). It is NO LONGER stamped on every
+ * page: schema `dateModified` and the visible byline use each page's real
+ * last-change date from pageDates.ts (the same date the sitemap publishes).
+ * This constant remains only as the sitemap fallback for a route with no
+ * recorded per-page date.
  */
 export const SITE_LAUNCH_DATE: string = '2026-10-01T00:00:00Z';
 export const SITE_LAST_MODIFIED: string = `${CONTENT_REVIEWED_ON}T00:00:00Z`;

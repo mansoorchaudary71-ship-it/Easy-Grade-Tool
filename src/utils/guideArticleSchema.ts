@@ -1,4 +1,5 @@
-import { BASE_CANONICAL_ORIGIN, SITE_LAUNCH_DATE, SITE_LAST_MODIFIED, CONTACT_EMAIL } from '../data/seoConfig';
+import { BASE_CANONICAL_ORIGIN, SITE_LAUNCH_DATE, CONTACT_EMAIL } from '../data/seoConfig';
+import { getPageDatePublishedIso, getPageLastModifiedIso } from '../data/pageDates';
 
 /**
  * Generates Schema.org Article structured data for the Educational Guide.
@@ -28,8 +29,15 @@ export function getEducationalGuideSchema(
       ? 'Guide to weighted grade calculation, how final exam weight affects your course grade, and how to work out the score you need on the final exam.'
       : 'Complete educational guide explaining test score percentages, wrong-answer deductions, EZ grader charts, and institutional grading scales.',
     inLanguage: 'en-US',
-    datePublished: SITE_LAUNCH_DATE,
-    dateModified: SITE_LAST_MODIFIED,
+    // Honest per-page dates (pageDates.ts); homepage keeps the launch date.
+    ...(() => {
+      const published = normalizedPath === '/' ? SITE_LAUNCH_DATE : getPageDatePublishedIso(normalizedPath);
+      const modified = getPageLastModifiedIso(normalizedPath);
+      return {
+        ...(published ? { datePublished: published } : {}),
+        ...(modified ? { dateModified: modified } : {}),
+      };
+    })(),
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,

@@ -59,10 +59,12 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ setToast }
 
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Generated Password State
-  const [password, setPassword] = useState<string>(() =>
-    generateCryptographicPassword(12, '23456789', '!@#$%^&*_-+=')
-  );
+  // Generated Password State. Starts empty so prerendered HTML is deterministic:
+  // generating during render shipped a different random password in the static
+  // HTML on every build, which changed the page's content hash and bumped its
+  // sitemap lastmod to every deploy day. The effect below generates the first
+  // password immediately after mount, in the browser only.
+  const [password, setPassword] = useState<string>('');
 
   const handleGenerate = useCallback(() => {
     const len = parseNumber(length, 12);
