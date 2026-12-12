@@ -105,6 +105,22 @@ CARDS.update({
     "og-cards/class-average-calculator-1200x630.png": ("Class Average\nCalculator", "Mean, median, spread and distribution"),
 })
 
+# Cards for the Dec 2026 guides engine + trust pages.
+CARDS.update({
+    "og-cards/blog-gpa-scale-explained-1200x630.png": ("GPA Scale\nExplained", "4.0, weighted, plus/minus and credit hours"),
+    "og-cards/blog-what-is-a-good-gpa-1200x630.png": ("What Is a\nGood GPA?", "Benchmarks by school level, honestly labelled"),
+    "og-cards/blog-how-to-raise-your-gpa-1200x630.png": ("How to Raise\nYour GPA", "Credit-weighted maths and a term plan"),
+    "og-cards/blog-percentage-to-letter-grade-guide-1200x630.png": ("Percentage to\nLetter Grade", "Standard, plus/minus and 7-point scales"),
+    "og-cards/blog-how-final-exams-affect-your-grade-1200x630.png": ("How Finals\nAffect Your Grade", "Weight, needed scores and possible swing"),
+    "og-cards/blog-how-grade-curving-works-1200x630.png": ("How Grade\nCurving Works", "Five methods on the same scores"),
+    "og-cards/blog-how-to-calculate-grades-in-canvas-1200x630.png": ("Grades\nin Canvas", "Assignment groups, weights and What-If"),
+    "og-cards/blog-how-to-calculate-grades-in-google-classroom-1200x630.png": ("Grades in\nGoogle Classroom", "Total points or weighted categories"),
+    "og-cards/blog-how-to-calculate-grades-in-blackboard-1200x630.png": ("Grades in\nBlackboard LMS", "Overall Grade, weights and schemas"),
+    "og-cards/blog-how-to-calculate-grades-in-moodle-1200x630.png": ("Grades\nin Moodle", "Natural and weighted aggregation explained"),
+    "og-cards/how-we-verify-calculations-1200x630.png": ("How We Verify\nCalculations", "Tested formulas, official sources, corrections"),
+    "og-cards/editorial-policy-1200x630.png": ("Editorial\nPolicy", "Authorship, sources, dates and corrections"),
+})
+
 def gradient(w, h, c1, c2):
     img = Image.new("RGB", (w, h), c1)
     px = img.load()

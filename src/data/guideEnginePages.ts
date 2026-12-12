@@ -1,0 +1,631 @@
+import type { ToolPageEntry, ToolPageFaq, ToolPageRelated, ToolPageSection, ToolPageTable } from './toolPageTypes';
+
+/**
+ * Guides-engine tranche (2026-12-12): long-form guides and trust pages.
+ * Every worked number below is plain arithmetic stated in the copy; LMS
+ * product behaviour is cited to official vendor help pages in the relevant
+ * guide. New pages carry honest 2026-12-12 publish dates via pageDates.ts.
+ */
+
+interface GuideInput {
+  slug: string;
+  navLabel: string;
+  h1: string;
+  title: string;
+  metaDescription: string;
+  badge: string;
+  intro: string;
+  keywords: string[];
+  featureList: string[];
+  sections: ToolPageSection[];
+  table: ToolPageTable;
+  example: ToolPageEntry['example'];
+  faqs: ToolPageFaq[];
+  related: ToolPageRelated[];
+}
+
+function guide(input: GuideInput): ToolPageEntry {
+  return {
+    slug: input.slug,
+    path: `/${input.slug}/`,
+    navLabel: input.navLabel,
+    h1: input.h1,
+    title: input.title,
+    metaDescription: input.metaDescription,
+    badge: input.badge,
+    schemaType: 'WebPage',
+    intro: input.intro,
+    keywords: input.keywords,
+    featureList: input.featureList,
+    sections: input.sections,
+    lookupTables: [input.table],
+    example: input.example,
+    faqs: input.faqs,
+    related: input.related,
+  };
+}
+
+const rel = (path: string, label: string, blurb: string): ToolPageRelated => ({ path, label, blurb });
+
+export function buildGpaScaleGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/gpa-scale-explained',
+    navLabel: 'GPA scale explained',
+    h1: 'GPA Scale Explained: 4.0, Weighted, Plus/Minus and Credit Hours',
+    title: 'GPA Scale Explained: 4.0, Weighted and Plus/Minus',
+    metaDescription: 'The GPA scale explained with a full grade-point table, plus/minus values, credit-hour weighting, weighted bonuses and a worked semester example.',
+    badge: 'GPA guide',
+    intro: 'A GPA scale is a translation table: it turns each letter grade into grade points, then averages those points with credit hours as the weights. The familiar 4.0 scale is only one version. Schools differ on plus/minus steps, whether an A+ can exceed 4.0, and how much extra credit honors or AP courses receive, so the scale printed by your own school is always the authority.',
+    keywords: ['gpa scale', '4.0 gpa scale', 'grade point scale', 'gpa points chart', 'plus minus gpa scale'],
+    featureList: ['Full 4.0 grade-point table', 'Credit hours explained with arithmetic', 'Weighted bonuses kept separate', 'When a percentage is not a GPA'],
+    sections: [
+      { heading: 'The standard 4.0 scale, letter by letter', paragraphs: [
+        'On the standard scale an A is worth 4.0 grade points, a B 3.0, a C 2.0, a D 1.0 and an F 0.0. Plus/minus versions split each letter into smaller steps, commonly A− 3.7, B+ 3.3, B− 2.7, C+ 2.3, C− 1.7 and D+ 1.3. Some schools cap A+ at 4.0; others award 4.3 or 4.33. That single policy choice changes a transcript, which is why a GPA should always be reported with its scale.',
+        'The College Board describes the 4.0 scale as one common example rather than a universal formula and warns that schools use different cutoffs and may not use pluses and minuses at all. Its general table maps A to 90–100 and 4.0 points, B to 80–89 and 3.0, C to 70–79 and 2.0, with D and F below that. Treat percentage bands as a rough bridge, not a conversion law: your school may award an A from 93, use a 7-point scale, or record only letters. Source: [College Board, How to Calculate Your GPA on a 4.0 Scale](https://collegeplanning.collegeboard.org/plan-for-college/college-basics/how-to-convert-gpa-4.0-scale).',
+      ]},
+      { heading: 'Credit hours are the weights inside the average', paragraphs: [
+        'GPA is not usually a simple average of letters. Each course contributes quality points: grade points multiplied by credit hours. Add the quality points, divide by total credits, and the result is the GPA. A four-credit A therefore pulls twice as hard as a two-credit A, while a one-credit elective can soften or sharpen the result only slightly.',
+        'Suppose you earn an A in a 4-credit course, a B+ in a 3-credit course and a C in a 2-credit course. Quality points are 4.0 × 4 = 16.0, 3.3 × 3 = 9.9 and 2.0 × 2 = 4.0, for 29.9 points over 9 credits. The GPA is 29.9 ÷ 9 = 3.32. If you ignored credits and averaged 4.0, 3.3 and 2.0, you would get 3.10 and understate the term because the strongest grade sat in the heaviest course.',
+      ]},
+      { heading: 'Semester, cumulative and major GPA are different averages', paragraphs: [
+        'A semester GPA uses one term. A cumulative GPA combines every graded credit in the record, weighted by credits, so early terms become harder to move as the denominator grows. A major GPA filters the same arithmetic to courses in a programme. None is more “real” than the others; each answers a different question, and applications or employers may ask for a specific one.',
+        'Combining GPAs requires credits. A 3.80 over 60 credits and a 3.20 over 15 credits do not average to 3.50. They combine as (3.80 × 60 + 3.20 × 15) ÷ 75 = 276 ÷ 75 = 3.68. The larger record dominates, exactly as it should. The [cumulative GPA calculator](/cumulative-gpa-calculator/) performs that weighting and shows why one strong term moves a long record slowly.',
+      ]},
+      { heading: 'Weighted GPA adds a school policy on top of the scale', paragraphs: [
+        'Weighted GPA starts from grade points and adds a bonus for course level, commonly 0.5 for honors and 1.0 for AP or IB in schools that use those values. The bonus is local policy, not part of the 4.0 scale itself. Two schools can award different weighted GPAs for identical letters because their bonus tables differ.',
+        'Keep the two numbers conceptually separate. Unweighted GPA compares grades on a common ceiling; weighted GPA also rewards course difficulty inside one school’s system. Our [weighted vs unweighted GPA guide](/weighted-vs-unweighted-gpa/) works the same transcript both ways, and the [weighted GPA calculator](/weighted-gpa-calculator/) lets you enter your school’s actual bonuses instead of assuming ours.',
+      ]},
+      { heading: 'Percentages, letters and GPA points are not interchangeable', paragraphs: [
+        'A percentage measures performance inside one assessment. A letter compresses that percentage into a band. Grade points then assign a number to the letter for averaging. Information is lost at each step: 90% and 99% may both become an A and then 4.0 points. That compression is why converting a GPA back into an exact percentage is impossible without the original marks and the school’s bands.',
+        'When a form asks for a percentage, use the percentage your institution certifies. When it asks for GPA, report the GPA and scale. If you only need an estimate for planning, the [letter grade calculator](/letter-grade-calculator/) and [GPA converter](/gpa-converter/) label the scale being used so the estimate does not masquerade as an official conversion.',
+      ]},
+      { heading: 'How to read any GPA scale in four checks', paragraphs: [
+        'First, find the ceiling: 4.0, 4.33, 5.0 and 10.0 scales all exist. Second, check plus/minus values, especially A+ and D−. Third, confirm whether credits weight the average and whether pass/fail, repeated or transferred courses are included. Fourth, separate course-level bonuses from grade points. Those four checks prevent nearly every GPA misunderstanding.',
+        'For your own record, enter courses once in the [GPA calculator](/gpa-calculator/) with credits and letters. Then compare the result with the transcript. If they differ, the difference usually points to a policy detail—A+ handling, repeated-course replacement, excluded credits or rounding—rather than an arithmetic error.',
+      ]},
+    ],
+    table: { heading: 'Common 4.0 grade-point values', intro: 'Plus/minus values vary by school; this is the widely used pattern, not a universal rule.', columns: ['Letter', 'Grade points', 'Letter', 'Grade points'], rows: [['A+','4.0 or 4.3','C+','2.3'],['A','4.0','C','2.0'],['A−','3.7','C−','1.7'],['B+','3.3','D+','1.3'],['B','3.0','D','1.0'],['B−','2.7','F','0.0']] },
+    example: { heading: 'Worked semester on the 4.0 scale', scenario: 'A (4 credits), B+ (3 credits) and C (2 credits).', rows: [{label:'Quality points',value:'16.0 + 9.9 + 4.0 = 29.9'},{label:'Total credits',value:'9'},{label:'Semester GPA',value:'29.9 ÷ 9 = 3.32'}], takeaway: 'Credits decide how hard each grade pulls; ignoring them would give the wrong average.' },
+    faqs: [
+      { question: 'What is the highest GPA on a 4.0 scale?', answer: 'Usually 4.0. Some schools award 4.3 or 4.33 for an A+, and weighted GPAs can exceed 4.0 because bonuses are added for advanced courses. Always state the scale beside the number.' },
+      { question: 'Is a 3.5 GPA the same as 87.5%?', answer: 'No. Dividing 3.5 by 4.0 gives 87.5 arithmetically, but GPA points come from letter bands and credit weighting, so that quotient is not an official percentage. Use your institution’s certified percentage when one is required.' },
+      { question: 'Do credit hours matter in GPA?', answer: 'Yes, in most college systems. Quality points equal grade points multiplied by credits, so a high-credit course affects GPA more than a low-credit course with the same letter.' },
+      { question: 'Why does my calculated GPA differ from my transcript?', answer: 'Common causes are A+ policy, plus/minus values, repeated-course rules, pass/fail exclusions, transfer credits and rounding. Compare course by course against your school’s published scale.' },
+      { question: 'What GPA scale do colleges use?', answer: 'Many use a 4.0 scale with plus/minus steps, but values and inclusions vary. The institution’s catalogue or registrar page controls your official GPA.' },
+      { question: 'Can weighted GPA be converted back to unweighted?', answer: 'Only course by course: remove each bonus, restore plain grade points and average with credits. The headline weighted number alone does not contain enough information.' },
+    ],
+    related: [rel('/gpa-calculator/','GPA calculator','Semester and cumulative GPA with credit weighting.'),rel('/weighted-vs-unweighted-gpa/','Weighted vs unweighted GPA','The same grades under both systems.'),rel('/blog/what-is-a-good-gpa/','What is a good GPA?','Benchmarks by level, without invented statistics.'),rel('/letter-grade-to-gpa/','Letter grade to GPA','What each letter is worth in grade points.'),rel('/blog/how-to-raise-your-gpa/','How to raise your GPA','The maths of recovery, term by term.')],
+  });
+}
+
+export function buildGoodGpaGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/what-is-a-good-gpa', navLabel: 'What is a good GPA?', h1: 'What Is a Good GPA? Benchmarks for High School, College and Graduate Study',
+    title: 'What Is a Good GPA? Benchmarks by School Level', metaDescription: 'What counts as a good GPA in high school, college and graduate school, with honest benchmarks, scale warnings and worked comparisons.',
+    badge: 'GPA guide', intro: 'A good GPA depends on the scale, the level of study and the decision the number will inform. A 3.0 can be solid in one context, the minimum in another and below a programme threshold in a third. This guide gives clearly labelled general benchmarks, separates them from official requirements, and shows how to judge your own number without pretending one cutoff fits everyone.',
+    keywords: ['what is a good gpa','good gpa high school','good college gpa','good graduate gpa','is 3.5 a good gpa'],
+    featureList: ['Benchmarks by level, clearly labelled','No invented admission statistics','Scale and weighting warnings','How to judge your own GPA'],
+    sections: [
+      { heading: 'Start with the scale, not the adjective', paragraphs: [
+        'Before calling a GPA good, identify its ceiling and weighting. A 3.6 unweighted on a 4.0 scale, a 4.2 weighted on a 5.0 scale and a 7.8 on a 10-point CGPA scale are not comparable as bare numbers. Course difficulty, credit load and grading practice also matter. The [GPA scale guide](/blog/gpa-scale-explained/) explains the translation table behind the number.',
+        'The College Board notes that high schools calculate GPA differently and that colleges may recalculate transcripts, sometimes removing noncore courses or adjusting weighting. That is a useful warning against universal league tables: the reader of your GPA may not use the same formula that produced it. Source: [College Board GPA guidance](https://collegeplanning.collegeboard.org/plan-for-college/college-basics/how-to-convert-gpa-4.0-scale).',
+      ]},
+      { heading: 'High school: what the ranges usually signal', paragraphs: [
+        'On an unweighted 4.0 scale, general guidance often treats 3.5–4.0 as strong, 3.0–3.49 as solid to good, 2.5–2.99 as mixed and below 2.5 as an area needing attention. These are orientation bands, not admission promises. A student with a 3.4 in demanding courses may present a stronger record than a 3.7 built from less rigorous classes, and colleges read the transcript behind the average.',
+        'Weighted GPA needs local context. A 4.2 means little until the bonus table is known: with a 1.0 AP bonus it may reflect mostly As and Bs in advanced courses; with smaller bonuses it implies a different mix. Report weighted and unweighted figures together when an application allows it, and use the [high school GPA calculator](/high-school-gpa-calculator/) to see both from the same courses.',
+      ]},
+      { heading: 'College: standing, honours and programme thresholds', paragraphs: [
+        'In college, 3.5 and above is generally a strong cumulative record, 3.0–3.49 is commonly regarded as good, and 2.0 is a frequent minimum boundary for good academic standing at many institutions. That last figure is not universal: programmes can set higher progression, scholarship, internship or graduation requirements, and the catalogue for your institution controls.',
+        'Latin honours and dean’s-list cutoffs are also institutional. One university may reserve its highest honour for 3.9, another for 3.75; a term honour may require a minimum credit load as well as a GPA. Never copy a cutoff from another university. If a threshold matters, find it in the registrar or programme handbook and plan against that exact number with the [target GPA calculator](/target-gpa-calculator/).',
+      ]},
+      { heading: 'Graduate school: the floor is often higher', paragraphs: [
+        'Graduate programmes commonly expect stronger records because admission is selective and coursework is specialised. As general orientation, 3.5–4.0 is strong, 3.0–3.49 may be acceptable or competitive depending on field and institution, and below 3.0 often needs explanation or compensating evidence. Funding, assistantships and professional programmes can impose their own minima.',
+        'Once enrolled, graduate GPA rules can be stricter than undergraduate rules. Some programmes require a minimum cumulative GPA to remain in good standing and may treat grades below B as failing to meet programme expectations. Those are local regulations, not properties of the 4.0 scale, so the programme handbook is the source to trust.',
+      ]},
+      { heading: 'Judge the trend and the credits, not only the headline', paragraphs: [
+        'Two students can share a 3.30 cumulative GPA with very different stories. One may have improved from 2.8 to 3.8; the other may have fallen from 3.8 to 2.8. Recent terms, major-course performance and credit load often explain readiness better than the cumulative figure alone. Admissions and employers may ask for major GPA or final-two-years GPA for exactly that reason.',
+        'Credits also decide how much room remains. A first-year student with 30 credits can move a cumulative GPA far more in one term than a senior with 105 credits. Before setting a target, calculate the required term GPA. If it exceeds 4.0, the honest plan is a longer horizon or a revised target, not a promise the arithmetic cannot keep.',
+      ]},
+      { heading: 'A practical way to answer “is my GPA good?”', paragraphs: [
+        'Ask four questions. What scale and weighting produced it? What threshold does the actual decision use? How does it compare with the course difficulty and trend? How many credits remain to change it? If the GPA clears the relevant threshold with a credible trend, it is good for that purpose even if a generic chart would label it merely solid.',
+        'Use the [GPA calculator](/gpa-calculator/) for the current record, the [cumulative calculator](/cumulative-gpa-calculator/) for combined terms and [how to raise your GPA](/blog/how-to-raise-your-gpa/) for a recovery plan. The aim is not to chase an adjective; it is to meet the real requirement with grades you can sustain.',
+      ]},
+    ],
+    table: { heading: 'General GPA orientation bands (4.0 unweighted)', intro: 'General guidance only. Official thresholds come from your school or programme.', columns: ['GPA range','Plain-language reading','What to check next'], rows: [['3.5–4.0','Strong','Honours and selective thresholds'],['3.0–3.49','Good to solid','Programme and scholarship minima'],['2.5–2.99','Mixed','Trend, major GPA, remaining credits'],['2.0–2.49','Needs attention','Academic-standing rules'],['Below 2.0','At risk in many systems','Adviser and recovery plan urgently']] },
+    example: { heading: 'Same GPA, different meaning', scenario: 'Two cumulative records both read 3.30.', rows: [{label:'Student A trend',value:'2.80 → 3.80 (improving)'},{label:'Student B trend',value:'3.80 → 2.80 (falling)'},{label:'Headline GPA',value:'3.30 for both'}], takeaway: 'The trend and recent coursework can matter as much as the cumulative headline.' },
+    faqs: [
+      { question: 'Is a 3.5 GPA good?', answer: 'On a 4.0 unweighted scale, 3.5 is generally strong in high school and college. Whether it clears a specific admission, scholarship or honours threshold depends on that institution’s published requirement.' },
+      { question: 'Is a 3.0 GPA good?', answer: 'A 3.0 is commonly a solid B average and may satisfy many minimum requirements, but selective programmes and honours often expect more. Check the exact threshold for your goal.' },
+      { question: 'What GPA do colleges want?', answer: 'There is no single college GPA requirement. Colleges read course rigor, trends and school context, and some recalculate GPA. Use each college’s published admitted-student profile and requirements rather than a generic cutoff.' },
+      { question: 'Is a 4.2 weighted GPA good?', answer: 'Usually yes, but only in local context. The bonus table decides what grades produced 4.2, so compare it with your unweighted GPA and course levels.' },
+      { question: 'What is a good graduate school GPA?', answer: 'As general orientation, 3.5–4.0 is strong and 3.0–3.49 may be acceptable depending on field and institution. Programme minima and funding rules override general bands.' },
+      { question: 'Can a low GPA be explained?', answer: 'Yes, briefly and factually: identify the affected period, what changed, and show the subsequent trend. Evidence of sustained improvement carries more weight than a long excuse.' },
+    ],
+    related: [rel('/gpa-calculator/','GPA calculator','Check your current semester and cumulative GPA.'),rel('/target-gpa-calculator/','Target GPA calculator','Find the term GPA a goal requires.'),rel('/blog/how-to-raise-your-gpa/','How to raise your GPA','A maths-backed recovery plan.'),rel('/blog/gpa-scale-explained/','GPA scale explained','Why scale and credits change the meaning.'),rel('/weighted-vs-unweighted-gpa/','Weighted vs unweighted GPA','Report both numbers correctly.')],
+  });
+}
+
+export function buildRaiseGpaGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/how-to-raise-your-gpa', navLabel: 'How to raise your GPA', h1: 'How to Raise Your GPA: The Maths, the Timeline and a Term Plan',
+    title: 'How to Raise Your GPA: Maths and a Term Plan', metaDescription: 'How to raise your GPA with credit-weighted maths, realistic timelines, course choices, repeat policies and a worked recovery example.',
+    badge: 'Student guide', intro: 'Raising a GPA is an arithmetic problem before it is a motivation problem. Credits already earned decide how fast the cumulative average can move, and the next term’s credit load decides how much leverage you have. This guide calculates what is possible, then turns that number into a course and study plan you can actually follow.',
+    keywords: ['how to raise your gpa','improve gpa','raise cumulative gpa','gpa recovery','how long to raise gpa'],
+    featureList: ['Required term GPA formula','Realistic recovery timelines','Credit-load strategy','Repeat and withdrawal cautions'],
+    sections: [
+      { heading: 'Calculate the term GPA your target requires', paragraphs: [
+        'Let current GPA be G over C completed credits, target T, and next term n credits. The required term GPA is [T × (C + n) − G × C] ÷ n. If the result is above your scale ceiling, the target cannot be reached in that term. If it is only slightly below the ceiling, the plan may be mathematically possible but fragile: one B can break it.',
+        'Example: a 2.80 GPA over 60 credits, target 3.00, next term 15 credits. Required term GPA = [3.00 × 75 − 2.80 × 60] ÷ 15 = [225 − 168] ÷ 15 = 3.80. That is a demanding but possible term. Spread over 30 credits, the requirement falls to [270 − 168] ÷ 30 = 3.40, a far more sustainable plan. The [target GPA calculator](/target-gpa-calculator/) solves the same equation for your numbers.',
+      ]},
+      { heading: 'Why cumulative GPA moves slowly', paragraphs: [
+        'Cumulative GPA is a weighted average with a growing denominator. Early in a degree, one term is a large share of the record; later, the same term is diluted by every credit already banked. This is not a judgement on effort. It is the mathematics of averages, and planning around it prevents both despair and false promises.',
+        'A student at 3.20 over 90 credits who earns a perfect 4.00 over 15 credits reaches (288 + 60) ÷ 105 = 3.31. The gain is 0.11 despite a flawless term. The same perfect term after only 30 credits moves 3.20 to (96 + 60) ÷ 45 = 3.47. Knowing which situation you are in changes the target, the timeline and the course load you should attempt.',
+      ]},
+      { heading: 'Choose credits for leverage without overloading', paragraphs: [
+        'More credits create more leverage, but only if grades hold. Adding a course you are likely to fail does not raise GPA; it adds low quality points and consumes time from other classes. A balanced load with courses sequenced sensibly usually beats a heroic overload. Prerequisites, lab hours and assessment clustering matter as much as the credit count.',
+        'Prioritise high-credit courses where improvement is realistic. Moving a 4-credit course from C (2.0) to B (3.0) adds 4 quality points; the same letter improvement in a 1-credit course adds 1. Protect the heavy courses first, use office hours early, and track category grades during the term with the [category grade calculator](/category-grade-calculator/) rather than discovering the outcome at the end.',
+      ]},
+      { heading: 'Fix the grade-production system, not just the final week', paragraphs: [
+        'Most GPA recovery is boring: attend, submit every graded item, start assignments before the deadline pressure, and review errors while the next assessment can still benefit. Zeros are especially destructive because they remove points that later excellence must first repay. The [zero impact calculator](/zero-impact-calculator/) shows how one missing assignment can outweigh several strong quizzes.',
+        'Build a weekly grade ledger. For each course, record category weights, points earned, points possible and the score needed on remaining work. The [what-if grade calculator](/what-if-grade-calculator/) turns that ledger into scenarios. When a course is slipping, the ledger tells you whether the lever is a final exam, a project, extra credit or simply stopping further losses.',
+      ]},
+      { heading: 'Repeats, withdrawals and pass/fail: read the local rule', paragraphs: [
+        'Repeating a course can help or barely matter depending on policy. Some institutions replace the old grade, some average both attempts, and some count both with credits. Withdrawal may protect GPA but can affect progress, aid or visa status. Pass/fail can shield a risky elective or remove a needed grade from the average. None of these moves is universally safe.',
+        'Before using any of them, read the catalogue rule and speak to an adviser, especially where financial aid, athletic eligibility, immigration status or programme progression is involved. Put the policy outcome into the calculator explicitly: model replacement and both-attempts scenarios separately so the decision rests on your institution’s arithmetic, not folklore.',
+      ]},
+      { heading: 'A one-term recovery plan that respects the maths', paragraphs: [
+        'Week one: calculate required term GPA and set a target with margin. Weeks two to four: confirm every syllabus weight, deadline and grading scale, and meet instructors for the heaviest courses. Mid-term: recompute each course from actual points, drop or seek help where policy and evidence justify it, and reallocate study time to the largest recoverable point pools. Final weeks: use needed-score calculations to prioritise revision by weight, not anxiety.',
+        'After grades post, update the cumulative record and reset the horizon. A GPA rarely jumps in one term late in a degree; it climbs through repeated terms above the current average. Every term GPA higher than your cumulative GPA pulls the cumulative up, and the [semester GPA calculator](/semester-gpa-calculator/) plus [cumulative calculator](/cumulative-gpa-calculator/) keep that progress visible.',
+      ]},
+    ],
+    table: { heading: 'Required term GPA from 2.80 over 60 credits', intro: 'Target 3.00. More future credits lower the required average.', columns: ['Future credits','Required GPA','Reading'], rows: [['15','3.80','Demanding one-term jump'],['30','3.40','Strong but sustainable'],['45','3.27','Steady recovery'],['60','3.20','Long-horizon climb']] },
+    example: { heading: 'Worked recovery target', scenario: 'Current 2.80 over 60 credits; target 3.00 after 15 more credits.', rows: [{label:'Current quality points',value:'2.80 × 60 = 168'},{label:'Target quality points',value:'3.00 × 75 = 225'},{label:'Required term GPA',value:'(225 − 168) ÷ 15 = 3.80'}], takeaway: 'The same target over 30 credits needs 3.40 — timeline is a strategy, not a failure.' },
+    faqs: [
+      { question: 'How fast can I raise my cumulative GPA?', answer: 'It depends on completed credits and future load. Use required term GPA = [target × total credits − current GPA × completed credits] ÷ future credits. If the result exceeds 4.0, extend the timeline.' },
+      { question: 'Is it easier to raise GPA early in college?', answer: 'Yes. Fewer completed credits mean each new term is a larger share of the average, so the same term GPA moves the cumulative figure more.' },
+      { question: 'Should I take more credits to raise my GPA faster?', answer: 'Only if you can protect the grades. Extra credits add leverage, but an overload that lowers every grade can reduce GPA and harm progress.' },
+      { question: 'Does repeating a course raise GPA?', answer: 'It depends on institutional policy: replacement, averaging or counting both attempts produce different outcomes. Read the catalogue rule before repeating.' },
+      { question: 'What hurts GPA most?', answer: 'Low grades in high-credit courses and zeros for missing work. Both remove many quality points that later terms must replace.' },
+      { question: 'Can one perfect semester fix a low GPA?', answer: 'Sometimes early in a record; rarely late. A 4.00 term always pulls the average up, but the size of the move depends on credits already completed.' },
+    ],
+    related: [rel('/target-gpa-calculator/','Target GPA calculator','Solve the required term GPA exactly.'),rel('/cumulative-gpa-calculator/','Cumulative GPA calculator','Combine previous and new terms correctly.'),rel('/what-if-grade-calculator/','What-if grade calculator','Model remaining assessments before they happen.'),rel('/blog/what-is-a-good-gpa/','What is a good GPA?','Set a target that matches the real threshold.'),rel('/zero-impact-calculator/','Zero impact calculator','See why missing work is so expensive.')],
+  });
+}
+
+export function buildPercentageLetterGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/percentage-to-letter-grade-guide', navLabel: 'Percentage to letter grade guide', h1: 'Percentage to Letter Grade: Standard, Plus/Minus and 7-Point Scales',
+    title: 'Percentage to Letter Grade Guide: All Common Scales', metaDescription: 'Convert a percentage to a letter grade on standard, plus/minus and 7-point scales, with boundary rules, rounding warnings and worked examples.',
+    badge: 'Grading guide', intro: 'A percentage becomes a letter only after a scale is chosen. On the standard scale 90% is an A; on a 7-point scale 90% is a B; with plus/minus bands it may be an A−. This guide compares the common scales, explains boundaries and rounding, and shows how to convert points to a percentage before any letter is assigned.',
+    keywords: ['percentage to letter grade','percent to letter grade','grade percentage chart','90 percent what grade','letter grade scale'],
+    featureList: ['Three common scales compared','Boundary and rounding rules','Points-to-percent worked example','Printable chart links'],
+    sections: [
+      { heading: 'First turn points into a percentage', paragraphs: [
+        'If the score is points rather than a percentage, divide points earned by points possible and multiply by 100. A score of 43 out of 50 is 43 ÷ 50 × 100 = 86%. Only then apply the letter scale. Skipping the division is the commonest conversion error: 43 points sounds low until the denominator reveals it is a B on the standard scale.',
+        'Keep extra credit separate until the policy is clear. If bonus points raise the numerator above the original denominator, a percentage above 100 can be legitimate. If extra credit is capped or added after the letter is found, the result differs. The [test grade calculator](/test-grade-calculator/) shows the percentage before the letter so the policy step stays visible.',
+      ]},
+      { heading: 'The standard 90/80/70/60 scale', paragraphs: [
+        'The standard scale awards A from 90, B from 80, C from 70, D from 60 and F below 60. It is simple, widely recognised and coarse: 90 and 99 receive the same letter, while 89.9 and 90.0 sit on opposite sides of a boundary. That cliff is a property of banding, not a measure of a meaningful learning difference.',
+        'Use the standard scale only when it is actually the published scale. Many schools use plus/minus, a 7-point scale, mastery levels or standards-based reporting. The [grading systems guide](/blog/grading-systems-explained/) compares those approaches; this guide’s job is accurate conversion once the system is known.',
+      ]},
+      { heading: 'Plus/minus scales add information and boundaries', paragraphs: [
+        'A common plus/minus pattern is A 93–100, A− 90–92, B+ 87–89, B 83–86, B− 80–82, C+ 77–79, C 73–76, C− 70–72, D+ 67–69, D 63–66, D− 60–62 and F below 60. Exact bands vary, especially A+ and D−, so a copied chart must be checked against the syllabus.',
+        'Plus/minus letters usually feed GPA points in smaller steps: A− 3.7, B+ 3.3 and so on. That makes boundary precision more consequential. An 89.5 might round to 90 and become an A− under one policy, remain a B+ under truncation, or stay 89.5 for GPA conversion under another. The [letter grade calculator](/letter-grade-calculator/) lets the scale be selected explicitly instead of assumed.',
+      ]},
+      { heading: 'The 7-point scale is stricter at the top', paragraphs: [
+        'On a common 7-point scale, A begins at 93, B at 86, C at 79, D at 72 and F below 72, sometimes with an additional lower band. A student moving between schools can therefore see 90% change from A to B without any change in performance. The percentage is portable; the letter is local.',
+        'Teachers using a 7-point scale should publish it before the first graded assessment and keep charts consistent across sections. The printable [grading scale charts](/grading-scale/) include test-size tables, while the [Quick Grade chart](/) can be set to the cutoffs your school actually uses.',
+      ]},
+      { heading: 'Rounding: decide before the boundary case arrives', paragraphs: [
+        'Rounding policy should be written before grades are near a cutoff. Options include rounding the final percentage to the nearest whole number, truncating, or applying bands to the unrounded value. Each is defensible if announced and applied uniformly; changing policy for one student is not. Category calculations should keep full precision until the final step to avoid compounding rounding errors.',
+        'Example: category scores produce 89.96%. Nearest-whole rounding gives 90% and an A on the standard scale. Truncation gives 89% and a B. Unrounded banding also gives B because 89.96 is below 90. The arithmetic is identical; the policy decides. Record the policy in the syllabus and in any gradebook settings that automate it.',
+      ]},
+      { heading: 'Convert in the right order every time', paragraphs: [
+        'The reliable sequence is points → percentage → scale → letter → GPA points if needed. Weighted categories come before the course percentage: multiply each category percentage by its weight, add the products, then apply the letter scale once. Applying letters category by category and averaging letters destroys information and can change the result.',
+        'For a single assessment, use the [test grade calculator](/test-grade-calculator/). For a course, use the [category grade calculator](/category-grade-calculator/) and then the [letter grade calculator](/letter-grade-calculator/). For GPA points after the letter, use [letter grade to GPA](/letter-grade-to-gpa/) and check whether your school awards A+ above 4.0.',
+      ]},
+    ],
+    table: { heading: 'Percentage bands on three common scales', intro: 'Check your syllabus: exact plus/minus and 7-point bands vary.', columns: ['Percentage','Standard','Plus/minus','7-point'], rows: [['93–100','A','A','A'],['90–92','A','A−','B'],['87–89','B','B+','B'],['83–86','B','B','C'],['80–82','B','B−','C'],['70–79','C','C range','D range'],['60–69','D','D range','F'],['Below 60','F','F','F']] },
+    example: { heading: 'One score, three letters', scenario: 'A student earns 43 out of 50 points.', rows: [{label:'Percentage',value:'43 ÷ 50 × 100 = 86%'},{label:'Standard scale',value:'B'},{label:'Plus/minus scale',value:'B'},{label:'7-point scale',value:'B (86 is the B cutoff)'}], takeaway: 'At 90% the scales diverge: A standard, A− plus/minus, B on 7-point.' },
+    faqs: [
+      { question: 'What letter grade is 90%?', answer: 'An A on the standard 90/80/70/60 scale, commonly A− on a plus/minus scale, and a B on a 7-point scale where A begins at 93. Your published scale decides.' },
+      { question: 'What letter grade is 85%?', answer: 'A B on the standard scale, commonly B on plus/minus, and a C on a 7-point scale where B begins at 86.' },
+      { question: 'How do I convert points to a letter grade?', answer: 'Divide points earned by points possible, multiply by 100, then apply your letter scale. For example, 43/50 = 86%, a B on the standard scale.' },
+      { question: 'Does 89.5 round up to an A?', answer: 'Only if the published policy rounds the final percentage to the nearest whole number before banding. Under truncation or unrounded banding, 89.5 remains below the 90 cutoff.' },
+      { question: 'Can a percentage above 100 be an A?', answer: 'Yes if extra credit policy allows scores above the original points possible. Some gradebooks cap the percentage at 100; the syllabus or LMS setting controls it.' },
+      { question: 'Which scale should I use?', answer: 'The scale in your syllabus, student handbook or LMS course settings. If none is published, ask the teacher rather than assuming the standard scale.' },
+    ],
+    related: [rel('/letter-grade-calculator/','Letter grade calculator','Convert percent to letter on your scale.'),rel('/grading-scale/','Printable grading charts','Charts for common test lengths.'),rel('/test-grade-calculator/','Test grade calculator','Points earned to percentage and letter.'),rel('/blog/grading-systems-explained/','Grading systems explained','Why letters differ between schools.'),rel('/letter-grade-to-gpa/','Letter grade to GPA','Grade points after the letter is known.')],
+  });
+}
+
+export function buildFinalExamsGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/how-final-exams-affect-your-grade', navLabel: 'How final exams affect your grade', h1: 'How Final Exams Affect Your Grade: Weight, Needed Scores and Risk',
+    title: 'How Final Exams Affect Your Grade: Needed Scores', metaDescription: 'How a final exam changes your course grade: weight maths, needed-score formula, best and worst cases, and worked examples at 10%, 25% and 40%.',
+    badge: 'Student guide', intro: 'A final exam affects your grade in proportion to its weight. At 10% it can nudge a borderline result; at 40% it can remake the course grade. The maths is a weighted average, and once the weight is known you can calculate exactly what score you need, what is already safe and what is mathematically out of reach.',
+    keywords: ['how final exams affect grade','final exam weight','what do i need on my final','final grade calculation','exam weight calculator guide'],
+    featureList: ['Needed-score formula derived','10%, 25% and 40% compared','Best and worst cases','When a target is impossible'],
+    sections: [
+      { heading: 'The final is one weighted category', paragraphs: [
+        'If coursework before the final is worth 75% and the final 25%, the course grade is 0.75 × current percentage + 0.25 × final percentage. A student at 88% before a 25% final who scores 76% finishes at 66 + 19 = 85%. The final did not “count as a test grade” in isolation; it replaced one quarter of the course average.',
+        'The same formula explains leverage. Each additional point on a 25% final adds 0.25 course points. On a 40% final each point adds 0.40 course points, while on a 10% final it adds only 0.10. Weight is the exchange rate between exam performance and course outcome.',
+      ]},
+      { heading: 'Solve for the score you need', paragraphs: [
+        'Rearrange the weighted average. Needed final = (target − current × coursework weight) ÷ final weight, with weights as decimals. For current 88%, coursework weight 0.75, final weight 0.25 and target 90%, the need is (90 − 66) ÷ 0.25 = 96%. A target of 85% needs (85 − 66) ÷ 0.25 = 76%.',
+        'If the answer exceeds 100, the target is impossible under the stated weights unless extra credit or a curve changes the inputs. If it is below zero, the target is already secured even with a zero, though attendance or minimum-score rules may still apply. The [final exam grade calculator](/final-exam-grade-calculator/) performs this inversion and flags impossible targets plainly.',
+      ]},
+      { heading: 'Weight decides the possible swing', paragraphs: [
+        'The maximum swing from a final is bounded by its weight. With a current grade of 88%, a 10% final can move the course result between 79.2% (final 0) and 89.2% (final 100). A 25% final gives a range of 66–91%. A 40% final gives 52.8–92.8%. Students often fear or dismiss finals without checking which of these worlds they inhabit.',
+        'That range also sets revision priorities across subjects. An hour that plausibly adds five exam points is worth two course points in a 40% final and half a course point in a 10% final. Allocate effort by weight, current boundary distance and realistic improvement, not by which subject feels most dramatic.',
+      ]},
+      { heading: 'Current grade must mean the right thing', paragraphs: [
+        'The formula needs your percentage on the non-final portion, renormalised to that portion. If the gradebook shows 88% including a zero placeholder for the un taken final, that is not the input. Remove the final category, average the completed categories by their weights, and use that as current percentage. LMS totals can hide this distinction, especially when empty categories are excluded or included differently.',
+        'Check whether categories are dropped, replaced or curved before the final. A dropped quiz, a replaced midterm or a final that can substitute for a lower exam changes the effective weights. The syllabus rule comes first; the calculator then applies it. Our [what-if grade calculator](/what-if-grade-calculator/) is useful when several assessments remain, not only the final.',
+      ]},
+      { heading: 'Boundaries, rounding and letter targets', paragraphs: [
+        'Aim for the percentage boundary, not the letter label. If an A begins at 90 and rounding is not promised, plan for 90.0 rather than 89.5. If the syllabus rounds final course percentages to the nearest whole number, 89.5 may be enough, but that policy must be explicit. The [percentage to letter guide](/blog/percentage-to-letter-grade-guide/) explains why the scale and rounding rule matter.',
+        'Build margin into the target. Needed-score maths assumes current percentage and weights are exact; a late grade change, a dropped category or a marking correction can move the boundary. Aiming five exam points above the minimum converts fragile arithmetic into a plan with slack.',
+      ]},
+      { heading: 'A final-week plan based on leverage', paragraphs: [
+        'List every course with final weight, current percentage, target and needed score. Mark targets already secured, achievable with margin, fragile and impossible. Revise first where needed score is achievable and weight is high; maintain secured courses; for impossible targets, choose the next letter boundary and protect it rather than chasing a number the weights forbid.',
+        'Use the [final grade planner](/final-grade-planner/) to compare classes side by side, then the [points needed for an A calculator](/points-needed-for-an-a-calculator/) for a specific boundary. The goal is not false certainty. It is knowing exactly which exam points matter, and spending the final week buying those points.',
+      ]},
+    ],
+    table: { heading: 'Possible course range from 88% before the final', intro: 'Coursework is renormalised to the non-final weight.', columns: ['Final weight','If final = 0','If final = 76','If final = 100'], rows: [['10%','79.2%','86.8%','89.2%'],['25%','66.0%','85.0%','91.0%'],['40%','52.8%','83.2%','92.8%']] },
+    example: { heading: 'Needed score for an A', scenario: 'Current 88% on 75% of the course; final worth 25%; target 90%.', rows: [{label:'Banked course points',value:'88 × 0.75 = 66'},{label:'Points still needed',value:'90 − 66 = 24'},{label:'Required final',value:'24 ÷ 0.25 = 96%'}], takeaway: 'A 76% final would land at 85% overall; the A requires near-perfection.' },
+    faqs: [
+      { question: 'How much can a final exam change my grade?', answer: 'At most, roughly its weight in course points. A 25% final can swing the result across a 25-point range from a zero to a perfect score, before curves or extra credit.' },
+      { question: 'What score do I need on my final?', answer: 'Use (target − current percentage × coursework weight) ÷ final weight. Enter the same numbers in the final exam grade calculator for an exact result.' },
+      { question: 'What if I need more than 100% on the final?', answer: 'The target is impossible under the current weights. Choose the next achievable boundary unless extra credit, replacement or curving rules change the calculation.' },
+      { question: 'Does a final exam replace my lowest test?', answer: 'Only if the syllabus says so. Replacement changes effective weights and must be modelled separately from a simple weighted final.' },
+      { question: 'Why does my LMS current grade not match the formula?', answer: 'The LMS may include an empty final as zero, exclude empty categories, drop scores or renormalise weights. Recalculate the non-final portion from category weights.' },
+      { question: 'Should I study most for the heaviest final?', answer: 'Usually, after considering needed score and realistic improvement. Weight is leverage: exam points in a 40% final move the course grade four times as much as in a 10% final.' },
+    ],
+    related: [rel('/final-exam-grade-calculator/','Final exam grade calculator','Needed score for your target grade.'),rel('/final-grade-planner/','Final grade planner','Compare every class before finals week.'),rel('/what-if-grade-calculator/','What-if grade calculator','Model several remaining assessments.'),rel('/points-needed-for-an-a-calculator/','Points needed for an A','Exact score for the A boundary.'),rel('/blog/percentage-to-letter-grade-guide/','Percentage to letter guide','Boundaries and rounding before you aim.')],
+  });
+}
+
+export function buildCurvingGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/how-grade-curving-works', navLabel: 'How grade curving works', h1: 'How Grade Curving Works: Five Methods Compared on the Same Scores',
+    title: 'How Grade Curving Works: 5 Methods Compared', metaDescription: 'How grade curving works: flat, top-score, square-root, target-average and bell-curve methods compared on identical scores, with fairness checks.',
+    badge: 'Teacher guide', intro: 'Grade curving transforms raw scores by a published rule. The method matters more than the label: adding five points to everyone, scaling the top score to 100 and rebuilding a class onto a bell curve produce different gradebooks from identical work. This guide compares the methods on the same scores and separates repairing a flawed test from forcing a distribution.',
+    keywords: ['how grade curving works','grade curve methods','bell curve grading','square root curve','curve grades calculator guide'],
+    featureList: ['Five methods on identical scores','Who gains and who can lose','Distribution vs repair','Fairness checks before posting'],
+    sections: [
+      { heading: 'A curve is a transformation, not a synonym for generosity', paragraphs: [
+        'Every curve maps each raw score to a new score. Some preserve gaps, some compress them, and a true bell curve can lower a high score when the target distribution sits below it. Calling all of these “the curve” hides the policy choice. Students deserve the formula, the reason and the before-and-after effect stated plainly.',
+        'Our companion guide, [when to curve grades](/blog/when-to-curve-grades/), covers the decision. This guide covers mechanism: what each method does to rank, gaps, boundaries and incentives. Try the same class in the [grade curve calculator](/grade-curve-calculator/) to inspect individual movements rather than trusting averages.',
+      ]},
+      { heading: 'Flat and top-score curves preserve gaps', paragraphs: [
+        'A flat curve adds the same points to everyone, often capped at 100. Scores 55, 62, 70, 78 and 85 become 60, 67, 75, 83 and 90 with +5. Rank and gaps are unchanged; only boundary crossings change. It is transparent and easy to explain, but it does not distinguish a flawed easy question from a flawed hard one.',
+        'Top-score-to-100 adds 100 minus the highest raw score. With a top score of 85, everyone gains 15: 70, 77, 85, 93 and 100. That can over-reward a class where one strong student still fell short for ordinary reasons. A variant scales proportionally, multiplying by 100 ÷ top score, which widens gaps instead of preserving them. Name the variant; “top score curve” alone is ambiguous.',
+      ]},
+      { heading: 'Square-root and target-average curves lift the bottom differently', paragraphs: [
+        'The square-root curve replaces a percentage x with 10 × √x. Thus 55 becomes about 74.2, 70 becomes 83.7 and 85 becomes 92.2. Lower scores gain far more than higher scores, gaps compress, and almost nobody fails. It can rescue a severely mis-pitched test, but it also destroys discrimination among weak performances.',
+        'A target-average curve adds the difference between target mean and current mean. The sample mean is 70; targeting 75 adds five points, identical to the flat example. Its honesty depends on the target: choosing the mean after seeing who benefits invites manipulation. Set the target from assessment design or department policy, not from a preferred pass rate.',
+      ]},
+      { heading: 'A bell curve rebuilds the distribution', paragraphs: [
+        'Bell curving converts each score to a z-score—distance from the class mean in standard deviations—then places it on a target mean and spread. Rank is preserved, but gaps are rescaled. If the target mean is below the class’s high scores, top students can lose points; if the spread is narrowed, differences shrink; if widened, they grow.',
+        'That makes bell curving a relative-grading system: a student’s grade depends partly on classmates. Some professional programmes use mandated distributions, while other institutions prohibit predetermined curves. Policy varies by institution, so the governing rule is local. A bell curve should never be smuggled in as a repair for one bad question; removing or reweighting that question is the cleaner fix.',
+      ]},
+      { heading: 'Choose the method from the failure mode', paragraphs: [
+        'If one item was ambiguous, remove it or award credit and recalculate. If the whole test was harder than intended but still discriminated well, a flat or target-average adjustment preserves its information. If the top score was depressed by a known disruption, top-score methods may fit. If the institution mandates relative distribution, a bell curve is policy, not teacher improvisation.',
+        'Check four effects before posting: who crosses each letter boundary, whether anyone loses points, whether gaps still reflect performance differences, and whether the method can be explained in one sentence. The [class average calculator](/class-average-calculator/) helps inspect mean, median and spread so the decision starts from the distribution, not from complaints.',
+      ]},
+      { heading: 'Publish the rule and keep the raw scores', paragraphs: [
+        'Record raw scores, method, parameters and curved scores. Announce the rule to the whole class at once, apply it uniformly and retain the audit trail for appeals. Individual “bumps” after a published curve undermine both fairness and trust. If an error is found, correct the rule for everyone affected, not only the student who noticed.',
+        'Students checking a curved result should ask for the method and parameters, then reproduce it in the [grade curve calculator](/grade-curve-calculator/). Teachers should expect that scrutiny. A defensible curve survives being shown; a secret adjustment usually does not.',
+      ]},
+    ],
+    table: { heading: 'Five methods on scores 55, 62, 70, 78, 85', intro: 'Mean 70. Bell curve shown to target mean 75, spread 10, rounded.', columns: ['Method','55 becomes','70 becomes','85 becomes','Gap effect'], rows: [['Flat +5','60','75','90','Preserved'],['Top score +15','70','85','100','Preserved'],['Square root','74.2','83.7','92.2','Compressed'],['Target mean 75','60','75','90','Preserved'],['Bell 75/10','61','75','89','Rescaled']] },
+    example: { heading: 'Same class, different gradebooks', scenario: 'Raw scores 55, 62, 70, 78 and 85; mean 70.', rows: [{label:'Flat +5',value:'60, 67, 75, 83, 90'},{label:'Square root',value:'74.2, 78.7, 83.7, 88.3, 92.2'},{label:'Bell to mean 75',value:'61, 68, 75, 82, 89'}], takeaway: 'The method is the policy: identical work earns different letters under different curves.' },
+    faqs: [
+      { question: 'Does curving always raise grades?', answer: 'No. Flat, top-score and square-root curves usually raise scores, but a bell curve can lower high scores if the target mean or spread is set below the class’s raw performance.' },
+      { question: 'What is the fairest way to curve?', answer: 'The method that matches the problem: remove a flawed item, use a transparent flat adjustment for a uniformly hard test, and use distribution curves only where policy requires relative grading.' },
+      { question: 'How does a square-root curve work?', answer: 'Replace percentage x with 10 × √x. A 64 becomes 80 and an 81 becomes 90. Lower scores gain much more than higher scores.' },
+      { question: 'What is the difference between scaling and curving?', answer: 'Scaling usually multiplies scores by a factor; curving is the broader term for transforming scores, including adding points or rebuilding a distribution. Always ask for the exact formula.' },
+      { question: 'Can a teacher curve only some students?', answer: 'A defensible curve applies one rule uniformly. Individual adjustments should be documented corrections for specific errors, not a selective curve.' },
+      { question: 'Why did my grade go down after a bell curve?', answer: 'Your z-score was placed on a target distribution with a lower mean or narrower spread than the raw class distribution, so a high raw score mapped to a lower curved score.' },
+    ],
+    related: [rel('/grade-curve-calculator/','Grade curve calculator','Apply each method to your class scores.'),rel('/blog/when-to-curve-grades/','When to curve grades','Decision checks before choosing a method.'),rel('/class-average-calculator/','Class average calculator','Mean, median and spread for the raw class.'),rel('/average-grade-calculator/','Average grade calculator','Inspect a score list before transforming it.'),rel('/blog/grading-systems-explained/','Grading systems explained','Absolute and relative systems compared.')],
+  });
+}
+
+export function buildCanvasGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/how-to-calculate-grades-in-canvas', navLabel: 'Grades in Canvas', h1: 'How to Calculate Grades in Canvas: Groups, Weights and What-If Scores',
+    title: 'How to Calculate Grades in Canvas: Weights & What-If', metaDescription: 'How Canvas calculates grades: total points, weighted assignment groups, empty-group renormalisation, drop rules, grading schemes and What-If scores.',
+    badge: 'LMS guide', intro: 'Canvas calculates a course grade from assignment groups. By default the total is based on points possible; when weighted groups are enabled, Canvas first finds each group percentage, multiplies it by the group weight and adds the products. Empty groups, drop rules and hidden totals can make the displayed grade differ from a simple average, so the group setup matters as much as the scores.',
+    keywords: ['how to calculate grades in canvas','canvas weighted grades','canvas assignment groups','canvas what-if grades','canvas grade calculation'],
+    featureList: ['Weighted-group formula with official example','Empty groups renormalised','Drop-lowest chooses by points impact','Student What-If scores explained'],
+    sections: [
+      { heading: 'Total points versus weighted assignment groups', paragraphs: [
+        'Instructure’s help explains that Canvas calculates the total grade from points possible by default. When “Weight final grade based on assignment groups” is enabled, weight belongs to the group, not to each assignment. Inside a group, Canvas divides total points earned by total points possible. It then multiplies each group percentage by that group’s weight and adds the results.',
+        'The official example uses groups weighted 20%, 50% and 30%, with group scores of 75%, 98% and 87%. The final grade is (0.75 × 0.20) + (0.98 × 0.50) + (0.87 × 0.30) = 0.901, or 90.1%. Reproduce any course with the [category grade calculator](/category-grade-calculator/) by entering each group percentage and weight.',
+      ]},
+      { heading: 'Teacher setup: where the weights live', paragraphs: [
+        'Instructure documents this path: Course Navigation → Assignments, then the Assignments Settings button → Assignment Groups Weights. Select “Weight final grade based on assignment groups”, enter a percentage weight for each group and Save. Weights then appear in the Gradebook for instructors and students, and students are notified when weights change.',
+        'Weights may use decimals and can total above or below 100%, although Instructure notes the total should equal 100% in most cases; an extra-credit group can push it above 100%. A group weighted 0% does not count toward the final grade. Before diagnosing a surprising total, inspect the group weights rather than averaging assignment percentages by hand.',
+      ]},
+      { heading: 'Empty groups are removed and the rest renormalised', paragraphs: [
+        'If a weighted group has no graded items, Canvas removes it and divides by the combined weight of the remaining groups. In the official example, only the 20% group at 75% and 50% group at 98% have grades: [(0.75 × 0.20) + (0.98 × 0.50)] ÷ 0.70 = 91.43%. The missing 30% group does not drag the current grade toward zero.',
+        'That behaviour is sensible for a running grade but dangerous for forecasting if you forget the empty group will eventually count. A student can look safely above 90 while a heavily weighted final category is still empty. Use the [what-if grade calculator](/what-if-grade-calculator/) to model the completed course, including categories Canvas is currently renormalising away.',
+      ]},
+      { heading: 'Drop rules choose by points impact, not lowest percentage', paragraphs: [
+        'Canvas assignment-group rules can drop the lowest or highest specified number of scores and protect named assignments with “Never drop”. The subtle point is selection: for drop-lowest, Canvas removes the score that produces the best possible group result by total points, not necessarily the lowest percentage.',
+        'Instructure’s example has 100% on 50 points, 65% on 100 points and 50% on 24 points, totalling 127/174 = 73%. Canvas drops the 65% assignment, leaving 62/74 = 84%, rather than dropping the 50% assignment. Rules are set from Assignments → the group Options menu → Edit, and enough scores must exist for drops plus Never Drop items to apply. Our [drop lowest score calculator](/drop-lowest-score-calculator/) is useful for simple averages, but Canvas points impact must be checked in the Gradebook.',
+      ]},
+      { heading: 'Grading schemes turn percentages into letters', paragraphs: [
+        'A course grading scheme can be enabled under Course Navigation → Settings → Course Details by selecting “Enable course grading scheme”, choosing an account or course scheme, or adding a new one, then updating course details. Assignments use the course default unless another scheme is selected. Institution-built account schemes can be linked into a course.',
+        'Do not assume a universal Canvas letter scale from the product name. The scheme in the course settings controls the displayed letter, and institution schemes are controlled by the institution. Compare the percentage with the scheme actually enabled, then use the [letter grade calculator](/letter-grade-calculator/) only with those same cutoffs.',
+      ]},
+      { heading: 'Students: current grade, total grade and What-If', paragraphs: [
+        'Canvas continuously calculates a current grade from graded assignments and a total grade across all assignments; the “Calculate based only on graded assignments” choice determines which view is shown. What-If Grades let a student click an assignment grade, enter a hypothetical score and see the recalculated total. Only students can enter or view their What-If scores.',
+        'If the instructor hides grade totals, students cannot view current or total grade or group percentages. Multiple Grading Periods can also restrict totals and complicate group rules. When the display and your arithmetic disagree, check hidden totals, empty groups, drop rules and grading periods before assuming a marking error. Sources: [Instructure weighted groups](https://community.instructure.com/en/en/kb/articles/660669-unknown), [assignment-group rules](https://community.instructure.com/en/en/kb/articles/660670-unknown), [grading schemes](https://community.instructure.com/en/kb/articles/661121-unknown) and [What-If Grades](https://community.instructure.com/en/en/kb/articles/662757-unknown).',
+      ]},
+    ],
+    table: { heading: 'Canvas weighted-group example', intro: 'Official Instructure example: group percentage × group weight.', columns: ['Group','Weight','Group score','Contribution'], rows: [['Group A','20%','75%','15.0'],['Group B','50%','98%','49.0'],['Group C','30%','87%','26.1'],['Final grade','','','90.1%']] },
+    example: { heading: 'When one group is still empty', scenario: 'Only the 20% and 50% groups above have graded items.', rows: [{label:'Weighted points earned',value:'15.0 + 49.0 = 64.0'},{label:'Active weight',value:'70%'},{label:'Displayed grade',value:'64.0 ÷ 0.70 = 91.43%'}], takeaway: 'Canvas renormalises empty groups out of the running grade; the missing category still matters later.' },
+    faqs: [
+      { question: 'How does Canvas calculate weighted grades?', answer: 'Canvas finds each assignment group percentage from points earned divided by points possible, multiplies by the group weight and adds the products. Empty groups are removed and remaining weights renormalised.' },
+      { question: 'Why is my Canvas grade higher than my average?', answer: 'Common reasons are weighted groups, an empty category being renormalised out, a drop rule, or viewing current grade based only on graded assignments rather than total grade.' },
+      { question: 'Does Canvas drop the lowest percentage?', answer: 'Not necessarily. For drop-lowest rules Canvas removes the score whose removal gives the best group result by total points, which can be a higher percentage on a larger assignment.' },
+      { question: 'Can students enter hypothetical Canvas scores?', answer: 'Yes. What-If Grades let students enter hypothetical assignment scores and see the recalculated total. Instructors cannot create What-If scores for students.' },
+      { question: 'Where are Canvas assignment group weights set?', answer: 'Course Navigation → Assignments → Assignments Settings → Assignment Groups Weights. Enable weighting, enter group percentages and Save.' },
+      { question: 'What letter scale does Canvas use?', answer: 'The grading scheme enabled in course settings, which may be an institution account scheme or a course scheme. Check that scheme rather than assuming standard cutoffs.' },
+    ],
+    related: [rel('/category-grade-calculator/','Category grade calculator','Reproduce Canvas group weights exactly.'),rel('/what-if-grade-calculator/','What-if grade calculator','Forecast the completed course grade.'),rel('/drop-lowest-score-calculator/','Drop lowest score calculator','Simple drop-lowest averages explained.'),rel('/blog/how-to-calculate-grades-in-google-classroom/','Grades in Google Classroom','Compare category weighting across LMS platforms.'),rel('/final-exam-grade-calculator/','Final exam grade calculator','Needed score when a final category remains.')],
+  });
+}
+
+export function buildGoogleClassroomGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/how-to-calculate-grades-in-google-classroom', navLabel: 'Grades in Google Classroom', h1: 'How to Calculate Grades in Google Classroom: Total Points or Weighted Categories',
+    title: 'How to Calculate Grades in Google Classroom', metaDescription: 'Google Classroom grade calculation explained: no overall grade, total points, weighted categories, excused work, student view and setup steps.',
+    badge: 'LMS guide', intro: 'Google Classroom offers three overall-grade systems: no overall grade, total points, or weighted by category. The choice changes the arithmetic completely. Total points rewards larger assignments naturally; weighted categories first average each category, then apply the category percentage. Excused work is removed from the calculation, and students see an overall grade only when the teacher shares it.',
+    keywords: ['how to calculate grades in google classroom','google classroom weighted grades','google classroom total points','google classroom grade categories','google classroom overall grade'],
+    featureList: ['Three overall-grade systems compared','Official worked examples','Excused work handling','Teacher setup and student view'],
+    sections: [
+      { heading: 'The three overall-grade choices', paragraphs: [
+        'Google’s teacher help lists No overall grade, Total points and Weighted by category. With no overall grade, Classroom does not calculate one and students cannot check it. Total points divides all points earned by all points possible. Weighted by category averages each category, multiplies by its weight and adds the category contributions.',
+        'Categories are required for weighted grading and optional for the other systems. Grades are calculated for the duration of the class; a new term or semester requires a new class. That last point matters when comparing a Classroom total with a school report that resets by term.',
+      ]},
+      { heading: 'Total points: larger assignments carry more weight', paragraphs: [
+        'Google’s example is an essay at 90/100 and a test at 95/100: total earned 185, total possible 200, overall grade 92.5%. No category weight is needed because point values already encode importance. A 100-point test affects the result ten times as much as a 10-point quiz with the same percentage gap.',
+        'Total points is transparent when point values were designed as weights. It misleads when points were chosen casually—for example, a 200-point project and a 20-point final exam—because the gradebook faithfully implements the accidental weighting. Audit point values before choosing this system, and reproduce totals with the [points grade calculator](/points-grade-calculator/).',
+      ]},
+      { heading: 'Weighted by category: average first, then weight', paragraphs: [
+        'In Google’s weighted example, Essays count 50% with scores 70 and 80, averaging 75 and contributing 37.5. Tests count 50% with scores 90 and 100, averaging 95 and contributing 47.5. The overall grade is 85%. Category weights must add to 100% before settings can save.',
+        'One ambiguity must be stated honestly: Google’s fetched help says Classroom finds a student’s average for a category and illustrates it with assignments out of 100, but does not specify whether unequal point values are averaged by points or by percentages. Do not assert either behaviour from that page. If your categories mix point values, test with a dummy student or consult current Google support before promising students a formula. The [category grade calculator](/category-grade-calculator/) models the documented category-weight step.',
+      ]},
+      { heading: 'Teacher setup on the web', paragraphs: [
+        'Google documents grading setup on a computer: open the class, go to Settings, choose the option beside “Overall grade calculation”, add grade categories and Save. For weighted grading, enter each category percentage as a whole number and make the total 100%. For total points or no overall grade, categories can carry default points.',
+        'Grading setup and category creation are web/computer tasks, not mobile tasks, in the fetched help. Administrator defaults may populate new classes, including grading scales and categories, while teachers can edit class settings. If a new class opens with unexpected categories, check whether district defaults supplied them.',
+      ]},
+      { heading: 'Excused work, missing work and drop rules', paragraphs: [
+        'An assignment marked Excused is removed from that student’s grade calculation in both total-points and weighted systems. Google’s example: five assignments at 100% plus one Excused still average 100%. Excused is therefore an exclusion mechanism, not a zero and not a dropped lowest score.',
+        'The official pages fetched for this guide do not document an automatic drop-lowest rule or a student what-if calculator in Google Classroom. Do not promise either feature from this guide. Teachers who need drop-lowest arithmetic can model it externally with the [drop lowest score calculator](/drop-lowest-score-calculator/) and apply school policy manually, while students can forecast with the [what-if grade calculator](/what-if-grade-calculator/).',
+      ]},
+      { heading: 'What students see', paragraphs: [
+        'Students see an overall grade only if the teacher shares it. Google’s Android help path is Classroom → class → Classwork → Your work, where the overall grade appears beside the profile picture and can be tapped for details. If no grade appears, the teacher does not share overall grades; that absence is a setting, not proof of a zero.',
+        'Grade categories do not transfer to a student information system through SIS grade export, according to Google’s teacher help. A Classroom category structure may therefore differ from the official report-card structure. Sources: [Google Classroom grading setup](https://support.google.com/edu/classroom/answer/9184995), [student overall grade](https://support.google.com/edu/classroom/answer/9200158?hl=en&co=GENIE.Platform%3DAndroid) and [administrator default grading settings](https://support.google.com/edu/classroom/answer/15237665).',
+      ]},
+    ],
+    table: { heading: 'Google Classroom systems compared', intro: 'The same scores can produce different overall grades under each system.', columns: ['System','Formula','Categories','Student overall grade'], rows: [['No overall grade','None','Optional','Not shown'],['Total points','Earned ÷ possible','Optional','If teacher shares'],['Weighted by category','Σ category average × weight','Required, total 100%','If teacher shares']] },
+    example: { heading: 'Official weighted-category example', scenario: 'Essays 50% (70, 80) and Tests 50% (90, 100).', rows: [{label:'Essays contribution',value:'75 × 0.50 = 37.5'},{label:'Tests contribution',value:'95 × 0.50 = 47.5'},{label:'Overall grade',value:'85%'}], takeaway: 'Category averages are weighted after averaging; point totals alone do not decide the result.' },
+    faqs: [
+      { question: 'How does Google Classroom calculate weighted grades?', answer: 'It averages each grade category, multiplies each average by the category weight as a decimal and adds the contributions. Category weights must total 100%.' },
+      { question: 'How does total points grading work?', answer: 'Classroom divides total points earned by total points possible. Google’s example, 185/200, gives 92.5%. Larger assignments naturally carry more influence.' },
+      { question: 'Does Google Classroom drop the lowest grade?', answer: 'The official help fetched for this guide does not document an automatic drop-lowest rule. It documents marking work Excused, which removes it from that student’s calculation.' },
+      { question: 'Why can’t I see my overall grade in Google Classroom?', answer: 'Your teacher may not share overall grades, or the class may use No overall grade. Student visibility is teacher-controlled.' },
+      { question: 'Do excused assignments count as zero?', answer: 'No. Excused assignments are removed from the student’s grade calculation in both total-points and weighted systems.' },
+      { question: 'Can grade categories be set up on mobile?', answer: 'Google’s fetched teacher help describes grading setup and category creation on a computer/web, not mobile.' },
+    ],
+    related: [rel('/category-grade-calculator/','Category grade calculator','Model weighted categories before setting them.'),rel('/points-grade-calculator/','Points grade calculator','Total-points arithmetic in one place.'),rel('/blog/how-to-calculate-grades-in-canvas/','Grades in Canvas','Assignment groups and What-If compared.'),rel('/what-if-grade-calculator/','What-if grade calculator','Forecast scores Classroom does not model.'),rel('/drop-lowest-score-calculator/','Drop lowest score calculator','External drop-lowest modelling.')],
+  });
+}
+
+export function buildBlackboardGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/how-to-calculate-grades-in-blackboard', navLabel: 'Grades in Blackboard', h1: 'How to Calculate Grades in Blackboard LMS: Overall Grade, Weights and Schemas',
+    title: 'How to Calculate Grades in Blackboard LMS', metaDescription: 'Blackboard LMS grade calculation explained: Overall Grade points, weighted and advanced formulas, proportional versus equal, drop scores and schemas.',
+    badge: 'LMS guide', intro: 'Blackboard LMS, Anthology’s learning platform, calculates an Overall Grade from graded and posted items included by the instructor. The calculation can be points-based, weighted or an advanced custom formula. Two settings cause most confusion: whether categories weight items proportionally or equally, and whether the denominator counts only graded points or every included item.',
+    keywords: ['how to calculate grades in blackboard','blackboard overall grade','blackboard weighted grades','blackboard grading schema','anthology blackboard gradebook'],
+    featureList: ['Points, weighted and advanced types','Proportionally versus equally','Graded-points denominator warning','Drop scores and grading schemas'],
+    sections: [
+      { heading: 'Overall Grade: points, weighted or advanced', paragraphs: [
+        'Anthology’s help describes three Overall Grade calculation types. Points selects categories or items and displays earned over available points, such as 745/800. Weighted assigns categories and items percentages of a final grade worth 100%. Advanced builds a custom formula from functions, variables and operators, with validation before saving.',
+        'The Overall Grade tally counts items the instructor has graded and posted that count toward the course grade. Excluding an item removes its points from the available total. Unlocking an item or category while editing weights auto-balances unlocked entries so the calculation equals 100%. Setup begins from “Set it up” or Gradebook Settings, then Select a Calculation Type, display settings, Show to Students and Save.',
+      ]},
+      { heading: 'Proportionally versus equally inside a category', paragraphs: [
+        'Within a weighted category, “Proportionally” divides raw scores by total points possible, so larger assignments exert more influence. “Equally” converts items to percentages and averages them, giving each item the same value regardless of points. A 10-point quiz and a 100-point exam can therefore matter equally or tenfold differently under the same category weight.',
+        'Example: scores 9/10 (90%) and 60/100 (60%). Equally gives (90 + 60) ÷ 2 = 75%. Proportionally gives 69/110 = 62.7%. Neither is a software error; they encode different assessment policies. The syllabus should state which one the course uses, and the [category grade calculator](/category-grade-calculator/) can model the category result once that choice is known.',
+      ]},
+      { heading: 'The denominator setting that makes mid-term grades look alarming', paragraphs: [
+        'Blackboard offers “Calculate grades based on points earned out of total graded points.” Selected, the denominator includes graded items only: Anthology’s example is 82/100 = 82%. Not selected, the denominator includes all included items: 82/300 ≈ 27%, even though much of the course has not been graded yet. Anthology explicitly warns that the unselected view can look like a failing grade mid-term.',
+        'A graded zero is not the same as ungraded work. In the official illustration, 82 earned with a graded zero in the denominator becomes 82/200 = 41%. Students should ask which denominator the course uses before interpreting an early Overall Grade; teachers should label the choice in the syllabus and course announcements.',
+      ]},
+      { heading: 'Drop Scores and Use only rules', paragraphs: [
+        'Per category, Edit calculation rules can Drop Scores—removing a specified number of highest or lowest grades—or Use only the highest or lowest score. Anthology documents these rules for Overall Grade points and weighted calculations and for Total Calculation columns.',
+        'The fetched help does not specify how “lowest” is selected when items carry different point values, so this guide does not assert percentage-based or points-impact selection. Test the rule with the actual category or ask the instructor. For simple equal-weight lists, the [drop lowest score calculator](/drop-lowest-score-calculator/) shows the average before and after removal.',
+      ]},
+      { heading: 'Total Calculation columns are separate instruments', paragraphs: [
+        'Instructors can add Total Calculation columns in addition to the Overall Grade column, weighted or points-based, including weighted columns that include other weighted columns. Anthology’s weighted example sums item contributions of (score ÷ possible) × weight to 0.7925, about 79%. Students may see calculated grades without seeing descriptions or formulas, depending on visibility.',
+        'Do not assume every calculated column is the course grade. A Total Calculation column might represent a unit, a category subtotal or an alternative scenario. The Overall Grade column is the designated course tally; other columns need their titles and inclusion settings read carefully.',
+      ]},
+      { heading: 'Grading schemas display the letter; they do not create the percentage', paragraphs: [
+        'A grading schema converts points scored divided by points possible into a percentage, maps it to a range and displays a value such as B+ or Pass/Fail. Anthology’s example maps 88/100 through an 87 to below-90 range to B+. Default schemas named in help are Points, Percentage, Complete/incomplete and Letter; up to 100 schemas can exist per course.',
+        'Default schema names and values are administrator-defined. Instructor changes apply only to that course, and later institution changes to a default are not reflected in existing courses. Therefore no universal Blackboard letter scale should be published from the product name. Check Manage Grade Schemas in Gradebook Settings and compare with the [letter grade calculator](/letter-grade-calculator/) using the same ranges. Sources: [Overall Grade column](https://help.anthology.com/blackboard/instructor/en/grading/how-grades-are-calculated/grade-columns/overall-grade-column.html), [Total Calculation column](https://help.anthology.com/blackboard/instructor/en/grading/grading-setup/grade-columns/total-calculation-column.html) and [grading schemas](https://help.anthology.com/blackboard/instructor/en/grading/how-grades-are-calculated/grading-schemas.html).',
+      ]},
+    ],
+    table: { heading: 'Proportionally versus equally: same scores', intro: 'Scores 9/10 and 60/100 inside one weighted category.', columns: ['Setting','Calculation','Category result','Policy meaning'], rows: [['Equally','(90 + 60) ÷ 2','75.0%','Each item counts the same'],['Proportionally','69 ÷ 110','62.7%','Larger item dominates']] },
+    example: { heading: 'Why an early Overall Grade can read 27%', scenario: 'A student has earned 82 points; 100 points have been graded; 300 points are included in the course total.', rows: [{label:'Graded-points denominator',value:'82 ÷ 100 = 82%'},{label:'All-included denominator',value:'82 ÷ 300 ≈ 27%'},{label:'With a graded zero',value:'82 ÷ 200 = 41%'}], takeaway: 'The denominator setting, not new learning evidence, explains the alarming mid-term figure.' },
+    faqs: [
+      { question: 'How does Blackboard calculate the Overall Grade?', answer: 'By the instructor’s chosen type: Points (earned over available), Weighted (percentages of 100), or Advanced (custom formula), using graded and posted items included in the calculation.' },
+      { question: 'What is the difference between proportionally and equally in Blackboard?', answer: 'Proportionally weights items by points possible; equally averages item percentages. Scores of 90% and 60% give 75% equally, but 9/10 plus 60/100 gives 62.7% proportionally.' },
+      { question: 'Why is my Blackboard grade so low early in the course?', answer: 'The denominator may include all course points rather than only graded points. Anthology’s example shows 82/300 ≈ 27% versus 82/100 = 82% for graded work only.' },
+      { question: 'Can Blackboard drop the lowest grade?', answer: 'Yes. Category calculation rules include Drop Scores and Use only highest or lowest. The fetched help does not specify selection with unequal point values, so verify in the actual gradebook.' },
+      { question: 'What letter scale does Blackboard use?', answer: 'The grading schema selected for the course, whose defaults are administrator-defined. There is no universal Blackboard band table to assume.' },
+      { question: 'Is Blackboard Learn the current product name?', answer: 'Anthology’s current product page calls it Blackboard or Blackboard LMS. This guide uses Blackboard LMS (Anthology) on first mention.' },
+    ],
+    related: [rel('/category-grade-calculator/','Category grade calculator','Model weighted categories and subtotals.'),rel('/drop-lowest-score-calculator/','Drop lowest score calculator','Equal-weight drop arithmetic.'),rel('/letter-grade-calculator/','Letter grade calculator','Apply your course schema cutoffs.'),rel('/blog/how-to-calculate-grades-in-canvas/','Grades in Canvas','Compare group weighting and What-If.'),rel('/what-if-grade-calculator/','What-if grade calculator','Forecast remaining Blackboard categories.')],
+  });
+}
+
+export function buildMoodleGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/how-to-calculate-grades-in-moodle', navLabel: 'Grades in Moodle', h1: 'How to Calculate Grades in Moodle: Aggregation Methods Explained',
+    title: 'How to Calculate Grades in Moodle: Aggregation', metaDescription: 'Moodle grade aggregation explained: Natural, weighted mean, simple weighted mean, mean, median and extra credit, with official worked examples.',
+    badge: 'LMS guide', intro: 'Moodle calculates category grades by aggregation: grades are first normalised to percentages, combined by the category’s chosen strategy, then converted back to the category range. The catch is availability. By default only Natural aggregation is offered; a site administrator must enable other strategies, so two Moodle sites can present different gradebook options for the same course design.',
+    keywords: ['how to calculate grades in moodle','moodle grade aggregation','moodle weighted mean','moodle natural aggregation','moodle gradebook calculation'],
+    featureList: ['Natural aggregation decoded','Weighted mean formula','Official Moodle examples','Admin availability warning'],
+    sections: [
+      { heading: 'Aggregation starts by normalising every grade', paragraphs: [
+        'MoodleDocs explains that all grades are converted to percentage values between 0 and 1, aggregated, then converted to the category item’s minimum-to-maximum range. That normalisation is why a 10/10 quiz and a 70/100 exam can enter a mean as 1.0 and 0.7 rather than as raw points.',
+        'Empty entries need caution: a missing gradebook entry could mean not submitted, not yet graded or manually deleted. Before treating a category total as final, establish whether empty grades are being aggregated and why they are empty. The official aggregation page fetched for this guide warns explicitly against casual interpretation.',
+      ]},
+      { heading: 'Natural aggregation: the default, total-points-like method', paragraphs: [
+        'Natural aggregation sums grade values scaled by relative weights, and the category maximum is the sum of aggregated item maximums. Moodle’s example uses 70/100, 20/80 and 10/10: (70 + 20 + 10) ÷ (100 + 80 + 10) = 100/190 = 52.6%. With weight boxes left alone, Natural functions as a sum of grades and displayed weights are effective weights.',
+        'Extra credit is supported: an item marked to act as extra credit adds its grade without adding its maximum to the category maximum. Moodle’s example caps the category at 75/75 after extra credit. Model the points form with the [points grade calculator](/points-grade-calculator/), then check whether forced weights have turned Natural into a mean-like calculation.',
+      ]},
+      { heading: 'Weighted mean and simple weighted mean', paragraphs: [
+        'Weighted mean multiplies each normalised grade by an assigned weight, adds the products and divides by total weight. With grades 0.7, 0.25 and 1.0 and weights 10, 5 and 3, Moodle’s example is (0.7×10 + 0.25×5 + 1.0×3) ÷ 18 = 62.5. The weights are policy choices, independent of item maximums.',
+        'Simple weighted mean uses each item’s maximum grade as its weight: (0.7×100 + 0.25×80 + 1.0×10) ÷ 190 = 52.6, the same result as the Natural example without forced weights. Extra credit is supported by counting the grade without adding its maximum. Use the [category grade calculator](/category-grade-calculator/) for weighted-mean planning, entering normalised percentages and weights.',
+      ]},
+      { heading: 'Mean, median, highest, lowest and mode', paragraphs: [
+        'Mean of grades averages normalised values: (0.7 + 0.25 + 1.0) ÷ 3 = 65. Median takes the middle normalised value, 70 in the example. Highest takes 100, lowest takes 25, and mode takes the most frequent normalised grade, often relevant to non-numerical scales. Each answers a different assessment question; none should be selected merely because it produces a preferred total.',
+        'Lowest grade is usually combined with aggregating only non-empty grades, according to MoodleDocs, otherwise missing work can dominate the category. Scale grades are included in aggregation by default, and an administrator can change that at Site administration → Grades → General settings → Include scales in aggregation.',
+      ]},
+      { heading: 'The administrator decides which methods you can choose', paragraphs: [
+        'This is the most important practical limit. MoodleDocs states that by default the only available aggregation type is Natural. Other types must be made available by an administrator under Site administration → Grades → Grade category settings → Available aggregation types. The administrator can also set or force the default aggregation.',
+        'Disabling a type later removes it from the drop-down but does not change existing category calculations. A guide or video from another institution may therefore show Weighted mean where your site offers only Natural. Ask your Moodle administrator which aggregation types are enabled and whether defaults are forced before redesigning a gradebook around a method you cannot select.',
+      ]},
+      { heading: 'What this guide does not claim', paragraphs: [
+        'The official MoodleDocs aggregation page was fetched for this guide; the linked grade-categories page returned an access error during research, so category setup steps, drop-lowest rules, grade-letter boundaries and student report details are not asserted here. Publishing those from third-party memory would violate the same verification standard applied to the other LMS guides.',
+        'What can be verified is enough to audit a total: identify the aggregation strategy, normalise each grade, apply the formula and check extra-credit and empty-grade handling. Source: [MoodleDocs, Grade aggregation](https://docs.moodle.org/405/en/Grade_aggregation). For forecasting outside Moodle, use the [what-if grade calculator](/what-if-grade-calculator/) and the [average grade calculator](/average-grade-calculator/).',
+      ]},
+    ],
+    table: { heading: 'Moodle aggregation on the same three grades', intro: 'Official example items: 70/100, 20/80 and 10/10; category maximum 100.', columns: ['Strategy','Calculation','Result'], rows: [['Mean of grades','(0.7 + 0.25 + 1.0) ÷ 3','65.0'],['Weighted mean (10/5/3)','(7 + 1.25 + 3) ÷ 18','62.5'],['Simple weighted mean','100 ÷ 190','52.6'],['Natural','100 ÷ 190','52.6'],['Median','Middle of 25, 70, 100','70.0'],['Highest / Lowest','Maximum / minimum','100 / 25']] },
+    example: { heading: 'Why Natural and mean disagree', scenario: 'Grades 70/100, 20/80 and 10/10 in one category.', rows: [{label:'Natural / simple weighted',value:'100 ÷ 190 = 52.6'},{label:'Mean of percentages',value:'(70 + 25 + 100) ÷ 3 = 65.0'},{label:'Difference',value:'12.4 points from method alone'}], takeaway: 'The aggregation strategy is a grading policy, not a display preference.' },
+    faqs: [
+      { question: 'How does Moodle calculate category grades?', answer: 'Moodle normalises grades to percentages, aggregates them by the category strategy, then converts the result to the category range. Natural aggregation is the default available type.' },
+      { question: 'What is Natural aggregation in Moodle?', answer: 'A sum-of-grades method scaled by relative weights. In Moodle’s example, 70/100 + 20/80 + 10/10 gives 100/190 = 52.6%. Extra credit can count without adding its maximum.' },
+      { question: 'Why can’t I select weighted mean in Moodle?', answer: 'A site administrator must make aggregation types other than Natural available. Availability and forced defaults are site configuration, not teacher preference alone.' },
+      { question: 'What is simple weighted mean?', answer: 'Each normalised grade is weighted by the item’s maximum grade. It often matches Natural aggregation when weights have not been forced.' },
+      { question: 'Does Moodle drop the lowest grade?', answer: 'This guide does not assert drop-lowest behaviour because the official grade-categories page could not be fetched during research. Check your Moodle version’s official documentation or administrator.' },
+      { question: 'Why is my Moodle category total lower than my average percentage?', answer: 'Natural or simple weighted aggregation weights larger-maximum items more heavily, while mean of grades averages percentages equally. The same grades can legitimately produce both totals.' },
+    ],
+    related: [rel('/category-grade-calculator/','Category grade calculator','Weighted-mean planning outside Moodle.'),rel('/points-grade-calculator/','Points grade calculator','Natural aggregation as total points.'),rel('/average-grade-calculator/','Average grade calculator','Mean and median of a score list.'),rel('/blog/how-to-calculate-grades-in-blackboard/','Grades in Blackboard','Compare proportional and equal weighting.'),rel('/what-if-grade-calculator/','What-if grade calculator','Forecast remaining category outcomes.')],
+  });
+}
+
+export function buildVerifyCalculationsPage(): ToolPageEntry {
+  return guide({
+    slug: 'how-we-verify-calculations', navLabel: 'How we verify calculations', h1: 'How We Verify Calculations at Easy Grade Tool',
+    title: 'How We Verify Calculations | Easy Grade Tool', metaDescription: 'How Easy Grade Tool verifies calculator formulas: plain functions, automated worked-example tests, official sources, honest dates and corrections.',
+    badge: 'Trust & methodology', intro: 'A calculator earns trust by showing its formula, testing the same arithmetic it publishes and admitting where a rule could not be verified. Easy Grade Tool is built and maintained by Muhammad Mansoor Haidar, its owner and developer. There is no separate engineering or editorial team and no named academic reviewer is claimed. This page states exactly what is checked, what is not, and how errors are corrected.',
+    keywords: ['how we verify calculations','calculator methodology','grade calculator accuracy','formula verification','easy grade tool methodology'],
+    featureList: ['Formulas as plain tested functions','Worked examples checked before release','Official sources for institutional rules','Unverified rules labelled estimates'],
+    sections: [
+      { heading: 'Formulas are code, not screenshots of answers', paragraphs: [
+        'Each calculator formula is implemented as a plain function with named inputs and outputs. That matters because the same function can be exercised by automated tests, reused by related tools and compared with the worked example printed beside it. A result typed into page copy by hand can drift from the tool; a result produced or checked from shared arithmetic is far less likely to.',
+        'Before release, the build runs academic-math verification, grading-scale verification and launch checks. The launch audit examines prerendered pages for sitemap and canonical consistency, titles and descriptions, social images, structured data and internal targets. Passing tests do not prove a school policy; they prove the site implements its stated formula consistently.',
+      ]},
+      { heading: 'Worked examples are test cases', paragraphs: [
+        'Worked examples are chosen to expose boundary behaviour, not only easy middles: impossible needed scores, empty categories, credit weighting, curve methods that can lower a score, and conversions where a borrowed formula would be wrong. When an example appears in a guide, its arithmetic is stated in the copy so a reader can reproduce it without trusting the calculator.',
+        'For example, a student at 88% on 75% of a course needs (90 − 66) ÷ 0.25 = 96% on a 25% final to reach 90%. If a tool returned 92% for those inputs, the example and tool would disagree visibly. That disagreement is treated as a defect to fix, not as two acceptable answers.',
+      ]},
+      { heading: 'Institutional rules need institutional sources', paragraphs: [
+        'Arithmetic is universal; grading policy is not. University CGPA conversions follow each university’s published ordinance or regulation where one can be verified. LMS behaviour in our guides is cited to official vendor help pages. General GPA guidance distinguishes common practice from official thresholds and tells readers that a syllabus, registrar or programme handbook wins.',
+        'When an official rule cannot be verified, the page must say so. Some university conversion formulas circulating on calculator sites could not be traced to an ordinance during research; those are labelled estimates with honest source notes rather than presented as verified. Absence of evidence is reported as absence, never filled with a plausible invention.',
+      ]},
+      { heading: 'Dates mean what they say', paragraphs: [
+        'Page “last updated” bylines and schema dates come from each page’s real last-change date, aligned with the sitemap. Unchanged pages are not stamped fresh to look current. Publish dates are claimed only where the ship date is known. Separately, formulas and grading tables were last reviewed on October 25, 2026; that review date moves only when formulas are actually re-verified.',
+        'This distinction matters. Editing a guide’s wording updates that guide’s date; it does not prove every formula on the site was rechecked that day. Conversely, a formula correction should update the affected page and, when the broader review is genuinely repeated, the formulas-last-checked date.',
+      ]},
+      { heading: 'Privacy and independence', paragraphs: [
+        'Calculations run in the browser and calculator inputs are not sent to a server. The site has no ads and no accounts. It does use Google Analytics to count visits, as disclosed in the [privacy policy](/privacy/); analytics is not a licence to collect coursework, and entered grades are not transmitted for calculation.',
+        'No academic reviewer is listed because no real, named reviewer has agreed to be listed. Inventing credentials would be a trust failure. Authorship is therefore plain: Muhammad Mansoor Haidar builds the calculators, checks the formulas and answers correction email.',
+      ]},
+      { heading: 'How corrections work', paragraphs: [
+        'Email [support@easygradetool.com](mailto:support@easygradetool.com) with the calculator or guide, the numbers entered, the result shown and the result expected, plus the official source if a policy is disputed. A reproducible arithmetic error is fixed in code and covered by a test where practical. A policy correction needs the governing document or a precise pointer to it.',
+        'Verified errors are corrected on the affected page. If a formula family was wrong, related pages and examples are checked rather than patching only the reported URL. The [editorial policy](/editorial-policy/) explains authorship, sourcing, dating and correction standards in full.',
+      ]},
+    ],
+    table: { heading: 'Verification layers', intro: 'Each layer catches a different class of error; none replaces an official school rule.', columns: ['Layer','What it checks','What it cannot prove'], rows: [['Formula functions','Arithmetic implementation','That a school uses that policy'],['Worked examples','Published numbers match tools','Every possible input'],['Official sources','Ordinances and vendor behaviour','Rules that were not published'],['Launch audit','Pages, links, schema, sitemap','Ranking or admission outcomes'],['Reader corrections','Real-world discrepancies','Unreported errors']] },
+    example: { heading: 'A check a reader can reproduce', scenario: 'Current grade 88% on 75% of a course; final worth 25%; target 90%.', rows: [{label:'Banked points',value:'88 × 0.75 = 66'},{label:'Needed final',value:'(90 − 66) ÷ 0.25 = 96%'},{label:'If tool disagrees',value:'Report inputs and expected result'}], takeaway: 'Published arithmetic lets readers audit the calculator instead of trusting it blindly.' },
+    faqs: [
+      { question: 'Who verifies Easy Grade Tool calculations?', answer: 'Muhammad Mansoor Haidar, the owner and developer, maintains the formulas and automated checks. No separate editorial team or named academic reviewer is claimed.' },
+      { question: 'Are worked examples tested?', answer: 'Yes. Formula functions and worked examples are checked by automated verification before release, and guide examples state their arithmetic for reader reproduction.' },
+      { question: 'What happens when a formula cannot be verified?', answer: 'It is labelled an estimate with an honest source note, or omitted. Unverifiable institutional rules are not presented as official.' },
+      { question: 'When were formulas last checked?', answer: 'Formulas and grading tables were last reviewed on October 25, 2026. Individual page update dates are separate and reflect each page’s real last change.' },
+      { question: 'How do I report a wrong result?', answer: 'Email support@easygradetool.com with the page, inputs, shown result, expected result and any official source governing the policy.' },
+      { question: 'Are my calculator inputs uploaded?', answer: 'No. Calculations run in your browser. Google Analytics counts visits as disclosed in the privacy policy, but entered grades are not sent for calculation.' },
+    ],
+    related: [rel('/editorial-policy/','Editorial policy','Authorship, sourcing, dating and corrections.'),rel('/about/','About & methodology','Who runs the site and the formula models.'),rel('/privacy/','Privacy policy','Analytics and browser-local calculation disclosed.'),rel('/contact/','Contact','Send a correction with reproducible inputs.'),rel('/blog/','Grading guides','Guides that show their arithmetic.')],
+  });
+}
+
+export function buildEditorialPolicyPage(): ToolPageEntry {
+  return guide({
+    slug: 'editorial-policy', navLabel: 'Editorial policy', h1: 'Editorial Policy: Authorship, Sources, Dates and Corrections',
+    title: 'Editorial Policy | Easy Grade Tool', metaDescription: 'Easy Grade Tool editorial policy: named authorship, official-source standards, honest dating, no invented statistics and how corrections are handled.',
+    badge: 'Trust & methodology', intro: 'Easy Grade Tool publishes calculators and guides about grading systems that vary by school, university and software platform. This policy states who is accountable, which sources outrank others, how dates are assigned, what happens when evidence is missing and how corrections are made. It describes actual practice, including its limits.',
+    keywords: ['editorial policy','easy grade tool editorial standards','corrections policy','grading sources policy','authorship policy'],
+    featureList: ['Named owner and author','Official sources first','Honest per-page dates','Corrections by reproducible evidence'],
+    sections: [
+      { heading: 'Authorship and accountability', paragraphs: [
+        'Easy Grade Tool is designed and maintained by Muhammad Mansoor Haidar, its owner and developer. The same person builds the calculators, writes and checks the guides, and answers correction email. There is no separate engineering or editorial team. Bylines and structured data name the owner rather than hiding behind an anonymous “team”.',
+        'No academic reviewer is listed. A reviewer will be named only if a real person with stated credentials agrees to be listed. Until then, pages must not imply independent academic review. Automated tests support accuracy; they are not a substitute for subject-matter review, and this policy does not pretend otherwise.',
+      ]},
+      { heading: 'Source hierarchy', paragraphs: [
+        'For institutional rules, the governing document wins: university ordinance, examination regulation, registrar publication, syllabus or programme handbook. For software behaviour, official vendor help documentation wins over tutorials and forum posts. For general guidance, reputable educational organisations may be cited, with common practice labelled as guidance rather than law.',
+        'Calculator-site repetition is not evidence. A formula copied across many websites remains unverified until traced to an authority. Where research finds contradictory documents, the page explains scope—programme, regulation year, campus or platform version—instead of selecting the answer that is easiest to implement.',
+      ]},
+      { heading: 'Numbers, statistics and examples', paragraphs: [
+        'Worked examples use stated arithmetic and are checked against the relevant calculator. Benchmarks are labelled general guidance unless an official threshold is cited. Admission, employment and honours outcomes are never promised from a GPA range, and statistics are not invented to make a guide sound authoritative.',
+        'When a number is an estimate, the page says estimate. When a conversion depends on a local table, the table or its absence is disclosed. When a target is mathematically impossible, the guide says impossible rather than softening the result into encouragement.',
+      ]},
+      { heading: 'Dating policy', paragraphs: [
+        'Each page’s visible update date and schema dateModified reflect that page’s real last change and align with the sitemap. Pages are not blanket-stamped with the current date. Publish dates appear only where the ship date is known. A separate formulas-last-checked date—October 25, 2026—moves only after formulas and grading tables are actually re-verified.',
+        'Substantive corrections update the affected page date. Typographical or layout changes also change the page, so its date may move without implying a formula review. Readers should use the formulas-last-checked date for formula currency and the page date for content currency.',
+      ]},
+      { heading: 'Corrections and updates', paragraphs: [
+        'Send corrections to [support@easygradetool.com](mailto:support@easygradetool.com) with the page, inputs or quoted claim, expected result and governing source. Reproducible arithmetic errors are fixed in the shared formula where possible and checked against related examples. Policy corrections require evidence strong enough to identify scope.',
+        'If a correction affects a family of pages, the family is checked. If evidence remains unavailable, the claim is downgraded to an estimate or removed rather than defended. University conversions are corrected when ordinances change and the change is verified.',
+      ]},
+      { heading: 'Independence, advertising and privacy', paragraphs: [
+        'The site has no ads and no accounts. Calculations run in the browser; entered grades are not sent to a server for calculation. Google Analytics counts visits and is disclosed in the [privacy policy](/privacy/). External links are provided as sources or references, not as endorsements of every claim on the destination site.',
+        'Guides link to calculators because the tools implement the arithmetic being explained. That internal relationship is disclosed by context: the same owner maintains both. No guide should present a calculator result as an official institutional decision. Your syllabus, registrar, programme handbook or LMS configuration remains authoritative.',
+      ]},
+    ],
+    table: { heading: 'How claims are treated', intro: 'Evidence strength decides wording.', columns: ['Evidence','Wording used','Example'], rows: [['Official ordinance or vendor help','Stated with citation','University conversion formula'],['Common practice, no universal rule','General guidance','GPA orientation bands'],['Formula not traceable to authority','Labelled estimate','Unverified CGPA conversion'],['No reliable evidence','Omitted','Unfetched LMS menu steps'],['Reader-reported error','Checked, then corrected','Reproducible calculator mismatch']] },
+    example: { heading: 'A correction from report to fix', scenario: 'A reader reports that a needed-final result disagrees with hand arithmetic.', rows: [{label:'Report includes',value:'Page, inputs, shown and expected results'},{label:'Check',value:'Reproduce formula and worked example'},{label:'Fix',value:'Correct shared code, retest related pages'}], takeaway: 'Corrections are evidence-led and applied to the formula family, not only the reported URL.' },
+    faqs: [
+      { question: 'Who writes Easy Grade Tool guides?', answer: 'Muhammad Mansoor Haidar, the owner and developer. There is no separate editorial team, and no academic reviewer is claimed.' },
+      { question: 'What sources does Easy Grade Tool trust?', answer: 'Governing institutional documents and official vendor help first, then reputable educational guidance. Repetition across calculator sites is not treated as verification.' },
+      { question: 'How are page dates assigned?', answer: 'From each page’s real last change, aligned across byline, schema and sitemap. Pages are not blanket-stamped fresh, and publish dates appear only where known.' },
+      { question: 'How do I request a correction?', answer: 'Email support@easygradetool.com with the page, the claim or inputs, the expected result and the governing source if policy is disputed.' },
+      { question: 'Does Easy Grade Tool accept sponsored content?', answer: 'The site has no ads. Guides link to its own calculators transparently because the same owner maintains both; external source links are references, not endorsements.' },
+      { question: 'What if a rule cannot be verified?', answer: 'The claim is labelled an estimate, narrowed to what evidence supports, or omitted. Missing evidence is stated rather than filled with invention.' },
+    ],
+    related: [rel('/how-we-verify-calculations/','How we verify calculations','Testing, sources and correction workflow.'),rel('/about/','About & methodology','Owner, formulas and accountability.'),rel('/privacy/','Privacy policy','Analytics disclosure and local calculation.'),rel('/contact/','Contact','Report an error with evidence.'),rel('/blog/','Grading guides','Articles governed by this policy.')],
+  });
+}
+
+export const GUIDE_ENGINE_PAGES: Record<string, ToolPageEntry> = {
+  'blog/gpa-scale-explained': buildGpaScaleGuide(),
+  'blog/what-is-a-good-gpa': buildGoodGpaGuide(),
+  'blog/how-to-raise-your-gpa': buildRaiseGpaGuide(),
+  'blog/percentage-to-letter-grade-guide': buildPercentageLetterGuide(),
+  'blog/how-final-exams-affect-your-grade': buildFinalExamsGuide(),
+  'blog/how-grade-curving-works': buildCurvingGuide(),
+  'blog/how-to-calculate-grades-in-canvas': buildCanvasGuide(),
+  'blog/how-to-calculate-grades-in-google-classroom': buildGoogleClassroomGuide(),
+  'blog/how-to-calculate-grades-in-blackboard': buildBlackboardGuide(),
+  'blog/how-to-calculate-grades-in-moodle': buildMoodleGuide(),
+  'how-we-verify-calculations': buildVerifyCalculationsPage(),
+  'editorial-policy': buildEditorialPolicyPage(),
+};

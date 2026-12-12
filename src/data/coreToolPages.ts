@@ -73,6 +73,20 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
           'A single test is only one part of a course grade. To see how it moves your overall average, enter it as an assessment in the weighted grade calculator, or work backwards from your target with the final exam calculator.',
         ],
       },
+      {
+        heading: 'Partial credit, dropped questions and changing denominators',
+        paragraphs: [
+          'A test denominator is not sacred. If a question is dropped after marking because it was ambiguous, the fair calculation removes both its points from the total and any marks students earned on it, unless the teacher announces a different remedy such as awarding everyone full credit. Those remedies produce different percentages: removing a 4-point item from a 50-point test makes the denominator 46, while awarding full credit keeps 50 and adds points to every numerator.',
+          'Partial credit works the opposite way: the denominator stays fixed while rubric points accumulate inside it. A constructed-response item worth 6 points might award 2 for method, 2 for evidence and 2 for the conclusion. Enter the awarded total, not the number of questions touched. When a score looks impossible, reconcile three figures separately: points earned, points possible after any dropped items, and bonus points added outside the denominator.',
+        ],
+      },
+      {
+        heading: 'Why two tests with the same percentage are not equal evidence',
+        paragraphs: [
+          'Eighteen out of 20 and 90 out of 100 both equal 90%, but they do not carry the same information. On the shorter test, one question is worth five percentage points, so a single careless error can move the letter. On the longer test, one question is worth one point and the result is less sensitive to a single item. The percentage calculation is identical; the measurement precision is not.',
+          'That distinction matters when a teacher drops a lowest quiz or averages several assessments. A short quiz can swing wildly from week to week without proving that understanding changed by the same amount. Before reacting to one percentage, check the denominator and the weight of the assessment in the course grade.',
+        ],
+      },
     ],
     example: {
       heading: 'Worked example: 42 out of 50 with 2 bonus points',
@@ -268,6 +282,7 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       },
     ],
     related: [
+      { path: '/blog/how-grade-curving-works/', label: 'How grade curving works', blurb: 'Five methods compared on the same scores.' },
       { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Percentage and letter for one test, with bonus points.' },
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'See the cutoffs behind each letter.' },
       { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Turn curved scores into a course grade.' },
@@ -330,6 +345,21 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
         paragraphs: [
           'GPA points come from the letter, not the percentage: on the common 4.0 scale A is 4.0, A- is 3.7, B+ is 3.3 and so on down to F at 0.0. A course’s contribution to GPA is its points multiplied by its credit hours.',
           'To combine several courses, take the letters you calculated here to the GPA calculator. To convert a CGPA from a 10-point system into a percentage, use the CGPA to percentage converter, which follows each university’s own formula.',
+        ],
+      },
+      {
+        heading: 'Conduct marks, effort codes and incomplete letters',
+        paragraphs: [
+          'Not every letter printed near a subject grade is an academic letter grade. Report cards may add conduct, effort, attendance or citizenship codes beside the achievement mark, sometimes using the same A-to-F alphabet for a completely different judgement. Converting an effort code through this calculator would invent GPA points the school never awarded. Convert only the academic grade attached to the course credit.',
+          'An incomplete is also not a low letter grade waiting for conversion. It records unfinished work and normally carries no GPA points until the missing assessment is completed or the deadline converts it under school policy. If a portal shows I, NG or a blank beside a percentage from completed work, treat the percentage as progress information rather than a final letter.',
+        ],
+      },
+      {
+        heading: 'Reading a percentage beside a letter on a transcript',
+        paragraphs: [
+          'Some transcripts print both a percentage and a letter, and the pair can look inconsistent when the percentage was rounded for display. A printed 90 beside a B+ may have begun as 89.6 under a scale where A- starts at 90.0 and the school rounds only the displayed percentage, not the underlying grade. The reverse also happens: 89 beside an A- can reflect a local cutoff at 89 or a rounding rule applied before the letter was assigned.',
+          'Do not repair such a pair by choosing whichever value looks better. Ask which figure the institution treats as official. Admissions offices and scholarship programmes usually recalculate from letters and credits, while a teacher’s gradebook may preserve the exact percentage. If you are entering the result into a GPA calculator, use the transcript letter; if you are checking whether one more point would have changed the outcome, use the unrounded percentage from the gradebook.',
+          'Transfer records add another layer because the receiving school may preserve the sending school’s letter while discarding its percentage. That is not evidence that the percentage was wrong. It means the letter is the portable record and the percentage belonged to a local scale that does not travel with the credit.',
         ],
       },
     ],
@@ -417,6 +447,7 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       },
     ],
     related: [
+      { path: '/blog/percentage-to-letter-grade-guide/', label: 'Percentage to letter guide', blurb: 'Standard, plus/minus and 7-point scales compared.' },
       { path: '/gpa-calculator/', label: 'GPA calculator', blurb: 'Combine letters and credits into semester and cumulative GPA.' },
       { path: '/cgpa-to-percentage-calculator/', label: 'CGPA to percentage', blurb: '10-point, 5-point and 4-point conversions by university.' },
       { path: '/gpa-to-letter-grade/', label: 'GPA to letter grade', blurb: 'Convert a GPA back to its letter grade.' },

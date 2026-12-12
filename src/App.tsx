@@ -285,6 +285,18 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
               <Route path="/blog/grading-systems-explained" element={<CompBlogToolPage slug="blog/grading-systems-explained" />} />
               <Route path="/blog/high-school-vs-college-gpa" element={<CompBlogToolPage slug="blog/high-school-vs-college-gpa" />} />
               <Route path="/blog/easy-grade-calculator-guide" element={<CompBlogToolPage slug="blog/easy-grade-calculator-guide" />} />
+              <Route path="/blog/gpa-scale-explained" element={<CompBlogToolPage slug="blog/gpa-scale-explained" />} />
+              <Route path="/blog/what-is-a-good-gpa" element={<CompBlogToolPage slug="blog/what-is-a-good-gpa" />} />
+              <Route path="/blog/how-to-raise-your-gpa" element={<CompBlogToolPage slug="blog/how-to-raise-your-gpa" />} />
+              <Route path="/blog/percentage-to-letter-grade-guide" element={<CompBlogToolPage slug="blog/percentage-to-letter-grade-guide" />} />
+              <Route path="/blog/how-final-exams-affect-your-grade" element={<CompBlogToolPage slug="blog/how-final-exams-affect-your-grade" />} />
+              <Route path="/blog/how-grade-curving-works" element={<CompBlogToolPage slug="blog/how-grade-curving-works" />} />
+              <Route path="/blog/how-to-calculate-grades-in-canvas" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-canvas" />} />
+              <Route path="/blog/how-to-calculate-grades-in-google-classroom" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-google-classroom" />} />
+              <Route path="/blog/how-to-calculate-grades-in-blackboard" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-blackboard" />} />
+              <Route path="/blog/how-to-calculate-grades-in-moodle" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-moodle" />} />
+              <Route path="/how-we-verify-calculations" element={<CompBlogToolPage slug="how-we-verify-calculations" />} />
+              <Route path="/editorial-policy" element={<CompBlogToolPage slug="editorial-policy" />} />
               <Route path="/gpa-to-letter-grade" element={<CompGpaToolPage slug="gpa-to-letter-grade" />} />
               <Route path="/letter-grade-to-gpa" element={<CompGpaToolPage slug="letter-grade-to-gpa" />} />
               <Route path="/high-school-gpa-calculator" element={<CompGpaToolPage slug="high-school-gpa-calculator" />} />

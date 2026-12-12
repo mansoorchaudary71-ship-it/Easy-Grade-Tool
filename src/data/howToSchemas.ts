@@ -761,6 +761,68 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
     ],
   },
+  // Guides engine (2026-12-12): step schema mirrors each guide's visible method.
+  '/blog/gpa-scale-explained': { name: 'How to Read a GPA Scale', description: 'Convert letters to grade points, weight by credits and divide by total credits.', steps: [
+    { name: 'Identify the scale', text: 'Check the ceiling, plus/minus values and whether A+ exceeds 4.0.' },
+    { name: 'Convert letters to points', text: 'Use your school table: commonly A 4.0, B 3.0, C 2.0, D 1.0, F 0.0.' },
+    { name: 'Weight by credits', text: 'Multiply grade points by credit hours for quality points.', formula: 'Quality points = grade points × credits' },
+    { name: 'Divide by total credits', text: 'Total quality points divided by total credits is the GPA.', formula: 'GPA = quality points ÷ credits' },
+  ]},
+  '/blog/what-is-a-good-gpa': { name: 'How to Judge Whether a GPA Is Good', description: 'Compare a GPA with its scale, level, trend and the actual threshold it must clear.', steps: [
+    { name: 'State the scale', text: 'Record ceiling, weighting and credit basis beside the GPA.' },
+    { name: 'Find the real threshold', text: 'Use the school, programme, scholarship or honours requirement that applies.' },
+    { name: 'Read trend and rigor', text: 'Compare recent terms, major courses and course difficulty with the headline.' },
+    { name: 'Check remaining credits', text: 'Calculate how much future terms can still move the cumulative average.' },
+  ]},
+  '/blog/how-to-raise-your-gpa': { name: 'How to Raise Your GPA', description: 'Calculate the required term GPA and build a credit-weighted recovery plan.', steps: [
+    { name: 'Calculate required term GPA', text: 'Solve the weighted-average equation for the future term.', formula: 'Required = [target × total credits − current GPA × completed credits] ÷ future credits' },
+    { name: 'Choose a sustainable load', text: 'Add leverage only where grades can be protected.' },
+    { name: 'Track category grades weekly', text: 'Record weights, points and needed scores before final assessments.' },
+    { name: 'Check repeat and withdrawal rules', text: 'Read local policy before using either mechanism.' },
+  ]},
+  '/blog/percentage-to-letter-grade-guide': { name: 'How to Convert a Percentage to a Letter Grade', description: 'Turn points into a percentage, then apply the published letter scale.', steps: [
+    { name: 'Calculate the percentage', text: 'Divide points earned by points possible and multiply by 100.', formula: 'Percentage = earned ÷ possible × 100' },
+    { name: 'Identify the scale', text: 'Confirm standard, plus/minus, 7-point or local bands from the syllabus.' },
+    { name: 'Apply rounding policy', text: 'Round, truncate or band unrounded only as published policy states.' },
+    { name: 'Read the letter', text: 'Match the final percentage to the selected scale.' },
+  ]},
+  '/blog/how-final-exams-affect-your-grade': { name: 'How to Calculate the Final Exam Score You Need', description: 'Use final weight and current grade to solve for the required exam score.', steps: [
+    { name: 'Find the final weight', text: 'Read the syllabus weight as a decimal.' },
+    { name: 'Renormalise current grade', text: 'Average completed non-final categories by their weights.' },
+    { name: 'Solve for needed score', text: 'Subtract banked points from the target and divide by final weight.', formula: 'Needed = (target − current × coursework weight) ÷ final weight' },
+    { name: 'Check feasibility', text: 'Above 100 is impossible without extra credit, replacement or curving.' },
+  ]},
+  '/blog/how-grade-curving-works': { name: 'How to Curve Grades by a Published Method', description: 'Choose a curve from the failure mode, apply one rule uniformly and publish it.', steps: [
+    { name: 'Diagnose the failure mode', text: 'Separate a flawed item from a uniformly hard test or mandated distribution.' },
+    { name: 'Choose the transformation', text: 'Select flat, top-score, square-root, target-average or bell method explicitly.' },
+    { name: 'Check boundary effects', text: 'Inspect who crosses letters and whether anyone loses points.' },
+    { name: 'Publish and retain raw scores', text: 'Announce the rule uniformly and keep the audit trail.' },
+  ]},
+  '/blog/how-to-calculate-grades-in-canvas': { name: 'How to Calculate Weighted Grades in Canvas', description: 'Weight Canvas assignment groups and reproduce the final grade.', steps: [
+    { name: 'Open assignment group weights', text: 'Course Navigation → Assignments → Settings → Assignment Groups Weights.' },
+    { name: 'Enable group weighting', text: 'Select Weight final grade based on assignment groups and enter weights.' },
+    { name: 'Calculate group percentages', text: 'Within each group divide points earned by points possible.' },
+    { name: 'Weight and add', text: 'Multiply group percentages by weights and add; empty groups renormalise out.' },
+  ]},
+  '/blog/how-to-calculate-grades-in-google-classroom': { name: 'How to Calculate Grades in Google Classroom', description: 'Choose total points or weighted categories and reproduce the overall grade.', steps: [
+    { name: 'Open class Settings', text: 'On a computer, open the class and choose the overall grade calculation.' },
+    { name: 'Choose the system', text: 'Select No overall grade, Total points or Weighted by category.' },
+    { name: 'Add categories if weighted', text: 'Enter whole-number category percentages totalling 100%.' },
+    { name: 'Save and verify', text: 'Check excused work is excluded and student visibility matches intent.' },
+  ]},
+  '/blog/how-to-calculate-grades-in-blackboard': { name: 'How to Calculate the Blackboard Overall Grade', description: 'Configure points, weighted or advanced Overall Grade calculation.', steps: [
+    { name: 'Open Gradebook Settings', text: 'Choose Set it up or Manage overall grade settings.' },
+    { name: 'Select calculation type', text: 'Choose Points, Weighted or Advanced.' },
+    { name: 'Set category behaviour', text: 'For weighted categories choose Proportionally or Equally and any drop rules.' },
+    { name: 'Set denominator and visibility', text: 'Decide graded-points denominator, display schema and Show to Students, then Save.' },
+  ]},
+  '/blog/how-to-calculate-grades-in-moodle': { name: 'How to Calculate Grades in Moodle', description: 'Identify the aggregation strategy and reproduce a Moodle category total.', steps: [
+    { name: 'Identify aggregation type', text: 'Check whether the category uses Natural, weighted mean or another enabled strategy.' },
+    { name: 'Normalise grades', text: 'Convert each grade to a percentage value between 0 and 1.' },
+    { name: 'Apply the strategy', text: 'Use the Natural sum, weighted-mean formula or selected aggregation.' },
+    { name: 'Check empty and extra-credit handling', text: 'Confirm missing entries and extra-credit maximum treatment before trusting the total.' },
+  ]},
+
 };
 
 /** N-question template HowTo (`/grading-scale/{n}-questions/`). */

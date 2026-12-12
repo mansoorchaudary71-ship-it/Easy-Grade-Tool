@@ -130,6 +130,7 @@ const targetGpaPage: ToolPageEntry = {
     ctaText: 'Plan your target GPA',
   },
   related: [
+      { path: '/blog/how-to-raise-your-gpa/', label: 'How to raise your GPA', blurb: 'Required term GPA and a realistic recovery timeline.' },
     { path: '/semester-gpa-calculator/', label: 'Semester GPA calculator', blurb: 'One term of courses, grades and credits.' },
     { path: '/cumulative-gpa-calculator/', label: 'Cumulative GPA calculator', blurb: 'Where your GPA stands across every term.' },
     { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors, AP and IB bonus points included.' },
@@ -902,6 +903,7 @@ const categoryPage: ToolPageEntry = {
     ctaText: 'Build a category grade',
   },
   related: [
+      { path: '/blog/how-to-calculate-grades-in-canvas/', label: 'Grades in Canvas', blurb: 'Assignment-group weighting in a real LMS.' },
     { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper: points, percent and letter.' },
     { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors, AP and IB bonus points included.' },
     { path: '/assignment-grade-calculator/', label: 'Assignment grade calculator', blurb: 'Late penalties and extra credit included.' },

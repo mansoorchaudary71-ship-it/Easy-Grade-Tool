@@ -130,6 +130,7 @@ const whatIfPage: ToolPageEntry = {
     },
   ],
   related: [
+      { path: '/blog/how-final-exams-affect-your-grade/', label: 'How final exams affect your grade', blurb: 'Turn remaining weight into a needed score.' },
     { path: '/final-exam-grade-calculator/', label: 'Final exam calculator', blurb: 'Work backwards: the exact exam score a target grade needs.' },
     { path: '/final-grade-planner/', label: 'Final grade planner', blurb: 'The same question for every class at once.' },
     { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Build the current grade from weighted categories.' },

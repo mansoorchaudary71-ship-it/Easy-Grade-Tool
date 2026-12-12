@@ -46,6 +46,19 @@ const KNOWN_DATE_PUBLISHED: Record<string, string> = {
   '/standards-based-grading-calculator/': '2026-12-12',
   '/late-penalty-calculator/': '2026-12-12',
   '/class-average-calculator/': '2026-12-12',
+  // Guides engine + trust pages, staged 2026-12-12.
+  '/blog/gpa-scale-explained/': '2026-12-12',
+  '/blog/what-is-a-good-gpa/': '2026-12-12',
+  '/blog/how-to-raise-your-gpa/': '2026-12-12',
+  '/blog/percentage-to-letter-grade-guide/': '2026-12-12',
+  '/blog/how-final-exams-affect-your-grade/': '2026-12-12',
+  '/blog/how-grade-curving-works/': '2026-12-12',
+  '/blog/how-to-calculate-grades-in-canvas/': '2026-12-12',
+  '/blog/how-to-calculate-grades-in-google-classroom/': '2026-12-12',
+  '/blog/how-to-calculate-grades-in-blackboard/': '2026-12-12',
+  '/blog/how-to-calculate-grades-in-moodle/': '2026-12-12',
+  '/how-we-verify-calculations/': '2026-12-12',
+  '/editorial-policy/': '2026-12-12',
 };
 
 /** Normalizes a path or absolute URL to the hashes-file key form: `/slug/` (root stays `/`). */

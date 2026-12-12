@@ -56,20 +56,20 @@
     "lastmod": "2026-11-30"
   },
   "/final-exam-grade-calculator/": {
-    "hash": "da12d69a819c8078",
+    "hash": "80a966055f0e9ce7",
     "lastmod": "2026-12-12"
   },
   "/test-grade-calculator/": {
-    "hash": "198921b95b8b676f",
-    "lastmod": "2026-12-09"
+    "hash": "1b4cefecaedab86a",
+    "lastmod": "2026-12-12"
   },
   "/grade-curve-calculator/": {
-    "hash": "00a4c8d78372a4b5",
+    "hash": "1a50b055e7615314",
     "lastmod": "2026-12-12"
   },
   "/letter-grade-calculator/": {
-    "hash": "c2af9c54ee3dab9f",
-    "lastmod": "2026-11-30"
+    "hash": "599284dd461f1ce2",
+    "lastmod": "2026-12-12"
   },
   "/average-grade-calculator/": {
     "hash": "5d035f4e12f3e198",
@@ -148,19 +148,19 @@
     "lastmod": "2026-11-30"
   },
   "/weighted-gpa-calculator/": {
-    "hash": "61c5ba7a4bc35c1d",
+    "hash": "8235e7eaf9bf0e29",
     "lastmod": "2026-12-12"
   },
   "/semester-gpa-calculator/": {
-    "hash": "1cd61fe8e99ef0a0",
+    "hash": "72d72f21404a4b0a",
     "lastmod": "2026-12-12"
   },
   "/cumulative-gpa-calculator/": {
-    "hash": "28675e55fc13bcb5",
-    "lastmod": "2026-11-30"
+    "hash": "6ec87689e96047e3",
+    "lastmod": "2026-12-12"
   },
   "/weighted-vs-unweighted-gpa/": {
-    "hash": "66f0bb3c2c88955a",
+    "hash": "dd5f027307014916",
     "lastmod": "2026-12-12"
   },
   "/how-many-questions-can-i-miss/": {
@@ -172,12 +172,12 @@
     "lastmod": "2026-12-12"
   },
   "/letter-grade-to-gpa/": {
-    "hash": "e988b494526a875f",
+    "hash": "c06d1f42d61350a7",
     "lastmod": "2026-12-12"
   },
   "/high-school-gpa-calculator/": {
-    "hash": "e3cdb25542a90d00",
-    "lastmod": "2026-11-30"
+    "hash": "a97824740ce009c8",
+    "lastmod": "2026-12-12"
   },
   "/college-gpa-calculator/": {
     "hash": "22077dd51098f6c4",
@@ -188,7 +188,7 @@
     "lastmod": "2026-11-30"
   },
   "/what-if-grade-calculator/": {
-    "hash": "cfa4c0e1f0d21e50",
+    "hash": "cb852be67381a6b7",
     "lastmod": "2026-12-12"
   },
   "/extra-credit-calculator/": {
@@ -212,8 +212,8 @@
     "lastmod": "2026-12-10"
   },
   "/blog/": {
-    "hash": "f959edba798216cc",
-    "lastmod": "2026-12-09"
+    "hash": "bffdf1101bac8d47",
+    "lastmod": "2026-12-12"
   },
   "/blog/how-to-grade-30-tests-in-15-minutes/": {
     "hash": "43d61d2370a19892",
@@ -234,6 +234,54 @@
   "/blog/easy-grade-calculator-guide/": {
     "hash": "f94567b6789285a4",
     "lastmod": "2026-12-09"
+  },
+  "/blog/gpa-scale-explained/": {
+    "hash": "0c57c316c478130c",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/what-is-a-good-gpa/": {
+    "hash": "bb350570dc8c17f8",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/how-to-raise-your-gpa/": {
+    "hash": "b911fdbd1cc602fd",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/percentage-to-letter-grade-guide/": {
+    "hash": "ff23df3287b17544",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/how-final-exams-affect-your-grade/": {
+    "hash": "01d86d6c8aaf0526",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/how-grade-curving-works/": {
+    "hash": "4ee7ad3bf7ba295b",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/how-to-calculate-grades-in-canvas/": {
+    "hash": "d8f61fff4185ee74",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/how-to-calculate-grades-in-google-classroom/": {
+    "hash": "cdb7ee2d90176888",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/how-to-calculate-grades-in-blackboard/": {
+    "hash": "0a487d3fcfe605b2",
+    "lastmod": "2026-12-12"
+  },
+  "/blog/how-to-calculate-grades-in-moodle/": {
+    "hash": "47aa6a010433da54",
+    "lastmod": "2026-12-12"
+  },
+  "/how-we-verify-calculations/": {
+    "hash": "f43dfb5f35049f17",
+    "lastmod": "2026-12-12"
+  },
+  "/editorial-policy/": {
+    "hash": "3b2461a6377fa5ff",
+    "lastmod": "2026-12-12"
   },
   "/cgpa-to-percentage/hec-pakistan/": {
     "hash": "e02820bb4a6884ef",
@@ -348,8 +396,8 @@
     "lastmod": "2026-11-04"
   },
   "/target-gpa-calculator/": {
-    "hash": "a23e94b3f8ed5a17",
-    "lastmod": "2026-11-30"
+    "hash": "aa7a292cd8052458",
+    "lastmod": "2026-12-12"
   },
   "/quiz-grade-calculator/": {
     "hash": "b54096f6b6a2fa62",
@@ -364,27 +412,27 @@
     "lastmod": "2026-11-30"
   },
   "/category-grade-calculator/": {
-    "hash": "aaf6153fe978e8a0",
-    "lastmod": "2026-12-09"
+    "hash": "bbccb633d7944c7b",
+    "lastmod": "2026-12-12"
   },
   "/gpa-converter/": {
     "hash": "1110767ea537c662",
     "lastmod": "2026-12-07"
   },
   "/rubric-calculator/": {
-    "hash": "1b9d4e7776b06b8e",
+    "hash": "f83ae1ff43531a9b",
     "lastmod": "2026-12-12"
   },
   "/standards-based-grading-calculator/": {
-    "hash": "7918505d909c51ee",
+    "hash": "76c5d9ba5f3f242d",
     "lastmod": "2026-12-12"
   },
   "/late-penalty-calculator/": {
-    "hash": "b0467b47f49bd96c",
+    "hash": "709a668df7d5aec5",
     "lastmod": "2026-12-12"
   },
   "/class-average-calculator/": {
-    "hash": "9ba7a1bc5f0f02a5",
+    "hash": "6e6f32d266618e7b",
     "lastmod": "2026-12-12"
   }
 }

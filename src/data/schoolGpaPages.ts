@@ -112,6 +112,13 @@ export function buildHighSchoolGpaPage(): ToolPageEntry {
           'Where a school reports class rank, it usually ranks on the weighted GPA, because that is the figure that rewards harder courses. That also means rank depends on the cohort: the same weighted GPA can rank differently in a class full of AP students than in one with few. Some schools have stopped ranking entirely for exactly that reason, reporting deciles or nothing at all. Rank is a comparison inside one school, never a national measure.',
         ],
       },
+      {
+        heading: 'Year-long courses, semester courses and transcript timing',
+        paragraphs: [
+          'High-school transcripts do not always add GPA at the moment a report card appears. A year-long course may post one final grade in June, two semester grades in January and June, or quarter grades that never enter the official GPA at all. Entering every progress mark as though it were a completed course double-counts the same class and can move the estimate in either direction.',
+          'Match the calculator rows to transcript rows. If Algebra II appears once with one credit, enter it once. If it appears as two half-credit semester entries, enter both with their separate grades. Course codes and credit columns on the transcript are more reliable than the timetable: a class meeting daily is not automatically worth more GPA credit than a class meeting on alternating days.',
+        ],
+      },
     ],
     example: {
       heading: 'Worked example: five courses, weighted and unweighted',

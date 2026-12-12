@@ -238,6 +238,7 @@ export function buildWeightedGpaPage(): ToolPageEntry {
       },
     ],
     related: [
+      { path: '/blog/gpa-scale-explained/', label: 'GPA scale explained', blurb: 'Grade points, credits and weighted bonuses in context.' },
       { path: '/weighted-vs-unweighted-gpa/', label: 'Weighted vs unweighted GPA', blurb: 'What each one means, with a side-by-side example.' },
       { path: '/semester-gpa-calculator/', label: 'Semester GPA calculator', blurb: 'One semester of courses on the 4.0 scale.' },
       { path: '/cumulative-gpa-calculator/', label: 'Cumulative GPA calculator', blurb: 'Combine your previous GPA with this semester.' },
@@ -331,6 +332,13 @@ export function buildWeightedVsUnweightedPage(): ToolPageEntry {
         paragraphs: [
           'If you are not sure which number your school uses, look for three clues. First, the scale printed beside the GPA: anything described as out of 5.0, or a value above 4.0, must include bonuses. Second, the course list: if honors and AP classes carry extra points in the school handbook, the headline GPA almost certainly includes them. Third, ask the registrar which figure is sent to colleges and scholarship programmes, because that official figure is the one applications should quote.',
           'Keep a note of the bonus table your school uses, too. When a college recalculates your GPA it works from the transcript grades, so being able to state your unweighted average and your course levels separately makes that conversation straightforward.',
+        ],
+      },
+      {
+        heading: 'Auditing a rank or honours decision',
+        paragraphs: [
+          'When weighted GPA decides class rank, valedictorian eligibility or an honours cutoff, audit the inputs rather than arguing about the final decimal. List every course the school counted, its level designation, the bonus applied and whether the grade was final or projected. Most disputes turn out to be classification disputes: a dual-enrolment course coded as regular, an honours section missing its flag, or a transferred grade imported without the receiving school’s weighting rule.',
+          'Ask for the rule in writing before the decision is final. If two students are separated by a few thousandths, rounding policy can matter as much as bonuses: a school that ranks on unrounded values can order students differently from one that rounds to two decimals first. Neither approach is self-evidently fair, but the published rule should be applied identically to every transcript.',
         ],
       },
     ],
@@ -624,6 +632,13 @@ export function buildSemesterGpaPage(): ToolPageEntry {
           'A transcript usually prints two numbers per term: the term GPA for that semester and the cumulative GPA to date. The term GPA is exactly what this calculator computes. The cumulative figure next to it is the running average across all terms, and the two can differ sharply — a strong term after a weak start lifts the term GPA a lot and the cumulative only a little. Transcripts also separate attempted hours from earned hours, so a withdrawn course may appear in attempted hours without contributing grade points. When a transcript number disagrees with this calculator, the usual causes are a repeated course handled differently, a pass/fail course included or excluded, or rounding to two decimals.',
         ],
       },
+      {
+        heading: 'Labs, co-requisites and mismatched credit values',
+        paragraphs: [
+          'Science sequences expose a common semester-GPA error: lecture and laboratory may be separate transcript rows with different credits and different grades. A 3-credit lecture at B and a 1-credit laboratory at A contribute 9.0 and 4.0 quality points respectively, for 13.0 points over 4 credits. Combining them mentally into one “science grade” before weighting loses the distinction the transcript preserves.',
+          'Co-requisites can also split assessment in the opposite direction: one combined grade may cover a lecture and studio whose catalogue credits differ from the timetable hours. Enter the credit value printed for the graded row, not contact hours. If the lecture and lab share one grade but separate credit rows, apply that grade to each row exactly as the registrar does.',
+        ],
+      },
     ],
     example: {
       heading: 'Worked example: a five-course semester',
@@ -743,6 +758,20 @@ export function buildCumulativeGpaPage(): ToolPageEntry {
         paragraphs: [
           'Rearrange the same formula. The semester GPA you need = (target cumulative GPA × total credits after this semester − previous GPA × previous credits) ÷ this semester’s credits.',
           `Example: with ${CUM_PREV_CREDITS} credits at ${CUM_PREV_GPA.toFixed(1)} and ${CUM_SEM_CREDITS} credits this semester, reaching a 3.50 cumulative needs a semester GPA of ${roundTo((3.5 * (CUM_PREV_CREDITS + CUM_SEM_CREDITS) - CUM_PREV_GPA * CUM_PREV_CREDITS) / CUM_SEM_CREDITS, 2).toFixed(2)}. If the number the formula asks for is above 4.0, the target cannot be reached in one semester and needs to be spread over more credits.`,
+        ],
+      },
+      {
+        heading: 'Auditing a transcript cumulative GPA line by line',
+        paragraphs: [
+          'When a transcript cumulative figure looks wrong, rebuild it from term subtotals rather than from memory. For each term, multiply the printed term GPA by the GPA-bearing credits for that term, then add those products across the whole record and divide by total GPA-bearing credits. Attempted hours are the trap: withdrawals, pass/fail courses, audits and some transfer credits can appear in attempted totals without entering the GPA denominator.',
+          'Rounding is the second trap. A transcript may print each term GPA to two decimals while the registrar averages unrounded quality points underneath. Rebuilding from printed term GPAs can therefore differ by a hundredth even when the official record is correct. Treat a one-hundredth gap as rounding until course-level quality points prove otherwise; treat a larger gap as a reason to compare included credits term by term.',
+        ],
+      },
+      {
+        heading: 'Transfer credits and the two cumulative records',
+        paragraphs: [
+          'Transfer students often carry two cumulative stories: the sending institution’s GPA and the receiving institution’s GPA, which may accept credits without importing the grades behind them. Adding both records together creates a number neither institution recognises. For an application that asks for cumulative GPA, report the figure from the institution named in the question and keep the other transcript ready if all records are requested.',
+          'If you need a personal combined estimate across institutions, label it as your own calculation and state the credits included. That honesty matters because grade replacement, pass/fail treatment and plus/minus values may differ between the two catalogues. The calculator can combine the numbers, but it cannot decide which institution’s policy governs the official record.',
         ],
       },
       {

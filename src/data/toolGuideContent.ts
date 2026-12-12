@@ -357,6 +357,21 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       p(
         'No. Those exams are scored with official conversion tables, not with a simple earned-over-possible percentage. This page is for classroom tests, quizzes and exams marked in points. To see how a single test fits into the semester, use the weighted grade calculator, and use the final exam calculator to plan the last big score.',
       ),
+
+      h2('Partial Credit, Dropped Questions and Changing Denominators'),
+      p(
+        'A test denominator is not sacred. If a question is dropped after marking because it was ambiguous, the fair calculation removes both its points from the total and any marks students earned on it, unless the teacher announces a different remedy such as awarding everyone full credit. Those remedies produce different percentages: removing a 4-point item from a 50-point test makes the denominator 46, while awarding full credit keeps 50 and adds points to every numerator.',
+      ),
+      p(
+        'Partial credit works the opposite way: the denominator stays fixed while rubric points accumulate inside it. A constructed-response item worth 6 points might award 2 for method, 2 for evidence and 2 for the conclusion. Enter the awarded total, not the number of questions touched. When a score looks impossible, reconcile three figures separately: points earned, points possible after any dropped items, and bonus points added outside the denominator.',
+      ),
+      h2('Why Two Tests With the Same Percentage Are Not Equal Evidence'),
+      p(
+        'Eighteen out of 20 and 90 out of 100 both equal 90%, but they do not carry the same information. On the shorter test, one question is worth five percentage points, so a single careless error can move the letter. On the longer test, one question is worth one point and the result is less sensitive to a single item. The percentage calculation is identical; the measurement precision is not.',
+      ),
+      p(
+        'That distinction matters when a teacher drops a lowest quiz or averages several assessments. A short quiz can swing wildly from week to week without proving that understanding changed by the same amount. Before reacting to one percentage, check the denominator and the weight of the assessment in the course grade.',
+      ),
     ],
   },
 
@@ -615,6 +630,24 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       p(
         'An 87% is the lowest percent that earns a B+ — 86% is still a B on both scales. On the standard A–F scale the same 87% is simply a B (3.0 GPA points), which is why two students with the same percent can report different letters: the percent is a fact, the letter is the school’s interpretation of it.',
+      ),
+
+      h2('Conduct Marks, Effort Codes and Incomplete Letters'),
+      p(
+        'Not every letter printed near a subject grade is an academic letter grade. Report cards may add conduct, effort, attendance or citizenship codes beside the achievement mark, sometimes using the same A-to-F alphabet for a completely different judgement. Converting an effort code through this calculator would invent GPA points the school never awarded. Convert only the academic grade attached to the course credit.',
+      ),
+      p(
+        'An incomplete is also not a low letter grade waiting for conversion. It records unfinished work and normally carries no GPA points until the missing assessment is completed or the deadline converts it under school policy. If a portal shows I, NG or a blank beside a percentage from completed work, treat the percentage as progress information rather than a final letter.',
+      ),
+      h2('Reading a Percentage Beside a Letter on a Transcript'),
+      p(
+        'Some transcripts print both a percentage and a letter, and the pair can look inconsistent when the percentage was rounded for display. A printed 90 beside a B+ may have begun as 89.6 under a scale where A- starts at 90.0 and the school rounds only the displayed percentage, not the underlying grade. The reverse also happens: 89 beside an A- can reflect a local cutoff at 89 or a rounding rule applied before the letter was assigned.',
+      ),
+      p(
+        'Do not repair such a pair by choosing whichever value looks better. Ask which figure the institution treats as official. Admissions offices and scholarship programmes usually recalculate from letters and credits, while a teacher’s gradebook may preserve the exact percentage. If you are entering the result into a GPA calculator, use the transcript letter; if you are checking whether one more point would have changed the outcome, use the unrounded percentage from the gradebook.',
+      ),
+      p(
+        'Transfer records add another layer because the receiving school may preserve the sending school’s letter while discarding its percentage. That is not evidence that the percentage was wrong. It means the letter is the portable record and the percentage belonged to a local scale that does not travel with the credit.',
       ),
     ],
   },

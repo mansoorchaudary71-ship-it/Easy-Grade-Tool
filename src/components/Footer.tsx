@@ -136,6 +136,19 @@ const FOOTER_EXTRA_ACADEMIC_LINKS: { label: string; title: string; path: string 
   { label: 'Grading Systems Explained', title: 'Grading systems explained: A–F, pass/fail, standards-based and more', path: '/blog/grading-systems-explained/' },
   { label: 'High School vs College GPA', title: 'High school GPA vs college GPA: what actually changes', path: '/blog/high-school-vs-college-gpa/' },
   { label: 'Easy Grade Calculator Guide', title: 'Easy grade calculator guide: formulas, half points and what-if grades', path: '/blog/easy-grade-calculator-guide/' },
+  // Guides engine + trust pages (2026-12-12): one-click footer routes for CHK-16.
+  { label: 'GPA Scale Explained', title: 'GPA scale explained: 4.0, weighted and plus/minus', path: '/blog/gpa-scale-explained/' },
+  { label: 'What Is a Good GPA?', title: 'What is a good GPA by school level', path: '/blog/what-is-a-good-gpa/' },
+  { label: 'How to Raise Your GPA', title: 'How to raise your GPA with credit-weighted maths', path: '/blog/how-to-raise-your-gpa/' },
+  { label: 'Percentage to Letter Grade Guide', title: 'Percentage to letter grade on common scales', path: '/blog/percentage-to-letter-grade-guide/' },
+  { label: 'How Final Exams Affect Your Grade', title: 'How final exam weight changes your course grade', path: '/blog/how-final-exams-affect-your-grade/' },
+  { label: 'How Grade Curving Works', title: 'Five grade curving methods compared', path: '/blog/how-grade-curving-works/' },
+  { label: 'Grades in Canvas', title: 'How Canvas calculates weighted assignment groups', path: '/blog/how-to-calculate-grades-in-canvas/' },
+  { label: 'Grades in Google Classroom', title: 'How Google Classroom calculates overall grades', path: '/blog/how-to-calculate-grades-in-google-classroom/' },
+  { label: 'Grades in Blackboard', title: 'How Blackboard LMS calculates Overall Grade', path: '/blog/how-to-calculate-grades-in-blackboard/' },
+  { label: 'Grades in Moodle', title: 'How Moodle grade aggregation works', path: '/blog/how-to-calculate-grades-in-moodle/' },
+  { label: 'How We Verify Calculations', title: 'How Easy Grade Tool verifies calculator formulas', path: '/how-we-verify-calculations/' },
+  { label: 'Editorial Policy', title: 'Authorship, sources, dates and corrections policy', path: '/editorial-policy/' },
   // HEC Pakistan is a band-table page, not a university ordinance, so it is
   // listed explicitly rather than generated from the university data below.
   { label: 'HEC Pakistan CGPA to %', title: 'HEC Pakistan CGPA to percentage — band table', path: '/cgpa-to-percentage/hec-pakistan/' },

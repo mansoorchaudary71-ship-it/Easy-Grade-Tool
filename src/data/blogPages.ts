@@ -45,6 +45,13 @@ export function buildBlogIndexPage(): ToolPageEntry {
         ],
       },
       {
+        heading: 'LMS grades, GPA decisions and trust pages',
+        paragraphs: [
+          'New guides explain grade calculation inside [Canvas](/blog/how-to-calculate-grades-in-canvas/), [Google Classroom](/blog/how-to-calculate-grades-in-google-classroom/), [Blackboard LMS](/blog/how-to-calculate-grades-in-blackboard/) and [Moodle](/blog/how-to-calculate-grades-in-moodle/), each cited to official vendor documentation and explicit about what could not be verified.',
+          'Student guides cover the [GPA scale](/blog/gpa-scale-explained/), [what counts as a good GPA](/blog/what-is-a-good-gpa/), [how to raise a GPA](/blog/how-to-raise-your-gpa/), [percentage-to-letter conversion](/blog/percentage-to-letter-grade-guide/), [final-exam weight](/blog/how-final-exams-affect-your-grade/) and [how curving methods differ](/blog/how-grade-curving-works/). Our [calculation verification](/how-we-verify-calculations/) and [editorial policy](/editorial-policy/) state authorship, sourcing, dating and corrections practice.',
+        ],
+      },
+      {
         heading: 'Prefer the tool to the article?',
         paragraphs: [
           'Every guide ends at the calculator it describes. The EZ Grader chart, weighted GPA calculator, grade curve calculator and the rest of the suite are free, need no sign-up, and run entirely in your browser.',
@@ -93,6 +100,10 @@ export function buildBlogIndexPage(): ToolPageEntry {
       { path: '/blog/easy-grade-calculator-guide/', label: 'Easy Grade Calculator Guide', blurb: 'The formulas behind the everyday grading tools.' },
       { path: '/for-schools/', label: 'For Schools: free embeds', blurb: 'Free embeds for your school website.' },
       { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors and AP bonuses, weighted, side by side.' },
+      { path: '/blog/how-to-calculate-grades-in-canvas/', label: 'Grades in Canvas', blurb: 'Assignment groups, weights and What-If scores.' },
+      { path: '/blog/what-is-a-good-gpa/', label: 'What Is a Good GPA?', blurb: 'Benchmarks by level, honestly labelled.' },
+      { path: '/how-we-verify-calculations/', label: 'How We Verify Calculations', blurb: 'Tested formulas, official sources and corrections.' },
+      { path: '/editorial-policy/', label: 'Editorial Policy', blurb: 'Authorship, sourcing, dates and corrections.' },
     ],
   };
 }

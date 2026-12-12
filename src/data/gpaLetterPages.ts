@@ -319,6 +319,20 @@ export function buildLetterToGpaPage(): ToolPageEntry {
           `Credits change the answer as soon as they differ. Put the A in a 4-credit course (16.0 quality points), the B+ in a 3-credit course (9.9) and the C− in a 2-credit course (3.4): the total is 29.3 quality points over 9 credits, giving ${((16.0 + 9.9 + 3.4) / 9).toFixed(2)} instead of ${((4.0 + 3.3 + 1.7) / 3).toFixed(2)}. The same three letters, two different GPAs — and the credited version is the one a transcript reports.`,
         ],
       },
+      {
+        heading: 'Where honours bonuses do not belong',
+        paragraphs: [
+          'The base conversion from a letter to GPA points does not include an honours or Advanced Placement bonus. An A remains 4.0 points in the unweighted conversion even when a school later adds 0.5 or 1.0 for weighted GPA. Adding the bonus during conversion and again in a weighted-GPA calculator double-counts course difficulty.',
+          'Repeated courses create a similar separation. Convert each attempt’s letter to its base points first, then apply the institution’s replacement or averaging policy to decide which attempt enters the GPA. The conversion table answers what a letter is worth; transcript policy answers whether that attempt counts. Keeping those questions apart prevents a correct table from producing an incorrect cumulative record.',
+        ],
+      },
+      {
+        heading: 'When a plus or minus disappears in transfer',
+        paragraphs: [
+          'A receiving institution may collapse plus and minus grades into whole letters when it imports transfer credit. Under that policy, B+ and B- can both arrive as B, even though they carried different point values at the sending school. The student has not gained or lost a grade; the receiving transcript is using a coarser alphabet.',
+          'For applications, quote the GPA from the institution whose record is requested and be ready to supply the original transcript if every institution must be reported. Rebuilding a transfer GPA with plus/minus points after the receiving school collapsed them creates a hybrid figure that neither registrar recognises.',
+        ],
+      },
     ],
     lookupTables: [
       {
