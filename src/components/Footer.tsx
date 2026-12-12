@@ -33,7 +33,7 @@ import {
 } from 'lucide-react';
 import { getToolKeyFromPath, CONTACT_EMAIL, TOOL_PATHS } from '../data/constants';
 import { NAV_ITEMS } from '../data/navItems';
-import { CGPA_UNIVERSITY_PAGES } from '../data/cgpaUniversityPages';
+import { CGPA_UNIVERSITY_INDEX } from '../data/cgpaUniversityIndex';
 import { isSamePath } from '../utils/paths';
 import { ToolKey } from '../types';
 import { preloadTool } from '../utils/toolPreloader';
@@ -135,7 +135,7 @@ const FOOTER_EXTRA_ACADEMIC_LINKS: { label: string; title: string; path: string 
   { label: 'HEC Pakistan CGPA to %', title: 'HEC Pakistan CGPA to percentage — band table', path: '/cgpa-to-percentage/hec-pakistan/' },
   // One link per verified university CGPA page, generated from the same data
   // as the pages so the footer can never drift out of sync with them.
-  ...CGPA_UNIVERSITY_PAGES.map((u) => ({
+  ...CGPA_UNIVERSITY_INDEX.map((u) => ({
     label: `${u.name.split(' (')[0]} CGPA to %`,
     title: `${u.name} CGPA to percentage`,
     path: `/cgpa-to-percentage/${u.id}/`,

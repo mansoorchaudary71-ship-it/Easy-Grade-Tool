@@ -1,6 +1,6 @@
 import { CGPA_UNIVERSITIES } from './cgpaUniversities';
 import { CGPA_UNIVERSITY_CONTENT } from './cgpaUniversityContent';
-import type { ToolPageEntry } from './toolPages';
+import type { ToolPageEntry } from './toolPageTypes';
 
 /**
  * One indexable page per verified university CGPA formula. Only entries the

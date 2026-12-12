@@ -21,11 +21,8 @@ import {
   computePercentageToCgpa,
   CgpaScale,
 } from '../data/cgpaUniversities.ts';
-import {
-  SITE_URL,
-  generateSitemapXml,
-  generateRobotsTxt,
-} from '../data/seoConfig.ts';
+import { SITE_URL } from '../data/seoConfig.ts';
+import { generateSitemapXml, generateRobotsTxt } from '../data/sitemapRegistry.ts';
 import { injectRouteSeoIntoHtml } from '../utils/seoHtmlInjector.ts';
 import { seoGuard } from './seoGuard.ts';
 import { PROGRAMMATIC_SEO_REGISTRY } from '../data/programmaticSeoData.ts';

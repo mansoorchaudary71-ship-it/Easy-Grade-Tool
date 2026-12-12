@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FAQ, GENERIC_GRADE_FAQS, PAGE_FAQ_HEADINGS } from './FAQ';
+import { FaqAccordion, PAGE_FAQ_HEADINGS } from './FaqAccordion';
+import { GENERIC_GRADE_FAQS } from '../data/gradeFaqs';
 import { ManualGradeHowTo } from './ManualGradeHowTo';
 import { QuickGradeGuide } from './QuickGradeGuide';
 import { ToolKey } from '../types';
@@ -9,7 +10,9 @@ import { getPageDatePublishedIso, getPageLastModifiedIso } from '../data/pageDat
 import { GUIDE_IMAGES } from '../data/guideImages';
 import { ToolContentGuide } from './ToolContentGuide';
 
-export interface EducationalGuideProps {
+export const LazyToolFaq = lazy(() => import('./FAQ').then((m) => ({ default: m.FAQ })));
+
+interface EducationalGuideProps {
   activeTool?: ToolKey;
 }
 
@@ -85,7 +88,7 @@ export const EducationalGuide: React.FC<EducationalGuideProps> = ({ activeTool =
     return (
       <>
         <ToolContentGuide guide="weighted" />
-        <FAQ tool="quick" items={GENERIC_GRADE_FAQS} heading={PAGE_FAQ_HEADINGS['grade-calculator']} />
+        <FaqAccordion items={GENERIC_GRADE_FAQS} heading={PAGE_FAQ_HEADINGS['grade-calculator']} />
       </>
     );
   }
@@ -95,8 +98,12 @@ export const EducationalGuide: React.FC<EducationalGuideProps> = ({ activeTool =
     return <QuickGradeGuide />;
   }
 
-  // For other tool pages, render the tool-specific FAQ accordion in an accessible SEO container
+  // For other tool pages, render the tool-specific FAQ accordion in an accessible SEO container.
+  // Lazy so the homepage chunk never carries every tool's FAQ data; this
+  // branch is not taken on the homepage/weighted routes.
   return (
-    <FAQ tool={activeTool} />
+    <Suspense fallback={null}>
+      <LazyToolFaq tool={activeTool} />
+    </Suspense>
   );
 };

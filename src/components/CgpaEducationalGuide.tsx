@@ -14,7 +14,7 @@ import {
   CGPA_UNIVERSITIES,
   computeCgpaToPercentage,
 } from '../data/cgpaUniversities';
-import { CGPA_UNIVERSITY_PAGES } from '../data/cgpaUniversityPages';
+import { CGPA_UNIVERSITY_INDEX } from '../data/cgpaUniversityIndex';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
 import { BASE_CANONICAL_ORIGIN, CONTACT_EMAIL } from '../data/seoConfig';
@@ -445,7 +445,7 @@ export const CgpaEducationalGuide: React.FC = () => {
           </p>
           <nav aria-label="CGPA to percentage calculators by university" className="mb-8">
             <ul className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {CGPA_UNIVERSITY_PAGES.map((uni) => (
+              {CGPA_UNIVERSITY_INDEX.map((uni) => (
                 <li key={uni.id} className="m-0">
                   <Link
                     to={`/cgpa-to-percentage/${uni.id}/`}

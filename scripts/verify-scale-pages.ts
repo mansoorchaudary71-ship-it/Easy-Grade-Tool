@@ -4,7 +4,9 @@
  */
 import { TOOL_PAGE_LIST, TOOL_PAGES } from '../src/data/toolPages';
 import { GRADING_SCALE_SIZES, gradingScalePath } from '../src/data/gradingScaleSizes';
-import { SITEMAP_VARIATIONS } from '../src/data/seoConfig';
+import { SITEMAP_VARIATIONS } from '../src/data/sitemapRegistry';
+import { CGPA_UNIVERSITY_INDEX } from '../src/data/cgpaUniversityIndex';
+import { CGPA_UNIVERSITY_PAGES } from '../src/data/cgpaUniversityPages';
 import { LEGACY_REDIRECTS } from '../src/data/legacyRedirects';
 
 let failed = 0;
@@ -64,6 +66,15 @@ const broken: string[] = [];
 for (const e of TOOL_PAGE_LIST) for (const r of e.related) if (!known.has(r.path)) broken.push(`${e.slug} -> ${r.path}`);
 check('related links resolve', broken.length === 0, broken.slice(0, 3).join('; '));
 check('size path helper', gradingScalePath(25) === '/grading-scale/25-questions/');
+
+// The lightweight CGPA index used by the app shell must never drift from the
+// real university page list (route-splitting tranche).
+check(
+  'cgpa university index in sync',
+  CGPA_UNIVERSITY_INDEX.length === CGPA_UNIVERSITY_PAGES.length &&
+    CGPA_UNIVERSITY_INDEX.every((u, i) => u.id === CGPA_UNIVERSITY_PAGES[i].id && u.name === CGPA_UNIVERSITY_PAGES[i].name),
+  `index=${CGPA_UNIVERSITY_INDEX.length} pages=${CGPA_UNIVERSITY_PAGES.length}`,
+);
 
 if (failed) {
   console.error(`\n${failed} check(s) failed`);

@@ -15,7 +15,13 @@ import { AboutMethodology } from './components/AboutMethodology';
 import { ContactPage } from './components/ContactPage';
 import { DisclaimerPage } from './components/DisclaimerPage';
 import { ProgrammaticCalculatorView } from './components/ProgrammaticCalculatorView';
-import { ToolPage } from './components/ToolPage';
+import { CoreToolPage } from './components/groups/CoreToolPage';
+import { ScaleToolPage } from './components/groups/ScaleToolPage';
+import { GpaToolPage } from './components/groups/GpaToolPage';
+import { WhatIfToolPage } from './components/groups/WhatIfToolPage';
+import { BlogToolPage } from './components/groups/BlogToolPage';
+import { CgpaToolPage } from './components/groups/CgpaToolPage';
+import { GapToolPage } from './components/groups/GapToolPage';
 
 /**
  * Server-side / static site generation (SSG) render function.
@@ -41,7 +47,13 @@ export function render(url: string = '/'): string {
           ContactPage,
           DisclaimerPage,
           ProgrammaticCalculatorView,
-          ToolPage,
+          CoreToolPage,
+          ScaleToolPage,
+          GpaToolPage,
+          WhatIfToolPage,
+          BlogToolPage,
+          CgpaToolPage,
+          GapToolPage,
         }}
       />
     </React.StrictMode>

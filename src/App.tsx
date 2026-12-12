@@ -16,11 +16,10 @@ import { Toast } from './components/Toast';
 import { ThemeProvider } from './context/ThemeContext';
 import { TOOLS_LIST, TOOL_PATHS, getToolKeyFromPath } from './data/constants';
 import { ToolKey } from './types';
-import { GradeCalculator } from './components/GradeCalculator';
 import { NotFound } from './components/NotFound';
 import { isSelfManagedSeoPath } from './data/selfManagedSeo';
 import { isGradingScaleParam } from './data/gradingScaleSizes';
-import { CGPA_UNIVERSITY_PAGES } from './data/cgpaUniversityPages';
+import { CGPA_UNIVERSITY_INDEX } from './data/cgpaUniversityIndex';
 import { LEGACY_REDIRECTS } from './data/legacyRedirects';
 import { Footer } from './components/Footer';
 import { PageExtras } from './components/PageExtras';
@@ -28,8 +27,10 @@ import { SEOHead } from './components/SEOHead';
 import { preloadAllTools } from './utils/toolPreloader';
 import { normalizePath } from './utils/paths';
 import {
-  LazyGpa, LazyCgpa, LazyTip, LazyPercentage, LazyLoan, LazyMortgage, LazyPassword,
-  LazyPrivacy, LazyTerms, LazyAbout, LazyContact, LazyDisclaimer, LazyProgrammatic, LazyToolPage, LazyPalette,
+  LazyGrade, LazyGpa, LazyCgpa, LazyTip, LazyPercentage, LazyLoan, LazyMortgage, LazyPassword,
+  LazyPrivacy, LazyTerms, LazyAbout, LazyContact, LazyDisclaimer, LazyProgrammatic,
+  LazyCoreToolPage, LazyScaleToolPage, LazyGpaToolPage, LazyWhatIfToolPage, LazyBlogToolPage,
+  LazyCgpaToolPage, LazyGapToolPage, LazyPalette,
 } from './utils/lazyRoutes';
 
 // Zero CLS loading placeholder for lazy routes
@@ -59,7 +60,13 @@ export interface AppSyncComponents {
   ContactPage?: React.ComponentType<any>;
   DisclaimerPage?: React.ComponentType<any>;
   ProgrammaticCalculatorView?: React.ComponentType<any>;
-  ToolPage?: React.ComponentType<any>;
+  CoreToolPage?: React.ComponentType<any>;
+  ScaleToolPage?: React.ComponentType<any>;
+  GpaToolPage?: React.ComponentType<any>;
+  WhatIfToolPage?: React.ComponentType<any>;
+  BlogToolPage?: React.ComponentType<any>;
+  CgpaToolPage?: React.ComponentType<any>;
+  GapToolPage?: React.ComponentType<any>;
 }
 
 /** /grading-scale/25-questions/ -> the page for that test size; unknown sizes go to the index. */
@@ -71,7 +78,7 @@ const GradingScaleRoute: React.FC<{ ToolPage: React.ComponentType<{ slug: string
 
 const CgpaUniversityRoute: React.FC<{ ToolPage: React.ComponentType<{ slug: string }> }> = ({ ToolPage }) => {
   const { uni } = useParams();
-  if (!uni || !CGPA_UNIVERSITY_PAGES.some((u) => u.id === uni)) {
+  if (!uni || !CGPA_UNIVERSITY_INDEX.some((u) => u.id === uni)) {
     return <Navigate to="/cgpa-to-percentage-calculator/" replace />;
   }
   return <ToolPage slug={`cgpa-to-percentage/${uni}`} />;
@@ -84,7 +91,7 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
 
   // Component resolution: prioritize sync components for SSR/prerender, with direct component fallbacks
-  const CompGrade = syncComponents?.GradeCalculator || GradeCalculator;
+  const CompGrade = syncComponents?.GradeCalculator || LazyGrade;
   const CompGpa = syncComponents?.GpaCalculator || LazyGpa;
   const CompCgpa = syncComponents?.CgpaToPercentage || LazyCgpa;
   const CompTip = syncComponents?.TipCalculator || LazyTip;
@@ -97,7 +104,13 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
   const CompAbout = syncComponents?.AboutMethodology || LazyAbout;
   const CompContact = syncComponents?.ContactPage || LazyContact;
   const CompDisclaimer = syncComponents?.DisclaimerPage || LazyDisclaimer;
-  const CompToolPage = syncComponents?.ToolPage || LazyToolPage;
+  const CompCoreToolPage = syncComponents?.CoreToolPage || LazyCoreToolPage;
+  const CompScaleToolPage = syncComponents?.ScaleToolPage || LazyScaleToolPage;
+  const CompGpaToolPage = syncComponents?.GpaToolPage || LazyGpaToolPage;
+  const CompWhatIfToolPage = syncComponents?.WhatIfToolPage || LazyWhatIfToolPage;
+  const CompBlogToolPage = syncComponents?.BlogToolPage || LazyBlogToolPage;
+  const CompCgpaToolPage = syncComponents?.CgpaToolPage || LazyCgpaToolPage;
+  const CompGapToolPage = syncComponents?.GapToolPage || LazyGapToolPage;
   const CompProgrammatic = syncComponents?.ProgrammaticCalculatorView || LazyProgrammatic;
 
   // Embed mode (?embed=1): chrome-free view used by the free school embeds (/for-schools/).
@@ -256,44 +269,44 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
 
               {/* Flat, hub-and-spoke academic pages */}
               <Route path="/final-exam-grade-calculator" element={<CompProgrammatic presetSlug="final-exam-grade-calculator" setToast={setToastMessage} />} />
-              <Route path="/test-grade-calculator" element={<CompToolPage slug="test-grade-calculator" />} />
-              <Route path="/grade-curve-calculator" element={<CompToolPage slug="grade-curve-calculator" />} />
-              <Route path="/letter-grade-calculator" element={<CompToolPage slug="letter-grade-calculator" />} />
-              <Route path="/average-grade-calculator" element={<CompToolPage slug="average-grade-calculator" />} />
-              <Route path="/weighted-gpa-calculator" element={<CompToolPage slug="weighted-gpa-calculator" />} />
-              <Route path="/semester-gpa-calculator" element={<CompToolPage slug="semester-gpa-calculator" />} />
-              <Route path="/cumulative-gpa-calculator" element={<CompToolPage slug="cumulative-gpa-calculator" />} />
-              <Route path="/for-schools" element={<CompToolPage slug="for-schools" />} />
-              <Route path="/blog" element={<CompToolPage slug="blog" />} />
-              <Route path="/blog/how-to-grade-30-tests-in-15-minutes" element={<CompToolPage slug="blog/how-to-grade-30-tests-in-15-minutes" />} />
-              <Route path="/blog/when-to-curve-grades" element={<CompToolPage slug="blog/when-to-curve-grades" />} />
-              <Route path="/blog/grading-systems-explained" element={<CompToolPage slug="blog/grading-systems-explained" />} />
-              <Route path="/blog/high-school-vs-college-gpa" element={<CompToolPage slug="blog/high-school-vs-college-gpa" />} />
-              <Route path="/blog/easy-grade-calculator-guide" element={<CompToolPage slug="blog/easy-grade-calculator-guide" />} />
-              <Route path="/gpa-to-letter-grade" element={<CompToolPage slug="gpa-to-letter-grade" />} />
-              <Route path="/letter-grade-to-gpa" element={<CompToolPage slug="letter-grade-to-gpa" />} />
-              <Route path="/high-school-gpa-calculator" element={<CompToolPage slug="high-school-gpa-calculator" />} />
-              <Route path="/college-gpa-calculator" element={<CompToolPage slug="college-gpa-calculator" />} />
-              <Route path="/final-grade-planner" element={<CompToolPage slug="final-grade-planner" />} />
-              <Route path="/what-if-grade-calculator" element={<CompToolPage slug="what-if-grade-calculator" />} />
-              <Route path="/extra-credit-calculator" element={<CompToolPage slug="extra-credit-calculator" />} />
-              <Route path="/drop-lowest-score-calculator" element={<CompToolPage slug="drop-lowest-score-calculator" />} />
-              <Route path="/zero-impact-calculator" element={<CompToolPage slug="zero-impact-calculator" />} />
-              <Route path="/points-needed-for-an-a-calculator" element={<CompToolPage slug="points-needed-for-an-a-calculator" />} />
-              <Route path="/semester-grade-calculator" element={<CompToolPage slug="semester-grade-calculator" />} />
-              <Route path="/target-gpa-calculator" element={<CompToolPage slug="target-gpa-calculator" />} />
-              <Route path="/quiz-grade-calculator" element={<CompToolPage slug="quiz-grade-calculator" />} />
-              <Route path="/assignment-grade-calculator" element={<CompToolPage slug="assignment-grade-calculator" />} />
-              <Route path="/points-grade-calculator" element={<CompToolPage slug="points-grade-calculator" />} />
-              <Route path="/category-grade-calculator" element={<CompToolPage slug="category-grade-calculator" />} />
-              <Route path="/gpa-converter" element={<CompToolPage slug="gpa-converter" />} />
-              <Route path="/ib-score-to-gpa-converter" element={<CompToolPage slug="ib-score-to-gpa-converter" />} />
-              <Route path="/cgpa-to-percentage/hec-pakistan" element={<CompToolPage slug="cgpa-to-percentage/hec-pakistan" />} />
-              <Route path="/cgpa-to-percentage/:uni" element={<CgpaUniversityRoute ToolPage={CompToolPage} />} />
-              <Route path="/weighted-vs-unweighted-gpa" element={<CompToolPage slug="weighted-vs-unweighted-gpa" />} />
-              <Route path="/how-many-questions-can-i-miss" element={<CompToolPage slug="how-many-questions-can-i-miss" />} />
-              <Route path="/grading-scale" element={<CompToolPage slug="grading-scale" />} />
-              <Route path="/grading-scale/:size" element={<GradingScaleRoute ToolPage={CompToolPage} />} />
+              <Route path="/test-grade-calculator" element={<CompCoreToolPage slug="test-grade-calculator" />} />
+              <Route path="/grade-curve-calculator" element={<CompCoreToolPage slug="grade-curve-calculator" />} />
+              <Route path="/letter-grade-calculator" element={<CompCoreToolPage slug="letter-grade-calculator" />} />
+              <Route path="/average-grade-calculator" element={<CompScaleToolPage slug="average-grade-calculator" />} />
+              <Route path="/weighted-gpa-calculator" element={<CompGpaToolPage slug="weighted-gpa-calculator" />} />
+              <Route path="/semester-gpa-calculator" element={<CompGpaToolPage slug="semester-gpa-calculator" />} />
+              <Route path="/cumulative-gpa-calculator" element={<CompGpaToolPage slug="cumulative-gpa-calculator" />} />
+              <Route path="/for-schools" element={<CompGapToolPage slug="for-schools" />} />
+              <Route path="/blog" element={<CompBlogToolPage slug="blog" />} />
+              <Route path="/blog/how-to-grade-30-tests-in-15-minutes" element={<CompBlogToolPage slug="blog/how-to-grade-30-tests-in-15-minutes" />} />
+              <Route path="/blog/when-to-curve-grades" element={<CompBlogToolPage slug="blog/when-to-curve-grades" />} />
+              <Route path="/blog/grading-systems-explained" element={<CompBlogToolPage slug="blog/grading-systems-explained" />} />
+              <Route path="/blog/high-school-vs-college-gpa" element={<CompBlogToolPage slug="blog/high-school-vs-college-gpa" />} />
+              <Route path="/blog/easy-grade-calculator-guide" element={<CompBlogToolPage slug="blog/easy-grade-calculator-guide" />} />
+              <Route path="/gpa-to-letter-grade" element={<CompGpaToolPage slug="gpa-to-letter-grade" />} />
+              <Route path="/letter-grade-to-gpa" element={<CompGpaToolPage slug="letter-grade-to-gpa" />} />
+              <Route path="/high-school-gpa-calculator" element={<CompGpaToolPage slug="high-school-gpa-calculator" />} />
+              <Route path="/college-gpa-calculator" element={<CompGpaToolPage slug="college-gpa-calculator" />} />
+              <Route path="/final-grade-planner" element={<CompGpaToolPage slug="final-grade-planner" />} />
+              <Route path="/what-if-grade-calculator" element={<CompWhatIfToolPage slug="what-if-grade-calculator" />} />
+              <Route path="/extra-credit-calculator" element={<CompWhatIfToolPage slug="extra-credit-calculator" />} />
+              <Route path="/drop-lowest-score-calculator" element={<CompWhatIfToolPage slug="drop-lowest-score-calculator" />} />
+              <Route path="/zero-impact-calculator" element={<CompWhatIfToolPage slug="zero-impact-calculator" />} />
+              <Route path="/points-needed-for-an-a-calculator" element={<CompWhatIfToolPage slug="points-needed-for-an-a-calculator" />} />
+              <Route path="/semester-grade-calculator" element={<CompWhatIfToolPage slug="semester-grade-calculator" />} />
+              <Route path="/target-gpa-calculator" element={<CompGapToolPage slug="target-gpa-calculator" />} />
+              <Route path="/quiz-grade-calculator" element={<CompGapToolPage slug="quiz-grade-calculator" />} />
+              <Route path="/assignment-grade-calculator" element={<CompGapToolPage slug="assignment-grade-calculator" />} />
+              <Route path="/points-grade-calculator" element={<CompGapToolPage slug="points-grade-calculator" />} />
+              <Route path="/category-grade-calculator" element={<CompGapToolPage slug="category-grade-calculator" />} />
+              <Route path="/gpa-converter" element={<CompGapToolPage slug="gpa-converter" />} />
+              <Route path="/ib-score-to-gpa-converter" element={<CompCgpaToolPage slug="ib-score-to-gpa-converter" />} />
+              <Route path="/cgpa-to-percentage/hec-pakistan" element={<CompCgpaToolPage slug="cgpa-to-percentage/hec-pakistan" />} />
+              <Route path="/cgpa-to-percentage/:uni" element={<CgpaUniversityRoute ToolPage={CompCgpaToolPage} />} />
+              <Route path="/weighted-vs-unweighted-gpa" element={<CompGpaToolPage slug="weighted-vs-unweighted-gpa" />} />
+              <Route path="/how-many-questions-can-i-miss" element={<CompGpaToolPage slug="how-many-questions-can-i-miss" />} />
+              <Route path="/grading-scale" element={<CompScaleToolPage slug="grading-scale" />} />
+              <Route path="/grading-scale/:size" element={<GradingScaleRoute ToolPage={CompScaleToolPage} />} />
 
               {/* Legacy and alias URLs. Generated from the SAME table as the build-time redirect stubs. */}
               {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (

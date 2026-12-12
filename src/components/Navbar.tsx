@@ -1,7 +1,6 @@
 import React, { useMemo, useEffect, useState } from 'react';
 import { Link } from './SlashLink';
 import { Search, Menu } from 'lucide-react';
-import { MotionConfig } from 'motion/react';
 import { ToolKey } from '../types';
 import { useLocation } from 'react-router-dom';
 import { preloadTool } from '../utils/toolPreloader';
@@ -111,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <header className="relative print:hidden">
         {/*
           One row, Dribbble-style structure:
@@ -265,6 +264,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           onOpenSearch={() => window.setTimeout(onOpenCommandPalette, 0)}
         />
       )}
-    </MotionConfig>
+    </>
   );
 };

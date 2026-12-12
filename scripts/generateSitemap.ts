@@ -2,11 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import {
-  generateRobotsTxt,
-  SITE_URL,
-  SITEMAP_VARIATIONS,
-} from '../src/data/seoConfig';
+import { SITE_URL } from '../src/data/seoConfig';
+import { generateRobotsTxt, SITEMAP_VARIATIONS } from '../src/data/sitemapRegistry';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

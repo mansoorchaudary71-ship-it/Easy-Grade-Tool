@@ -99,7 +99,13 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2,json}'],
         // Crawler/social assets and the many prerendered scale pages are not needed for the offline app shell.
-        globIgnores: ['og-cards/**', 'images/**', 'grading-scale/**', '404.html', '500.html'],
+        // PDF-export stack (jspdf/html2canvas/canvg/dompurify, ~800 KB) is
+        // click-only via dynamic import; never precache it on install.
+        globIgnores: [
+          'og-cards/**', 'images/**', 'grading-scale/**', '404.html', '500.html',
+          'assets/jspdf*.js', 'assets/html2canvas*.js', 'assets/index.es-*.js',
+          'assets/purify*.js', 'assets/pdfExport*.js',
+        ],
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [
           /^\/api/,
@@ -212,38 +218,13 @@ export default defineConfig({
         deps.filter((dep) => !/(vendor-pdf|pdfExport|jspdf|html2canvas|canvg|purify)/.test(dep)),
     },
     chunkSizeWarningLimit: 300,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          // PDF generation (jspdf, html2canvas, canvg, dompurify) is deliberately NOT forced into a manual chunk:
-          // it is only ever reached through dynamic import() on an export click, so letting the bundler split it
-          // naturally guarantees it can never be pulled into the first page load (it was ~240 KB on mobile).
-          // Isolate charting visualization engine (recharts)
-          if (id.includes('node_modules/recharts')) {
-            return 'vendor-charts';
-          }
-          // Isolate animation libraries (motion)
-          if (id.includes('node_modules/motion')) {
-            return 'vendor-motion';
-          }
-          // Isolate UI icon set (lucide-react)
-          if (id.includes('node_modules/lucide-react')) {
-            return 'vendor-icons';
-          }
-          // Core React runtime & routing
-          if (
-            id.includes('node_modules/react/') ||
-            id.includes('node_modules/react-dom/') ||
-            id.includes('node_modules/scheduler/') ||
-            id.includes('node_modules/react-is/') ||
-            id.includes('node_modules/react-router/') ||
-            id.includes('node_modules/react-router-dom/') ||
-            id.includes('node_modules/react-helmet-async/')
-          ) {
-            return 'vendor-react';
-          }
-        },
-      },
-    },
+    // No manualChunks (route-splitting tranche, 2026-12-12): the former
+    // vendor-react/vendor-motion/vendor-icons manual chunks made Rolldown
+    // assign shared React modules (jsx-runtime) into the motion/icons
+    // chunks, so every page statically imported ~130 KB of animation code
+    // just to get React. Natural splitting keeps motion in a chunk only
+    // the animated calculators load, and initial JS per page fell from
+    // ~1.37 MB to ~0.42 MB. PDF generation stays click-only via dynamic
+    // import() (see modulePreload filter above and PWA globIgnores).
   },
 });

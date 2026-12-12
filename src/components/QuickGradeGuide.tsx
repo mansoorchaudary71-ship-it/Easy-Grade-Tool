@@ -3,7 +3,7 @@ import { Link } from './SlashLink';
 import { HOME_FAQS } from '../data/homeContent';
 import { SemanticGuideImage } from './SemanticGuideImage';
 import { ContentSection } from './GuideShell';
-import { FAQ, FaqHeading } from './FAQ';
+import { FaqAccordion, FaqHeading } from './FaqAccordion';
 
 const MORE = [
   { to: '/grade-calculator/', title: 'Grade calculator', text: 'Grade one test or paper: points, percent and letter.' },
@@ -376,7 +376,7 @@ export const QuickGradeGuide: React.FC = () => (
       </ul>
     </div>
 
-    <FAQ tool="quick" items={HOME_FAQS} heading={HOME_FAQ_HEADING} />
+    <FaqAccordion items={HOME_FAQS} heading={HOME_FAQ_HEADING} />
   </>
 );
 

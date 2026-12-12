@@ -13,7 +13,7 @@ import {
 import { SEO } from './SEO';
 import { GradeCalculator } from './GradeCalculator';
 import { BASE_CANONICAL_ORIGIN } from '../data/constants';
-import { FAQ, PAGE_FAQ_HEADINGS } from './FAQ';
+import { FaqAccordion, PAGE_FAQ_HEADINGS } from './FaqAccordion';
 import { ToolContentGuide } from './ToolContentGuide';
 import { renderRichText } from '../utils/richText';
 import { solveFinalExam } from '../utils/finalExam';
@@ -334,7 +334,7 @@ export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProp
         )}
 
         {/* FAQ: same component and UI as every other tool; schema comes from the same entry.customFaqs */}
-        <FAQ tool="quick" items={entry.customFaqs} heading={PAGE_FAQ_HEADINGS['final-exam-grade-calculator']} />
+        <FaqAccordion items={entry.customFaqs} heading={PAGE_FAQ_HEADINGS['final-exam-grade-calculator']} />
 
         {/* Streamlined Internal Linking Cluster */}
         <nav
