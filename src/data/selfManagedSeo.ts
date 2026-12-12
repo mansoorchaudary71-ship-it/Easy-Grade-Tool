@@ -28,6 +28,10 @@ export const SELF_MANAGED_SEO_PATHS: string[] = [
   '/high-school-gpa-calculator',
   '/college-gpa-calculator',
   '/final-grade-planner',
+  '/rubric-calculator',
+  '/standards-based-grading-calculator',
+  '/late-penalty-calculator',
+  '/class-average-calculator',
 ];
 
 /** Route prefixes whose pages render their own <SEO>. */

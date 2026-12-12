@@ -273,6 +273,7 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       { path: '/grade-calculator/', label: 'Weighted grade calculator', blurb: 'Turn curved scores into a course grade.' },
       { path: '/', label: 'Quick Grade chart', blurb: 'Print a score chart for a stack of tests.' },
       { path: '/blog/when-to-curve-grades/', label: 'When to curve grades', blurb: 'Pick the right method for your class, or skip curving.' },
+      { path: '/class-average-calculator/', label: 'Class average calculator', blurb: 'Describe the class distribution before curving it.' },
     ],
   },
 

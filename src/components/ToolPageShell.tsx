@@ -107,6 +107,26 @@ const JOURNEY_STEPS: Record<string, { title: string; sub: string }[]> = {
     { title: 'Leave future terms blank', sub: 'They are left out, never zero.' },
     { title: 'See the grade so far', sub: 'And what the rest needs for an A.' },
   ],
+  'rubric-calculator': [
+    { title: 'Enter weighted criteria', sub: 'Names, marks, maxima and weights.' },
+    { title: 'See every contribution', sub: 'Weighted and total-points results.' },
+    { title: 'Check levels or excused rows', sub: 'Three conversions, no hidden zero.' },
+  ],
+  'standards-based-grading-calculator': [
+    { title: 'Enter evidence by standard', sub: 'Oldest attempt to newest.' },
+    { title: 'Choose the reporting rule', sub: 'Recent, highest, mean or decaying.' },
+    { title: 'Read profile and coverage', sub: 'Convert only with a local table.' },
+  ],
+  'late-penalty-calculator': [
+    { title: 'Enter score and lateness', sub: 'Earned, possible and days late.' },
+    { title: 'State the written policy', sub: 'Basis, grace, cap, floor or cutoff.' },
+    { title: 'See the adjusted grade', sub: 'And the cost of one more day.' },
+  ],
+  'class-average-calculator': [
+    { title: 'Paste the class list', sub: 'Mark absent or excused records.' },
+    { title: 'See mean and median', sub: 'With spread and distribution.' },
+    { title: 'Check pass rate and sections', sub: 'Weighted by student count.' },
+  ],
   'how-many-questions-can-i-miss': [
     { title: 'Pick your test size', sub: 'Any number of questions.' },
     { title: 'See how many you can miss', sub: 'For every grade boundary.' },

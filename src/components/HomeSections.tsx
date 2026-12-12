@@ -59,6 +59,8 @@ const PERSONAS: Persona[] = [
       { label: 'Quick Grade chart', path: '/' },
       { label: 'Grading scale charts', path: '/grading-scale/' },
       { label: 'Grade curve calculator', path: '/grade-curve-calculator/' },
+      { label: 'Rubric calculator', path: '/rubric-calculator/' },
+      { label: 'Class average calculator', path: '/class-average-calculator/' },
       { label: 'How many questions can I miss?', path: '/how-many-questions-can-i-miss/' },
       { label: 'Grading guides and blog', path: '/blog/' },
     ],
@@ -137,6 +139,10 @@ const EXTRA_GRID_TOOLS: GridTool[] = [
   { label: 'GPA Converter', desc: 'SGPA, CGPA & percent in one place', path: '/gpa-converter/', icon: GraduationCap, chip: 'gpa' },
   { label: 'How Many Can I Miss', desc: 'Find the most questions you can get wrong on a test and still earn an A, B or C.', path: '/how-many-questions-can-i-miss/', icon: HelpCircle, chip: 'percentage' },
   { label: 'Grading Scale', desc: 'Free generator for 5 to 100 questions', path: '/grading-scale/', icon: Table, chip: 'percentage' },
+  { label: 'Rubric Calculator', desc: 'Weighted criteria, levels & totals', path: '/rubric-calculator/', icon: ClipboardCheck, chip: 'weighted' },
+  { label: 'Standards-Based Grading', desc: 'Evidence profile, coverage & conversion', path: '/standards-based-grading-calculator/', icon: Target, chip: 'weighted' },
+  { label: 'Late Penalty', desc: 'Percent per day, grace, cap & floor', path: '/late-penalty-calculator/', icon: FileText, chip: 'percentage' },
+  { label: 'Class Average', desc: 'Mean, median, SD & distribution', path: '/class-average-calculator/', icon: Users, chip: 'percentage' },
 ];
 
 const ALL_GRID_TOOLS: GridTool[] = [

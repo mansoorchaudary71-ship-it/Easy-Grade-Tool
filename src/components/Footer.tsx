@@ -123,6 +123,12 @@ const FOOTER_EXTRA_ACADEMIC_LINKS: { label: string; title: string; path: string 
   { label: 'Category Grade Calculator', title: 'Category grade calculator — weighted course grades', path: '/category-grade-calculator/' },
   { label: 'GPA Converter', title: 'GPA converter — SGPA, CGPA and percent in one place', path: '/gpa-converter/' },
   { label: 'IB Score to GPA', title: 'IB score to GPA converter — 1–7 to 4.0 scale', path: '/ib-score-to-gpa-converter/' },
+  // Teacher cluster (2026-12-12): footer links keep the new pages one click
+  // from the homepage for CHK-16 and give teachers a direct route in.
+  { label: 'Rubric Calculator', title: 'Rubric calculator — weighted criteria, levels and totals', path: '/rubric-calculator/' },
+  { label: 'Standards-Based Grading Calculator', title: 'Standards-based grading calculator — evidence, coverage and conversion', path: '/standards-based-grading-calculator/' },
+  { label: 'Late Penalty Calculator', title: 'Late penalty calculator — percent per day, grace, cap and floor', path: '/late-penalty-calculator/' },
+  { label: 'Class Average Calculator', title: 'Class average calculator — mean, median, spread and distribution', path: '/class-average-calculator/' },
   { label: 'For Schools', title: 'Embed free grade calculators on your school website', path: '/for-schools/' },
   { label: 'Blog', title: 'Grading guides and articles', path: '/blog/' },
   { label: 'Grade 30 Tests in 15 Minutes', title: 'How to grade a stack of 30 tests in 15 minutes', path: '/blog/how-to-grade-30-tests-in-15-minutes/' },

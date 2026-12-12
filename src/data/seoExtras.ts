@@ -334,9 +334,9 @@ function averageGradeExtras(): SeoExtra {
   return {
     sections: [
       {
-        heading: 'Class Average Calculator: One Class, One Number',
+        heading: 'Your Average Versus the Whole Class',
         paragraphs: [
-          `Teachers use a class average calculator to see how a whole test went, not just one student. Add every student’s score and divide by the number of students: scores of ${klass.join(', ')} give a class average of ${f1(classAvg)}%. Comparing that figure with the median shows whether a few very low or very high papers are pulling it.`,
+          `Teachers use the dedicated class-average tool to see how a whole test went, not just one student. Add every included student’s score and divide by the number included: scores of ${klass.join(', ')} give a mean of ${f1(classAvg)}%. Comparing that figure with the median shows whether a few very low or very high papers are pulling it.`,
           'Students can turn the idea around. A single student’s own mean across several tests, set against the figure the teacher reports for the whole room, shows whether a recent grade was an outlier or a trend.',
         ],
       },

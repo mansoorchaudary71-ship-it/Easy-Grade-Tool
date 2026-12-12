@@ -97,6 +97,14 @@ CARDS.update({
     "og-cards/semester-grade-calculator-1200x630.png": ("Semester Grade\nCalculator", "Quarters and terms combined into one grade"),
 })
 
+# Cards for the Dec 2026 teacher cluster.
+CARDS.update({
+    "og-cards/rubric-calculator-1200x630.png": ("Rubric\nCalculator", "Weighted criteria, levels and excused rows"),
+    "og-cards/standards-based-grading-calculator-1200x630.png": ("Standards-Based\nGrading Calculator", "Evidence profile, coverage and local conversion"),
+    "og-cards/late-penalty-calculator-1200x630.png": ("Late Penalty\nCalculator", "Percent per day, grace, cap and floor"),
+    "og-cards/class-average-calculator-1200x630.png": ("Class Average\nCalculator", "Mean, median, spread and distribution"),
+})
+
 def gradient(w, h, c1, c2):
     img = Image.new("RGB", (w, h), c1)
     px = img.load()

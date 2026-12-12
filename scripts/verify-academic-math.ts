@@ -51,6 +51,17 @@ import {
   whatIfTable,
   zeroImpact,
 } from '../src/utils/whatIfMath';
+import {
+  chargeableLateDays,
+  classAverageResult,
+  convertProficiency,
+  latePenaltyResult,
+  rubricLevelResult,
+  rubricResult,
+  standardsResult,
+  summariseEvidence,
+  weightedSectionAverage,
+} from '../src/utils/teacherMath';
 
 let failed = 0;
 function eq(name: string, actual: unknown, expected: unknown) {
@@ -308,6 +319,73 @@ near('semester Q4 needed for 90% = 97.0', semesterGrade([
 ])?.requiredOnRemaining(90) ?? -1, 96.99, 0.01);
 eq('semester all ungraded -> null', semesterGrade([{ name: 'Q1', grade: null, weight: 25 }]), null);
 eq('semester zero weights -> null', semesterGrade([{ name: 'Q1', grade: 88, weight: 0 }]), null);
+
+// Teacher cluster — Dec 2026 (named cases from the page worked examples)
+// Rubric: weighted essay 84.0, total points 85.33; excused criterion renormalises.
+const rubricEssay = rubricResult([
+  { name: 'Thesis', earned: 16, maximum: 20, weight: 40, status: 'included' },
+  { name: 'Evidence', earned: 27, maximum: 30, weight: 30, status: 'included' },
+  { name: 'Organisation', earned: 12, maximum: 15, weight: 20, status: 'included' },
+  { name: 'Mechanics', earned: 9, maximum: 10, weight: 10, status: 'included' },
+], true);
+near('rubric weighted essay = 84.0%', rubricEssay?.weightedPercent ?? -1, 84);
+near('rubric total points 64/75 = 85.33%', rubricEssay?.totalPointsPercent ?? -1, 85.33);
+near('rubric excused criterion renormalises to 84.29%', rubricResult([
+  { name: 'Method', earned: 18, maximum: 20, weight: 50, status: 'included' },
+  { name: 'Data', earned: 0, maximum: 20, weight: 30, status: 'excused' },
+  { name: 'Conclusion', earned: 14, maximum: 20, weight: 20, status: 'included' },
+], true)?.weightedPercent ?? -1, 84.29);
+near('rubric relative weights 3:2:1 at 90/80/60 = 81.67%', rubricResult([
+  { name: 'A', earned: 90, maximum: 100, weight: 3, status: 'included' },
+  { name: 'B', earned: 80, maximum: 100, weight: 2, status: 'included' },
+  { name: 'C', earned: 60, maximum: 100, weight: 1, status: 'included' },
+], true)?.weightedPercent ?? -1, 81.67);
+const rubricLevels = rubricLevelResult([4, 3, 3, 2].map((earned, i) => ({ name: `C${i}`, earned, maximum: 4, weight: 1, status: 'included' as const })), 1, 4, 50);
+eq('rubric levels 4,3,3,2 straight/scaled/from-minimum', [rubricLevels?.straightPercent, rubricLevels?.scaledFromFloorPercent, rubricLevels?.fromMinimumPercent], [75, 83.33, 66.67]);
+eq('rubric all excused -> null', rubricResult([{ name: 'A', earned: 0, maximum: 10, weight: 1, status: 'excused' }], true), null);
+
+// Standards: profile/coverage, decaying average, mode tie, local conversion.
+const standardsProfile = standardsResult([
+  { name: 'Equivalent fractions', weight: 1, evidence: [2, 3, 4] },
+  { name: 'Adding fractions', weight: 1, evidence: [3, 3] },
+  { name: 'Word problems', weight: 1, evidence: [2] },
+  { name: 'Data handling', weight: 1, evidence: [] },
+], 'most-recent', 0.65, 1, 1, 4);
+eq('standards profile combined 3.00 at 75% coverage', [standardsProfile?.combined, standardsProfile?.weightedCoverage], [3, 75]);
+near('standards decaying 2,3,4 at 60% = 3.44', summariseEvidence([2, 3, 4], 'decaying', 0.6).summary ?? -1, 3.44);
+eq('standards mode tie is exposed, not forced', summariseEvidence([2, 3, 2, 3], 'mode', 0.65), { summary: null, modes: [2, 3] });
+near('standards weighted combined 3.33 at 75% coverage', standardsResult([
+  { name: 'A', weight: 2, evidence: [3] },
+  { name: 'B', weight: 1, evidence: [4] },
+  { name: 'C', weight: 1, evidence: [] },
+], 'most-recent', 0.65, 1, 1, 4)?.combined ?? -1, 3.33);
+near('standards local conversion level 3 = 85%', convertProficiency(3, [
+  { level: 1, percent: 55 }, { level: 2, percent: 70 }, { level: 3, percent: 85 }, { level: 4, percent: 95 },
+]) ?? -1, 85);
+eq('standards conversion outside table -> null', convertProficiency(5, [{ level: 4, percent: 95 }]), null);
+
+// Late penalty: bases, compound, cap, floor, grace/part-day and default example.
+near('late default 45/50, 3 days, 10% possible -> 30', latePenaltyResult(45, 50, 3, { mode: 'percent-possible', rate: 10, graceDays: 0, partDayRule: 'round-up' })?.finalPoints ?? -1, 30);
+near('late simple 90, 10%, 3 days -> 63', latePenaltyResult(90, 100, 3, { mode: 'percent-earned-simple', rate: 10, graceDays: 0, partDayRule: 'round-up' })?.finalPoints ?? -1, 63);
+near('late compound 90, 10%, 3 days -> 65.61', latePenaltyResult(90, 100, 3, { mode: 'percent-earned-compound', rate: 10, graceDays: 0, partDayRule: 'round-up' })?.finalPoints ?? -1, 65.61);
+near('late flat cap 84 - min(30,20) -> 64', latePenaltyResult(84, 100, 6, { mode: 'flat-points', rate: 5, graceDays: 0, partDayRule: 'round-up', capPoints: 20 })?.finalPoints ?? -1, 64);
+near('late floor 50, 10% simple, 8 days, floor 25 -> 25', latePenaltyResult(50, 100, 8, { mode: 'percent-earned-simple', rate: 10, graceDays: 0, partDayRule: 'round-up', floorPercent: 25 })?.finalPoints ?? -1, 25);
+eq('late grace + round-up: 4.2 late, 1 grace -> 4 chargeable', chargeableLateDays(4.2, 1, 'round-up'), 4);
+eq('late cutoff overrides floor', latePenaltyResult(90, 100, 8, { mode: 'percent-possible', rate: 10, graceDays: 0, partDayRule: 'round-up', floorPercent: 50, cutoffDays: 7 })?.finalPoints, 0);
+eq('late invalid possible -> null', latePenaltyResult(45, 0, 3, { mode: 'percent-possible', rate: 10, graceDays: 0, partDayRule: 'round-up' }), null);
+
+// Class average: centre/spread, pass threshold, trimming, weighted sections.
+const classStats = classAverageResult([70, 80, 90, 100], 60, 0, 0);
+eq('class 70,80,90,100 mean/median/range', [classStats?.mean, classStats?.median, classStats?.range], [85, 85, 30]);
+eq('class population/sample SD labelled values', [classStats?.populationSd, classStats?.sampleSd], [11.18, 12.91]);
+near('class excused-excluded set 60,70,80,90 mean 75', classAverageResult([60, 70, 80, 90], null, 0, 0)?.mean ?? -1, 75);
+near('class weighted sections 80x20,90x10,60x10 = 77.5', weightedSectionAverage([
+  { average: 80, weight: 20 }, { average: 90, weight: 10 }, { average: 60, weight: 10 },
+]) ?? -1, 77.5);
+eq('class pass threshold includes equality', classAverageResult([45, 58, 60, 72, 88], 60, 0, 0)?.passRate, 60);
+near('class trimmed mean dropping lowest 40 -> 85', classAverageResult([40, 70, 80, 90, 100], null, 1, 0)?.trimmedMean ?? -1, 85);
+eq('class empty -> null', classAverageResult([], null, 0, 0), null);
+eq('class dropping every score -> null', classAverageResult([70, 80], null, 1, 1), null);
 
 if (failed) {
   console.error(`\n${failed} check(s) failed`);

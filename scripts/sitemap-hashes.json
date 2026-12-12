@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "9066f68c0bc4c2d3",
+    "hash": "6875ebaa1e2e4f34",
     "lastmod": "2026-12-12"
   },
   "/grade-calculator/": {
@@ -24,7 +24,7 @@
     "lastmod": "2026-11-04"
   },
   "/loan-calculator/": {
-    "hash": "23e9feab1a4f9baf",
+    "hash": "9715a2c4b1fd5abe",
     "lastmod": "2026-12-12"
   },
   "/mortgage-calculator/": {
@@ -64,16 +64,16 @@
     "lastmod": "2026-12-09"
   },
   "/grade-curve-calculator/": {
-    "hash": "38c93cd0e722b0ed",
-    "lastmod": "2026-12-09"
+    "hash": "00a4c8d78372a4b5",
+    "lastmod": "2026-12-12"
   },
   "/letter-grade-calculator/": {
     "hash": "c2af9c54ee3dab9f",
     "lastmod": "2026-11-30"
   },
   "/average-grade-calculator/": {
-    "hash": "d0f50f88f8b2917a",
-    "lastmod": "2026-11-04"
+    "hash": "5d035f4e12f3e198",
+    "lastmod": "2026-12-12"
   },
   "/grading-scale/": {
     "hash": "09c376c1829ab938",
@@ -224,8 +224,8 @@
     "lastmod": "2026-12-07"
   },
   "/blog/grading-systems-explained/": {
-    "hash": "f407d552e4fc029e",
-    "lastmod": "2026-11-30"
+    "hash": "f52ced840b3bb462",
+    "lastmod": "2026-12-12"
   },
   "/blog/high-school-vs-college-gpa/": {
     "hash": "76c79bbde1870515",
@@ -356,8 +356,8 @@
     "lastmod": "2026-11-30"
   },
   "/assignment-grade-calculator/": {
-    "hash": "e2107f7d9d24144c",
-    "lastmod": "2026-11-30"
+    "hash": "ea43304cfb042d90",
+    "lastmod": "2026-12-12"
   },
   "/points-grade-calculator/": {
     "hash": "280a7d7c67ec86fd",
@@ -370,5 +370,21 @@
   "/gpa-converter/": {
     "hash": "1110767ea537c662",
     "lastmod": "2026-12-07"
+  },
+  "/rubric-calculator/": {
+    "hash": "1b9d4e7776b06b8e",
+    "lastmod": "2026-12-12"
+  },
+  "/standards-based-grading-calculator/": {
+    "hash": "7918505d909c51ee",
+    "lastmod": "2026-12-12"
+  },
+  "/late-penalty-calculator/": {
+    "hash": "b0467b47f49bd96c",
+    "lastmod": "2026-12-12"
+  },
+  "/class-average-calculator/": {
+    "hash": "9ba7a1bc5f0f02a5",
+    "lastmod": "2026-12-12"
   }
 }

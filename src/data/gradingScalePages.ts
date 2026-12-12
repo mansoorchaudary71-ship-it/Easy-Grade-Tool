@@ -453,7 +453,7 @@ export function buildAverageGradePage(): ToolPageEntry {
     metaDescription: 'Paste your scores to get the average grade, the median, the highest and lowest score, and the letter grade. Works for tests, quizzes and assignments.',
     badge: 'Mean and median',
     intro: 'Enter your scores separated by commas, spaces or new lines. You get the average percentage, the median, the highest and lowest score and the letter grade on your chosen scale.',
-    keywords: ['average grade calculator', 'calculate average grade', 'mean of test scores', 'class average calculator'],
+    keywords: ['average grade calculator', 'calculate average grade', 'mean of test scores', 'average of my grades'],
     featureList: ['Mean, median, highest and lowest score', 'Letter grade on standard or plus/minus scale', 'Flags values it cannot read instead of ignoring them'],
     sections: [
       {
@@ -549,6 +549,7 @@ export function buildAverageGradePage(): ToolPageEntry {
       { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Points earned out of points possible.' },
       { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'See how a curve changes the class average.' },
       { path: '/grading-scale/', label: 'Grading scale charts', blurb: 'Score charts for 5 to 100 questions.' },
+      { path: '/class-average-calculator/', label: 'Class average calculator', blurb: 'Whole-class mean, median, spread and distribution.' },
     ],
   };
 }

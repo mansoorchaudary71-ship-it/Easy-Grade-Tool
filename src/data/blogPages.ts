@@ -411,6 +411,7 @@ export function buildGradingSystemsPost(): ToolPageEntry {
       { path: '/blog/when-to-curve-grades/', label: 'When to Curve Grades', blurb: 'Five methods and the fairness checks.' },
       { path: '/gpa-to-letter-grade/', label: 'GPA to letter grade', blurb: 'Convert a GPA back to its letter.' },
       { path: '/for-schools/', label: 'For Schools: free embeds', blurb: 'Put these calculators on your own school website.' },
+      { path: '/standards-based-grading-calculator/', label: 'Standards-based grading calculator', blurb: 'Summarise proficiency evidence by standard.' },
     ],
   };
 }

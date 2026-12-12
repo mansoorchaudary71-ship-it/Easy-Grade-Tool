@@ -298,7 +298,7 @@ const assignmentPage: ToolPageEntry = {
     'assignment score calculator',
     'grade an assignment',
     'assignment percentage calculator',
-    'late penalty grade calculator',
+    'assignment late deduction',
     'extra credit assignment',
   ],
   featureList: [
@@ -393,6 +393,8 @@ const assignmentPage: ToolPageEntry = {
     { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Combine assignments into a course grade by category.' },
     { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Grade one test or paper: points, percent and letter.' },
     { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent, letter and GPA points on common scales.' },
+    { path: '/late-penalty-calculator/', label: 'Late penalty calculator', blurb: 'Model a per-day late policy with grace, cap and floor.' },
+    { path: '/rubric-calculator/', label: 'Rubric calculator', blurb: 'Weighted criteria and level conversions for rubric work.' },
   ],
 };
 

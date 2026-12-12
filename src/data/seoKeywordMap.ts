@@ -276,12 +276,31 @@ export const SEO_KEYWORDS_BY_PATH: Record<string, string[]> = {
     "average of grades calculator",
     "what is the average of 79 and 100",
     "how to calculate average grade percentage",
-    "class average calculator",
     "95 100 average",
     "average test grade calculator",
     "averaging grades calculator",
-    "class average",
     "grade average calculator letter"
+  ],
+  "/class-average-calculator/": [
+    "class average calculator",
+    "class average",
+    "calculate class average",
+    "average test score calculator"
+  ],
+  "/rubric-calculator/": [
+    "rubric calculator",
+    "weighted rubric calculator",
+    "rubric score calculator"
+  ],
+  "/standards-based-grading-calculator/": [
+    "standards-based grading calculator",
+    "proficiency scale calculator",
+    "decaying average calculator"
+  ],
+  "/late-penalty-calculator/": [
+    "late penalty calculator",
+    "late assignment penalty calculator",
+    "points deducted per day late"
   ],
   "/tip-calculator/": [
     "gratuity calculator",

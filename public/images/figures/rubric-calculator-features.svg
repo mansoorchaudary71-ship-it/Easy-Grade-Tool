@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="t d">
+<title id="t">Key points: Rubric Calculator</title>
+<desc id="d">Checklist of key points for the rubric calculator: Weighted criteria with named rows and visible contributions, Straight total-points result shown beside the weighted result, Level mode with straight, scaled-floor and from-minimum conversi…</desc>
+<rect width="800" height="450" rx="18" fill="#f8fafc"/>
+<path d="M0 18a18 18 0 0 1 18-18h764a18 18 0 0 1 18 18v92H0z" fill="#0f766e"/>
+<text x="40" y="52" font-size="28" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Key points: Rubric Calculator</text>
+<text x="40" y="98" font-size="15" fill="#99f6e4" font-weight="600" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" letter-spacing="1">Easy Grade Tool</text>
+<circle cx="58" cy="143" r="14" fill="#0f766e"/>
+<path d="M51 143l5 5 9-10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="149" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Weighted criteria with named rows and visible</text><text x="86" y="173" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >contributions</text>
+<circle cx="58" cy="205" r="14" fill="#0f766e"/>
+<path d="M51 205l5 5 9-10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="211" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Straight total-points result shown beside the weighted</text><text x="86" y="235" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >result</text>
+<circle cx="58" cy="267" r="14" fill="#0f766e"/>
+<path d="M51 267l5 5 9-10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="273" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Level mode with straight, scaled-floor and</text><text x="86" y="297" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >from-minimum conversions</text>
+<circle cx="58" cy="329" r="14" fill="#0f766e"/>
+<path d="M51 329l5 5 9-10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="335" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Excused and not-assessed criteria removed from the</text><text x="86" y="359" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >denominator</text>
+<circle cx="58" cy="391" r="14" fill="#0f766e"/>
+<path d="M51 391l5 5 9-10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="397" font-size="20" fill="#0f172a" font-weight="500" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" >Weights renormalised when they do not add to 100</text>
+<text x="770" y="436" font-size="13" fill="#94a3b8" font-weight="600" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" >easygradetool.com</text>
+</svg>

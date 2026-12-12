@@ -448,6 +448,50 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
     ],
   },
+  '/rubric-calculator': {
+    name: 'How to Calculate a Weighted Rubric Score',
+    description: 'Score named rubric criteria by weight or total points, exclude excused criteria from the denominator, and compare level conversions.',
+    totalTime: 'PT2M',
+    steps: [
+      { name: 'Enter each criterion', text: 'Add the criterion name, points earned, points possible and its weight. Mark excused or not-assessed criteria instead of entering zero.' },
+      { name: 'Convert each criterion to a percentage', text: 'Divide earned points by the criterion maximum before applying its weight.', formula: 'Criterion percentage = earned ÷ maximum × 100' },
+      { name: 'Apply the weights', text: 'Multiply each criterion percentage by its weight, add the contributions, and divide by the total included weight.', formula: 'Weighted rubric score = Σ(weight × criterion percentage) ÷ Σ(weight)' },
+      { name: 'Compare total points or levels', text: 'Check the straight total-points result, or switch to levels and compare straight, scaled-floor and from-minimum conversions under your school policy.' },
+    ],
+  },
+  '/standards-based-grading-calculator': {
+    name: 'How to Summarise Standards-Based Evidence',
+    description: 'Enter chronological proficiency evidence for each standard, choose an aggregation rule, check coverage, and apply only your school conversion table.',
+    totalTime: 'PT3M',
+    steps: [
+      { name: 'Enter evidence in order', text: 'Add one row per standard and list scored attempts from oldest to newest. Leave a standard blank when it has not been assessed.' },
+      { name: 'Choose the evidence rule', text: 'Select most-recent, highest, mean, median, mode or decaying average according to the reporting policy.' },
+      { name: 'Check the profile and coverage', text: 'Read each standard summary beside the combined summary and weighted coverage so missing evidence is not hidden.' },
+      { name: 'Convert only with a local table', text: 'If a percentage is required, replace the example values with your school table before using the converted result.', formula: 'Decaying summary Sᵢ = α × newest evidence + (1 − α) × previous summary' },
+    ],
+  },
+  '/late-penalty-calculator': {
+    name: 'How to Calculate a Late Penalty',
+    description: 'Apply a written late policy by percentage of possible, percentage of earned score, compound percentage or flat points per chargeable day.',
+    totalTime: 'PT2M',
+    steps: [
+      { name: 'Enter the original score', text: 'Add points earned, points possible and how late the work was submitted.' },
+      { name: 'State the policy basis', text: 'Choose percentage of points possible, simple or compound percentage of the earned score, or flat points per day.' },
+      { name: 'Apply grace and limits', text: 'Subtract grace days, apply the part-day rule, then any deduction cap, final-grade floor or zero cutoff.', formula: 'Chargeable days = days late − grace days, then apply the part-day rule' },
+      { name: 'Read the adjusted score and chart', text: 'Check raw deduction, applied deduction, final points and percentage, plus what one more day would cost.' },
+    ],
+  },
+  '/class-average-calculator': {
+    name: 'How to Calculate a Class Average',
+    description: 'Paste one score per student, exclude absent or excused records from the denominator, and read mean, median, spread and distribution.',
+    totalTime: 'PT2M',
+    steps: [
+      { name: 'Paste the class scores', text: 'Enter one score per student. Use x, absent or excused for records that should not enter the denominator.' },
+      { name: 'Set points possible and threshold', text: 'Convert raw scores to percentages when needed and enter the pass threshold used by your school.' },
+      { name: 'Calculate the centre', text: 'Add included scores and divide by the number of included students; compare the mean with the median.', formula: 'Class mean = total of included scores ÷ number of included students' },
+      { name: 'Read spread and distribution', text: 'Check range, quartiles, labelled standard deviation, letter distribution and pass rate before deciding what the average means.' },
+    ],
+  },
   '/how-many-questions-can-i-miss': {
     name: 'How to Work Out How Many Questions You Can Miss',
     description: 'Work out how many questions you can miss on a test and still hold your target grade.',

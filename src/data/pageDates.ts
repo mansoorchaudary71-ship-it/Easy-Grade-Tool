@@ -41,6 +41,11 @@ const KNOWN_DATE_PUBLISHED: Record<string, string> = {
   '/zero-impact-calculator/': '2026-12-10',
   '/points-needed-for-an-a-calculator/': '2026-12-10',
   '/semester-grade-calculator/': '2026-12-10',
+  // Teacher cluster, staged 2026-12-12.
+  '/rubric-calculator/': '2026-12-12',
+  '/standards-based-grading-calculator/': '2026-12-12',
+  '/late-penalty-calculator/': '2026-12-12',
+  '/class-average-calculator/': '2026-12-12',
 };
 
 /** Normalizes a path or absolute URL to the hashes-file key form: `/slug/` (root stays `/`). */

@@ -30,7 +30,7 @@ import {
   LazyGrade, LazyGpa, LazyCgpa, LazyTip, LazyPercentage, LazyLoan, LazyMortgage, LazyPassword,
   LazyPrivacy, LazyTerms, LazyAbout, LazyContact, LazyDisclaimer, LazyProgrammatic,
   LazyCoreToolPage, LazyScaleToolPage, LazyGpaToolPage, LazyWhatIfToolPage, LazyBlogToolPage,
-  LazyCgpaToolPage, LazyGapToolPage, LazyPalette,
+  LazyCgpaToolPage, LazyGapToolPage, LazyTeacherToolPage, LazyPalette,
 } from './utils/lazyRoutes';
 
 // Zero CLS loading placeholder for lazy routes
@@ -67,6 +67,7 @@ export interface AppSyncComponents {
   BlogToolPage?: React.ComponentType<any>;
   CgpaToolPage?: React.ComponentType<any>;
   GapToolPage?: React.ComponentType<any>;
+  TeacherToolPage?: React.ComponentType<any>;
 }
 
 /** /grading-scale/25-questions/ -> the page for that test size; unknown sizes go to the index. */
@@ -111,6 +112,7 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
   const CompBlogToolPage = syncComponents?.BlogToolPage || LazyBlogToolPage;
   const CompCgpaToolPage = syncComponents?.CgpaToolPage || LazyCgpaToolPage;
   const CompGapToolPage = syncComponents?.GapToolPage || LazyGapToolPage;
+  const CompTeacherToolPage = syncComponents?.TeacherToolPage || LazyTeacherToolPage;
   const CompProgrammatic = syncComponents?.ProgrammaticCalculatorView || LazyProgrammatic;
 
   // Embed mode (?embed=1): chrome-free view used by the free school embeds (/for-schools/).
@@ -294,6 +296,10 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
               <Route path="/zero-impact-calculator" element={<CompWhatIfToolPage slug="zero-impact-calculator" />} />
               <Route path="/points-needed-for-an-a-calculator" element={<CompWhatIfToolPage slug="points-needed-for-an-a-calculator" />} />
               <Route path="/semester-grade-calculator" element={<CompWhatIfToolPage slug="semester-grade-calculator" />} />
+              <Route path="/rubric-calculator" element={<CompTeacherToolPage slug="rubric-calculator" />} />
+              <Route path="/standards-based-grading-calculator" element={<CompTeacherToolPage slug="standards-based-grading-calculator" />} />
+              <Route path="/late-penalty-calculator" element={<CompTeacherToolPage slug="late-penalty-calculator" />} />
+              <Route path="/class-average-calculator" element={<CompTeacherToolPage slug="class-average-calculator" />} />
               <Route path="/target-gpa-calculator" element={<CompGapToolPage slug="target-gpa-calculator" />} />
               <Route path="/quiz-grade-calculator" element={<CompGapToolPage slug="quiz-grade-calculator" />} />
               <Route path="/assignment-grade-calculator" element={<CompGapToolPage slug="assignment-grade-calculator" />} />
