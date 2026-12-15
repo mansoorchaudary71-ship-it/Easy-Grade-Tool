@@ -114,6 +114,16 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
 
   const hydrated = useRef(false);
 
+  // Hero "Grade it" pill (homepage) sets the question total.
+  useEffect(() => {
+    const onSet = (e: Event) => {
+      const v = String((e as CustomEvent).detail ?? '');
+      if (validateQuestionCount(v).value !== null) setTotalInput(v);
+    };
+    window.addEventListener('egt:set-questions', onSet);
+    return () => window.removeEventListener('egt:set-questions', onSet);
+  }, []);
+
   // Restore saved settings after mount (never during render, so prerendered HTML and hydration match).
   useEffect(() => {
     try {

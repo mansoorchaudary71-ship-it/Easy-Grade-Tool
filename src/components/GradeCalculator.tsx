@@ -274,13 +274,19 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
           <div className="hero3-copy">
             <span className="hero3-badge"><span className="hero3-dot" />EZ Grader Chart</span>
             <h1 className="hero3-h1">Grade a whole test<br />in <em>seconds.</em></h1>
-            <p className="hero3-sub">Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.</p>
-            {bannerChildren}
+            <p className="hero3-sub">Type the total questions — every score and letter grade appears instantly.</p>
+            <p className="sr-only">Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.</p>
+            <form className="hero3-pill" onSubmit={(e) => { e.preventDefault(); const v = (e.currentTarget.elements.namedItem('hero-questions') as HTMLInputElement)?.value || '20'; window.dispatchEvent(new CustomEvent('egt:set-questions', { detail: v })); document.getElementById('panel-quick-chart')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
+              <label htmlFor="hero-questions">Questions</label>
+              <input id="hero-questions" name="hero-questions" type="number" min={1} max={1000} defaultValue={20} inputMode="numeric" aria-label="Number of questions" />
+              <button type="submit">Grade it</button>
+            </form>
             <div className="hero3-trust">
               <div><strong>110</strong><small>Free pages</small></div>
               <div><strong>0</strong><small>Sign-up</small></div>
               <div><strong>100%</strong><small>In browser</small></div>
             </div>
+            {bannerChildren}
           </div>
           <div className="hero3-scene" aria-hidden="true">
             <div className="hero3-floor" />
