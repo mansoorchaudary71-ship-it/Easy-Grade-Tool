@@ -5,6 +5,7 @@ import { ToolHeading } from './ToolHeading';
 import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES } from '../data/seoConfig';
 import { FounderCard, TrustFaq, trustSchema, TRUST } from './TrustShared';
+import { EmailIcon } from './ContactIcons';
 
 const FAQS = [
   { q: 'Does Easy Grade Tool use advertising cookies?', a: 'No. There are no ads and no advertising or cross-site tracking cookies on Easy Grade Tool today. If advertising is ever added, this policy will be updated first, including any Google AdSense / DoubleClick DART cookie disclosure and opt-out controls.' },
@@ -47,7 +48,7 @@ export const CookiePolicy: React.FC = () => {
                 <li><strong>Mobile Chrome:</strong> 1) Open easygradetool.com. 2) Tap the tune/lock icon beside the address → Site settings. 3) Clear &amp; reset → Clear data.</li>
                 <li><strong>Mobile Safari:</strong> 1) iPhone Settings → Safari → Advanced → Website Data. 2) Search easygradetool.com and swipe to delete.</li>
               </ul>
-              <p className="text-slate-600 leading-[1.7]">See also our <Link to="/privacy" className="text-teal-700 font-semibold underline">Privacy Policy</Link>. Questions: <a className="underline font-semibold break-all" href={`mailto:${TRUST.email}`}>{TRUST.email}</a>.</p>
+              <p className="text-slate-600 leading-[1.7]">See also our <Link to="/privacy" className="text-teal-700 font-semibold underline">Privacy Policy</Link>. Questions: <a className="inline-flex items-center gap-1.5 underline font-semibold break-all" href={`mailto:${TRUST.email}`}><EmailIcon className="w-3.5 h-3.5 shrink-0" />{TRUST.email}</a>.</p>
             </div>
             <p className="pt-4 border-t border-slate-200/60 text-xs font-mono text-slate-500">Last updated: {TRUST.updated}</p>
           </article>

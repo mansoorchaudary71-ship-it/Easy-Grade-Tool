@@ -3,7 +3,6 @@ import { Link } from './SlashLink';
 import {
   ShieldCheck,
   Lock,
-  Mail,
   Laptop,
   Database,
   CheckCircle2,
@@ -13,6 +12,7 @@ import { ToolHeading } from './ToolHeading';
 import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL } from '../data/seoConfig';
 import { FounderCard, trustSchema, TRUST } from './TrustShared';
+import { EmailIcon } from './ContactIcons';
 
 export const PrivacyPolicy: React.FC = () => {
   const seo = SEO_STATIC_PAGES.privacy;
@@ -184,7 +184,7 @@ export const PrivacyPolicy: React.FC = () => {
               </div>
               <p className="text-slate-600 leading-[1.7] mb-4">
                 To unsubscribe from updates, or to have an email you sent us deleted, email{' '}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 font-bold underline"><EmailIcon className="w-3.5 h-3.5 shrink-0" />{CONTACT_EMAIL}</a>{' '}
                 with the subject &quot;Unsubscribe&quot; or &quot;Data Deletion Request&quot; and
                 the email address concerned. We will delete the matching messages from the
                 mailbox and confirm by reply.
@@ -198,14 +198,14 @@ export const PrivacyPolicy: React.FC = () => {
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Data Privacy Contact</h2>
               </div>
               <p className="text-slate-600 leading-[1.7] mb-4 text-xs sm:text-sm">
-                If you have questions regarding this Privacy Policy, wish to exercise your data access or deletion rights, or have inquiries regarding our data handling practices, please contact the data privacy contact directly: Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan, <a href="tel:+923409290101" className="font-bold underline">03409290101</a> (call or WhatsApp, Monday – Saturday, 9:00 AM – 6:00 PM PKT), or by email:
+                If you have questions regarding this Privacy Policy, wish to exercise your data access or deletion rights, or have inquiries regarding our data handling practices, please contact the data privacy contact directly: Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan, <a href="tel:+923409290101" className="font-bold underline">03409290101</a> (call or WhatsApp, Monday – Saturday, 9:00 AM – 6:00 PM PKT), or by email:
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2457F5] text-white text-xs sm:text-sm font-semibold hover:bg-black transition-colors shadow-xs active:scale-95"
                 >
-                  <Mail className="w-4 h-4 text-teal-400 " aria-hidden="true" />
+                  <EmailIcon />
                   <span>{CONTACT_EMAIL}</span>
                 </a>
                 <Link
@@ -233,7 +233,7 @@ export const PrivacyPolicy: React.FC = () => {
 
             {/* Last Updated line updated to today */}
             <div className="pt-6 border-t border-slate-200/60 text-xs font-mono text-slate-600 ">
-              Last updated: December 2026. Effective immediately for all visitors worldwide. Data privacy contact: Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan, 03409290101.
+              Last updated: December 2026. Effective immediately for all visitors worldwide. Data privacy contact: Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan, 03409290101.
             </div>
           </article>
           <FounderCard />

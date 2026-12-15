@@ -13,9 +13,10 @@ import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL, BASE_CANONICAL_ORIGIN } from '../data/seoConfig';
 import { CONTENT_REVIEWED_ON } from '../data/siteIdentity';
 import { FounderCard, TrustFaq, trustSchema } from './TrustShared';
+import { EmailIcon } from './ContactIcons';
 
 const FAQS = [
-  { q: 'Is Easy Grade Tool affiliated with my school or university?', a: 'No. Easy Grade Tool is an independent site operated by Muhammad Mansoor Haider and is not affiliated with, endorsed by, or an official service of any school, college, university, examination board or education department.' },
+  { q: 'Is Easy Grade Tool affiliated with my school or university?', a: 'No. Easy Grade Tool is an independent site operated by Muhammad Mansoor Haidar and is not affiliated with, endorsed by, or an official service of any school, college, university, examination board or education department.' },
   { q: 'Can I rely on a GPA or CGPA result for admission?', a: 'Use results for planning only. Admissions and transcripts follow your institution and any credential evaluator, whose conversion policy always wins over an estimate here.' },
 ];
 
@@ -71,7 +72,7 @@ export const DisclaimerPage: React.FC = () => {
               </h2>
               <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 Easy Grade Tool is an independent informational and calculator website operated by
-                Muhammad Mansoor Haider. It is <strong>not</strong> affiliated with, endorsed by,
+                Muhammad Mansoor Haidar. It is <strong>not</strong> affiliated with, endorsed by,
                 or an official service of any school, college, university, examination board,
                 education department, or credential-evaluation agency, in Pakistan or elsewhere.
                 Names of institutions appear only to identify the published scale or ordinance a
@@ -176,12 +177,12 @@ export const DisclaimerPage: React.FC = () => {
                 <Link to="/terms" className="text-teal-700 font-semibold underline hover:text-teal-600">
                   Terms of Use
                 </Link>
-                , please reach out to Muhammad Mansoor Haider at{' '}
+                , please reach out to Muhammad Mansoor Haidar at{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-teal-700 underline font-semibold hover:text-teal-600"
+                  className="inline-flex items-center gap-1.5 text-teal-700 underline font-semibold hover:text-teal-600"
                 >
-                  {CONTACT_EMAIL}
+                  <EmailIcon className="w-3.5 h-3.5 shrink-0" />{CONTACT_EMAIL}
                 </a>{' '}
                 or through the contact form in the site footer. The canonical version of this page
                 is{' '}

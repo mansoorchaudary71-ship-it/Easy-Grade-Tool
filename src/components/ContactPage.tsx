@@ -14,9 +14,10 @@ import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL } from '../data/seoConfig';
 import { CORRECTIONS_EMAIL } from '../data/siteIdentity';
 import { FounderCard, MailtoForm, TrustFaq, trustSchema } from './TrustShared';
+import { EmailIcon } from './ContactIcons';
 
 const FAQS = [
-  { q: 'How fast will I get a reply?', a: 'Support hours are Monday to Saturday, 9:00 AM to 6:00 PM PKT. Email, call or WhatsApp 03409290101 and Muhammad Mansoor Haider will reply within those hours.' },
+  { q: 'How fast will I get a reply?', a: 'Support hours are Monday to Saturday, 9:00 AM to 6:00 PM PKT. Email, call or WhatsApp 03409290101 and Muhammad Mansoor Haidar will reply within those hours.' },
   { q: 'Can Easy Grade Tool change my official grade?', a: 'No. Easy Grade Tool is an independent calculator site, not your school or university. Results are estimates for planning; only your teacher or registrar can set or change an official grade.' },
   { q: 'What if a link or calculator page is broken?', a: 'Email support@easygradetool.com or WhatsApp 03409290101 with the page address and what happened. Broken links are fixed and re-checked before the next release.' },
   { q: 'How do I report a wrong result?', a: 'Email support@easygradetool.com with the calculator, the numbers you entered, the result shown and the result expected. Verified errors are fixed and covered by tests.' },
@@ -41,7 +42,7 @@ export const ContactPage: React.FC = () => {
       <ToolHeading
         badge="Contact"
         title="Contact Easy Grade Tool – Support, Corrections & Feedback"
-        description="Contact Muhammad Mansoor Haider, Founder & Lead Operator of Easy Grade Tool — support, corrections and portal inquiries by email, call or WhatsApp."
+        description="Contact Muhammad Mansoor Haidar, Founder & Lead Operator of Easy Grade Tool — support, corrections and portal inquiries by email, call or WhatsApp."
         hideSteps
       />
 
@@ -57,7 +58,7 @@ export const ContactPage: React.FC = () => {
               <span>Email us directly</span>
             </h2>
             <p className="text-sm sm:text-base leading-[1.7] text-slate-600 font-medium">
-              The fastest way to reach Muhammad Mansoor Haider, Founder &amp; Lead Operator, is by email. Write with a
+              The fastest way to reach Muhammad Mansoor Haidar, Founder &amp; Lead Operator, is by email. Write with a
               question about a calculator, a correction to a formula or a university CGPA conversion,
               a privacy request, or general feedback — every message goes to him directly.
             </p>
@@ -69,7 +70,7 @@ export const ContactPage: React.FC = () => {
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0056D2] text-white text-xs sm:text-sm font-semibold hover:bg-[#0b408b] transition-colors shadow-xs active:scale-95"
               >
-                <Mail className="w-4 h-4 text-teal-400 " aria-hidden="true" />
+                <EmailIcon />
                 <span>{CONTACT_EMAIL}</span>
               </a>
             </div>
@@ -77,9 +78,9 @@ export const ContactPage: React.FC = () => {
               Corrections to a formula or a grading table can also be sent to{' '}
               <a
                 href={`mailto:${CORRECTIONS_EMAIL}`}
-                className="text-teal-700 underline font-semibold hover:text-teal-600 break-all"
+                className="inline-flex items-center gap-1.5 text-teal-700 underline font-semibold hover:text-teal-600 break-all"
               >
-                {CORRECTIONS_EMAIL}
+                <EmailIcon className="w-3.5 h-3.5 shrink-0" />{CORRECTIONS_EMAIL}
               </a>
               .
             </p>
