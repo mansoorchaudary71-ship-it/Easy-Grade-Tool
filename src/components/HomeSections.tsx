@@ -7,6 +7,7 @@ import { Link } from './SlashLink';
 import { DecorLines } from './DecorLines';
 import { NAV_ITEMS, TOOL_GROUPS } from '../data/navItems';
 import { preloadForPath } from '../utils/lazyRoutes';
+import { SITEMAP_PAGE_COUNT } from '../data/pageDates';
 
 /* -------------------------------------------------------------------------- */
 /* Data (every link is an existing page; paths use the trailing-slash form)    */
@@ -220,8 +221,8 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
       {/* Outcome ticker: verified results and facts, scrolling under the hero */}
       <div className="nova-ticker" aria-label="Example results">
         <div className="nova-ticker-track">
-          <span>17 out of 20 = 85% — a B&nbsp;&nbsp;•&nbsp;&nbsp;3.60 semester GPA, worked example&nbsp;&nbsp;•&nbsp;&nbsp;0 sign-ups&nbsp;&nbsp;•&nbsp;&nbsp;0 student data stored&nbsp;&nbsp;•&nbsp;&nbsp;Print or save as PDF&nbsp;&nbsp;•&nbsp;&nbsp;93 free pages&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-          <span aria-hidden="true">17 out of 20 = 85% — a B&nbsp;&nbsp;•&nbsp;&nbsp;3.60 semester GPA, worked example&nbsp;&nbsp;•&nbsp;&nbsp;0 sign-ups&nbsp;&nbsp;•&nbsp;&nbsp;0 student data stored&nbsp;&nbsp;•&nbsp;&nbsp;Print or save as PDF&nbsp;&nbsp;•&nbsp;&nbsp;93 free pages&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+          <span>17 out of 20 = 85% — a B&nbsp;&nbsp;•&nbsp;&nbsp;3.60 semester GPA, worked example&nbsp;&nbsp;•&nbsp;&nbsp;0 sign-ups&nbsp;&nbsp;•&nbsp;&nbsp;0 student data stored&nbsp;&nbsp;•&nbsp;&nbsp;Print or save as PDF&nbsp;&nbsp;•&nbsp;&nbsp;{SITEMAP_PAGE_COUNT} free pages&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+          <span aria-hidden="true">17 out of 20 = 85% — a B&nbsp;&nbsp;•&nbsp;&nbsp;3.60 semester GPA, worked example&nbsp;&nbsp;•&nbsp;&nbsp;0 sign-ups&nbsp;&nbsp;•&nbsp;&nbsp;0 student data stored&nbsp;&nbsp;•&nbsp;&nbsp;Print or save as PDF&nbsp;&nbsp;•&nbsp;&nbsp;{SITEMAP_PAGE_COUNT} free pages&nbsp;&nbsp;•&nbsp;&nbsp;</span>
         </div>
       </div>
 
@@ -379,17 +380,20 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
       {/* 3. What's new: genuinely new tools, dated, all linking to real pages */}
       <section aria-labelledby={`${baseId}-new`} className="cs-section">
         <p className="cs-eyebrow">What&apos;s new</p>
-        <h2 id={`${baseId}-new`} className="cs-h2">New tools, added October 2026</h2>
+        <h2 id={`${baseId}-new`} className="cs-h2">New tools and guides, added December 2026</h2>
         <DecorLines variant="squiggle" className="cs-squiggle" />
         <ul className="nova-new">
           <li>
-            <Link to="/final-grade-planner/"><strong>Final-grade planner</strong><span>Plan up to 10 classes — and see impossible targets flagged honestly.</span></Link>
+            <Link to="/rubric-calculator/"><strong>Teacher cluster</strong><span>Rubric, standards-based grading, late-penalty and class-average calculators, added 12 December.</span></Link>
           </li>
           <li>
-            <Link to="/high-school-gpa-calculator/"><strong>High-school &amp; college GPA calculators</strong><span>Built for each system&apos;s own rules, with worked examples.</span></Link>
+            <Link to="/blog/how-to-calculate-grades-in-canvas/"><strong>Guides for Canvas, Google Classroom, Blackboard &amp; Moodle</strong><span>How each LMS actually calculates grades, from official vendor docs — plus GPA and curving guides, added 12 December.</span></Link>
           </li>
           <li>
-            <Link to="/cgpa-to-percentage-calculator/"><strong>Per-university CGPA converters</strong><span>25 university converters with cited official sources, no invented conversions.</span></Link>
+            <Link to="/ib-score-to-gpa-converter/"><strong>IB score to GPA converter</strong><span>Convert IB diploma points to GPA before results day, added 7 December.</span></Link>
+          </li>
+          <li>
+            <Link to="/cgpa-to-percentage-calculator/"><strong>Per-university CGPA converters</strong><span>26 university and board converters, official sources cited, estimates labelled honestly.</span></Link>
           </li>
         </ul>
       </section>

@@ -61,6 +61,13 @@ const KNOWN_DATE_PUBLISHED: Record<string, string> = {
   '/editorial-policy/': '2026-12-12',
 };
 
+/**
+ * Number of pages in the sitemap (one hashes entry per sitemap URL).
+ * Homepage copy reads this instead of hardcoding a count that goes stale
+ * every time a tranche ships.
+ */
+export const SITEMAP_PAGE_COUNT = Object.keys(HASHES).length;
+
 /** Normalizes a path or absolute URL to the hashes-file key form: `/slug/` (root stays `/`). */
 export function normalizePagePath(pathOrUrl: string): string {
   const noOrigin = pathOrUrl.replace(/^https?:\/\/[^/]+/i, '');
