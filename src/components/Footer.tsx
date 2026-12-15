@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useId } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Link } from './SlashLink';
 import { DecorLines } from './DecorLines';
-import { EmailIcon } from './ContactIcons';
+import { EmailIcon, ContactActionButtons } from './ContactIcons';
 import {
   Shield,
   Sparkles,
@@ -449,7 +449,7 @@ export const Footer: React.FC<FooterProps> = ({
                 />
                 <button type="submit" className="cs-btn cs-btn-primary">
                   <>
-                      <EmailIcon />
+                      <EmailIcon className="w-5 h-5 shrink-0" />
                       <span>Subscribe</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </>
@@ -507,6 +507,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <p className="text-[13px] text-slate-500 leading-relaxed max-w-xs m-0">
                   Free grading calculators and guides for students and teachers — fast, accurate, and private by design.
                 </p>
+                <ContactActionButtons email={CONTACT_EMAIL} tel="tel:+923409290101" whatsapp="https://wa.me/923409290101" />
                 <button
                   type="button"
                   onClick={scrollToTop}
@@ -582,7 +583,7 @@ export const Footer: React.FC<FooterProps> = ({
                       title={`Copy direct email address: ${CONTACT_EMAIL}`}
                     >
                       <span className="w-6 h-6 rounded-md bg-[#2457F5] text-white flex items-center justify-center shrink-0">
-                        {copiedEmail ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <EmailIcon className="w-3.5 h-3.5 shrink-0" />}
+                        {copiedEmail ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <EmailIcon className="w-5 h-5 shrink-0" />}
                       </span>
                       <span className="break-all">{copiedEmail ? 'Copied!' : CONTACT_EMAIL}</span>
                     </button>
@@ -660,7 +661,7 @@ export const Footer: React.FC<FooterProps> = ({
                     href={`mailto:${CONTACT_EMAIL}`}
                     className="inline-flex items-center gap-1.5 font-medium text-teal-600 underline underline-offset-2 hover:text-teal-700 "
                   >
-                    <EmailIcon className="w-3.5 h-3.5 shrink-0" />{CONTACT_EMAIL}
+                    <EmailIcon className="w-5 h-5 shrink-0" />{CONTACT_EMAIL}
                   </a>.
                 </p>
               </div>
@@ -762,7 +763,7 @@ export const Footer: React.FC<FooterProps> = ({
                     className="text-xs font-mono text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-1 cursor-pointer"
                     title={`Copy direct email address: ${CONTACT_EMAIL}`}
                   >
-                    <EmailIcon className="w-3.5 h-3.5 shrink-0" />
+                    <EmailIcon className="w-5 h-5 shrink-0" />
                     <span>Copy email ({CONTACT_EMAIL})</span>
                   </button>
 
@@ -780,7 +781,7 @@ export const Footer: React.FC<FooterProps> = ({
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full transition-all cursor-pointer shadow-xs disabled:opacity-60"
                     >
                       <>
-                          <EmailIcon className="w-3.5 h-3.5 shrink-0" />
+                          <EmailIcon className="w-5 h-5 shrink-0" />
                           <span>Send via email</span>
                         </>
                     </button>
@@ -1086,7 +1087,7 @@ export const Footer: React.FC<FooterProps> = ({
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full transition-all cursor-pointer shadow-xs disabled:opacity-60"
                   >
                     <>
-                        <EmailIcon className="w-3.5 h-3.5 shrink-0" />
+                        <EmailIcon className="w-5 h-5 shrink-0" />
                         <span>Send via email</span>
                       </>
                   </button>

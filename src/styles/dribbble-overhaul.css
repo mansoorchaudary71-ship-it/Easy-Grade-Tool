@@ -724,3 +724,23 @@ main a[class~="text-white"] svg{color:#fff}
   .home-hero-link{padding:.4rem .8rem;font-size:.86rem;min-height:40px}
 }
 @media print{.home-hero-links{display:none}}
+
+/* Contact icon buttons (user 2026-12-15): previous icons were tiny 14px
+   inline glyphs, WhatsApp only on trust pages, footer had none — easy to
+   miss. Now big coloured circles + label under, explicit colours with
+   !important so link-colour rules can never wash them out, light+dark. */
+.egt-contact-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.egt-contact-action{display:inline-flex;flex-direction:column;align-items:center;gap:6px;
+  text-decoration:none!important;min-width:64px;padding:4px 2px;border-radius:18px}
+.egt-contact-action:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--db-ink,#0d0c22)}
+.egt-contact-circle{width:56px;height:56px;border-radius:9999px;display:flex;align-items:center;justify-content:center;
+  color:#fff!important;box-shadow:0 10px 22px -10px rgba(13,12,34,.45);transition:transform .18s ease}
+.egt-contact-action:hover .egt-contact-circle{transform:translateY(-2px) scale(1.05)}
+.egt-contact-email{background:#ea4c89!important}
+.egt-contact-whatsapp{background:#1faa55!important}
+.egt-contact-call{background:#0d0c22!important}
+.egt-contact-svg{width:27px!important;height:27px!important;color:#fff!important;flex-shrink:0}
+.egt-contact-label{font-size:13px;font-weight:650;color:var(--db-ink,#0d0c22)!important;line-height:1}
+@media (prefers-color-scheme:dark){
+  .egt-contact-call{background:#3d3d4e!important}
+}

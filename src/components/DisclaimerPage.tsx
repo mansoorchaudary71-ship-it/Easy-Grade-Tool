@@ -182,7 +182,7 @@ export const DisclaimerPage: React.FC = () => {
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="inline-flex items-center gap-1.5 text-teal-700 underline font-semibold hover:text-teal-600"
                 >
-                  <EmailIcon className="w-3.5 h-3.5 shrink-0" />{CONTACT_EMAIL}
+                  <EmailIcon className="w-5 h-5 shrink-0 text-[#ea4c89]" />{CONTACT_EMAIL}
                 </a>{' '}
                 or through the contact form in the site footer. The canonical version of this page
                 is{' '}
