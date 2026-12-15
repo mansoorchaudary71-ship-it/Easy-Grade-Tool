@@ -5,8 +5,8 @@ import { BRAND } from '../brand/brand';
  * Easy Grade Tool brand logo — "E Bars" (chosen 2026-12-15).
  *
  * A geometric E of three rounded bars: near-black (#0d0c22) top and bottom,
- * Dribbble pink (#ea4c89) middle bar, beside a lowercase Mona Sans wordmark
- * with a pink full stop. Colours match the site's Dribbble UI.
+ * Dribbble amber (#2563eb) middle bar, beside a lowercase Mona Sans wordmark
+ * with a amber full stop. Colours match the site's Dribbble UI.
  *
  * Exports:
  *   <Logo />          mark + wordmark (navbar, footer); `iconOnly` for the mark alone
@@ -155,7 +155,7 @@ interface LogoProps {
   className?: string;
   iconOnly?: boolean;
   size?: 'sm' | 'md' | 'lg';
-  /** Use on dark surfaces: white bars + white wordmark, pink accents kept. */
+  /** Use on dark surfaces: white bars + white wordmark, amber accents kept. */
   onDark?: boolean;
 }
 
@@ -172,7 +172,7 @@ const MARK_SIZE = {
 } as const;
 
 /**
- * Official Easy Grade Tool logo: E-bars mark + lowercase wordmark with pink full stop.
+ * Official Easy Grade Tool logo: E-bars mark + lowercase wordmark with amber full stop.
  * `iconOnly` returns the square app-icon tile.
  */
 export const Logo: React.FC<LogoProps> = ({ className = '', iconOnly = false, size = 'md', onDark = false }) => {
@@ -196,7 +196,7 @@ export const Logo: React.FC<LogoProps> = ({ className = '', iconOnly = false, si
         className={`${MARK_SIZE[size]} shrink-0 transition-transform duration-200 ease-out group-hover:scale-105 [.brand:hover_&]:scale-105 motion-reduce:transition-none`}
       />
       <span aria-hidden="true" className="whitespace-nowrap">
-        easy grade tool<span className="text-[#ea4c89]">.</span>
+        easy grade tool<span className="text-[#f59e0b]">.</span>
       </span>
     </span>
   );

@@ -72,7 +72,7 @@ export const ContactPage: React.FC = () => {
                 href={`mailto:${CORRECTIONS_EMAIL}`}
                 className="inline-flex items-center gap-1.5 text-teal-700 underline font-semibold hover:text-teal-600 break-all"
               >
-                <EmailIcon className="w-5 h-5 shrink-0 text-[#ea4c89]" />{CORRECTIONS_EMAIL}
+                <EmailIcon className="w-5 h-5 shrink-0 text-[#2563eb]" />{CORRECTIONS_EMAIL}
               </a>
               .
             </p>

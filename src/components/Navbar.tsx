@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Link
               to="/for-schools/"
               title="Embed free grade calculators on your school website"
-              className={`hidden h-11 shrink-0 items-center whitespace-nowrap px-2 text-[15px] font-semibold text-[#0d0c22] no-underline transition-colors duration-150 hover:text-[#ea4c89] lg:inline-flex xl:hidden min-[1400px]:inline-flex ${headerFocusRing} `}
+              className={`hidden h-11 shrink-0 items-center whitespace-nowrap px-2 text-[15px] font-semibold text-[#0d0c22] no-underline transition-colors duration-150 hover:text-[#2563eb] lg:inline-flex xl:hidden min-[1400px]:inline-flex ${headerFocusRing} `}
             >
               For Schools
             </Link>

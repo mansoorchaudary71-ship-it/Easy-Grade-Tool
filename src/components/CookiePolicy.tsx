@@ -48,7 +48,7 @@ export const CookiePolicy: React.FC = () => {
                 <li><strong>Mobile Chrome:</strong> 1) Open easygradetool.com. 2) Tap the tune/lock icon beside the address → Site settings. 3) Clear &amp; reset → Clear data.</li>
                 <li><strong>Mobile Safari:</strong> 1) iPhone Settings → Safari → Advanced → Website Data. 2) Search easygradetool.com and swipe to delete.</li>
               </ul>
-              <p className="text-slate-600 leading-[1.7]">See also our <Link to="/privacy" className="text-teal-700 font-semibold underline">Privacy Policy</Link>. Questions: <a className="inline-flex items-center gap-1.5 underline font-semibold break-all" href={`mailto:${TRUST.email}`}><EmailIcon className="w-5 h-5 shrink-0 text-[#ea4c89]" />{TRUST.email}</a>.</p>
+              <p className="text-slate-600 leading-[1.7]">See also our <Link to="/privacy" className="text-teal-700 font-semibold underline">Privacy Policy</Link>. Questions: <a className="inline-flex items-center gap-1.5 underline font-semibold break-all" href={`mailto:${TRUST.email}`}><EmailIcon className="w-5 h-5 shrink-0 text-[#2563eb]" />{TRUST.email}</a>.</p>
             </div>
             <p className="pt-4 border-t border-slate-200/60 text-xs font-mono text-slate-500">Last updated: {TRUST.updated}</p>
           </article>

@@ -3,12 +3,12 @@
   <g transform="translate(90 70) scale(1.125)">
     <rect x="13" y="11" width="10" height="42" rx="5" fill="#0d0c22"/>
     <rect x="13" y="11" width="38" height="10" rx="5" fill="#0d0c22"/>
-    <rect x="13" y="27" width="29" height="10" rx="5" fill="#ea4c89"/>
+    <rect x="13" y="27" width="29" height="10" rx="5" fill="#2563eb"/>
     <rect x="13" y="43" width="38" height="10" rx="5" fill="#0d0c22"/>
   </g>
-  <text x="182" y="122" font-family="'Mona Sans', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.4" fill="#0d0c22">easy grade tool<tspan fill="#ea4c89">.</tspan></text>
+  <text x="182" y="122" font-family="'Mona Sans', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.4" fill="#0d0c22">easy grade tool<tspan fill="#2563eb">.</tspan></text>
   <text x="90" y="284" font-family="'Mona Sans', Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="-2.5" fill="#0d0c22">Easy Grade Tool</text>
   <text x="90" y="356" font-family="'Mona Sans', Arial, sans-serif" font-size="34" fill="#3d3d4e">Free grade, GPA and everyday calculators</text>
-  <rect x="90" y="516" width="60" height="8" rx="4" fill="#ea4c89"/>
+  <rect x="90" y="516" width="60" height="8" rx="4" fill="#2563eb"/>
   <text x="90" y="570" font-family="'Mona Sans', Arial, sans-serif" font-size="30" font-weight="700" fill="#6e6d7a">www.easygradetool.com</text>
 </svg>

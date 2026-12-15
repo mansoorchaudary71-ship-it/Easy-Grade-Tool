@@ -2,8 +2,8 @@
  * Easy Grade Tool brand constants: the single source of truth for the logo.
  *
  * Logo (chosen 2026-12-15, "E Bars"): a geometric E of three rounded bars —
- * near-black top/bottom, Dribbble-pink middle bar — matching the site's
- * Dribbble UI (#0d0c22 ink, #ea4c89 accent, white background, Mona Sans).
+ * near-black top/bottom, amber middle bar — matching the site's
+ * Dribbble UI (#0d0c22 ink, deep-blue/amber accent, white background, Mona Sans).
  *
  * Consumed by:
  *   - src/components/Logo.tsx      (navbar, footer, command palette)
@@ -16,8 +16,8 @@
 export const BRAND = {
   /** Near-black Dribbble ink (E bars, wordmark). */
   ink: '#0d0c22',
-  /** Dribbble pink accent (middle bar, wordmark full stop). */
-  accent: '#ea4c89',
+  /** Amber accent (middle bar, wordmark full stop). */
+  accent: '#f59e0b',
   /** App-icon tile background. */
   tile: '#ffffff',
   /** Hairline border on the app-icon tile. */
@@ -25,6 +25,6 @@ export const BRAND = {
   /** Wordmark colours for static lockups. */
   textLight: '#0d0c22',
   textDark: '#ffffff',
-  accentLight: '#ea4c89',
-  accentDark: '#ea4c89',
+  accentLight: '#f59e0b',
+  accentDark: '#f59e0b',
 } as const;

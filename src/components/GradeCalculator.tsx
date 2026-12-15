@@ -269,7 +269,36 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
         />
       )}
 
-      {!hideHeading && (isHero ? <div className="home-hero-simple">{heading}</div> : heading)}
+      {!hideHeading && (isHero ? (
+        <section className="hero3" aria-label="EZ Grader Chart and Easy Grade Calculator">
+          <div className="hero3-copy">
+            <span className="hero3-badge"><span className="hero3-dot" />EZ Grader Chart</span>
+            <h1 className="hero3-h1">Grade a whole test<br />in <em>seconds.</em></h1>
+            <p className="hero3-sub">Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.</p>
+            {bannerChildren}
+            <div className="hero3-trust">
+              <div><strong>110</strong><small>Free pages</small></div>
+              <div><strong>0</strong><small>Sign-up</small></div>
+              <div><strong>100%</strong><small>In browser</small></div>
+            </div>
+          </div>
+          <div className="hero3-scene" aria-hidden="true">
+            <div className="hero3-floor" />
+            <div className="hero3-back" />
+            <div className="hero3-chart">
+              <p>20 questions · sample</p>
+              <div className="hero3-row hot"><span>0 wrong · 100%</span><b className="ga">A+</b></div>
+              <div className="hero3-row"><span>2 wrong · 90%</span><b className="ga">A</b></div>
+              <div className="hero3-row"><span>4 wrong · 80%</span><b className="gb">B</b></div>
+              <div className="hero3-row"><span>6 wrong · 70%</span><b className="gc">C</b></div>
+              <div className="hero3-row"><span>8 wrong · 60%</span><b className="gd">D</b></div>
+            </div>
+            <div className="hero3-cube c1">A+<small>100%</small></div>
+            <div className="hero3-cube c2">90%<small>A grade</small></div>
+            <div className="hero3-cube c3">GPA<small>4.0</small></div>
+          </div>
+        </section>
+      ) : heading)}
 
       {!hideHeading && !isHomeRoute && (
         <PageByline

@@ -184,7 +184,7 @@ export const PrivacyPolicy: React.FC = () => {
               </div>
               <p className="text-slate-600 leading-[1.7] mb-4">
                 To unsubscribe from updates, or to have an email you sent us deleted, email{' '}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 font-bold underline"><EmailIcon className="w-5 h-5 shrink-0 text-[#ea4c89]" />{CONTACT_EMAIL}</a>{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 font-bold underline"><EmailIcon className="w-5 h-5 shrink-0 text-[#2563eb]" />{CONTACT_EMAIL}</a>{' '}
                 with the subject &quot;Unsubscribe&quot; or &quot;Data Deletion Request&quot; and
                 the email address concerned. We will delete the matching messages from the
                 mailbox and confirm by reply.
