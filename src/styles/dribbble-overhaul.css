@@ -476,3 +476,94 @@ main figcaption{color:var(--db-muted);font-size:.88rem;text-align:center;margin-
 }
 .nova-steps li::before{background:var(--db-ink)!important;color:#fff}
 .cs-banner-lines,.cs-lines{display:none!important}
+
+/* ==========================================================================
+   ROUND 4 — tool sections redesign (user screenshot 2026-12-15: Class
+   session, score result, Quick chart, Print/Download, jump input, chart
+   number chips; "specially background colors"). Pure Dribbble uniformly
+   across all tools/charts/tables: white / #f3f3f4 backgrounds, hairlines,
+   dark pill primary, soft pill secondary, pink accent sparingly. Grade
+   semantic colours survive only as small badges/dots/text (gradeTone.ts);
+   every large coloured wash below is neutralised. Theme only.
+   ========================================================================== */
+/* Large pastel washes -> white / wash (badges bg-*-100 keep their colour) */
+[class~="bg-emerald-50"],[class~="bg-amber-50"],[class~="bg-rose-50"],
+[class~="bg-blue-50"],[class~="bg-orange-50"],[class~="bg-teal-50"],
+[class~="bg-sky-50"],[class~="bg-indigo-50"],[class~="bg-violet-50"],
+[class~="bg-emerald-50/70"],[class~="bg-amber-50/70"],[class~="bg-rose-50/70"]{background-color:#ffffff;background-image:none}
+[class~="bg-teal-100"],[class~="bg-teal-100/80"]{background-color:var(--db-wash);background-image:none}
+[class~="hover:bg-blue-50"]:hover,[class~="hover:bg-slate-100"]:hover,
+[class~="hover:bg-slate-200"]:hover{background-color:var(--db-wash-hover)}
+/* Pastel arbitrary hex panels -> Dribbble wash */
+[class~="bg-[#D6E1FF]"],[class~="bg-[#FFE8C2]"],[class~="bg-[#F9D6E1]"],
+[class~="bg-[#F7F4EF]"],[class~="bg-[#C8D6FF]"],[class~="bg-[#D5DEFF]"],
+[class~="bg-[#FFDFA8]"],[class~="bg-[#F5C3D3]"],[class~="bg-[#f0f6ff]"],
+[class~="bg-[#4D63DA]"]{background-color:var(--db-wash);background-image:none}
+[class~="hover:bg-[#C8D6FF]"]:hover,[class~="hover:bg-[#FFDFA8]"]:hover,
+[class~="hover:bg-[#F5C3D3]"]:hover,[class~="hover:bg-[#D5DEFF]"]:hover{background-color:var(--db-wash-hover)}
+/* Slate/blue-grey surfaces + borders -> Dribbble neutrals */
+[class~="bg-slate-100"],[class~="bg-slate-50"]{background-color:var(--db-wash);background-image:none}
+[class~="bg-slate-200"]{background-color:var(--db-wash-hover)}
+[class~="border-slate-200"],[class~="border-slate-300"],[class~="border-stone-200"],
+[class~="border-emerald-200"],[class~="border-amber-200"],[class~="border-rose-200"],
+[class~="border-blue-200"],[class~="border-teal-200"]{border-color:var(--db-border)}
+[class~="border-t-blue-600"]{border-top-color:var(--db-border)}
+[class~="text-slate-900"],[class~="text-stone-900"]{color:var(--db-ink)}
+[class~="text-slate-800"],[class~="text-slate-700"]{color:var(--db-text)}
+[class~="text-slate-600"],[class~="text-slate-500"]{color:var(--db-muted)}
+/* Blue primary fills -> dark Dribbble pill; outline buttons -> soft pill */
+[class~="bg-blue-600"],[class~="bg-blue-700"],[class~="bg-emerald-600"],
+[class~="bg-teal-600"],[class~="bg-teal-700"],[class~="bg-teal-800"]{background-color:var(--db-ink);background-image:none;color:#fff}
+[class~="hover:bg-blue-700"]:hover,[class~="hover:bg-emerald-700"]:hover{background-color:#3d3d4e}
+[class~="text-blue-600"],[class~="text-blue-700"],[class~="text-blue-800"],
+[class~="text-teal-600"],[class~="text-teal-700"],[class~="text-teal-800"]{color:var(--db-ink)}
+[class~="border-blue-600"],[class~="border-teal-600"]{border-color:transparent}
+button[class~="border-blue-600"],a[class~="border-blue-600"]{background-color:var(--db-wash);color:var(--db-ink);box-shadow:none}
+button[class~="border-blue-600"]:hover,a[class~="border-blue-600"]:hover{background-color:var(--db-wash-hover)}
+[class~="outline-blue-600"]{outline-color:var(--db-ink)}
+[class~="accent-blue-600"]{accent-color:var(--db-ink)}
+/* Tool layout cards: white, hairline, soft shadow, premium radius/padding */
+.tool-layout>section,.tool-layout section[class*="rounded-3xl"]{
+  background:#fff;background-image:none;border:1px solid var(--db-border);
+  border-radius:24px;box-shadow:var(--db-shadow-card)}
+.tool-layout h2{color:var(--db-ink);letter-spacing:-.015em}
+.tool-layout label{color:var(--db-ink)}
+/* Result readout: flat wash panel, ink figures (badge keeps grade colour) */
+.tool-layout [role="status"][class*="rounded-3xl"]{
+  background:var(--db-wash);background-image:none;border:1px solid var(--db-border);
+  border-radius:24px;box-shadow:none}
+.tool-layout [role="status"] strong{color:var(--db-ink)}
+/* Quick chart table: white rows, wash group/header bars, hairlines */
+.ez-chart-table{background:#fff;border:0;box-shadow:none}
+.ez-chart-table thead th{background:var(--db-wash);color:var(--db-muted);
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--db-border)}
+.ez-chart-group>tr:first-child th{background:var(--db-wash);color:var(--db-ink);
+  border-block:1px solid var(--db-border)}
+.ez-chart-row{background:#fff}
+.ez-chart-row:hover{background:#fafafb;filter:none}
+.ez-chart-row td,.ez-chart-row th{border-bottom-color:#f0f0f2}
+/* Jump/filter + stepper fields: Dribbble pill search style */
+.tool-layout input[class*="rounded-full"]{background:var(--db-wash);border:1.5px solid transparent}
+.tool-layout input[class*="rounded-full"]:focus{background:#fff;border-color:var(--db-ink);
+  box-shadow:0 0 0 3px rgba(234,76,137,.16)}
+/* Ready-made chart number chips + preset chips: soft pill, dark hover */
+nav[aria-label="Grading scale charts by test size"]{background:#fff;border:1px solid var(--db-border);
+  border-radius:24px;box-shadow:var(--db-shadow-card)}
+nav[aria-label="Grading scale charts by test size"] li a{
+  background:var(--db-wash);border:0;color:var(--db-ink);font-weight:600;
+  transition:background-color .18s ease,color .18s ease,transform .18s ease}
+nav[aria-label="Grading scale charts by test size"] li a:hover{
+  background:var(--db-ink);color:#fff;text-decoration:none;transform:translateY(-1px)}
+.preset-btn{background:var(--db-wash);border:0;color:var(--db-ink)}
+/* Ambient aura blobs off — flat white canvas */
+.tool-layout [aria-hidden="true"] .blur-3xl{display:none}
+@media print{
+  .tool-layout>section{box-shadow:none;border-color:#d9d9de}
+  .ez-chart-group>tr:first-child th,.ez-chart-table thead th{background:#f3f3f4!important}
+}
+/* Beat coursera.css premium-surface blue CTA rule (higher specificity) */
+.premium-surface :is(button,a)[class~="bg-blue-600"]:not([aria-pressed]):not(:disabled),
+main :is(button,a)[class~="bg-blue-600"],main :is(button,a)[class~="bg-[#2457F5]"]{
+  background-color:var(--db-ink);background-image:none;color:#fff;box-shadow:none}
+.premium-surface :is(button,a)[class~="bg-blue-600"]:not([aria-pressed]):not(:disabled):hover,
+main :is(button,a)[class~="bg-blue-600"]:hover{background-color:#3d3d4e}

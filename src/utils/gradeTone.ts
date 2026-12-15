@@ -1,7 +1,7 @@
 import { CheckCircle2, AlertTriangle, XCircle } from 'lucide-react';
 
 /**
- * Semantic grade colouring, shared by the Quick Chart, the one-student panel and the weighted calculator.
+ * Semantic grade colouring (Dribbble redesign 2026-12-15: colour kept only in small badges and the row rule; large surfaces/rows are neutral white/wash, large text is ink), shared by the Quick Chart, the one-student panel and the weighted calculator.
  *
  *   A / B  -> "good"  emerald
  *   C      -> "fair"  amber
@@ -44,11 +44,11 @@ const GOOD: GradeTone = {
   Icon: CheckCircle2,
   badge:
     'bg-emerald-100 text-emerald-900 border-emerald-300 ',
-  surface: 'bg-emerald-50 border-emerald-200 ',
-  text: 'text-emerald-800 ',
+  surface: 'bg-neutral-100 border-neutral-200 ',
+  text: 'text-neutral-900 ',
   textSoft: 'text-emerald-800 ',
   rule: 'border-l-emerald-600 ',
-  row: 'bg-emerald-50/70 ',
+  row: 'bg-white ',
 };
 
 const FAIR: GradeTone = {
@@ -56,11 +56,11 @@ const FAIR: GradeTone = {
   label: 'Fair',
   Icon: AlertTriangle,
   badge: 'bg-amber-100 text-amber-900 border-amber-300 ',
-  surface: 'bg-amber-50 border-amber-200 ',
-  text: 'text-amber-900 ',
+  surface: 'bg-neutral-100 border-neutral-200 ',
+  text: 'text-neutral-900 ',
   textSoft: 'text-amber-900 ',
   rule: 'border-l-amber-500 ',
-  row: 'bg-amber-50/70 ',
+  row: 'bg-white ',
 };
 
 const POOR: GradeTone = {
@@ -68,17 +68,17 @@ const POOR: GradeTone = {
   label: 'Needs work',
   Icon: XCircle,
   badge: 'bg-rose-100 text-rose-900 border-rose-300 ',
-  surface: 'bg-rose-50 border-rose-200 ',
-  text: 'text-rose-800 ',
+  surface: 'bg-neutral-100 border-neutral-200 ',
+  text: 'text-neutral-900 ',
   textSoft: 'text-rose-800 ',
   rule: 'border-l-rose-600 ',
-  row: 'bg-rose-50/70 ',
+  row: 'bg-white ',
 };
 
 /** Neutral tone for "no result yet". */
 export const NEUTRAL_TONE = {
-  surface: 'bg-slate-50 border-slate-200 ',
-  text: 'text-slate-800 ',
+  surface: 'bg-neutral-100 border-neutral-200 ',
+  text: 'text-neutral-900 ',
 } as const;
 
 /** Maps any letter grade ("A", "A+", "B-", "C", "D+", "F") to its tone. Unknown letters count as "poor". */
