@@ -31,7 +31,6 @@ import {
 import { getToolKeyFromPath, CONTACT_EMAIL } from '../data/constants';
 import { isSamePath } from '../utils/paths';
 import { ToolKey } from '../types';
-import { preloadTool } from '../utils/toolPreloader';
 import { SITE_URL } from '../data/seoConfig';
 import { Logo } from './Logo';
 
@@ -89,9 +88,10 @@ const FOOTER_PREMIUM_CSS = `
 `;
 
 /** Footer keeps only necessary links (user 2026-12-15): main calculators,
- * guides hub + key guides, support, contact, and the six trust pages in the
- * bottom bar. Every other page stays reachable in two clicks via its hub
- * (blog index, CGPA guide, homepage calculator grid) — CHK-16 verifies that. */
+ * guides hub + key guides, a prominent Company column with all six trust
+ * pages, and support/contact. Every other page stays reachable in two
+ * clicks via its hub (blog index, CGPA guide, homepage calculator grid)
+ * — CHK-16 verifies that. */
 const FOOTER_COLUMNS: { heading: string; links: { label: string; title: string; path: string }[] }[] = [
   {
     heading: 'Grade Calculators',
@@ -115,6 +115,17 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; title: string; 
       { label: 'For Schools', title: 'Embed free grade calculators on your school website', path: '/for-schools/' },
       { label: 'How We Verify Calculations', title: 'How Easy Grade Tool verifies calculator formulas', path: '/how-we-verify-calculations/' },
       { label: 'Editorial Policy', title: 'Authorship, sources, dates and corrections policy', path: '/editorial-policy/' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { label: 'About Easy Grade Tool', title: 'About Easy Grade Tool, its founder and grading methodology', path: '/about/' },
+      { label: 'Contact', title: 'Contact Easy Grade Tool — support, corrections and feedback', path: '/contact/' },
+      { label: 'Privacy Policy', title: 'Read our Privacy Policy', path: '/privacy/' },
+      { label: 'Terms of Use', title: 'View Terms of Use', path: '/terms/' },
+      { label: 'Disclaimer', title: 'Read our disclaimer — results are estimates, not official grades', path: '/disclaimer/' },
+      { label: 'Cookie Policy', title: 'Read our Cookie Policy', path: '/cookie-policy/' },
     ],
   },
 ];
@@ -531,10 +542,10 @@ export const Footer: React.FC<FooterProps> = ({
                 </div>
               ))}
 
-              {/* Support */}
+              {/* Support + Contact Us (merged so Company gets its own column) */}
               <div className="md:col-span-2">
                 <h2 className={colHeadCls}>Support</h2>
-                <ul className="space-y-3 list-none p-0 m-0">
+                <ul className="space-y-3.5 list-none p-0 m-0">
                   <li>
                     <button
                       type="button"
@@ -563,13 +574,6 @@ export const Footer: React.FC<FooterProps> = ({
                       Request a Feature
                     </button>
                   </li>
-                </ul>
-              </div>
-
-              {/* Contact Us */}
-              <div className="md:col-span-2">
-                <h2 className={colHeadCls}>Contact Us</h2>
-                <ul className="space-y-3.5 list-none p-0 m-0">
                   <li>
                     <button
                       type="button"
@@ -607,19 +611,11 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Bottom bar */}
           <div className="cs-footer-bottom">
-            <div className="cs-container py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500 ">
+            <div className="cs-container py-5 text-xs text-slate-500 ">
               <p className="m-0 text-center md:text-left">
                 &copy; {currentYear} Easy Grade Tool, operated by Muhammad Mansoor Haider. Independent calculator site — not affiliated with any school, university, examination board or education department. Engineered with{' '}
                 <Heart className="w-3 h-3 text-rose-500 fill-rose-500 inline -mt-0.5" aria-hidden="true" /> for students and educators.
               </p>
-              <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium text-slate-600 ">
-                <Link to="/about" onClick={scrollToTop} onMouseEnter={() => preloadTool('about')} onFocus={() => preloadTool('about')} onTouchStart={() => preloadTool('about')} className="no-underline hover:text-[#0056D2] transition-colors" title="About Easy Grade Tool, its founder and grading methodology">About Easy Grade Tool</Link>
-                <Link to="/contact" onClick={scrollToTop} onMouseEnter={() => preloadTool('contact')} onFocus={() => preloadTool('contact')} onTouchStart={() => preloadTool('contact')} className="no-underline hover:text-[#0056D2] transition-colors" title="Contact Easy Grade Tool — support, corrections and feedback">Contact</Link>
-                <Link to="/privacy" onClick={scrollToTop} className="no-underline hover:text-[#0056D2] transition-colors" title="Read our Privacy Policy">Privacy Policy</Link>
-                <Link to="/terms" onClick={scrollToTop} className="no-underline hover:text-[#0056D2] transition-colors" title="View Terms of Use">Terms of Use</Link>
-                <Link to="/disclaimer" onClick={scrollToTop} onMouseEnter={() => preloadTool('disclaimer')} onFocus={() => preloadTool('disclaimer')} onTouchStart={() => preloadTool('disclaimer')} className="no-underline hover:text-[#0056D2] transition-colors" title="Read our disclaimer — results are estimates, not official grades">Disclaimer</Link>
-                <Link to="/cookie-policy" onClick={scrollToTop} onMouseEnter={() => preloadTool('cookie-policy')} onFocus={() => preloadTool('cookie-policy')} onTouchStart={() => preloadTool('cookie-policy')} className="no-underline hover:text-[#0056D2] transition-colors" title="Read our Cookie Policy">Cookie Policy</Link>
-              </nav>
             </div>
           </div>
         </div>
