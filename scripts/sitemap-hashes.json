@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "cfd78ce6d20144e8",
+    "hash": "a7fd0dcd1c26c343",
     "lastmod": "2026-12-15"
   },
   "/grade-calculator/": {
@@ -36,24 +36,28 @@
     "lastmod": "2026-12-11"
   },
   "/about/": {
-    "hash": "5668fb2641052fed",
-    "lastmod": "2026-12-12"
+    "hash": "a2d6ed1ee7a3920b",
+    "lastmod": "2026-12-15"
   },
   "/privacy/": {
-    "hash": "de566aa000ab19bd",
-    "lastmod": "2026-12-12"
+    "hash": "6b44e82236eff151",
+    "lastmod": "2026-12-15"
   },
   "/terms/": {
-    "hash": "f11f21057765c0e1",
-    "lastmod": "2026-10-26"
+    "hash": "fc587304a709e16a",
+    "lastmod": "2026-12-15"
   },
   "/contact/": {
-    "hash": "b1bee84c30964c69",
-    "lastmod": "2026-11-30"
+    "hash": "4a73b6870815abbe",
+    "lastmod": "2026-12-15"
   },
   "/disclaimer/": {
-    "hash": "bdbbc49ec2099cc9",
-    "lastmod": "2026-11-30"
+    "hash": "20bf41a235275b38",
+    "lastmod": "2026-12-15"
+  },
+  "/cookie-policy/": {
+    "hash": "490eab642b8bbda7",
+    "lastmod": "2026-12-15"
   },
   "/final-exam-grade-calculator/": {
     "hash": "80a966055f0e9ce7",

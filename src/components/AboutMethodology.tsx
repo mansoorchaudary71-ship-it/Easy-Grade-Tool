@@ -18,6 +18,7 @@ import { ToolHeading } from './ToolHeading';
 import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL } from '../data/seoConfig';
 import { ACADEMIC_REVIEWER, CONTENT_REVIEWED_ON, CORRECTIONS_EMAIL, SITE_OWNER } from '../data/siteIdentity';
+import { FounderCard, trustSchema } from './TrustShared';
 
 export const AboutMethodology: React.FC = () => {
   const seo = SEO_STATIC_PAGES.about;
@@ -32,12 +33,13 @@ export const AboutMethodology: React.FC = () => {
         applicationCategory={seo.applicationCategory}
         featureList={seo.featureList}
         schemaType={seo.schemaType}
+        schemaData={trustSchema('AboutPage', '/about/', seo.title, seo.description)}
       />
 
       <ToolHeading
         badge="About & Methodology"
-        title="Grading Formulas & Academic Methodology"
-        description="Clear, transparent explanations of the mathematical models behind our weighted grade, cumulative GPA, and test scoring calculators."
+        title="About Easy Grade Tool: Free Grading Tools for Teachers & Students"
+        description="Easy Grade Tool helps teachers grade tests in seconds and students plan GPA, weighted grades and CGPA conversions — free, with transparent formulas."
         hideSteps
       />
 
@@ -394,6 +396,7 @@ export const AboutMethodology: React.FC = () => {
               </a>
             </div>
           </section>
+          <FounderCard />
         </div>
       </div>
     </>

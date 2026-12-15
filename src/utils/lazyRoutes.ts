@@ -27,6 +27,7 @@ const loaders = {
   about: () => import('../components/AboutMethodology').then((m) => ({ default: m.AboutMethodology as ComponentType<any> })),
   contact: () => import('../components/ContactPage').then((m) => ({ default: m.ContactPage as ComponentType<any> })),
   disclaimer: () => import('../components/DisclaimerPage').then((m) => ({ default: m.DisclaimerPage as ComponentType<any> })),
+  cookie: () => import('../components/CookiePolicy').then((m) => ({ default: m.CookiePolicy as ComponentType<any> })),
   programmatic: () => import('../components/ProgrammaticCalculatorView').then((m) => ({ default: m.ProgrammaticCalculatorView as ComponentType<any> })),
   coreToolPage: () => import('../components/groups/CoreToolPage').then((m) => ({ default: m.CoreToolPage as ComponentType<any> })),
   scaleToolPage: () => import('../components/groups/ScaleToolPage').then((m) => ({ default: m.ScaleToolPage as ComponentType<any> })),
@@ -52,6 +53,7 @@ export const LazyTerms = lazy(loaders.terms);
 export const LazyAbout = lazy(loaders.about);
 export const LazyContact = lazy(loaders.contact);
 export const LazyDisclaimer = lazy(loaders.disclaimer);
+export const LazyCookie = lazy(loaders.cookie);
 export const LazyProgrammatic = lazy(loaders.programmatic);
 export const LazyCoreToolPage = lazy(loaders.coreToolPage);
 export const LazyScaleToolPage = lazy(loaders.scaleToolPage);

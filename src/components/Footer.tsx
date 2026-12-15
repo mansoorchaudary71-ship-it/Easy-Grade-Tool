@@ -824,6 +824,17 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   Disclaimer
                 </Link>
+                <Link
+                  to="/cookie-policy"
+                  onClick={scrollToTop}
+                  onMouseEnter={() => preloadTool('cookie-policy')}
+                  onFocus={() => preloadTool('cookie-policy')}
+                  onTouchStart={() => preloadTool('cookie-policy')}
+                  className="no-underline hover:text-[#0056D2] transition-colors"
+                  title="Read our Cookie Policy"
+                >
+                  Cookie Policy
+                </Link>
               </nav>
             </div>
           </div>

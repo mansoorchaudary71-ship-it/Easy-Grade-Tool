@@ -12,6 +12,7 @@ import { SEO } from './SEO';
 import { ToolHeading } from './ToolHeading';
 import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL } from '../data/seoConfig';
+import { FounderCard, trustSchema, TRUST } from './TrustShared';
 
 export const PrivacyPolicy: React.FC = () => {
   const seo = SEO_STATIC_PAGES.privacy;
@@ -27,11 +28,12 @@ export const PrivacyPolicy: React.FC = () => {
         applicationCategory={seo.applicationCategory}
         featureList={seo.featureList}
         schemaType={seo.schemaType}
+        schemaData={trustSchema('WebPage', '/privacy/', seo.title, seo.description)}
       />
 
       <ToolHeading
         badge="Legal & Privacy"
-        title="Privacy Policy"
+        title="Privacy Policy – Easy Grade Tool"
         description="How the calculators run locally in your browser, how the email contact forms work, and how Google Analytics is used on this site."
         hideSteps
       />
@@ -201,9 +203,10 @@ export const PrivacyPolicy: React.FC = () => {
 
             {/* Last Updated line updated to today */}
             <div className="pt-6 border-t border-slate-200/60 text-xs font-mono text-slate-600 ">
-              Last updated: December 12, 2026. Effective immediately for all visitors worldwide.
+              Last updated: December 2026. Effective immediately for all visitors worldwide. Data privacy contact: Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan, 03409290101.
             </div>
           </article>
+          <FounderCard />
         </div>
       </div>
     </>

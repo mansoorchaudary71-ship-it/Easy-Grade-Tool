@@ -103,6 +103,12 @@ export const SITEMAP_VARIATIONS: SitemapRouteEntry[] = [
     changefreq: 'yearly',
     priority: 0.3,
   },
+  {
+    path: '/cookie-policy/',
+    name: SEO_STATIC_PAGES.cookie.title,
+    changefreq: 'yearly',
+    priority: 0.3,
+  },
   ...Object.values(PROGRAMMATIC_SEO_REGISTRY).map((entry) => ({
     path: entry.path,
     name: entry.title,

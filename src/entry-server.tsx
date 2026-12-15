@@ -14,6 +14,7 @@ import { TermsOfService } from './components/TermsOfService';
 import { AboutMethodology } from './components/AboutMethodology';
 import { ContactPage } from './components/ContactPage';
 import { DisclaimerPage } from './components/DisclaimerPage';
+import { CookiePolicy } from './components/CookiePolicy';
 import { ProgrammaticCalculatorView } from './components/ProgrammaticCalculatorView';
 import { CoreToolPage } from './components/groups/CoreToolPage';
 import { ScaleToolPage } from './components/groups/ScaleToolPage';
@@ -47,6 +48,7 @@ export function render(url: string = '/'): string {
           AboutMethodology,
           ContactPage,
           DisclaimerPage,
+          CookiePolicy,
           ProgrammaticCalculatorView,
           CoreToolPage,
           ScaleToolPage,

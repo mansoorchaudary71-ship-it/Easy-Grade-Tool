@@ -74,6 +74,9 @@ export function preloadTool(tool: ToolKey | string, options: { images?: boolean 
     case 'disclaimer':
       import('../components/DisclaimerPage');
       break;
+    case 'cookie-policy':
+      import('../components/CookiePolicy');
+      break;
     default:
       break;
   }

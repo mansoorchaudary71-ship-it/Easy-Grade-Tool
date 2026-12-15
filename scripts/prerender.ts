@@ -107,6 +107,12 @@ export const PRERENDER_ROUTES: PrerenderRouteDef[] = [
     targetFile: path.resolve(distDir, 'disclaimer', 'index.html'),
     isSubDir: true,
   },
+  {
+    route: '/cookie-policy',
+    toolKey: 'quick',
+    targetFile: path.resolve(distDir, 'cookie-policy', 'index.html'),
+    isSubDir: true,
+  },
   // Programmatic SEO routes pre-rendered with genuine on-page content, distinct syllabi & custom FAQs
   ...Object.values(PROGRAMMATIC_SEO_REGISTRY).map((entry) => ({
     route: entry.path,

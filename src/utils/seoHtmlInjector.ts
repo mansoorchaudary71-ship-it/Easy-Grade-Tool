@@ -212,6 +212,17 @@ export function resolveSeoForPath(rawPath: string): ResolvedRouteSeo {
     };
   }
 
+  if (cleanPath === '/cookie-policy') {
+    return {
+      config: SEO_STATIC_PAGES.cookie,
+      toolKey: 'quick',
+      hasFaq: false,
+      hasGradeHowTo: false,
+      hasCgpaHowTo: false,
+      cleanPath: '/cookie-policy',
+    };
+  }
+
   const toolPage = getToolPageByPath(cleanPath);
   if (toolPage) {
     return {

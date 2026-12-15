@@ -87,11 +87,11 @@ export const SEO_HOME: RouteSeoConfig = {
   ],
 };
 
-export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' | 'disclaimer', RouteSeoConfig> = {
+export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' | 'disclaimer' | 'cookie', RouteSeoConfig> = {
   about: {
-    title: 'About & Grading Methodology — Easy Grade Tool',
+    title: 'About Easy Grade Tool — Free Grading Tools for Teachers',
     description:
-      'Learn the mathematical formulas behind Easy Grade Tool: weighted course grades, 4.0 US GPA, CGPA to percentage ordinances, and global scales.',
+      'About Easy Grade Tool: free EZ Grader charts, GPA and grade calculators built by Muhammad Mansoor Haider, with transparent formulas and verification.',
     canonicalPath: '/about/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/about/`,
     ogImagePlaceholder: OG_IMAGES.default,
@@ -116,7 +116,7 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
   privacy: {
     title: 'Privacy Policy — Easy Grade Tool',
     description:
-      'Easy Grade Tool privacy policy. Transparent client-side calculations, clear data retention policies for voluntary submissions, and user rights.',
+      'Easy Grade Tool privacy policy: calculations run locally in your browser, saved entries stay on your device, and Google Analytics counts visits today.',
     canonicalPath: '/privacy/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/privacy/`,
     ogImagePlaceholder: OG_IMAGES.default,
@@ -137,9 +137,9 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
     ],
   },
   terms: {
-    title: 'Terms of Service — Easy Grade Tool',
+    title: 'Terms of Use — Easy Grade Tool',
     description:
-      'Read the terms of service, calculation disclaimers, educational license, and usage policies for Easy Grade Tool\'s suite of academic tools.',
+      'Terms of use for Easy Grade Tool: free personal and classroom use of grade and GPA calculators, estimate accuracy, acceptable use and governing law.',
     canonicalPath: '/terms/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/terms/`,
     ogImagePlaceholder: OG_IMAGES.default,
@@ -161,9 +161,9 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
   /* UI overhaul 2026-11-30: /contact/ + /disclaimer/ land with this package
      (staged Phase 1 fix subsumed). Same shape as privacy/terms. */
   contact: {
-    title: 'Contact Us — Easy Grade Tool',
+    title: 'Contact Easy Grade Tool — Support & Corrections',
     description:
-      'Contact the Easy Grade Tool team: questions about grade and GPA calculators, corrections to a formula or university CGPA conversion, privacy requests, and feedback.',
+      'Contact Easy Grade Tool for calculator help, formula corrections and feedback. Email, call or WhatsApp Muhammad Mansoor Haider, Mon–Sat 9 AM–6 PM PKT.',
     canonicalPath: '/contact/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/contact/`,
     ogImagePlaceholder: OG_IMAGES.default,
@@ -177,7 +177,7 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
     schemaType: 'WebPage',
     applicationCategory: 'EducationalApplication',
     featureList: [
-      'Direct email support',
+      'Direct email, call and WhatsApp support',
       'Footer contact form',
       'Corrections and feedback channel',
     ],
@@ -185,7 +185,7 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
   disclaimer: {
     title: 'Disclaimer — Easy Grade Tool',
     description:
-      'Easy Grade Tool disclaimer: grade, GPA and CGPA results are estimates for planning, not official grades — verify them with your school, registrar or professor.',
+      'Easy Grade Tool disclaimer: grade, GPA and CGPA results are planning estimates, not official grades. Verify with your teacher, school or registrar.',
     canonicalPath: '/disclaimer/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/disclaimer/`,
     ogImagePlaceholder: OG_IMAGES.default,
@@ -202,6 +202,19 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
       'Verify with your registrar',
       'No warranties',
     ],
+  },
+  cookie: {
+    title: 'Cookie Policy — Easy Grade Tool',
+    description:
+      'Cookie policy for Easy Grade Tool: Google Analytics cookies, browser local storage for saved calculator entries and theme, and how to clear them.',
+    canonicalPath: '/cookie-policy/',
+    canonicalUrl: `${BASE_CANONICAL_ORIGIN}/cookie-policy/`,
+    ogImagePlaceholder: OG_IMAGES.default,
+    ogType: 'website',
+    keywords: ['cookie policy', 'easy grade tool cookies', 'local storage'],
+    schemaType: 'WebPage',
+    applicationCategory: 'EducationalApplication',
+    featureList: ['Google Analytics cookies disclosed', 'Local storage only for saved entries', 'No advertising cookies'],
   },
 };
 

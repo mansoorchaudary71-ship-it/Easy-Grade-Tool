@@ -28,7 +28,7 @@ import { preloadAllTools } from './utils/toolPreloader';
 import { normalizePath } from './utils/paths';
 import {
   LazyGrade, LazyGpa, LazyCgpa, LazyTip, LazyPercentage, LazyLoan, LazyMortgage, LazyPassword,
-  LazyPrivacy, LazyTerms, LazyAbout, LazyContact, LazyDisclaimer, LazyProgrammatic,
+  LazyPrivacy, LazyTerms, LazyAbout, LazyContact, LazyDisclaimer, LazyCookie, LazyProgrammatic,
   LazyCoreToolPage, LazyScaleToolPage, LazyGpaToolPage, LazyWhatIfToolPage, LazyBlogToolPage,
   LazyCgpaToolPage, LazyGapToolPage, LazyTeacherToolPage, LazyPalette,
 } from './utils/lazyRoutes';
@@ -59,6 +59,7 @@ export interface AppSyncComponents {
   AboutMethodology?: React.ComponentType<any>;
   ContactPage?: React.ComponentType<any>;
   DisclaimerPage?: React.ComponentType<any>;
+  CookiePolicy?: React.ComponentType<any>;
   ProgrammaticCalculatorView?: React.ComponentType<any>;
   CoreToolPage?: React.ComponentType<any>;
   ScaleToolPage?: React.ComponentType<any>;
@@ -105,6 +106,7 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
   const CompAbout = syncComponents?.AboutMethodology || LazyAbout;
   const CompContact = syncComponents?.ContactPage || LazyContact;
   const CompDisclaimer = syncComponents?.DisclaimerPage || LazyDisclaimer;
+  const CompCookie = syncComponents?.CookiePolicy || LazyCookie;
   const CompCoreToolPage = syncComponents?.CoreToolPage || LazyCoreToolPage;
   const CompScaleToolPage = syncComponents?.ScaleToolPage || LazyScaleToolPage;
   const CompGpaToolPage = syncComponents?.GpaToolPage || LazyGpaToolPage;
@@ -128,7 +130,7 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
     const underPrefix = (prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
     return (
       isSelfManagedSeoPath(location.pathname) ||
-      ['/easy-grade-calculator', '/calculator', '/about', '/privacy', '/terms', '/methodology', '/contact', '/disclaimer'].some(underPrefix)
+      ['/easy-grade-calculator', '/calculator', '/about', '/privacy', '/terms', '/methodology', '/contact', '/disclaimer', '/cookie-policy'].some(underPrefix)
     );
   }, [location.pathname]);
 
@@ -268,6 +270,7 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
                   package (staged Phase 1 fix subsumed). */}
               <Route path="/contact" element={<CompContact />} />
               <Route path="/disclaimer" element={<CompDisclaimer />} />
+              <Route path="/cookie-policy" element={<CompCookie />} />
 
               {/* Flat, hub-and-spoke academic pages */}
               <Route path="/final-exam-grade-calculator" element={<CompProgrammatic presetSlug="final-exam-grade-calculator" setToast={setToastMessage} />} />

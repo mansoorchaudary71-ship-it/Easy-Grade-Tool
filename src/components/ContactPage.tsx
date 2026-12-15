@@ -13,6 +13,13 @@ import { ToolHeading } from './ToolHeading';
 import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL } from '../data/seoConfig';
 import { CORRECTIONS_EMAIL } from '../data/siteIdentity';
+import { FounderCard, MailtoForm, TrustFaq, trustSchema } from './TrustShared';
+
+const FAQS = [
+  { q: 'How fast will I get a reply?', a: 'Support hours are Monday to Saturday, 9:00 AM to 6:00 PM PKT. Email, call or WhatsApp 03409290101 and Muhammad Mansoor Haider will reply within those hours.' },
+  { q: 'Can Easy Grade Tool change my official grade?', a: 'No. Easy Grade Tool is an independent calculator site, not your school or university. Results are estimates for planning; only your teacher or registrar can set or change an official grade.' },
+  { q: 'How do I report a wrong result?', a: 'Email support@easygradetool.com with the calculator, the numbers you entered, the result shown and the result expected. Verified errors are fixed and covered by tests.' },
+];
 
 export const ContactPage: React.FC = () => {
   const seo = SEO_STATIC_PAGES.contact;
@@ -26,12 +33,13 @@ export const ContactPage: React.FC = () => {
         keywords={seo.keywords}
         applicationCategory={seo.applicationCategory}
         featureList={seo.featureList}
-        schemaType={seo.schemaType}
+        schemaType="WebPage"
+        schemaData={trustSchema('ContactPage', '/contact/', seo.title, seo.description, FAQS)}
       />
 
       <ToolHeading
         badge="Contact"
-        title="Contact Easy Grade Tool"
+        title="Contact Easy Grade Tool – Support, Corrections & Feedback"
         description="Get in touch with the team behind Easy Grade Tool — questions, corrections, and feedback."
         hideSteps
       />
@@ -159,6 +167,9 @@ export const ContactPage: React.FC = () => {
               </li>
             </ul>
           </div>
+          <FounderCard />
+          <MailtoForm />
+          <TrustFaq faqs={FAQS} />
         </div>
       </div>
     </>

@@ -5,6 +5,7 @@ import { SEO } from './SEO';
 import { ToolHeading } from './ToolHeading';
 import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL, BASE_CANONICAL_ORIGIN } from '../data/seoConfig';
+import { FounderCard, trustSchema } from './TrustShared';
 
 /**
  * Terms of Service view component.
@@ -25,11 +26,12 @@ export const TermsOfService: React.FC = () => {
         applicationCategory={seo.applicationCategory}
         featureList={seo.featureList}
         schemaType={seo.schemaType}
+        schemaData={trustSchema('WebPage', '/terms/', seo.title, seo.description)}
       />
 
       <ToolHeading
         badge="Legal & Terms"
-        title="Terms of Service"
+        title="Terms of Use – Easy Grade Tool"
         description="Standard terms of educational use, calculation disclaimers, and warranty limitations."
         hideSteps
       />
@@ -42,13 +44,13 @@ export const TermsOfService: React.FC = () => {
           <div className="bg-gradient-to-r from-slate-50/80 to-blue-50/70 backdrop-blur-md rounded-3xl border border-white/60 shadow-sm p-6 sm:p-8 md:p-10 w-full">
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight mb-4 flex items-center gap-2.5">
               <Scale className="w-6 h-6 text-teal-600 " aria-hidden="true" />
-              <span>Terms of Service Overview</span>
+              <span>Terms of Use Overview</span>
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
-              Welcome to <strong>Easy Grade Tool</strong>. By accessing or using our website, tools, and calculators, you agree to comply with and be bound by these Terms of Service. If you disagree with any portion of these terms, please do not use our services.
+              Welcome to <strong>Easy Grade Tool</strong>. By accessing or using our website, tools, and calculators, you agree to comply with and be bound by these Terms of Use. Easy Grade Tool is operated by Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan. Personal and classroom use is free; automated scraping, bots and commercial resale of the tools or content are not permitted. The original guides, interface and calculators belong to Easy Grade Tool (Muhammad Mansoor Haider) and these terms are governed by the laws of Pakistan, Lahore jurisdiction. If you disagree with any portion of these terms, please do not use our services.
             </p>
             <p className="text-xs text-slate-500 mt-2 font-mono">
-              Last updated: September 30, 2026 • Effective immediately
+              Last updated: December 2026 • Effective immediately
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
@@ -207,6 +209,7 @@ export const TermsOfService: React.FC = () => {
               </p>
             </div>
           </article>
+          <FounderCard />
         </div>
       </div>
     </>
