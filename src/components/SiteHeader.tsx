@@ -10,9 +10,10 @@ interface SiteHeaderProps {
 
 /**
  * The single, global site chrome, mounted once in App.tsx above <Routes>.
- * ONE sticky header row, Dribbble-style layout:
- *   at the top: logo | Grade tools | GPA and percentages | Everyday tools | For Schools | Quick Grade
- *   once scrolled: a grey search pill appears between the logo and the nav links.
+ * ONE sticky header row, Dribbble-style layout (2026-12-15):
+ *   logo | Grade tools | GPA and percentages | Planning tools | Everyday tools |
+ *   For Schools | visible working search pill at the end of the header.
+ *   No Quick Grade button; mobile search icon expands a full-width row.
  * Surface (Lumen): a frosted-white floating bar; once the page scrolls it gains a soft shadow so it
  * floats over content.
  * NOTE 2026-10-26: the <MobileDock /> thumb rail (Home / Grade / GPA / Search) was removed here
