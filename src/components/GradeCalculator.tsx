@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Link } from './SlashLink';
-import { Plus, X, RotateCcw, Target, Download, Printer, Check, Copy } from 'lucide-react';
+import { Plus, X, RotateCcw, Target, Download, Printer, Copy } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { gradeTone } from '../utils/gradeTone';
 import { SegmentedControl } from './ui/SegmentedControl';
@@ -227,39 +227,17 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
   const weightsTotal = Math.round(gradeResult.totalWeight * 100) / 100;
   const ignoredCount = gradeResult.issues.length + gradeResult.blankRowCount;
 
-  /* UI overhaul 2026-11-30 — hero split-focus (home Quick Grade page only):
-     headline + value prop + search + actions on the left, the live
-     final-exam preview on the right. The preview is the same
-     <HomeFinalPlanner /> — moved into its own column, not rebuilt — so its
-     maths and copy are unchanged. `bannerChildren` is the left column's
-     content; the search pill opens the command palette (or falls back to
-     the Explore shelves when the palette is not wired). */
+  /* Home simplify 2026-12-15: one clear heading, one-line purpose and three
+     secondary links above the tool. The final-exam planner, byline and all
+     SEO sections moved below the chart (content preserved, just lower). */
   const isHero = calcTab === 'quick-chart' && isHomeRoute;
   const bannerChildren = isHero ? (
-    <>
-      <div className="cs-banner-actions">
-        <Link to="/grade-calculator/" className="cs-btn cs-btn-primary">Grade calculator</Link>
-        <Link to="/gpa-calculator/" className="cs-btn cs-btn-outline">GPA calculator</Link>
-      </div>
-      <ul className="cs-banner-facts" aria-label="Highlights">
-        {['Free, no sign-up', 'Private: runs in your browser', 'Print or save as PDF'].map((f) => (
-          <li key={f}>
-            <span className="cs-check" aria-hidden="true"><Check className="size-3.5" strokeWidth={3} /></span>
-            {f}
-          </li>
-        ))}
-      </ul>
-      <div className="cs-popular" role="group" aria-label="Popular calculators">
-        <span className="cs-popular-label">Popular:</span>
-        <div className="cs-popular-row">
-          <Link to="/final-exam-grade-calculator/" className="cs-chip">Final exam grade</Link>
-          <Link to="/percentage-calculator/" className="cs-chip">Percentage</Link>
-          <Link to="/grading-scale/" className="cs-chip">Grading scale</Link>
-          <Link to="/grade-curve-calculator/" className="cs-chip">Grade curve</Link>
-          <Link to="/tip-calculator/" className="cs-chip">Tip</Link>
-        </div>
-      </div>
-    </>
+    <nav className="home-hero-links" aria-label="Other popular calculators">
+      <span className="home-hero-links-label">Also:</span>
+      <Link to="/grade-calculator/" className="home-hero-link">Weighted grade calculator</Link>
+      <Link to="/gpa-calculator/" className="home-hero-link">GPA calculator</Link>
+      <Link to="/final-exam-grade-calculator/" className="home-hero-link">Final exam calculator</Link>
+    </nav>
   ) : null;
   const heading = (
     <ToolHeading
@@ -270,6 +248,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
           ? 'Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.'
           : 'Work out your course grade from weighted categories or total points: enter each score with its weight to see your current percentage, letter grade and what you need on the final.'
       }
+      hideSteps={isHero}
     >
       {bannerChildren}
     </ToolHeading>
@@ -290,18 +269,11 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
         />
       )}
 
-      {!hideHeading && (isHero ? (
-        <div className="uo-hero">
-          {heading}
-          <div className="uo-hero-preview print:hidden" aria-label="Live preview: what do I need on the final exam?">
-            <HomeFinalPlanner />
-          </div>
-        </div>
-      ) : heading)}
+      {!hideHeading && (isHero ? <div className="home-hero-simple">{heading}</div> : heading)}
 
-      {!hideHeading && (
+      {!hideHeading && !isHomeRoute && (
         <PageByline
-          path={isHomeRoute ? '/' : '/grade-calculator/'}
+          path="/grade-calculator/"
           className="max-w-4xl text-sm text-slate-500 mb-6 m-0"
         />
       )}
@@ -332,7 +304,15 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
               </li>
             </ul>
           </nav>
-          {isHomeRoute && <HomeSections onOpenCommandPalette={onOpenCommandPalette} />}
+          {isHomeRoute && (
+            <>
+              <section aria-label="What do I need on the final exam?" className="home-final-planner print:hidden">
+                <HomeFinalPlanner />
+              </section>
+              <PageByline path="/" className="max-w-4xl text-sm text-slate-500 mt-8 m-0" />
+              <HomeSections onOpenCommandPalette={onOpenCommandPalette} />
+            </>
+          )}
         </div>
       ) : (
         <div

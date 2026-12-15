@@ -470,17 +470,17 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
   const StudentIcon = studentTone?.Icon;
 
   return (
-    <div className="relative tool-layout font-sans">
+    <div className="relative tool-layout qg-simple font-sans">
       <AmbientAura />
 
       {/* Left column: INPUT cards (setup + one-student grading). Right column: the OUTPUT card (quick chart). */}
-      <div className="flex flex-col gap-6 min-w-0">
+      <div className="contents">
         {/* 1. Setup card (input) */}
-        <section aria-label="Test Configuration" className={`${CARD_INPUT} overflow-visible flex flex-col gap-6 print:hidden`}>
+        <section aria-label="Test Configuration" className={`${CARD_INPUT} qg-setup overflow-visible flex flex-col gap-5 print:hidden`}>
           <div className="pb-4 border-b border-slate-200 ">
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Test configuration</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">How many questions?</h2>
             <p className="text-slate-700 text-sm sm:text-base mt-1 m-0">
-              Set the number of questions, then grade a whole class one paper at a time, or print the chart.
+              Type the total — the chart updates instantly.
             </p>
           </div>
 
@@ -539,37 +539,6 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
                 />
               </div>
             </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handlePrint}
-                onMouseEnter={preloadPdf}
-                onFocus={preloadPdf}
-                onTouchStart={preloadPdf}
-                className={`w-full ${BTN_OUTLINE}`}
-              >
-                <Printer className="w-4 h-4" aria-hidden="true" />
-                <span>Print chart</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                onMouseEnter={preloadPdf}
-                onFocus={preloadPdf}
-                onTouchStart={preloadPdf}
-                className={`w-full ${BTN_OUTLINE}`}
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download PDF</span>
-              </button>
-            </div>
-            <a
-              href="#ez-print-section"
-              className="md:hidden self-start text-sm font-semibold text-blue-700 underline underline-offset-2 min-h-[44px] inline-flex items-center"
-            >
-              Jump to the chart ↓
-            </a>
 
             {/* Advanced settings: folded away by default (Miller's Law). Scale, decimal precision, cutoffs, half points. */}
             <div className="rounded-2xl border border-slate-300 ">
@@ -676,20 +645,13 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className={`${NEUTRAL_TONE.surface} rounded-2xl p-4 border`}>
-                <span className="text-sm font-semibold text-slate-800 block">Each worth</span>
-                <strong className="text-lg font-bold text-slate-900 font-mono mt-0.5 block">
-                  {pointsPerQuestion.toFixed(pointsPerQuestion % 1 === 0 ? 0 : 2)}%
-                </strong>
-                <span className={HELP_TEXT}>Value per question</span>
-              </div>
-              <div className={`${NEUTRAL_TONE.surface} rounded-2xl p-4 border`}>
-                <span className="text-sm font-semibold text-slate-800 block">Lowest passing grade</span>
-                <strong className="text-lg font-bold text-slate-900 font-mono mt-0.5 block">≥ {lowestPassing}%</strong>
-                <span className={HELP_TEXT}>Below this is an F</span>
-              </div>
-            </div>
+            <p className="m-0 text-sm text-slate-600">
+              Each question is worth{' '}
+              <strong className="font-mono text-slate-900">
+                {pointsPerQuestion.toFixed(pointsPerQuestion % 1 === 0 ? 0 : 2)}%
+              </strong>
+              {' '}· passing starts at <strong className="font-mono text-slate-900">{lowestPassing}%</strong>
+            </p>
           </div>
         </section>
 
@@ -698,7 +660,7 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
           id="student-panel"
           aria-label="Class session"
           onKeyDown={onPanelKeyDown}
-          className={`${CARD_INPUT} space-y-5 print:hidden`}
+          className={`${CARD_INPUT} qg-class space-y-5 print:hidden`}
         >
           <div>
             <div className="flex items-center gap-2">
@@ -872,7 +834,7 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
       {/* 3. Quick chart (OUTPUT card) */}
       <section
         aria-label="Scoring Output Chart"
-        className={`${CARD_OUTPUT} overflow-visible flex flex-col min-w-0`}
+        className={`${CARD_OUTPUT} qg-chart overflow-visible flex flex-col min-w-0`}
         id="ez-print-section"
         data-print-area
         data-print-title={`Quick Grade Chart — ${total}-question test`}
