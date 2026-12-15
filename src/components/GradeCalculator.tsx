@@ -286,7 +286,6 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
               <div><strong>0</strong><small>Sign-up</small></div>
               <div><strong>100%</strong><small>In browser</small></div>
             </div>
-            {bannerChildren}
           </div>
           <div className="hero3-scene" aria-hidden="true">
             <div className="hero3-floor" />
