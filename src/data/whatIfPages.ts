@@ -37,7 +37,7 @@ const whatIfPage: ToolPageEntry = {
   h1: 'What-If Grade Calculator',
   title: 'What-If Grade Calculator — See Every Scenario',
   metaDescription:
-    'Free what-if grade calculator: enter your current grade and the weight of the work left, and see your final grade for scores of 70, 80, 90 and 100.',
+    'Free what-if grade calculator: enter your current grade and the weight of work left to see your final grade if you score 60, 70, 80, 90 or 100 on the rest.',
   badge: 'Plan before finals',
   intro:
     'A what-if grade calculator answers the question students ask before every big test: what happens to my grade if I score 70, 80, 90 or 100 on the work that is still left? Enter the grade you have now and how much of the course is still ungraded, and the calculator shows the final grade for every scenario — so you know exactly which scores matter and which do not.',
@@ -84,6 +84,13 @@ const whatIfPage: ToolPageEntry = {
       paragraphs: [
         'The two tools answer the same situation from opposite directions. The final exam calculator works backwards: you name a target grade and it tells you the one score that reaches it. The what-if calculator works forwards: you name a score and it tells you the grade that score produces.',
         'Use the what-if calculator when the score is uncertain — when you want to see what happens across a range of outcomes, or when several pieces of work are still to come. Use the final exam calculator when only one exam remains and the target is fixed. And when the question covers several classes at once, the final grade planner solves the required score for every class in one plan.',
+      ],
+    },
+    {
+      heading: 'Edge cases and the weight mistake to avoid',
+      paragraphs: [
+        'Read the 0% row as well as the 100% row. At 96% with only 10% of the course left, even a zero on everything remaining leaves 96 × 0.90 = 86.4%, so a B is already secured; a perfect finish reaches 96.4%. The 100% row tells you the ceiling, the 0% row tells you the floor, and the gap between them is exactly the remaining weight.',
+        'The common input mistake is entering the completed weight where the remaining weight belongs. At 84% with 25% left, a hypothetical 90 gives 85.5%. Enter 75 by mistake and the same 90 appears to give 88.5% — a grade that assumes three-quarters of the course is still undecided. Before trusting the table, check that the current grade and remaining weight describe the same point in the term, and that the remaining work is not already counted inside the current grade.',
       ],
     },
   ],
@@ -136,7 +143,6 @@ const whatIfPage: ToolPageEntry = {
     { path: '/grade-calculator/', label: 'Grade calculator', blurb: 'Build the current grade from weighted categories.' },
     { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'See which category is dragging the current grade down.' },
     { path: '/points-needed-for-an-a-calculator/', label: 'Points needed for an A', blurb: 'The exact points the next assessment needs.' },
-    { path: '/semester-grade-calculator/', label: 'Semester grade calculator', blurb: 'Combine whole terms into one semester grade.' },
     { path: '/drop-lowest-score-calculator/', label: 'Drop lowest score calculator', blurb: 'How much dropping your worst score lifts the average.' },
     { path: '/zero-impact-calculator/', label: 'Zero impact calculator', blurb: 'What one zero does to your grade, and how to recover.' },
   ],
@@ -156,7 +162,7 @@ const extraCreditPage: ToolPageEntry = {
   h1: 'Extra Credit Calculator',
   title: 'Extra Credit Calculator — How Much It Helps',
   metaDescription:
-    'Free extra credit calculator: add bonus points to any test or assignment and see the new grade, the gain, and how many points the next letter needs.',
+    'Free extra credit calculator: add bonus points to any test or assignment and see the new grade, the exact gain, and points needed for the next letter.',
   badge: 'Bonus points',
   intro:
     'An extra credit calculator shows exactly how much bonus points move a grade: how many points extra credit adds, whether it lifts the letter, and how many more points the next letter needs. Enter the points earned, the points possible and the bonus — the calculator adds the bonus to the points earned and leaves the total unchanged.',
@@ -203,6 +209,13 @@ const extraCreditPage: ToolPageEntry = {
         'Extra credit raises the grade, but it only changes the letter when it crosses a boundary. Two bonus points that move a test from 84% to 88% leave the letter at B; one more point would reach 90% and the A. The calculator shows exactly how many points the next letter still needs, so you can tell whether the bonus on offer is enough or whether you need a different plan.',
         'Remember too that bonus points count inside the assignment they belong to. Extra credit on a quiz worth 10% of the course moves the course grade by a tenth of what it moves the quiz. To see the course-level effect, take the new assignment grade to the weighted grade calculator or run the scenario in the what-if grade calculator.',
         'Before accepting extra credit, ask two questions: which grade does it change, and when does it expire? Bonus points on a single test raise that test’s grade; bonus points added to the course total raise the course grade directly, which is worth far more. And some teachers only accept extra credit before a deadline — a bonus that expires before you start it is worth nothing, however generous it looks.',
+      ],
+    },
+    {
+      heading: 'Common extra-credit mistakes',
+      paragraphs: [
+        'Do not add the bonus to both sides of the fraction. Adding 2 bonus points to 42 of 50 as 44 ÷ 52 gives 84.6%, which treats the bonus as extra work you also had to complete. Standard extra credit raises only the numerator: 44 ÷ 50 = 88%. If a teacher instead adds bonus questions to the total possible for everyone, that is a different policy — enter the larger possible total and no bonus.',
+        'Watch the units, too. A bonus of 2% is not 2 points unless the assignment is worth 100 points: on a 50-point test, 2% of the grade is 1 point. And when the bonus pushes the score past the points possible, the cap setting decides what is recorded — 53 of 50 is 106% uncapped, but many gradebooks store it as 100%.',
       ],
     },
   ],
@@ -275,7 +288,7 @@ const dropLowestPage: ToolPageEntry = {
   h1: 'Drop Lowest Score Calculator',
   title: 'Drop Lowest Score Calculator — Raise Your Average',
   metaDescription:
-    'Free drop lowest score calculator: enter your quiz or homework scores and see the average before and after dropping the lowest one or two scores.',
+    'Free drop lowest score calculator: enter your quiz or homework scores to see exactly the average before and after dropping the lowest one or two scores.',
   badge: 'Lowest score dropped',
   intro:
     'A drop lowest score calculator shows what happens when a teacher drops the lowest score in a set: the average before, the average after, and exactly how many points the drop is worth. Enter the scores in one equally-weighted set — quizzes, homework or labs — and choose whether to drop one score or two.',
@@ -322,6 +335,13 @@ const dropLowestPage: ToolPageEntry = {
       paragraphs: [
         'Usually not. The drop is insurance against one bad result, not a free pass: if you skip one assignment and then score low on another, the low score you actually earned is the one that stays, and the skipped zero is the one that gets dropped — the same outcome as if you had attempted both and done badly on one. Skipping also gives up the practice and the feedback.',
         'There is one honest exception: when a deadline genuinely cannot be met and the syllabus says the lowest score is dropped whatever its cause, the drop limits the damage. Even then, the dropped score is the lowest one — a zero from skipping — so any other low score still counts. Attempt the work when you can; let the drop cover the result you could not control.',
+      ],
+    },
+    {
+      heading: 'Edge cases: unequal points, ties and single scores',
+      paragraphs: [
+        'Drop the lowest percentage, not the fewest points, when assignments have different totals. Scores of 9 of 10 (90%), 40 of 50 (80%) and 18 of 20 (90%) average 86.7%; dropping the 80% leaves 90%. Dropping the 9-point score instead, just because 9 is the smallest point count, removes a 90% and lowers the result. Convert each score to a percentage first, then drop.',
+        'Ties change nothing about the method: if two scores share the lowest value, dropping one of them is the whole policy unless the syllabus says both go. A set with only one score cannot drop it and still have an average, and an excused assignment is normally removed from the set before the drop is chosen — it is not a zero waiting to be dropped.',
       ],
     },
   ],
@@ -447,6 +467,13 @@ const zeroImpactPage: ToolPageEntry = {
         'The lesson is practical: never leave work blank. Partial credit, a rushed attempt, or a late submission with a penalty almost always beats a zero, because a zero contributes nothing while any score contributes something. If the work is already missed, ask about a makeup — many teachers would rather grade a late attempt than record a zero.',
       ],
     },
+    {
+      heading: 'Use the course weight, not the category weight',
+      paragraphs: [
+        'The most common zero-impact mistake is entering a whole category weight for one missed item inside it. If quizzes together are 20% of the course and there are five equal quizzes, one missed quiz is 4% of the course, not 20%. At an 88% average that zero leaves 88 × 0.96 = 84.5%, a loss of about 3.5 points — painful, but not the 70.4% that entering 20% would predict.',
+        'Two more checks before you panic: if the zero is already included in the average you entered, do not apply it a second time; and an excused or incomplete mark is not a zero at all, because the work is removed or finished later rather than scored at nothing. Enter only a recorded zero, at its true share of the course grade.',
+      ],
+    },
   ],
   example: {
     heading: 'Worked example: 88% average, missed work worth 15%',
@@ -519,7 +546,7 @@ const pointsNeededPage: ToolPageEntry = {
   h1: 'Points Needed for an A Calculator',
   title: 'Points Needed for an A Calculator — Exact Score',
   metaDescription:
-    'Free points needed calculator: enter the points you have banked and the next test’s points to see the exact score you need for an A, B, C or D.',
+    'Free points needed for an A calculator: enter banked points and the next test’s points to see exactly the score needed for an A, B, C or D grade today.',
   badge: 'Target: A',
   intro:
     'A points needed for an A calculator tells you the exact score the next assessment needs: enter the points you have banked, the points they were out of, and how many points the next test or assignment is worth, and it solves for the score that lands you on an A — and shows the same answer for every other target grade.',
@@ -565,6 +592,13 @@ const pointsNeededPage: ToolPageEntry = {
       paragraphs: [
         'A required score is only useful if it turns into revision. If the A needs 95% and your recent tests sit near 80%, the plan is not to hope for 95% — it is to check the next target down, earn points on smaller work first, or ask about extra credit, which adds points to the banked total and lowers every required score at once.',
         'And when the next assessment is not the last one, run the numbers again after each result. Every new score changes the banked total, and the required score for the target falls with every point earned. The what-if grade calculator is the companion for that longer view: it shows what each possible score on the remaining work does to the final grade.',
+      ],
+    },
+    {
+      heading: 'Already secured, and rounding the answer up',
+      paragraphs: [
+        'A secured target looks like this: 380 of 400 points banked, a next test worth 50 points, and an 80% target. The formula gives (0.80 × 450 − 380) ÷ 50 = −40%, and even a zero on the test leaves 380 ÷ 450 = 84.4%. The negative answer is not an error; it is proof the banked points already carry the target. Minimum-score or attendance rules can still apply, so secured describes the arithmetic, not permission to skip.',
+        'Round a required score up, never to the nearest point. A requirement of 95.5 points on a 100-point test means 95 points falls short, so the usable target is 96. The opposite mistake is aiming for the target percentage on the next test alone: scoring 90% on the next 100 points in the worked example gives (355 + 90) ÷ 500 = 89%, one point below the A — which is why the required score is 95%, not 90%.',
       ],
     },
   ],
@@ -645,7 +679,7 @@ const semesterGradePage: ToolPageEntry = {
   h1: 'Semester Grade Calculator',
   title: 'Semester Grade Calculator — Quarters & Terms',
   metaDescription:
-    'Free semester grade calculator: combine quarter or term grades with their weights into one semester grade — and see what the remaining terms need.',
+    'Free semester grade calculator: combine quarter or term grades with their weights into one semester grade, and see exactly what the remaining terms need now.',
   badge: 'Quarters & terms',
   intro:
     'A semester grade calculator combines the grades from each quarter or term — with each term’s own weight — into one final semester grade. Enter each term’s grade and weight, and leave a future term blank, and the calculator shows the semester grade so far plus the score the remaining terms need for an A, B or C.',
@@ -677,7 +711,7 @@ const semesterGradePage: ToolPageEntry = {
       heading: 'Terms that have not happened yet',
       paragraphs: [
         'A term with no grade yet is left out of the average — and that distinction matters enormously. With three quarters at 88, 91 and 84, the grade so far is 87.67%. Counting the ungraded fourth quarter as a zero would give (88 + 91 + 84 + 0) ÷ 4 = 65.75%, a grade that suggests failure where none exists.',
-        'The calculator therefore treats a blank grade as “not yet graded”: it averages only the graded terms and renormalises their weights. The result is the grade so far, labelled as such, with the ungraded weight shown beside it.',
+        'The calculator therefore treats a blank grade as “not yet graded”: it averages only the graded terms and renormalizes their weights. The result is the grade so far, labeled as such, with the ungraded weight shown beside it.',
       ],
     },
     {
@@ -692,6 +726,13 @@ const semesterGradePage: ToolPageEntry = {
       paragraphs: [
         'A semester grade is a percentage; a semester GPA converts each course’s letter to grade points and weights them by credit hours. The same 87.67% is a B on the standard scale, worth 3.0 grade points per course before credits are applied — so the two numbers describe the same performance in different units.',
         'Use this calculator when the question is “what is my semester grade?” and the semester GPA calculator when the question is “what is my GPA?” Those term grades feed straight into that GPA calculation: take each course’s letter from the letter grade calculator, then combine letters and credits there.',
+      ],
+    },
+    {
+      heading: 'Impossible and secured targets, and weights that do not sum to 100',
+      paragraphs: [
+        'The remaining-term requirement can land outside 0–100%, and both ends mean something. From 87.67% over three quarters, a 92% semester target needs (92 × 100 − 87.67 × 75) ÷ 25 = 105% in the last quarter, so it is impossible even with a perfect term; the ceiling is 90.75%. A 65% target needs −3%, so it is already secured. Read any requirement above 100 as a signal to re-target, not as a score to aim for.',
+        'Weights do not have to sum to 100 for the average to work, because the formula divides by the total weight entered. Terms of 88% weighted 40 and 92% weighted 50 give (88 × 40 + 92 × 50) ÷ 90 = 90.2%. Dividing by 100 instead would report 81.2% and invent a missing term. Enter the syllabus weights as printed, and let the division normalize them.',
       ],
     },
   ],
@@ -727,7 +768,7 @@ const semesterGradePage: ToolPageEntry = {
     {
       question: 'Is a blank quarter the same as a zero?',
       answer:
-        'No — and treating it as one is the most common semester-grade mistake. A blank quarter is not graded yet, so it is left out and the weights renormalise; a zero is a graded result that counts. Counting a future quarter as zero would drag 87.67% down to 65.75% for no reason.',
+        'No — and treating it as one is the most common semester-grade mistake. A blank quarter is not graded yet, so it is left out and the weights renormalize; a zero is a graded result that counts. Counting a future quarter as zero would drag 87.67% down to 65.75% for no reason.',
     },
     {
       question: 'What is the difference between a semester grade and semester GPA?',

@@ -49,46 +49,64 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
     imageAlt:
       'Hand pressing a pocket calculator beside a syllabus listing weighted grade percentages.',
     blocks: [
-      title('Grade Calculator: How to Calculate a Grade from Points'),
+      title('Weighted Grade Calculator: Your Course Grade from Syllabus Weights'),
       p(
         'A ',
-        ['grade calculator', true],
-        ' turns points earned and points possible into a percentage and a letter grade. Enter a score, read the percentage, and use the EZ grader chart when the whole test is counted by questions.',
+        ['weighted grade calculator', true],
+        ' builds one course grade from categories that count for different shares of the total. Enter each category average with its syllabus weight — homework, quizzes, tests, a final — and you get the course percentage and letter grade. Use it when the syllabus lists weights; for one test, use the test grade calculator instead.',
       ),
 
-      h2('How to Calculate a Grade from Points'),
+      h2('How a weighted course grade is calculated'),
       p(
-        'A grade from points follows one idea: divide what you earned by what was possible, then read the letter from your scale. The steps below work for any test or paper, on paper or in the calculator.',
+        'Multiply each category average by its weight, add the products, then divide by the total weight you entered: course grade = (score × weight + score × weight + …) ÷ total weight. A category weighted 50% moves the result five times as much as one weighted 10%, however many assignments each contains.',
       ),
-      h3('How do I calculate my grade from points?'),
       ol(
-        'Enter the points earned and the points possible for the work — for example, 42 out of 50.',
-        'Divide the points earned by the points possible and multiply by 100 to get the percentage.',
-        'Match the percentage to your grading scale to read the letter grade.',
+        'Copy the categories and weights from the syllabus grading section, exactly as printed.',
+        'Average the work inside each category first, then enter that average as the category score.',
+        'Read the weighted percentage and letter; each row shows how many course points that category contributes.',
       ),
       p(
-        'Example: 42 out of 50 gives 42 ÷ 50 × 100 = ',
-        ['84.0%', true],
-        ', which is a B on the standard scale.',
-      ),
-
-      h2('From points to a letter grade'),
-      p(
-        'Once you have the percentage, the letter follows from the scale your school uses. On the standard scale, 90% and above is an A, 80% a B, 70% a C and 60% a D, with anything below 60% an F. On the plus/minus scale the bands split further: 87% is a B+, 90% is an A- and 93% is an A, so the same percentage can carry a different letter depending on the scale. Check your syllabus for the cutoffs your school applies, and use the letter grade calculator to see the full scale and the GPA points behind each letter.',
+        'Worked example: homework averages 85% at weight 20, quizzes 90% at weight 30 and tests 78% at weight 50. The course grade is (85 × 20 + 90 × 30 + 78 × 50) ÷ 100 = ',
+        ['83.0%, a B', true],
+        '. Tests contribute 39.0 of those points, quizzes 27.0 and homework 17.0 — which is why raising the test average helps most.',
       ),
 
-      h2('Grade one test or a whole stack'),
+      h2('Work still to come: omit it, do not zero it'),
       p(
-        'For a single paper, enter its points earned and points possible and read the percentage and letter. When every question on a test counts the same, the EZ grader chart is faster: pick the number of questions once and read every score off the chart instead of dividing per paper. Use the chart for a whole stack of papers from the same test, and the calculator when questions carry different point values or when you are combining several pieces of work.',
+        'Mid-term, some categories have no scores yet. Leave those rows out and the calculator divides by the weights entered so far, giving your standing on graded work. Entering 0% for a final you have not taken treats it as failed and understates the grade badly. The same rule applies inside a category: an excused assignment is removed, a missing one that earned a zero stays in.',
+      ),
+      p(
+        'Weights do not have to total 100. Weights of 20, 30 and 40 give the same result as 22.2, 33.3 and 44.4 because only the ratios matter. If your entered weights total far from the syllabus total, though, a category is probably missing — check before trusting the letter.',
       ),
 
-      h2('What to do next'),
+      h2('Weighted mode or points mode?'),
       p(
-        'If your course is split into weighted categories, build the course percentage with the ',
+        'Check the syllabus wording. Percentages beside categories mean Weighted (%) mode. A course graded by adding every point earned and dividing by every point possible needs Points mode, where a 200-point exam naturally outweighs a 10-point quiz. Mixing the two — weighting categories and also pooling their raw points — double-counts size and gives a number no syllabus would produce. The ',
+        ['points grade calculator', 'link', '/points-grade-calculator/'],
+        ' shows the pooled-points method on its own.',
+      ),
+
+      h2('Common weighting mistakes'),
+      ul(
+        'Averaging category percentages equally: 85, 90 and 78 average 84.3%, but weighted 20/30/50 they give 83.0%.',
+        'Typing a weight as 0.20 in a formula that expects 20, or the reverse, shrinking one category to almost nothing.',
+        'Rounding each category before weighting, which can push the total across a letter cutoff.',
+        'Counting extra credit twice — once inside a category average and again as its own weighted row.',
+        'Forgetting a dropped lowest score, which changes the category average before any weight is applied.',
+      ),
+
+      h2('Where to go next'),
+      p(
+        'To see how one category average is built from its assignments, use the ',
         ['category grade calculator', 'link', '/category-grade-calculator/'],
-        '. If you need to know the score required on the final exam, use the final exam grade calculator. If a single test carries bonus points or a penalty, use the test grade calculator. And when the whole test is counted by questions, the EZ grader chart on the homepage lists every score at once.',
+        '. For an equal-weight mean of scores, the ',
+        ['average grade calculator', 'link', '/average-grade-calculator/'],
+        ' is the right tool. To work backwards to the score a final must reach, open the ',
+        ['final exam grade calculator', 'link', '/final-exam-grade-calculator/'],
+        ', and to check the cutoffs behind the letter, see the ',
+        ['letter grade calculator', 'link', '/letter-grade-calculator/'],
+        '.',
       ),
-
     ],
   },
 
@@ -199,23 +217,30 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
         'If the result is above 100%, talk to your instructor early rather than after the exam.',
       ),
 
-      h2('Other Names for the Final Exam Solver'),
+      h2('Common Mistakes When Solving for a Final Score'),
       p(
-        'Students look for this tool under many names, and they all describe the same calculation. A final test calculator and a finals score calculator both solve for the exam score; a finals exam calculator, a test final calculator and a final calculator exam search land on the same page. An online final exam calculator like this one works in any browser, including on a phone in the library.',
+        'Enter the grade before the final, not a gradebook average that already counts the ungraded final as a zero. That placeholder zero pulls the current grade down and inflates the required score. If your gradebook includes one, rebuild the current grade from the graded categories with the ',
+        ['weighted grade calculator', 'link', '/grade-calculator/'],
+        ' first.',
       ),
       p(
-        'Some people think of it as a final grade calculator with exam weighting, others as a final test grade calculator, a final test score calculator or a final score calculator for a single class. Anyone who types grade calculator final exam, exam final grade calculator or exam score calculator is after the same thing: the number to aim for on the last paper.',
+        'Use the exam weight from your own syllabus, and convert points before entering them: a 100-point final in a 600-point course is a 16.7% weight, not 100. Aiming for the target percentage on the exam itself is the other classic slip — at 84% with a 25% final, scoring 80% on the exam finishes the course at 83%, because the required score for an 80% course grade is 68%, not 80%.',
+      ),
+      h2('Which Planning Tool Fits Your Question?'),
+      ul(
+        'One class, one target, one exam left: this final exam grade calculator.',
+        'Several classes in the same finals week: the final grade planner ranks every required score together.',
+        'A guessed score instead of a target: the what-if grade calculator shows the course grade each score produces.',
+        'Points banked instead of percentages: the points needed for an A calculator solves from your point total.',
       ),
       p(
-        'Questions about passing lead to the exam pass calculator and exam calculator percentage views, which are the same formula with the pass mark as the target. A final exam percentage calculator, a final exam calculator grade or an exam mark calculator simply reports that result in percent. A weighted exam calculator is the right label when the exam is only one of several weighted parts, and a grading calculator final stage adds the letter at the end.',
-      ),
-
-      h2('How to Calculate Your Final Exam Result'),
-      p(
-        'To calculate final exam outcomes, work out the course total twice: once with the lowest exam score a student might get, and once with the highest. The gap between the two is the real range of the course grade, and it is often smaller than expected. A quiz-heavy course with a 15% exam moves the course grade by only 0.15 points for each exam point.',
-      ),
-      p(
-        'Students who want to calculate my final standing before results are posted can do the same in reverse once the course grade appears. The final percentage of the course is the weighted total of every category, so a posted grade, the current grade and the exam weight are enough to recover the exam score.',
+        'Open the ',
+        ['final grade planner', 'link', '/final-grade-planner/'],
+        ' for all your classes, the ',
+        ['what-if grade calculator', 'link', '/what-if-grade-calculator/'],
+        ' for scenarios, or the ',
+        ['points needed for an A calculator', 'link', '/points-needed-for-an-a-calculator/'],
+        ' when your gradebook counts points. Each tool uses the same weighted-average math; they differ only in which unknown you ask for.',
       ),
     ],
   },
@@ -372,6 +397,21 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       p(
         'That distinction matters when a teacher drops a lowest quiz or averages several assessments. A short quiz can swing wildly from week to week without proving that understanding changed by the same amount. Before reacting to one percentage, check the denominator and the weight of the assessment in the course grade.',
       ),
+      h2('Common test-grading mistakes'),
+      p(
+        'Dividing by the questions attempted instead of the questions set inflates the score: 40 correct out of 45 attempted on a 50-question test is 80%, not 88.9%, unless the unattempted questions were excused. Adding bonus points to both the earned and possible totals is the second slip — bonus normally raises only the earned side, which is how a score can pass 100%.',
+      ),
+      p(
+        'For a short quiz graded by misses, use the ',
+        ['quiz grade calculator', 'link', '/quiz-grade-calculator/'],
+        '. For rubric totals with unequal item values, the ',
+        ['points grade calculator', 'link', '/points-grade-calculator/'],
+        ' keeps the denominator honest. Once you have the percent, the ',
+        ['letter grade calculator', 'link', '/letter-grade-calculator/'],
+        ' shows the letter on both common scales, and the ',
+        ['weighted grade calculator', 'link', '/grade-calculator/'],
+        ' shows what the test does to the course grade.',
+      ),
     ],
   },
 
@@ -469,6 +509,21 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       h2('Curved Grades and the Gradebook'),
       p(
         'After curving, enter the curved scores in the weighted grade calculator to see course grades, and check the cutoffs behind each letter with the letter grade calculator. Teachers can compare all five curves on the same class before posting grades, and students in high school or college can paste the scores they know to estimate the effect. The official curve is always the instructor’s decision.',
+      ),
+      h2('Edge cases: small classes, ties at the cap, curving twice'),
+      p(
+        'A bell curve on a class of five is mostly noise: one outlier stretches the standard deviation and moves everyone else. Flat points or a target average behave predictably at that size. Capping at 100 creates ties — raw 97 and 99 both become 100 after a flat +5 — so decide whether rank at the top still matters before capping. And curve once, on raw scores: curving an already curved set compounds the lift and no longer matches the announced rule.',
+      ),
+      p(
+        'Before curving, check the class spread with the ',
+        ['average grade calculator', 'link', '/average-grade-calculator/'],
+        ' or the class average tools, grade a single paper with the ',
+        ['test grade calculator', 'link', '/test-grade-calculator/'],
+        ', then carry curved scores into the ',
+        ['weighted grade calculator', 'link', '/grade-calculator/'],
+        ' and confirm letters on the ',
+        ['letter grade calculator', 'link', '/letter-grade-calculator/'],
+        '.',
       ),
     ],
   },
@@ -648,6 +703,21 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       p(
         'Transfer records add another layer because the receiving school may preserve the sending school’s letter while discarding its percentage. That is not evidence that the percentage was wrong. It means the letter is the portable record and the percentage belonged to a local scale that does not travel with the credit.',
+      ),
+      h2('Common letter-grade mistakes'),
+      p(
+        'Treating a midpoint as a real score is the most frequent error: a B recorded as 85% for a transfer form may have been anywhere from 80% to 89.99%. Rounding before converting is the second: 89.5% is a B on the standard scale unless the school rounds to 90 first, and that policy, not the calculator, decides. Finally, an A+ is worth 4.0 at most schools, not 4.3 — entering 4.3 inflates a GPA the registrar will not recognise.',
+      ),
+      p(
+        'Start from points with the ',
+        ['test grade calculator', 'link', '/test-grade-calculator/'],
+        ' or the ',
+        ['points grade calculator', 'link', '/points-grade-calculator/'],
+        ', build the course percent in the ',
+        ['weighted grade calculator', 'link', '/grade-calculator/'],
+        ', then combine letters and credits in the ',
+        ['GPA calculator', 'link', '/gpa-calculator/'],
+        '.',
       ),
     ],
   },

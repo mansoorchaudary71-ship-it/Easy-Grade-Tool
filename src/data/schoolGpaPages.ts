@@ -3,7 +3,7 @@ import type { ToolPageEntry } from './toolPages';
 
 /**
  * High-school and college GPA pages. Worked examples are computed with
- * calculateWeightedGpa — the same maths the weighted GPA tool uses — so the
+ * calculateWeightedGpa — the same math the weighted GPA tool uses — so the
  * numbers on the page can never disagree with the calculator.
  */
 
@@ -15,12 +15,14 @@ const HS_COURSES = [
   { name: 'Spanish II', letter: 'A', credits: 1, level: 'regular' as const },
 ];
 
+// Deliberately different courses/credits from the semester GPA example
+// (15 credits, 3.60) so the two pages do not repeat the same worked set.
 const COLLEGE_COURSES = [
-  { name: 'Biology', letter: 'A', credits: 4, level: 'regular' as const },
-  { name: 'English Composition', letter: 'A-', credits: 3, level: 'regular' as const },
-  { name: 'College Algebra', letter: 'B+', credits: 3, level: 'regular' as const },
-  { name: 'History', letter: 'B', credits: 3, level: 'regular' as const },
-  { name: 'Art', letter: 'A', credits: 2, level: 'regular' as const },
+  { name: 'Chemistry', letter: 'B+', credits: 4, level: 'regular' as const },
+  { name: 'Economics', letter: 'A-', credits: 3, level: 'regular' as const },
+  { name: 'Statistics', letter: 'B', credits: 3, level: 'regular' as const },
+  { name: 'Literature', letter: 'A', credits: 3, level: 'regular' as const },
+  { name: 'Chemistry Lab', letter: 'A', credits: 1, level: 'regular' as const },
 ];
 
 const hsResult = calculateWeightedGpa(HS_COURSES, DEFAULT_BONUS)!;
@@ -57,16 +59,15 @@ export function buildHighSchoolGpaPage(): ToolPageEntry {
     h1: 'High School GPA Calculator',
     title: 'High School GPA Calculator — Weighted & Unweighted',
     metaDescription:
-      'Free high school GPA calculator: enter courses with regular, honors and AP levels to see weighted and unweighted GPA side by side, on the 4.0 scale.',
+      'Free high school GPA calculator: enter courses at regular, honors and AP levels to see your weighted and unweighted GPA side by side on the 4.0 scale.',
     badge: 'High school GPA',
-    intro: `High school GPA comes in two versions: unweighted (every A is 4.0, whatever the course) and weighted (honors and AP courses earn bonus points). The example below gives ${hsResult.unweighted.toFixed(2)} unweighted and ${hsResult.weighted.toFixed(2)} weighted — enter your own courses and the calculator shows both, with the bonus values your school uses.`,
+    intro: `This high school GPA calculator shows both versions of a school GPA: unweighted (every A is 4.0, whatever the course) and weighted (honors and AP courses earn bonus points). The example below gives ${hsResult.unweighted.toFixed(2)} unweighted and ${hsResult.weighted.toFixed(2)} weighted — enter your own courses and the calculator shows both, with the bonus values your school uses.`,
     keywords: [
       'high school gpa calculator',
       'weighted high school gpa calculator',
-      'unweighted gpa calculator',
-      'ap gpa calculator',
-      'honors gpa calculator',
+      'unweighted high school gpa',
       'high school weighted gpa',
+      'calculate high school gpa',
     ],
     featureList: [
       'Regular, honors and AP course levels',
@@ -86,7 +87,7 @@ export function buildHighSchoolGpaPage(): ToolPageEntry {
       {
         heading: 'Weighted vs unweighted: which do colleges see?',
         paragraphs: [
-          'Usually both. Your transcript normally shows the school’s own GPA, and many colleges recompute an unweighted GPA from your letter grades so applicants from different weighting systems compare fairly. A weighted GPA above 4.0 signals course rigor; an unweighted GPA signals raw grades. Neither alone tells the whole story, which is why this calculator shows both side by side.',
+          'Usually both. Your transcript normally shows the school’s own GPA, and many colleges recompute an unweighted GPA from your letter grades so applicants from different weighting systems compare fairly. A weighted GPA above 4.0 signals course rigor; an unweighted GPA signals raw grades. Neither alone tells the whole story, which is why this calculator shows both side by side. The [weighted vs unweighted GPA guide](/weighted-vs-unweighted-gpa/) explains which figure to report, and the [weighted GPA calculator](/weighted-gpa-calculator/) lets you set each bonus separately.',
         ],
         bullets: [
           'Unweighted GPA: pure grades, capped at 4.0.',
@@ -97,19 +98,26 @@ export function buildHighSchoolGpaPage(): ToolPageEntry {
       {
         heading: 'High school GPA without credit hours',
         paragraphs: [
-          'Most high school courses carry equal weight — one credit each — so the calculator treats every course as one credit by default. If your school weights a course differently (a double-period lab, for example), change its credit value and the average follows the same quality-points maths as a college GPA.',
+          'Most high school courses carry equal weight — one credit each — so the calculator treats every course as one credit by default. If your school weights a course differently (a double-period lab, for example), change its credit value and the average follows the same quality-points math as a [college GPA](/college-gpa-calculator/).',
         ],
       },
       {
         heading: 'AP, IB and dual enrollment',
         paragraphs: [
-          'AP and IB courses are the usual source of weighting bonuses, and the calculator treats them the same way: pick the AP level for AP and IB courses and the bonus applies. Dual enrollment is different — those are real college courses taken during high school, so they often appear on both a high school transcript and a future college transcript. How the bonus applies to them is set by the high school, and whether the college counts them again is set by the college, so confirm both before assuming either.',
+          'AP and IB courses are the usual source of weighting bonuses, and the calculator treats them the same way: pick the AP level for AP and IB courses and the bonus applies. Dual enrollment is different — those are real college courses taken during high school, so they often appear on both a high school transcript and a future college transcript. How the bonus applies to them is set by the high school, and whether the college counts them again is set by the college, so confirm both before assuming either. IB scores on the 1–7 scale need converting first — the [IB score to GPA converter](/ib-score-to-gpa-converter/) shows the published tables, since the IB publishes no official conversion.',
         ],
       },
       {
         heading: 'Class rank and the weighted GPA',
         paragraphs: [
           'Where a school reports class rank, it usually ranks on the weighted GPA, because that is the figure that rewards harder courses. That also means rank depends on the cohort: the same weighted GPA can rank differently in a class full of AP students than in one with few. Some schools have stopped ranking entirely for exactly that reason, reporting deciles or nothing at all. Rank is a comparison inside one school, never a national measure.',
+        ],
+      },
+      {
+        heading: 'Common mistakes and edge cases',
+        paragraphs: [
+          'The frequent errors are using another district’s bonus table, entering quarter or progress grades as final courses, and quoting a weighted GPA without its scale. Edge cases need the school handbook: an A+ valued at 4.3 at some schools lifts the unweighted figure above 4.0; pass/fail electives normally stay out of both GPAs; and a repeated course counts once or twice depending on the replacement policy. Half-credit semester courses should be entered at half credit, not rounded up to a full course.',
+          'When the calculator and the transcript disagree, compare course levels and credits row by row before changing bonuses. Then check the unweighted figure against the [GPA calculator](/gpa-calculator/) — if the unweighted numbers match, the difference is in the bonus table, not the grades.',
         ],
       },
       {
@@ -148,7 +156,7 @@ export function buildHighSchoolGpaPage(): ToolPageEntry {
       {
         question: 'Can weighted GPA go above 4.0?',
         answer:
-          'Yes. Because AP courses can count as 5.0, a student with mostly AP As can hold a weighted GPA above 4.0 — sometimes above 5.0 on a 5.0 scale. Unweighted GPA never exceeds 4.0.',
+          'Yes. Because AP courses can count as 5.0, a student with mostly AP As can hold a weighted GPA above 4.0, up to 5.0 with a 1.0 bonus on every course. Unweighted GPA stays at or below 4.0 unless the school values A+ above 4.0.',
       },
       {
         question: 'Do colleges use weighted or unweighted GPA?',
@@ -186,7 +194,7 @@ export function buildCollegeGpaPage(): ToolPageEntry {
     metaDescription:
       'Free college GPA calculator: enter courses, letter grades and credit hours to get your semester GPA on the 4.0 scale, then combine it into a cumulative GPA.',
     badge: 'College GPA',
-    intro: `College GPA is credit-weighted: a 4-credit course moves your GPA more than a 2-credit one with the same grade. The example below totals ${collegeResult.totalCredits} credits for a GPA of ${collegeResult.unweighted.toFixed(2)}. Enter your own courses and credits, then add your previous GPA and credits for the cumulative figure.`,
+    intro: `This college GPA calculator is credit-weighted: a 4-credit course moves your GPA more than a 1-credit lab with the same grade. The example below totals ${collegeResult.totalCredits} credits for a GPA of ${collegeResult.unweighted.toFixed(2)}. Enter your own courses and credits, then add your previous GPA and credits for the cumulative figure.`,
     keywords: [
       'college gpa calculator',
       'university gpa calculator',
@@ -218,13 +226,13 @@ export function buildCollegeGpaPage(): ToolPageEntry {
       {
         heading: 'Semester GPA vs cumulative GPA',
         paragraphs: [
-          'The semester GPA describes one term. The cumulative GPA describes your whole record, and it moves slowly once you have many credits banked: a single strong semester lifts a first-year cumulative a lot and a final-year cumulative only a little. If your cumulative is below a goal (a scholarship, a program cutoff, good standing), the semester GPA you need is higher than the goal itself — work backwards from the cumulative calculator before the semester starts.',
+          'The semester GPA describes one term. The cumulative GPA describes your whole record, and it moves slowly once you have many credits banked: a single strong semester lifts a first-year cumulative a lot and a final-year cumulative only a little. If your cumulative is below a goal (a scholarship, a program cutoff, good standing), the semester GPA you need is higher than the goal itself — work backwards with the [cumulative GPA calculator](/cumulative-gpa-calculator/) before the semester starts.',
         ],
       },
       {
         heading: 'What college GPA do you need?',
         paragraphs: [
-          'It depends on the goal, and the honest answer is that thresholds differ: many schools set good standing around 2.0, many scholarships and programs ask for 3.0 or higher, and competitive graduate programs often look for 3.5 and above. Check your catalog and your program’s page rather than trusting a single number — then use the target-GPA solver on the cumulative calculator to see what each future semester must deliver.',
+          'It depends on the goal, and the honest answer is that thresholds differ: many schools set good standing around 2.0, many scholarships and programs ask for 3.0 or higher, and competitive graduate programs often look for 3.5 and above. Check your catalog and your program’s page rather than trusting a single number — then use the [target GPA calculator](/target-gpa-calculator/) to see what each future semester must deliver.',
         ],
       },
       {
@@ -238,6 +246,13 @@ export function buildCollegeGpaPage(): ToolPageEntry {
         paragraphs: [
           'An incomplete grade is a placeholder, not a result: most catalogs give a deadline — often the end of the following term — after which the incomplete converts to an F or another default grade if the missing work never arrives. Until it resolves, advisors usually treat it as zero in planning even when the transcript does not, because a converted F lands in the cumulative average with full credit weight.',
           'Repeating a course is the other lever students reach for, and its value depends entirely on the forgiveness rule. Under grade replacement, only the newer attempt counts and a repeated F-to-B can repair a semester; under averaging, both attempts stay and the same repeat buys roughly half as much. Some schools cap how many credits can be forgiven, restrict replacement to grades below a C, or keep the original grade visible for graduate-school recalculation. Read the repeat policy before re-enrolling — the calculator above can model either rule by including the course once (replacement) or twice (averaging).',
+        ],
+      },
+      {
+        heading: 'Common mistakes: credits, A+ and rounding',
+        paragraphs: [
+          'Averaging letters without credits is the most common college error, followed by leaving pass/fail credits in the denominator and counting a repeated course twice under a replacement policy. An A+ is 4.0 points on the scale used here; at schools that value A+ at 4.3, a straight-A term reads above 4.0 and will not match this calculator until that value is used. Rounding each course before averaging is a quieter trap — keep full precision and round only the final GPA to two decimals.',
+          'For one term in isolation, the [semester GPA calculator](/semester-gpa-calculator/) shows the same credit weighting without the cumulative step. For a goal across future terms, the [target GPA calculator](/target-gpa-calculator/) works backwards from the cumulative figure you need.',
         ],
       },
       {
@@ -259,13 +274,13 @@ export function buildCollegeGpaPage(): ToolPageEntry {
         { label: 'Semester GPA', value: collegeResult.unweighted.toFixed(2) },
       ],
       takeaway:
-        'Credit hours decide the result: the 4-credit A contributes more than the 2-credit A. Swap any grade or credit value and the GPA follows the same formula.',
+        'Credit hours decide the result: the 4-credit B+ in Chemistry contributes 13.2 quality points, more than the 1-credit A in the lab at 4.0. Swap any grade or credit value and the GPA follows the same formula.',
     },
     faqs: [
       {
         question: 'How do I calculate my college GPA?',
         answer:
-          'Multiply each course’s grade points by its credit hours, add the quality points, and divide by total credit hours. The semester calculator does exactly this; add prior GPA and credits for the cumulative figure.',
+          'Multiply each course’s grade points by its credit hours, add the quality points, and divide by total credit hours. The calculator above does exactly this for one term; add prior GPA and credits for the cumulative figure, or use the semester GPA calculator for a single term on its own.',
       },
       {
         question: 'What is a good college GPA?',
@@ -275,7 +290,7 @@ export function buildCollegeGpaPage(): ToolPageEntry {
       {
         question: 'Do pass/fail courses affect GPA?',
         answer:
-          'Normally no: pass/fail courses are excluded from both quality points and total credits in GPA maths. If your school counts them differently, its catalog governs.',
+          'Normally no: pass/fail courses are excluded from both quality points and total credits in GPA math. If your school counts them differently, its catalog governs.',
       },
       {
         question: 'Can I raise my cumulative GPA quickly?',

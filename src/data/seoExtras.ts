@@ -416,62 +416,26 @@ function curveExtras(): SeoExtra {
 
 /* ---------- GPA family ---------- */
 function gpaToLetterExtras(): SeoExtra {
-  const pts = (4 * 4.0 + 3 * 3.0) / 7;
   return {
-    sections: [
-      {
-        heading: 'GPA Quality Points Chart',
-        paragraphs: [
-          'Every letter carries grade points, and multiplying those points by the credit hours gives quality points. A GPA quality points chart is the lookup behind every GPA calculation: A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0.0, with 0.3 or 0.33 steps for plus and minus.',
-          `A 4A 3B GPA is a good example. Seven equal-credit courses with four As and three Bs add up to ${4 * 4 + 3 * 3} quality points, and ${4 * 4 + 3 * 3} ÷ 7 = ${f2(pts)}. Someone looking for a GPA to grades calculator is usually after this reverse reading: a GPA of ${f2(pts)} sits between a B+ (3.3) and an A− (3.7).`,
-        ],
-      },
-    ],
     faqs: [
-      faq('What GPA is a 73?', `A 73% is ${letterArt(std(73))} ${std(73)} on the standard scale and ${letterArt(pm(73))} ${pm(73)} on the plus/minus scale, so the usual GPA value is 2.0.`),
-      faq('What would your GPA be with all B’s?', 'A student with all B’s has a 3.0 GPA on the common 4.0 scale, no matter how many courses there are, as long as each B counts 3.0. Mixing in B+ or B− courses moves it a little either way.'),
+      faq('What letter grade is a GPA with all Bs?', 'All Bs give a 3.0 GPA on the common 4.0 scale, however many courses there are, as long as each B counts 3.0 points. Mixing in B+ (3.3) or B- (2.7) courses moves the average a little either way, and the result then sits between two letters rather than on one.'),
     ],
   };
 }
 
 function cumulativeExtras(): SeoExtra {
   return {
-    sections: [
-      {
-        heading: 'How to Calculate Cumulative GPA, Step by Step',
-        paragraphs: [
-          'To calculate cumulative GPA, add up the quality points from every course taken so far (grade points × credits) and divide by the total credits attempted. A cumulative GPA is not the average of semester GPAs unless every semester has the same number of credits.',
-          'A student with 60 credits at a 3.20 GPA holds 192 quality points. Adding 15 credits at a 3.80 adds 57 more, for 249 points over 75 credits, a cumulative GPA of 3.32. That is why a strong semester moves the total less as the credit count grows.',
-        ],
-      },
-    ],
     faqs: [
-      faq('How do you calculate your cumulative GPA?', 'Multiply each course’s grade points by its credits, add all the quality points, then divide by the total credits. The cumulative GPA calculator above does the arithmetic for any number of courses.'),
-      faq('Can a student calculate your cumulative GPA without a transcript?', 'Yes. List every course with its credits and letter, enter them once, and the total updates as courses are added. A transcript is only needed to confirm the figures against the school’s record.'),
-      faq('How to figure your cumulative GPA?', 'Use total quality points ÷ total credits. A transcript often lists both numbers, so the figure can be checked against the registrar’s record.'),
-      faq('How to determine cumulative GPA after a repeated course?', 'Policies differ: some schools replace the old grade, others average both attempts. The school’s repeat policy decides, so the calculator lets a course be edited or removed.'),
-      faq('What is an overall GPA calculator?', 'An overall GPA calculator combines every semester into one number, which is the same thing as the cumulative GPA. Enter each term’s credits and GPA, or the individual courses.'),
+      faq('What is an overall GPA?', 'Overall GPA is another name for cumulative GPA: every term combined, weighted by credits. It is not the average of your semester GPAs unless every semester carried the same number of credits.'),
+      faq('Can I work out my cumulative GPA without a transcript?', 'Yes, if you know your previous cumulative GPA and credits plus this semester’s GPA and credits — those four numbers are all the formula needs. A transcript only matters for confirming the credits your school counts as GPA-bearing, since pass/fail, withdrawn and some transfer credits may be excluded.'),
     ],
   };
 }
 
 function semesterExtras(): SeoExtra {
-  const cur = { gpa: 3.2, credits: 60 };
-  const sem = { gpa: 4.0, credits: 15 };
-  const next = (cur.gpa * cur.credits + sem.gpa * sem.credits) / (cur.credits + sem.credits);
   return {
-    sections: [
-      {
-        heading: 'Projected GPA: What a Strong Semester Can Do',
-        paragraphs: [
-          `A projected GPA calculator answers a planning question: what happens to the cumulative GPA if the next term goes a certain way. With 60 credits at ${cur.gpa.toFixed(2)}, a perfect 4.0 over 15 more credits gives (${f1(cur.gpa * cur.credits)} + ${f1(sem.gpa * sem.credits)}) ÷ ${cur.credits + sem.credits} = ${f2(next)}. Students who want to predict GPA before grades post can run a few what-if semesters this way.`,
-          'The earlier the stage, the bigger the move. A first-year student with 15 credits can change the cumulative GPA much more than a senior with 100.',
-        ],
-      },
-    ],
     faqs: [
-      faq('If I get a 4.0 this semester what will my GPA be?', `It depends on the credits already earned. A 4.0 over 15 credits lifts a 3.20 GPA on 60 credits to ${f2(next)}, as worked out above. Enter the existing credits and GPA and the calculator gives the exact figure.`),
-      faq('How is calculating semester GPA different from cumulative GPA?', 'Calculating semester GPA only uses that term’s courses. The cumulative figure adds every term’s quality points and credits together.'),
+      faq('If I get a 4.0 this semester, what will my cumulative GPA be?', 'It depends on the record behind it. A 4.0 over 15 credits lifts a 3.20 cumulative on 60 credits to 3.36: (192 + 60) ÷ 75. The same perfect term moves a first-year record far more than a final-year one, because the new credits are a larger share of the total.'),
     ],
   };
 }
@@ -481,23 +445,21 @@ function collegeExtras(): SeoExtra {
   return {
     sections: [
       {
-        heading: 'What Counts and What Does Not on a University Transcript',
+        heading: 'What counts and what does not on a university transcript',
         paragraphs: [
-          'University transcripts hold a few entries that behave differently from ordinary letter grades. Pass/fail courses usually earn credit without touching the average, a withdrawal (W) is normally ignored, and an incomplete (I) stays out until the instructor posts a final mark. Transfer credits often arrive without grade points at all, so the GPA that a student sees on a new campus may start from zero even with a full year of credit.',
-          `Credit hours do the heavy lifting. A 4-credit lecture with a 3.7 and a 1-credit lab with a 4.0 combine as (4 × 3.7 + 1 × 4.0) ÷ 5 = ${f2(lab)}, not the plain mean of 3.85. The bigger course pulls the result toward its own grade.`,
+          'University transcripts hold a few entries that behave differently from ordinary letter grades. Pass/fail courses usually earn credit without touching the average, a withdrawal (W) is normally ignored, and an incomplete (I) stays out until the instructor posts a final mark. Transfer credits often arrive without grade points at all, so the GPA a student sees on a new campus may start from zero even with a full year of credit.',
+          `Credit hours do the heavy lifting. A 4-credit lecture graded A- (3.7) and a 1-credit lab graded A (4.0) combine as (4 × 3.7 + 1 × 4.0) ÷ 5 = ${f2(lab)}, not the plain mean of 3.85. The bigger course pulls the result toward its own grade — the same credit weighting the [semester GPA calculator](/semester-gpa-calculator/) applies to one term.`,
         ],
       },
       {
-        heading: 'Honors Cutoffs and Standing',
+        heading: 'Honors cutoffs and academic standing',
         paragraphs: [
-          'Dean’s list and Latin honors are set by each institution, often somewhere between 3.5 and 3.9 depending on the level of distinction and the college. Academic probation commonly begins below 2.0. Because these lines move from school to school, the student handbook is the document to check before planning around a particular number.',
+          'Dean’s list, Latin honors and academic probation lines are set by each institution, and they differ enough that no single cutoff is safe to plan around. Check your catalog or student handbook for the exact GPA each distinction requires, then use the [cumulative GPA calculator](/cumulative-gpa-calculator/) to see how far your current record sits from that line.',
         ],
       },
     ],
     faqs: [
-      faq('How to calculate college GPA?', 'List each course with its credit hours, convert each letter to grade points, multiply, and divide the grand total by the credits attempted. A 4-credit A carries twice the weight of a 2-credit A.'),
-      faq('What is a collegiate GPA calculator?', 'It is a GPA tool built around credit hours, with a semester result and a running cumulative result. Collegiate calculators normally use the unweighted 4.0 scale with optional plus/minus steps.'),
-      faq('Is there a college grade calculator GPA tool for one course?', 'Yes. The weighted grade calculator finds a single course’s percentage and letter, and that letter supplies the grade points for this page.'),
+      faq('How do I calculate a GPA for one college course?', 'One course has a percentage and a letter, not a GPA. The weighted grade calculator finds that course grade from its categories, and the letter then supplies the grade points this page averages across courses.'),
     ],
   };
 }
@@ -505,8 +467,8 @@ function collegeExtras(): SeoExtra {
 function highSchoolExtras(): SeoExtra {
   return {
     faqs: [
-      faq('Is there a GPA calculator for school courses with honors and AP classes?', 'Yes. A gpa calculator school tool needs a level for each course: regular, honors or AP. Many districts add 0.5 or 1.0, but the school’s own table is the one to follow.'),
-      faq('How does a GPA class calculator treat credits?', 'A gpa class calculator multiplies each class’s grade points by its credit weight and divides by the total credits. Most high schools count every full-year class equally, so the credit step often changes nothing.'),
+      faq('Does the calculator handle honors and AP classes?', 'Yes. Set each course to regular, honors or AP level and the bonus you enter for that level is added before averaging. Many districts use +0.5 for honors and +1.0 for AP, but your school’s own table is the one to follow.'),
+      faq('How are credits treated for high school courses?', 'Each course’s grade points are multiplied by its credit value, then divided by total credits. Most high schools count every full-year class as one credit, so the credit step often changes nothing; half-credit semester courses should be entered at 0.5.'),
     ],
   };
 }

@@ -3,6 +3,7 @@ import { GRADING_SCALE_SIZES, aOrAn, gradingScalePath, gradingScaleSlug } from '
 import { SEO_KEYWORDS_BY_PATH } from './seoKeywordMap';
 import {
   SCALE_PLUS_MINUS,
+  SCALE_SEVEN_POINT,
   SCALE_STANDARD,
   bandRanges,
   computeStats,
@@ -68,6 +69,73 @@ function sizeContext(n: number, p: number): string {
 function pickWrongs(n: number): number[] {
   const raw = [0, 1, 2, 3, Math.ceil(n * 0.1), Math.ceil(n * 0.2), Math.ceil(n * 0.3), Math.ceil(n * 0.4)];
   return Array.from(new Set(raw.filter((w) => w >= 0 && w <= n))).sort((a, b) => a - b);
+}
+
+
+/* ---------- run2 group2: unique guidance for sizes 35-100 ---------- */
+/* Content only. Numbers are computed from the same chart math; the format
+   context, rounding note and FAQ angle differ per size so these pages are
+   not copies of each other or of the smaller sizes. The 7-point scale is
+   labeled with its cutoffs (A 93, B 86, C 79, D 72) because district
+   variants exist. */
+interface SizeGuide { heading: string; format: string; faqQ: string; faqA: string }
+const SIZE_GUIDES: Record<number, SizeGuide> = {
+  35: {
+    heading: 'Grading a 35-question unit test',
+    format: 'Thirty-five questions often means a unit test with a few sections, such as 25 multiple-choice items plus 10 short answers. If every item counts the same, each is worth 2.857% and the chart applies as printed. If the short answers carry double weight, count points instead of questions: the test is then worth 45 points, not 35, and a points-based calculation is the honest route.',
+    faqQ: 'Why does one wrong answer on 35 questions drop me almost 3 points?',
+    faqA: 'Because 100 ÷ 35 = 2.857%, so a single miss moves 100% to 97.1%. Three misses still leave an A on the standard scale, but the fourth drops the score to 88.6%, a B. On a 7-point scale (A 93, B 86, C 79, D 72) the A line is tighter: only 2 misses keep an A.',
+  },
+  40: {
+    heading: 'Grading a 40-question chapter test',
+    format: 'Forty questions is a common chapter-test size, and the arithmetic is friendly: each question is exactly 2.5%, so scores land on whole or half percentages (97.5%, 95%, 92.5% and so on) with no rounding debate. A 40-question test marked out of 80 points works the same way, at 2 points per question.',
+    faqQ: 'How many can I miss on 40 questions and still get a B?',
+    faqA: 'Up to 8 wrong on the standard 90/80/70/60 scale: 32 correct is exactly 80%. On the plus/minus scale 8 wrong is a B- (the B band starts at 83%, which allows 6 misses), and on a 7-point scale (A 93, B 86, C 79, D 72) a B allows 5 misses.',
+  },
+  45: {
+    heading: 'Grading a 45-question midterm',
+    format: 'Forty-five questions shows up on midterms that mix formats, for example 30 multiple-choice items, 10 true/false items and 5 short answers. Equal weighting makes each item worth 2.222%. Watch the A line: 4 misses give 91.1% (an A), while 5 misses give 88.9% (a B), so one question crosses the boundary.',
+    faqQ: 'Is 40 out of 45 an A?',
+    faqA: 'No. 40 ÷ 45 × 100 = 88.9%, which is a B on the standard scale and a B+ on the plus/minus scale. An A on 45 questions needs at least 41 correct (91.1%). On a 7-point scale (A 93, B 86, C 79, D 72), 40 of 45 is also a B.',
+  },
+  50: {
+    heading: 'Grading a 50-question exam',
+    format: 'Fifty questions is the easiest size to grade by hand: each question is exactly 2%, so double the number correct to get the percentage. Twenty-five correct is 50%, 40 correct is 80% and 45 correct is 90%. The same shortcut works for a 50-mark paper, where each mark is 2%.',
+    faqQ: 'What is 38 out of 50 as a grade?',
+    faqA: '38 ÷ 50 × 100 = 76%, a C on the standard scale and a C on the plus/minus scale (73-76% is a C, 77% starts C+). On a 7-point scale (A 93, B 86, C 79, D 72) 76% is a D, because that scale sets the C line at 79%.',
+  },
+  60: {
+    heading: 'Grading a 60-question final',
+    format: 'Sixty questions suits a final exam or a two-part test, such as 40 multiple-choice items plus 20 short answers. Each equal item is worth 1.667%. Scores repeat every three questions in a pattern (98.3%, 96.7%, 95%, 93.3%...), so the chart saves repeated division on a long stack of papers.',
+    faqQ: 'How many wrong on 60 questions is still an A?',
+    faqA: 'Up to 6 wrong: 54 correct is exactly 90%. Seven wrong is 88.3%, a B on the standard scale and a B+ on the plus/minus scale. On a 7-point scale (A 93, B 86, C 79, D 72) an A allows 4 misses, since 56 correct is 93.3%.',
+  },
+  75: {
+    heading: 'Grading a 75-question exam',
+    format: 'Seventy-five questions appears on longer finals and some standardized-style practice tests. Each question is worth 1.333%, so the letter changes slowly: 7 misses still leave an A (90.7%) and the eighth miss drops the score to 89.3%, a B. Guessing penalties, where a teacher uses them, change this math and need a points calculation instead.',
+    faqQ: 'What grade is 60 out of 75?',
+    faqA: '60 ÷ 75 × 100 = 80%, exactly a B on the standard scale and a B- on the plus/minus scale (80-82% is B-). On a 7-point scale (A 93, B 86, C 79, D 72) 80% is a C. One more correct answer, 61 of 75, is 81.3%.',
+  },
+  80: {
+    heading: 'Grading an 80-question exam',
+    format: 'Eighty questions is a full-length exam size, often two sections of 40. Each question is worth exactly 1.25%, so percentages land on quarters (98.75%, 97.5%, 96.25%) and the chart rounds them to one decimal. Section weights matter here: if one section counts double, grade by points, not by question count.',
+    faqQ: 'How many can I miss on 80 questions for an A?',
+    faqA: 'Up to 8 wrong on the standard scale: 72 correct is exactly 90%. On the plus/minus scale, an A (93-96%) allows 5 misses and an A+ (97% and above) allows 2. On a 7-point scale (A 93, B 86, C 79, D 72) an A also allows 5 misses.',
+  },
+  100: {
+    heading: 'Grading a 100-question exam',
+    format: 'One hundred questions needs no conversion at all: the number correct is the percentage. Eighty-seven correct is 87%, a B on the standard scale and a B+ on the plus/minus scale. The chart still helps when a teacher uses a 7-point scale (A 93, B 86, C 79, D 72), where the same 87% is a B, or when half points make the total 100 points across fewer questions.',
+    faqQ: 'Is 89 out of 100 an A if my school rounds up?',
+    faqA: 'On the standard 90/80/70/60 scale, 89% is a B (a B+ on the plus/minus scale). Some teachers round 89.5% and above to an A, but 89 of 100 is exactly 89.0%, so there is nothing to round. Only a stated rounding policy in the syllabus changes that answer.',
+  },
+};
+
+function maxWrongOnScale(n: number, scale: typeof SCALE_STANDARD, letter: string): number | null {
+  let best: number | null = null;
+  for (let w = 0; w <= n; w += 1) {
+    if (percentToLetter(roundTo(((n - w) / n) * 100, 1), scale).letter === letter) best = w;
+  }
+  return best;
 }
 
 export function buildQuestionCountPage(n: number): ToolPageEntry {
@@ -180,7 +248,7 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
     });
   }
 
-  return {
+  const entry: ToolPageEntry = {
     slug: gradingScaleSlug(n),
     path: gradingScalePath(n),
     navLabel: `${n} Questions`,
@@ -251,6 +319,20 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
     faqs,
     related,
   };
+  const guide = SIZE_GUIDES[n];
+  if (guide) {
+    const sevenA = maxWrongOnScale(n, SCALE_SEVEN_POINT, 'A');
+    const plusA = maxWrongOnScale(n, SCALE_PLUS_MINUS, 'A+');
+    entry.sections.push({
+      heading: guide.heading,
+      paragraphs: [
+        guide.format,
+        `Scale check for ${n} questions: the standard scale allows ${maxWrong['A']} misses for an A, the plus/minus scale allows ${plusA} misses for an A+ (97% and above), and a labeled 7-point scale (A 93, B 86, C 79, D 72) allows ${sevenA} misses for an A. District 7-point variants exist, so match the cutoffs to your syllabus before printing. Neighboring sizes: ${prev ? `${prev} questions` : 'none below'} and ${next ? `${next} questions` : 'none above'} are linked below.`,
+      ],
+    });
+    entry.faqs.push({ question: guide.faqQ, answer: guide.faqA });
+  }
+  return entry;
 }
 
 /* ---------- index page ---------- */
@@ -450,9 +532,9 @@ export function buildAverageGradePage(): ToolPageEntry {
     navLabel: 'Average Grade',
     h1: 'Average Grade Calculator',
     title: 'Average Grade Calculator: Mean, Median & Letter Grade',
-    metaDescription: 'Paste your scores to get the average grade, the median, the highest and lowest score, and the letter grade. Works for tests, quizzes and assignments.',
+    metaDescription: 'Free average grade calculator: paste scores to get the mean, median, highest and lowest score and the letter grade for tests, quizzes and assignments.',
     badge: 'Mean and median',
-    intro: 'Enter your scores separated by commas, spaces or new lines. You get the average percentage, the median, the highest and lowest score and the letter grade on your chosen scale.',
+    intro: 'An average grade is the mean of scores that count equally: add them up and divide by how many there are. Paste scores separated by commas, spaces or new lines to get the mean, median, highest and lowest score and the letter grade.',
     keywords: ['average grade calculator', 'calculate average grade', 'mean of test scores', 'average of my grades'],
     featureList: ['Mean, median, highest and lowest score', 'Letter grade on standard or plus/minus scale', 'Flags values it cannot read instead of ignoring them'],
     sections: [
@@ -494,6 +576,13 @@ export function buildAverageGradePage(): ToolPageEntry {
         heading: 'What score lifts your average to a target?',
         paragraphs: [
           'Multiply the target by the number of scores you will have, then subtract the total you already hold. From 438 points across five tests, an 88% average after six tests needs 88 × 6 − 438 = 90 on the sixth. A 90% average would need 102, which is out of reach without extra credit, so you would have to plan across several tests.',
+        ],
+      },
+      {
+        heading: 'Common averaging mistakes',
+        paragraphs: [
+          'Averaging percents from unequal totals without noticing: 90% on a 10-point quiz and 60% on a 50-point test average 75% equally, but pool to 39 out of 60, or 65%. Equal weighting is correct only when the syllabus counts each assessment once. Including an excused absence as 0 is the other classic slip — scores of 88, 92 and an excused absence average 90%, while entering the absence as zero gives 60%.',
+          'A letter grade cannot be averaged directly either. Convert each letter to its percent range midpoint or GPA points first, and remember the midpoint is an estimate: two B grades could be 80% and 89%, not two 85s.',
         ],
       },
       {
@@ -550,6 +639,8 @@ export function buildAverageGradePage(): ToolPageEntry {
       { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'See how a curve changes the class average.' },
       { path: '/grading-scale/', label: 'Grading scale charts', blurb: 'Score charts for 5 to 100 questions.' },
       { path: '/class-average-calculator/', label: 'Class average calculator', blurb: 'Whole-class mean, median, spread and distribution.' },
+      { path: '/category-grade-calculator/', label: 'Category grade calculator', blurb: 'Average inside each weighted category.' },
+      { path: '/drop-lowest-score-calculator/', label: 'Drop lowest score calculator', blurb: 'Average after removing the lowest score.' },
     ],
   };
 }

@@ -59,7 +59,7 @@ export const OG_IMAGE_PLACEHOLDERS = OG_IMAGES;
 export const SEO_HOME: RouteSeoConfig = {
   title: 'EZ Grader: Free Grade Calculator for Teachers Online',
   description:
-    'Free EZ grader for teachers: enter questions and wrong answers to get every percentage and letter grade. Custom scale, printable chart, no sign-up.',
+    'Free EZ grader chart for teachers: enter the number of questions to see the percentage and letter grade for every wrong-answer count. Print it, no sign-up.',
   canonicalPath: '/',
   canonicalUrl: `${BASE_CANONICAL_ORIGIN}/`,
   ogImagePlaceholder: OG_IMAGES.quick,
@@ -91,7 +91,7 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
   about: {
     title: 'About Easy Grade Tool — Free Grading Tools for Teachers',
     description:
-      'About Easy Grade Tool: free EZ Grader charts, GPA and grade calculators built by Muhammad Mansoor Haider, with transparent formulas and verification.',
+      'About Easy Grade Tool: free EZ Grader charts, GPA and grade calculators built by Muhammad Mansoor Haidar, with transparent formulas and verification.',
     canonicalPath: '/about/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/about/`,
     ogImagePlaceholder: OG_IMAGES.default,
@@ -163,7 +163,7 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
   contact: {
     title: 'Contact Easy Grade Tool — Support & Corrections',
     description:
-      'Contact Easy Grade Tool for calculator help, formula corrections and feedback. Email, call or WhatsApp Muhammad Mansoor Haider, Mon–Sat 9 AM–6 PM PKT.',
+      'Contact Easy Grade Tool for calculator help, formula corrections and feedback. Email, call or WhatsApp Muhammad Mansoor Haidar, Mon–Sat 9 AM–6 PM PKT.',
     canonicalPath: '/contact/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/contact/`,
     ogImagePlaceholder: OG_IMAGES.default,
@@ -220,56 +220,47 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
 
 export const SEO_ROUTES: Record<ToolKey, RouteSeoConfig> = {
   quick: {
-    title: 'Grade Calculator — EZ Grader Chart for Teachers',
+    title: 'Weighted Grade Calculator — Course Grade by Category',
     description:
-      'Free grade calculator for weighted categories and points: enter scores and weights to see your current course percentage, letter grade and what you need next.',
+      'Free weighted grade calculator: enter each category score and syllabus weight to get your current course percentage and letter grade, updated as you type.',
     canonicalPath: '/grade-calculator/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/grade-calculator/`,
     ogImagePlaceholder: OG_IMAGE_PLACEHOLDERS.quick,
     ogType: 'website',
     keywords: [
+      'weighted grade calculator',
       'grade calculator',
-      'ez grader',
-      'easy grader',
-      'grade calculator for teachers',
-      'ez grader chart',
-      'easy grade calculator',
-      'test grade calculator',
-      'grade calculator online',
-      'free grade calculator',
-      'grading calculator',
+      'course grade calculator',
+      'weighted average grade calculator',
+      'calculate my grade with weights',
+      'grade calculator with categories',
     ],
     schemaType: 'WebApplication',
     applicationCategory: 'EducationalApplication',
     featureList: [
-      'Points & Percent Grade Calculation',
-      'EZ Grader Chart for Any Test Size',
-      'Customizable Standard and Plus/Minus Grading Scales',
-      'Comprehensive Grade History & Trajectory Tracking',
-      'PDF Grade Report Export',
+      'Course percentage from weighted categories',
+      'Weighted (%) and total-points modes',
+      'Standard and plus/minus letter grades',
+      'What-if scores for work still to come',
     ],
   },
   gpa: {
     title: 'GPA Calculator — Projected GPA, 4.0 Scale & Quality Points',
     description:
-      'Free projected GPA calculator: enter courses, grades and credit hours to see your semester and overall GPA on the 4.0 scale, with quality points shown.',
+      'Free GPA calculator: enter courses, letter grades and credit hours to project your semester and overall GPA on the 4.0 scale, with quality points shown.',
     canonicalPath: '/gpa-calculator/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/gpa-calculator/`,
     ogImagePlaceholder: OG_IMAGE_PLACEHOLDERS.gpa,
     ogType: 'website',
+    // Intent split: high school / college / semester / cumulative queries
+    // belong to their dedicated pages, not this general course-list tool.
     keywords: [
       'gpa calculator',
       'projected gpa calculator',
-      'overall gpa calculator',
-      'high school gpa calculator',
-      'college gpa calculator',
-      'cumulative gpa calculator',
-      'semester gpa calculator',
       'quality points calculator',
-      'what gpa is a 73',
       'gpa quality points chart',
-      '4.0 scale gpa',
-      'credit hours quality points',
+      '4.0 scale gpa calculator',
+      'calculate gpa from courses and credits',
     ],
     schemaType: 'WebApplication',
     applicationCategory: 'EducationalApplication',
@@ -284,7 +275,7 @@ export const SEO_ROUTES: Record<ToolKey, RouteSeoConfig> = {
   cgpa: {
     title: 'CGPA to Percentage Calculator — 10.0, 5.0 & 4.0 Scales',
     description:
-      'Convert CGPA to percentage and SGPA to CGPA on 10.0, 5.0, and 4.0 scales using verified CBSE, UGC, VTU, Mumbai University, GTU, and SPPU formulas.',
+      'Convert CGPA to percentage and SGPA to CGPA on 10.0, 5.0, and 4.0 scales using verified CBSE, UGC, VTU, Mumbai University, GTU, and SPPU formulas. Free.',
     canonicalPath: '/cgpa-to-percentage-calculator/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/cgpa-to-percentage-calculator/`,
     ogImagePlaceholder: OG_IMAGE_PLACEHOLDERS.cgpa,

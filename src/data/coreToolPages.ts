@@ -36,7 +36,6 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       'Type the points you earned and the points the test was worth. You get the percentage, the letter grade on your chosen scale, and the points you would have needed for the next grade up.',
     keywords: [
       'test grade calculator',
-      'quiz grade calculator',
       'test score percentage calculator',
       'how to calculate test percentage',
       'how to calculate grade percentage',
@@ -136,16 +135,6 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
         question: 'How do I apply a late penalty to a test score?',
         answer:
           'If the penalty is in points, subtract it from the points earned before dividing: 42 earned minus a 5-point penalty is 37 out of 50, or 74%. If the penalty is a percentage, calculate the score first and then take that many percentage points off the result.',
-      },
-      {
-        question: 'How do I calculate a test score percentage?',
-        answer:
-          'Divide the points you earned by the points possible and multiply by 100. For example, 42 out of 50 is 42 ÷ 50 × 100 = 84%. Add any bonus points to the points earned first, and subtract a points penalty before dividing.',
-      },
-      {
-        question: 'What percentage is X out of Y questions?',
-        answer:
-          'Divide X by Y and multiply by 100. 18 out of 24 questions is 75%, 33 out of 40 is 82.5% and 47 out of 60 is 78.3%. Enter your own numbers above to get any other result and its letter grade.',
       },
       {
         question: 'How do I convert wrong answers to a percentage?',
@@ -431,19 +420,9 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
           'On the common plus/minus scale a B+ covers 87% to 89.99%, a B covers 83% to 86.99% and a B- covers 80% to 82.99%. On the standard A–F scale there is no B+, so the same 88% is simply a B.',
       },
       {
-        question: 'How many GPA points does each letter grade earn?',
-        answer:
-          'On the common 4.0 scale an A is 4.0, A- 3.7, B+ 3.3, B 3.0, B- 2.7, C+ 2.3, C 2.0, C- 1.7, D+ 1.3, D 1.0, D- 0.7 and F 0.0. Your registrar may use a different table, so check the official scale.',
-      },
-      {
         question: 'What letter grade is 87%?',
         answer:
           '87% is a B+ on the plus/minus scale, worth 3.3 GPA points, and a B on the standard A–F scale, worth 3.0 GPA points. It is the lowest percent that earns a B+ — 86% is still a B on both scales. Which letter you report depends on which scale your school uses.',
-      },
-      {
-        question: 'How do I convert a percentage to a letter grade?',
-        answer:
-          'Find the percent in your school’s scale bands. On the common 10-point scale an A is 90–100%, a B is 80–89%, a C is 70–79%, a D is 60–69% and anything below 60% is an F. On the plus/minus scale each band splits into thirds — for example 87% is a B+ (3.3 GPA points) and 88% is also a B+. Enter any percent in the calculator above to see its letter and GPA points on both scales.',
       },
     ],
     related: [
@@ -538,11 +517,6 @@ CORE_TOOL_PAGES['grade-curve-calculator'].related.push({ path: '/average-grade-c
       question: 'What is a cube-root grade curve?',
       answer:
         'A cube-root curve replaces each raw score with 100 times the cube root of the raw score divided by 100. On a 100-point test a raw 27 becomes about 64.6, a raw 64 becomes about 86.2 and a raw 8 becomes about 43.1. Low scores gain the most and the class spread narrows sharply, which suits a test that turned out far harder than intended.',
-    },
-    {
-      question: 'Does a curve ever lower grades?',
-      answer:
-        'It can, depending on the method: a bell-curve rescaling can lower scores above the mean when the class average is already high, and a top-score method that rescales to the highest paper can lower nothing but also helps no one at the top. Most teachers cap a curve so no student’s score falls below the raw score — a curve that can only help is far easier to defend to a class.',
     },
     {
       question: 'Which curve method should a teacher choose?',

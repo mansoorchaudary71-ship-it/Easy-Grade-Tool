@@ -33,13 +33,13 @@ export function getEducationalGuideSchema(
     '@type': 'Article',
     '@id': `${url}#educational-guide`,
     headline: isWeighted
-      ? 'Grade Calculator — EZ Grader Chart for Teachers'
+      ? 'Weighted Grade Calculator: Course Grade from Weighted Categories'
       : 'Easy Grade Calculator: Grading Percentage & Grade Calculator Guide',
     name: isWeighted
-      ? 'Grade Calculator — EZ Grader Chart for Teachers'
+      ? 'Weighted Grade Calculator: Course Grade from Weighted Categories'
       : 'Easy Grade Calculator: Grading Percentage & Grade Calculator Guide',
     description: isWeighted
-      ? 'Guide to weighted grade calculation, how final exam weight affects your course grade, and how to work out the score you need on the final exam.'
+      ? 'How a weighted course grade is calculated from syllabus categories, with a worked example, missing-work rules and common weighting mistakes.'
       : 'Complete educational guide explaining test score percentages, wrong-answer deductions, EZ grader charts, and institutional grading scales.',
     inLanguage: 'en-US',
     // Honest per-page dates (pageDates.ts); homepage keeps the launch date.
