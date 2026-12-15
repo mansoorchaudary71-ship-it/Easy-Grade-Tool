@@ -28,6 +28,7 @@ export function trustSchema(pageType: string, path: string, name: string, descri
     logo: { '@type': 'ImageObject', url: `${BASE_CANONICAL_ORIGIN}/pwa-512x512.png`, width: 512, height: 512 },
     address: { '@type': 'PostalAddress', streetAddress: 'H3, Johar Town', addressLocality: 'Lahore', addressCountry: 'PK' },
     founder: { '@type': 'Person', name: TRUST.founder, jobTitle: TRUST.role },
+    sameAs: ['https://github.com/mansoorchaudary71-ship-it'],
     contactPoint: {
       '@type': 'ContactPoint', contactType: 'customer support', email: TRUST.email,
       telephone: '+92-340-9290101', areaServed: 'Worldwide', availableLanguage: ['English', 'Urdu'],
@@ -54,10 +55,12 @@ export const FounderCard: React.FC = () => (
     <h2 id="founder-title" className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2 m-0">
       <User className="w-5 h-5 text-teal-600" aria-hidden="true" /><span>Founder &amp; Editorial Transparency</span>
     </h2>
-    <p className="text-sm sm:text-base leading-relaxed text-slate-600 m-0">
+    <p className="text-sm sm:text-base leading-[1.7] text-slate-600 m-0">
       <strong>{TRUST.founder}</strong>, {TRUST.role} of Easy Grade Tool, builds the calculators,
       checks the grading formulas against published scales and university ordinances, and answers
-      correction emails personally. Easy Grade Tool is independent and is not affiliated with any
+      correction emails personally. He brings 10 years of hands-on experience in Pakistani
+      utility billing systems, civic and municipal portals, and consumer digital e-services to
+      the verification standards behind this site. Easy Grade Tool is independent and is not affiliated with any
       school, college, university, examination board or education department.
     </p>
     <ul className="space-y-2 text-sm sm:text-base text-slate-600 list-none p-0 m-0">
@@ -85,7 +88,7 @@ export const TrustFaq: React.FC<{ faqs: { q: string; a: string }[] }> = ({ faqs 
             <span>{f.q}</span>
             <span className="mb-faq-toggle" aria-hidden="true">+</span>
           </summary>
-          <p className="text-sm sm:text-base leading-relaxed text-slate-600 px-4 sm:px-5 pb-5 mt-0 mb-0">{f.a}</p>
+          <p className="text-sm sm:text-base leading-[1.7] text-slate-600 px-4 sm:px-5 pb-5 mt-0 mb-0">{f.a}</p>
         </details>
       ))}
     </div>
@@ -103,7 +106,7 @@ export const MailtoForm: React.FC = () => {
   return (
     <section aria-labelledby="contact-form-title" className={card}>
       <h2 id="contact-form-title" className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Send a message</h2>
-      <p className="text-sm sm:text-base leading-relaxed text-slate-600 m-0">
+      <p className="text-sm sm:text-base leading-[1.7] text-slate-600 m-0">
         This form opens your own email app with the message prefilled to {TRUST.email} — nothing is
         sent until you press send there, and no account is needed.
       </p>

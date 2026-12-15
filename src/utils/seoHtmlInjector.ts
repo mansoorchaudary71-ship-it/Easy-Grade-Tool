@@ -486,7 +486,26 @@ export function injectRouteSeoIntoHtml(rawHtml: string, rawPath: string): string
     name: 'Easy Grade Tool',
     url: `${BASE_CANONICAL_ORIGIN}/`,
     email: CONTACT_EMAIL,
-    ...(SITE_OWNER ? { founder: { '@type': 'Person', name: SITE_OWNER.name } } : {}),
+    telephone: '+92-340-9290101',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'H3, Johar Town',
+      addressLocality: 'Lahore',
+      addressCountry: 'PK',
+    },
+    sameAs: ['https://github.com/mansoorchaudary71-ship-it'],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: CONTACT_EMAIL,
+      telephone: '+92-340-9290101',
+      areaServed: 'Worldwide',
+      availableLanguage: ['English', 'Urdu'],
+      hoursAvailable: 'Mo-Sa 09:00-18:00',
+    },
+    ...(SITE_OWNER
+      ? { founder: { '@type': 'Person', name: SITE_OWNER.name, jobTitle: SITE_OWNER.jobTitle } }
+      : {}),
     logo: {
       '@type': 'ImageObject',
       url: `${BASE_CANONICAL_ORIGIN}/pwa-512x512.png`,

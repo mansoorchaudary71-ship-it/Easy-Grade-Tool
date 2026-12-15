@@ -52,7 +52,7 @@ export const DisclaimerPage: React.FC = () => {
               <AlertCircle className="w-6 h-6 text-teal-600 " aria-hidden="true" />
               <span>Estimates, not official grades</span>
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600 font-medium">
               All calculation tools on this website — including the Quick Grade test chart, weighted
               grade calculators, 4.0 GPA converters, CGPA conversions, percentage utilities, and
               loan estimators — are computational models provided for informational and planning
@@ -67,9 +67,33 @@ export const DisclaimerPage: React.FC = () => {
           <article className="space-y-8">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+                Non-affiliation notice
+              </h2>
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
+                Easy Grade Tool is an independent informational and calculator website operated by
+                Muhammad Mansoor Haider. It is <strong>not</strong> affiliated with, endorsed by,
+                or an official service of any school, college, university, examination board,
+                education department, or credential-evaluation agency, in Pakistan or elsewhere.
+                Names of institutions appear only to identify the published scale or ordinance a
+                conversion follows.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+                Public source attribution
+              </h2>
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
+                Formulas are documented on the About page, grading scales are the most commonly
+                published ones, and university-specific CGPA conversions follow each
+                university&apos;s publicly issued ordinance. Where an official source publishes a
+                different figure, the official source governs and the page is corrected.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 1. Verify results with your school
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 University syllabi, institutional rounding thresholds, faculty discretion, and
                 departmental policies vary substantially. Because of that, results from Easy Grade
                 Tool must be verified directly with your school registrar, department chair, or
@@ -83,7 +107,7 @@ export const DisclaimerPage: React.FC = () => {
                 <GraduationCap className="w-5 h-5 text-teal-600 " aria-hidden="true" />
                 <span>2. Grading scales and CGPA conversions</span>
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 Grading scales shown on this site are the most common ones — they are not official
                 for every school. University-specific CGPA conversions follow each university&apos;s
                 published ordinance. If a conversion changes, tell us and it will be corrected; see
@@ -104,7 +128,7 @@ export const DisclaimerPage: React.FC = () => {
                 <Scale className="w-5 h-5 text-teal-600 " aria-hidden="true" />
                 <span>3. No warranties (&ldquo;as is&rdquo;)</span>
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 Easy Grade Tool is provided strictly on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo;
                 basis, without warranties of any kind, whether express or implied, including but not
                 limited to implied warranties of merchantability, fitness for a particular purpose,
@@ -117,12 +141,15 @@ export const DisclaimerPage: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 4. Limitation of liability
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 In no event shall the authors, operators, or contributors of Easy Grade Tool be
                 liable for any indirect, incidental, consequential, special, or punitive damages —
                 including academic penalties, loss of scholarship eligibility, GPA recalculation
                 discrepancies, or financial losses — arising out of or related to your use of, or
-                inability to use, this site or its calculation models.
+                inability to use, this site or its calculation models. In particular, Easy Grade
+                Tool is not responsible for missed submission or admission deadlines, rejected
+                applications, or grade disputes: always confirm the official figure with your
+                teacher, school or registrar before acting on a result.
               </p>
             </div>
 
@@ -130,7 +157,7 @@ export const DisclaimerPage: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 5. Third-party links
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 This website currently operates free of third-party advertising trackers and
                 marketing networks. If any external links to universities, academic reference
                 standards, or external documentation are provided, they are for your convenience
@@ -144,12 +171,12 @@ export const DisclaimerPage: React.FC = () => {
                 <Mail className="w-5 h-5 text-teal-600 " aria-hidden="true" />
                 <span>6. Questions about this disclaimer</span>
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 If you have questions about this disclaimer, our grading methodology, or the{' '}
                 <Link to="/terms" className="text-teal-700 font-semibold underline hover:text-teal-600">
-                  Terms of Service
+                  Terms of Use
                 </Link>
-                , please reach out to our team at{' '}
+                , please reach out to Muhammad Mansoor Haider at{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="text-teal-700 underline font-semibold hover:text-teal-600"
@@ -166,11 +193,11 @@ export const DisclaimerPage: React.FC = () => {
                 </a>
                 .
               </p>
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600 mt-3 flex items-start gap-2">
+              <p className="text-sm sm:text-base leading-[1.7] text-slate-600 mt-3 flex items-start gap-2">
                 <FileText className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  This disclaimer is a summary of the disclaimers in the Terms of Service. If this
-                  page and the Terms of Service ever disagree, the Terms of Service govern.
+                  This disclaimer is a summary of the disclaimers in the Terms of Use. If this
+                  page and the Terms of Use ever disagree, the Terms of Use govern.
                 </span>
               </p>
             </div>

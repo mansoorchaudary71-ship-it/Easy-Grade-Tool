@@ -18,6 +18,7 @@ import { FounderCard, MailtoForm, TrustFaq, trustSchema } from './TrustShared';
 const FAQS = [
   { q: 'How fast will I get a reply?', a: 'Support hours are Monday to Saturday, 9:00 AM to 6:00 PM PKT. Email, call or WhatsApp 03409290101 and Muhammad Mansoor Haider will reply within those hours.' },
   { q: 'Can Easy Grade Tool change my official grade?', a: 'No. Easy Grade Tool is an independent calculator site, not your school or university. Results are estimates for planning; only your teacher or registrar can set or change an official grade.' },
+  { q: 'What if a link or calculator page is broken?', a: 'Email support@easygradetool.com or WhatsApp 03409290101 with the page address and what happened. Broken links are fixed and re-checked before the next release.' },
   { q: 'How do I report a wrong result?', a: 'Email support@easygradetool.com with the calculator, the numbers you entered, the result shown and the result expected. Verified errors are fixed and covered by tests.' },
 ];
 
@@ -40,7 +41,7 @@ export const ContactPage: React.FC = () => {
       <ToolHeading
         badge="Contact"
         title="Contact Easy Grade Tool – Support, Corrections & Feedback"
-        description="Get in touch with the team behind Easy Grade Tool — questions, corrections, and feedback."
+        description="Contact Muhammad Mansoor Haider, Founder & Lead Operator of Easy Grade Tool — support, corrections and portal inquiries by email, call or WhatsApp."
         hideSteps
       />
 
@@ -48,16 +49,17 @@ export const ContactPage: React.FC = () => {
         <AmbientAura />
 
         <div className="w-full max-w-4xl mx-auto space-y-8 min-w-0 [overflow-wrap:anywhere]">
+          <FounderCard />
           {/* Email card */}
           <div className="bg-gradient-to-r from-slate-50/80 to-blue-50/70 backdrop-blur-md rounded-3xl border border-white/60 shadow-sm p-6 sm:p-8 md:p-10 w-full">
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight mb-4 flex items-center gap-2.5">
               <Mail className="w-6 h-6 text-teal-600 " aria-hidden="true" />
               <span>Email us directly</span>
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
-              The fastest way to reach the Easy Grade Tool team is by email. Write to us with a
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600 font-medium">
+              The fastest way to reach Muhammad Mansoor Haider, Founder &amp; Lead Operator, is by email. Write with a
               question about a calculator, a correction to a formula or a university CGPA conversion,
-              a privacy request, or general feedback — every message goes to the team.
+              a privacy request, or general feedback — every message goes to him directly.
             </p>
             <div className="flex flex-wrap items-center gap-3 mt-6">
               {/* UI overhaul 2026-11-30: new-design tokens — Coursera blue
@@ -89,10 +91,9 @@ export const ContactPage: React.FC = () => {
               <MessageSquare className="w-5 h-5 text-teal-600 " aria-hidden="true" />
               <span>Or use the contact form</span>
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600">
               Every page of the site has a <strong>Contact &amp; Feedback</strong> button in the
-              footer. It opens a short form — your name, email address, and message — which is sent
-              to the team. No account or sign-up is needed. If the form cannot send, email us
+              footer. It opens a short form — your name, email address, and message — which opens a prefilled email to support@easygradetool.com. No account or sign-up is needed. If the form cannot send, email us
               directly at the address above instead.
             </p>
           </div>
@@ -103,7 +104,7 @@ export const ContactPage: React.FC = () => {
               <HelpCircle className="w-5 h-5 text-teal-600 " aria-hidden="true" />
               <span>What to write about</span>
             </h2>
-            <ul className="list-disc pl-6 space-y-1.5 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <ul className="list-disc pl-6 space-y-1.5 text-slate-600 text-sm sm:text-base leading-[1.7]">
               <li>
                 A question about a formula, a custom university scale, or a discrepancy you found
                 in a course calculation.
@@ -121,7 +122,7 @@ export const ContactPage: React.FC = () => {
                 dedicated report-an-issue and suggest-a-feature forms.
               </li>
             </ul>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600">
               Please only include what is needed to answer your question. There is no need to send
               full transcripts, and never send passwords — this site has no accounts.
             </p>
@@ -160,14 +161,13 @@ export const ContactPage: React.FC = () => {
                   </Link>{' '}
                   and{' '}
                   <Link to="/terms" className="text-teal-700 font-semibold underline hover:text-teal-600">
-                    Terms of Service
+                    Terms of Use
                   </Link>{' '}
                   — what Easy Grade Tool results are, and the terms of use.
                 </span>
               </li>
             </ul>
           </div>
-          <FounderCard />
           <MailtoForm />
           <TrustFaq faqs={FAQS} />
         </div>

@@ -39,7 +39,7 @@ export const AboutMethodology: React.FC = () => {
       <ToolHeading
         badge="About & Methodology"
         title="About Easy Grade Tool: Free Grading Tools for Teachers & Students"
-        description="Easy Grade Tool helps teachers grade tests in seconds and students plan GPA, weighted grades and CGPA conversions — free, with transparent formulas."
+        description="Easy Grade Tool helps teachers grade tests in seconds and students plan GPA, weighted grades and CGPA conversions. Every calculator is free, with transparent formulas verified against published grading scales."
         hideSteps
       />
 
@@ -54,34 +54,43 @@ export const AboutMethodology: React.FC = () => {
               <span>Mission &amp; Transparency</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight m-0">
-              Why We Built Easy Grade Tool
+              Our Mission &amp; What We Offer
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600 font-medium">
               Grading policies vary dramatically across schools, departments, and professors. Some syllabi use pure point totals; others assign percentage weights to exams, lab work, and homework; and colleges evaluate transcripts using weighted GPA credit hours.
             </p>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600 font-medium">
               We created <strong>Easy Grade Tool</strong> to provide students, parents, and educators with an immediate, mathematically rigorous toolset—including our <Link to="/" className="text-teal-700 font-semibold underline hover:text-teal-600">Quick Grade Chart</Link>, <Link to="/grade-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Weighted Grade Calculator</Link>, <Link to="/gpa-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">4.0 GPA Calculator</Link>, and <Link to="/cgpa-to-percentage-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">CGPA to Percentage Calculator</Link>. Every formula on this site is documented below and covered by our <Link to="/privacy" className="text-teal-700 font-semibold underline hover:text-teal-600">Client-Side Privacy Policy</Link>.
             </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-[1.7] text-slate-600">
+              <li><strong>EZ Grader &amp; test grading:</strong> quick grade charts and test grade calculators for marking papers in seconds.</li>
+              <li><strong>GPA tools:</strong> 4.0 GPA, weighted GPA, semester and cumulative GPA calculators, plus CGPA-to-percentage conversions for 26 universities.</li>
+              <li><strong>Grade planning:</strong> weighted grade, final exam grade, grade curve and letter grade calculators.</li>
+              <li><strong>Grading scales:</strong> ready-made grading scale charts by test size, and guides explaining every formula.</li>
+            </ul>
           </section>
 
           {/* Accountability: who runs the site, how accuracy is checked, how to report errors */}
           <section aria-labelledby="accountability-title" className="bg-white/80 rounded-3xl border border-slate-200/70 shadow-sm p-4 sm:p-8 space-y-4">
             <h2 id="accountability-title" className="text-lg sm:text-xl font-bold text-slate-900 m-0">
-              Who runs Easy Grade Tool, and how we keep it accurate
+              10 Years of Experience &amp; Verification Standards
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 m-0">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600 m-0">
               Easy Grade Tool is built and maintained by{' '}
               {SITE_OWNER ? <><strong>{SITE_OWNER.name}</strong> ({SITE_OWNER.jobTitle.toLowerCase()})</> : <>the <strong>Easy Grade Tool team</strong></>}.
               {ACADEMIC_REVIEWER ? ` Grading methodology is reviewed by ${ACADEMIC_REVIEWER.name}, ${ACADEMIC_REVIEWER.credential}.` : ''}{' '}
+              He brings 10 years of hands-on experience in Pakistani utility billing systems, civic
+              and municipal portals, and consumer digital e-services, applied here to checking
+              reference guides, calculators and official-source links before they are published.
               The site has no ads and no accounts; calculations run in your browser. It does use Google Analytics to count visits, as disclosed in the privacy policy — calculator inputs are never sent anywhere.
             </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-relaxed text-slate-600 ">
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-[1.7] text-slate-600 ">
               <li>Every formula is written as a plain function and checked by automated tests before each release, including the worked examples printed on the calculator pages.</li>
               <li>Grading scales shown here are the most common ones, not official for every school. Your syllabus or registrar always wins.</li>
               <li>Formulas and tables were last reviewed on {new Date(`${CONTENT_REVIEWED_ON}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}.</li>
               <li>University-specific CGPA conversions follow each university’s published ordinance; if one changes, tell us and it will be corrected.</li>
             </ul>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 m-0">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600 m-0">
               <strong>Corrections policy:</strong> found a wrong result or an outdated formula? Email{' '}
               <a className="underline font-semibold break-all" href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a> with the calculator, the numbers you entered and the result you expected. Verified errors are fixed and the review date above is updated.
             </p>
@@ -103,7 +112,7 @@ export const AboutMethodology: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-[1.7]">
               In the United States and many North American institutions, Grade Point Average (GPA) converts letter grades into numerical quality points on a scale ranging from 0.0 to 4.0.
             </p>
 
@@ -252,7 +261,7 @@ export const AboutMethodology: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-[1.7]">
               When professors assign percentages to categories (e.g., 20% Homework, 30% Midterm, 50% Final), simple averaging produces incorrect results. Our calculator executes a normalized weighted arithmetic mean:
             </p>
 
@@ -261,7 +270,7 @@ export const AboutMethodology: React.FC = () => {
               <div className="p-3 bg-white border border-[#E1E7FB] rounded-2xl text-center font-bold text-[#0E1424] text-xs sm:text-base break-words">
                 Final Grade (%) = &Sigma; [ (Earned / Max) &times; Weight ] / &Sigma; [ Total Weight ]
               </div>
-              <p className="text-xs text-slate-600 m-0 font-sans leading-relaxed">
+              <p className="text-xs text-slate-600 m-0 font-sans leading-[1.7]">
                 If the weights already sum to 100%, the denominator is 100. If your syllabus weights only sum to 80% so far (because the final has not occurred yet), our engine normalizes the active weight so your current standing is always represented accurately without distortion.
               </p>
             </div>
@@ -270,7 +279,7 @@ export const AboutMethodology: React.FC = () => {
               <h3 className="text-sm sm:text-base font-bold text-slate-900 m-0">
                 Final Exam Target Formula
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
+              <p className="text-xs sm:text-sm text-slate-600 leading-[1.7] m-0">
                 To calculate the exact score you need on a final exam to reach a target class grade, we solve the algebraic equation:
               </p>
               <div className="p-3 bg-slate-100 rounded-xl font-mono text-xs sm:text-sm text-slate-800 break-words">
@@ -295,7 +304,7 @@ export const AboutMethodology: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-[1.7]">
               If you study outside the US or are applying for study abroad programs, grade point translations are not 1:1. Here is how standard US scales differ from major global systems:
             </p>
 
@@ -307,7 +316,7 @@ export const AboutMethodology: React.FC = () => {
                 <h3 className="text-sm font-bold text-slate-900 m-0">
                   European Credit System
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed m-0">
+                <p className="text-xs text-slate-600 leading-[1.7] m-0">
                   ECTS measures student workload (60 credits = 1 academic year, ~1500–1800 hours). Grading uses relative cohorts (top 10% get A, next 25% get B) rather than absolute percentage floors.
                 </p>
               </div>
@@ -319,7 +328,7 @@ export const AboutMethodology: React.FC = () => {
                 <h3 className="text-sm font-bold text-slate-900 m-0">
                   Honours Classification
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed m-0">
+                <p className="text-xs text-slate-600 leading-[1.7] m-0">
                   UK universities use Honours classes: First Class (70%+), Upper Second 2:1 (60–69%), Lower Second 2:2 (50–59%), and Third (40–49%). A 70% in the UK is roughly equivalent to a US &quot;A&quot; (4.0).
                 </p>
               </div>
@@ -331,7 +340,7 @@ export const AboutMethodology: React.FC = () => {
                 <h3 className="text-sm font-bold text-slate-900 m-0">
                   Provincial Scales
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed m-0">
+                <p className="text-xs text-slate-600 leading-[1.7] m-0">
                   Canadian universities often use either a 4.0 or a 4.33/9.0/12.0 point scale with varying percentage cutoffs (an A may start at 85% instead of 90% or 93%).
                 </p>
               </div>
@@ -361,14 +370,14 @@ export const AboutMethodology: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              <strong>Easy Grade Tool</strong> is designed and maintained by Muhammad Mansoor Haidar, its owner and developer. There is no separate engineering or editorial team: the same person builds the calculators, checks the formulas and answers correction emails.
+            <p className="text-sm sm:text-base text-slate-600 leading-[1.7]">
+              <strong>Easy Grade Tool</strong> is designed and maintained by Muhammad Mansoor Haider, its founder and lead operator. There is no separate engineering or editorial team: the same person builds the calculators, checks the formulas and answers correction emails.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-white/80 border border-slate-200/60 space-y-1">
                 <div className="text-xs font-mono text-slate-500 uppercase tracking-wider">Maintainer &amp; Support</div>
-                <div className="font-bold text-sm text-slate-900 ">Muhammad Mansoor Haidar — owner and developer</div>
+                <div className="font-bold text-sm text-slate-900 ">Muhammad Mansoor Haider — Founder &amp; Lead Operator</div>
                 <div className="text-xs text-slate-600 font-medium">
                   Direct communication: <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal-600 hover:underline font-semibold break-all">{CONTACT_EMAIL}</a>
                 </div>
@@ -395,6 +404,17 @@ export const AboutMethodology: React.FC = () => {
                 <span>Contact Maintainer</span>
               </a>
             </div>
+          </section>
+          <section aria-labelledby="pillar-tools" className="bg-white/80 rounded-3xl border border-slate-200/70 shadow-sm p-4 sm:p-8 space-y-4">
+            <h2 id="pillar-tools" className="text-lg sm:text-xl font-bold text-slate-900 m-0">Start with the core tools</h2>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-[1.7] text-slate-600">
+              <li><Link to="/" className="text-teal-700 font-semibold underline">EZ Grader — quick grade chart</Link> for marking tests by wrong answers.</li>
+              <li><Link to="/test-grade-calculator" className="text-teal-700 font-semibold underline">Test Grade Calculator</Link> and <Link to="/grading-scale" className="text-teal-700 font-semibold underline">Grading Scale Charts</Link> by test size.</li>
+              <li><Link to="/grade-calculator" className="text-teal-700 font-semibold underline">Weighted Grade Calculator</Link> and <Link to="/final-exam-grade-calculator" className="text-teal-700 font-semibold underline">Final Exam Grade Calculator</Link> for course planning.</li>
+              <li><Link to="/gpa-calculator" className="text-teal-700 font-semibold underline">GPA Calculator</Link>, <Link to="/weighted-gpa-calculator" className="text-teal-700 font-semibold underline">Weighted GPA Calculator</Link> and <Link to="/cgpa-to-percentage-calculator" className="text-teal-700 font-semibold underline">CGPA to Percentage Calculator</Link>.</li>
+              <li><Link to="/grade-curve-calculator" className="text-teal-700 font-semibold underline">Grade Curve Calculator</Link> and <Link to="/letter-grade-calculator" className="text-teal-700 font-semibold underline">Letter Grade Calculator</Link>.</li>
+              <li><Link to="/contact" className="text-teal-700 font-semibold underline">Contact &amp; corrections</Link> — report a wrong result or a changed university conversion.</li>
+            </ul>
           </section>
           <FounderCard />
         </div>

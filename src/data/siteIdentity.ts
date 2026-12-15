@@ -17,9 +17,9 @@ export interface SitePerson {
 
 /** Keep null to publish no personal name anywhere (About page, bylines, schema). Set an object to show one. */
 export const SITE_OWNER: SitePerson | null = {
-  name: 'Muhammad Mansoor Haidar',
-  jobTitle: 'Owner and developer',
-  sameAs: [], // add real profile URLs (GitHub, LinkedIn) here when you have them
+  name: 'Muhammad Mansoor Haider',
+  jobTitle: 'Founder & Lead Operator',
+  sameAs: ['https://github.com/mansoorchaudary71-ship-it'],
 };
 
 export const ACADEMIC_REVIEWER: (SitePerson & { credential: string }) | null = null;

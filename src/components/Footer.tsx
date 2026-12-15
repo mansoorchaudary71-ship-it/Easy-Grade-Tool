@@ -777,64 +777,16 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="cs-footer-bottom">
             <div className="cs-container py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500 ">
               <p className="m-0 text-center md:text-left">
-                &copy; {currentYear} Easy Grade Tool. Free client-side calculation suite. Engineered with{' '}
+                &copy; {currentYear} Easy Grade Tool, operated by Muhammad Mansoor Haider. Independent calculator site — not affiliated with any school, university, examination board or education department. Engineered with{' '}
                 <Heart className="w-3 h-3 text-rose-500 fill-rose-500 inline -mt-0.5" aria-hidden="true" /> for students and educators.
               </p>
               <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium text-slate-600 ">
-                <Link
-                  to="/about"
-                  onClick={scrollToTop}
-                  onMouseEnter={() => preloadTool('about')}
-                  onFocus={() => preloadTool('about')}
-                  onTouchStart={() => preloadTool('about')}
-                  className="no-underline hover:text-[#2457F5] transition-colors"
-                  title="Learn about our grading methodology, GPA formulas, and project mission"
-                >
-                  About &amp; Methodology
-                </Link>
-                <Link to="/privacy" onClick={scrollToTop} className="no-underline hover:text-[#2457F5] transition-colors" title="Read our Privacy Policy">
-                  Privacy Policy
-                </Link>
-                <Link to="/terms" onClick={scrollToTop} className="no-underline hover:text-[#2457F5] transition-colors" title="View Terms of Service & Educational Disclaimer">
-                  Terms of Service
-                </Link>
-                {/* UI overhaul 2026-11-30: /contact/ + /disclaimer/ land with this
-                    package (staged Phase 1 fix subsumed). Hover colour is the new
-                    primary #0056D2; the #2457F5 literals elsewhere in this file are
-                    re-pointed by src/styles/ui-overhaul.css §11. */}
-                <Link
-                  to="/contact"
-                  onClick={scrollToTop}
-                  onMouseEnter={() => preloadTool('contact')}
-                  onFocus={() => preloadTool('contact')}
-                  onTouchStart={() => preloadTool('contact')}
-                  className="no-underline hover:text-[#0056D2] transition-colors"
-                  title="Contact the Easy Grade Tool team"
-                >
-                  Contact Us
-                </Link>
-                <Link
-                  to="/disclaimer"
-                  onClick={scrollToTop}
-                  onMouseEnter={() => preloadTool('disclaimer')}
-                  onFocus={() => preloadTool('disclaimer')}
-                  onTouchStart={() => preloadTool('disclaimer')}
-                  className="no-underline hover:text-[#0056D2] transition-colors"
-                  title="Read our disclaimer — results are estimates, not official grades"
-                >
-                  Disclaimer
-                </Link>
-                <Link
-                  to="/cookie-policy"
-                  onClick={scrollToTop}
-                  onMouseEnter={() => preloadTool('cookie-policy')}
-                  onFocus={() => preloadTool('cookie-policy')}
-                  onTouchStart={() => preloadTool('cookie-policy')}
-                  className="no-underline hover:text-[#0056D2] transition-colors"
-                  title="Read our Cookie Policy"
-                >
-                  Cookie Policy
-                </Link>
+                <Link to="/about" onClick={scrollToTop} onMouseEnter={() => preloadTool('about')} onFocus={() => preloadTool('about')} onTouchStart={() => preloadTool('about')} className="no-underline hover:text-[#0056D2] transition-colors" title="About Easy Grade Tool, its founder and grading methodology">About Easy Grade Tool</Link>
+                <Link to="/contact" onClick={scrollToTop} onMouseEnter={() => preloadTool('contact')} onFocus={() => preloadTool('contact')} onTouchStart={() => preloadTool('contact')} className="no-underline hover:text-[#0056D2] transition-colors" title="Contact Easy Grade Tool — support, corrections and feedback">Contact</Link>
+                <Link to="/privacy" onClick={scrollToTop} className="no-underline hover:text-[#0056D2] transition-colors" title="Read our Privacy Policy">Privacy Policy</Link>
+                <Link to="/terms" onClick={scrollToTop} className="no-underline hover:text-[#0056D2] transition-colors" title="View Terms of Use">Terms of Use</Link>
+                <Link to="/disclaimer" onClick={scrollToTop} onMouseEnter={() => preloadTool('disclaimer')} onFocus={() => preloadTool('disclaimer')} onTouchStart={() => preloadTool('disclaimer')} className="no-underline hover:text-[#0056D2] transition-colors" title="Read our disclaimer — results are estimates, not official grades">Disclaimer</Link>
+                <Link to="/cookie-policy" onClick={scrollToTop} onMouseEnter={() => preloadTool('cookie-policy')} onFocus={() => preloadTool('cookie-policy')} onTouchStart={() => preloadTool('cookie-policy')} className="no-underline hover:text-[#0056D2] transition-colors" title="Read our Cookie Policy">Cookie Policy</Link>
               </nav>
             </div>
           </div>

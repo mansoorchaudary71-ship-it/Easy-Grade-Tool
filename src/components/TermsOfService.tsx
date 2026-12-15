@@ -46,7 +46,7 @@ export const TermsOfService: React.FC = () => {
               <Scale className="w-6 h-6 text-teal-600 " aria-hidden="true" />
               <span>Terms of Use Overview</span>
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600 font-medium">
               Welcome to <strong>Easy Grade Tool</strong>. By accessing or using our website, tools, and calculators, you agree to comply with and be bound by these Terms of Use. Easy Grade Tool is operated by Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan. Personal and classroom use is free; automated scraping, bots and commercial resale of the tools or content are not permitted. The original guides, interface and calculators belong to Easy Grade Tool (Muhammad Mansoor Haider) and these terms are governed by the laws of Pakistan, Lahore jurisdiction. If you disagree with any portion of these terms, please do not use our services.
             </p>
             <p className="text-xs text-slate-500 mt-2 font-mono">
@@ -74,7 +74,7 @@ export const TermsOfService: React.FC = () => {
                 <HardDrive className="w-5 h-5 text-blue-600 mb-2" aria-hidden="true" />
                 <h3 className="text-sm font-bold text-slate-800 ">Essential Storage Only</h3>
                 <p className="text-xs text-slate-600 font-medium mt-1">
-                  No tracking cookies. Only local UI preferences stored in your browser.
+                  Google Analytics cookies only; no advertising. Saved entries stay in your browser.
                 </p>
               </div>
             </div>
@@ -86,8 +86,8 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 1. Acceptance of Terms
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                By visiting, viewing, or interacting with <strong>Easy Grade Tool</strong> (located at <a href={BASE_CANONICAL_ORIGIN} className="text-teal-700 underline font-semibold">{BASE_CANONICAL_ORIGIN}</a>), you acknowledge that you have read, understood, and agreed to be legally bound by these Terms of Service and our accompanying <Link to="/privacy" className="text-teal-700 underline font-semibold">Privacy Policy</Link>.
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
+                By visiting, viewing, or interacting with <strong>Easy Grade Tool</strong> (located at <a href={BASE_CANONICAL_ORIGIN} className="text-teal-700 underline font-semibold">{BASE_CANONICAL_ORIGIN}</a>), you acknowledge that you have read, understood, and agreed to be legally bound by these Terms of Use and our accompanying <Link to="/privacy" className="text-teal-700 underline font-semibold">Privacy Policy</Link>.
               </p>
             </div>
 
@@ -95,13 +95,14 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 2. Educational Use License
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base mb-3">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base mb-3">
                 Permission is hereby granted to access and use Easy Grade Tool for personal, academic, classroom, and non-commercial educational purposes. Under this grant of license, you may:
               </p>
               <ul className="list-disc pl-6 space-y-1.5 text-slate-600 text-sm">
                 <li>Calculate individual, semester, or cumulative grades, weighted course averages, and target exam scores;</li>
                 <li>Generate and print PDF grade report summaries for academic recordkeeping;</li>
                 <li>Utilize the suite in offline mode via our Progressive Web Application (PWA) cache on personal devices.</li>
+                <li>Print or share individual results and charts for your own classroom or records.</li>
               </ul>
             </div>
 
@@ -109,7 +110,7 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 3. Calculation Accuracy &amp; Estimation Disclaimer
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 All calculation tools provided on this website—including the Quick Grade test chart, weighted grade calculators, 4.0 GPA converters, CGPA ordinances, percentage utilities, and loan estimators—are computational models provided for informational and planning purposes only. Because university syllabi, institutional rounding thresholds, faculty discretion, and departmental policies vary substantially, <strong>results generated by this site are estimates and must be verified directly with your school registrar, department chair, or professor</strong> before making formal academic, enrollment, or financial decisions.
               </p>
             </div>
@@ -118,8 +119,8 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 4. Essential Storage &amp; Cookie Disclosure
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                This application does not use tracking cookies or advertising identifiers; only essential client-side localStorage is utilized to retain your light/dark theme preference and temporary calculator inputs on your device. All calculations execute within client memory, and your entered coursework or transcript data is never collected, mined, or transmitted to any remote database.
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
+                This application uses Google Analytics cookies to count visits, as disclosed in the Privacy Policy, and no advertising identifiers. Essential client-side localStorage retains saved calculator entries (for example a GPA course list) on your device; the site is light-mode only, so no theme preference is stored. All calculations execute within client memory, and your entered coursework or transcript data is never collected, mined, or transmitted to any remote database.
               </p>
             </div>
 
@@ -127,10 +128,11 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 5. Acceptable Use
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base mb-2">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base mb-2">
                 You agree not to use the application to:
               </p>
               <ul className="list-disc pl-6 space-y-1.5 text-slate-600 text-sm">
+                <li>Use automated scraping, bots or crawlers to harvest the calculators, charts or guides, or resell or repackage the tools or content commercially;</li>
                 <li>Attempt to bypass, disable, or tamper with rate limits or security mechanisms on backend feedback or calculation endpoints;</li>
                 <li>Transmit malicious payloads, automated crawler abuse, or scripts designed to degrade service performance;</li>
                 <li>Decompile, reverse-engineer, or mirror the service without proper attribution or written consent.</li>
@@ -141,8 +143,8 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 6. Intellectual Property
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                The user interface design, logos, graphics, instructional guides, and algorithmic implementations of Easy Grade Tool are protected by applicable copyright and trademark laws. You retain full, exclusive ownership of any original course names, grades, or personal notes you enter into the application.
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
+                The original guides, user interface design, logos, graphics, calculators and algorithmic implementations of Easy Grade Tool belong to Easy Grade Tool (Muhammad Mansoor Haider) and are protected by applicable copyright and trademark laws. You retain full, exclusive ownership of any original course names, grades, or personal notes you enter into the application.
               </p>
             </div>
 
@@ -150,7 +152,7 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 7. Third-Party Links &amp; Advertising
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 This website currently operates free of third-party advertising trackers and marketing networks. If any external links to universities, academic reference standards, or external documentation are provided, they are for your convenience only. We do not endorse or assume responsibility for the content, privacy practices, or terms of third-party websites.
               </p>
             </div>
@@ -159,7 +161,7 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 8. No Warranties (&ldquo;As Is&rdquo;)
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 Easy Grade Tool is provided strictly on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis, without warranties of any kind, whether express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that calculations will be uninterrupted, error-free, or entirely bug-free under all browser configurations.
               </p>
             </div>
@@ -168,7 +170,7 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 9. Limitation of Liability
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
                 In no event shall the authors, operators, or contributors of Easy Grade Tool be liable for any indirect, incidental, consequential, special, or punitive damages—including academic penalties, loss of scholarship eligibility, GPA recalculation discrepancies, or financial losses—arising out of or related to your use of or inability to use this site or its calculation models.
               </p>
             </div>
@@ -177,8 +179,8 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 10. Changes to These Terms
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                We reserve the right to revise or update these Terms of Service at any time. When modifications occur, the &ldquo;Last updated&rdquo; date at the top of this page will be revised. Continued use of the application following published revisions constitutes your acceptance of the updated terms.
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
+                We reserve the right to revise or update these Terms of Use at any time. When modifications occur, the &ldquo;Last updated&rdquo; date at the top of this page will be revised. Continued use of the application following published revisions constitutes your acceptance of the updated terms.
               </p>
             </div>
 
@@ -186,9 +188,9 @@ export const TermsOfService: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
                 11. Governing Law
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                {/* [JURISDICTION]: Governing law placeholder for owner review */}
-                These Terms of Service shall be governed by and construed in accordance with applicable laws, without regard to its conflict of law principles. Any dispute arising under these terms shall be resolved in a court of competent jurisdiction.
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
+                These Terms of Use are governed by the laws of Pakistan. Any dispute arising
+                under these terms falls under the jurisdiction of the courts of Lahore, Pakistan.
               </p>
             </div>
 
@@ -197,8 +199,8 @@ export const TermsOfService: React.FC = () => {
                 <Mail className="w-5 h-5 text-teal-600 " aria-hidden="true" />
                 <span>12. Contact &amp; Inquiries</span>
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                If you have questions, feedback, or concerns regarding these Terms of Service or our grading methodology, please reach out to our team at{' '}
+              <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
+                If you have questions, feedback, or concerns regarding these Terms of Use or our grading methodology, please reach out to Muhammad Mansoor Haider (H3, Johar Town, Lahore, Pakistan; call or WhatsApp 03409290101, Monday – Saturday, 9:00 AM – 6:00 PM PKT) at{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="text-teal-700 underline font-semibold hover:text-teal-600"

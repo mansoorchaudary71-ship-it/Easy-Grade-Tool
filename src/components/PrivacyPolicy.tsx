@@ -48,7 +48,7 @@ export const PrivacyPolicy: React.FC = () => {
               <ShieldCheck className="w-6 h-6 text-teal-600 " aria-hidden="true" />
               <span>Core Privacy Architecture</span>
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
+            <p className="text-sm sm:text-base leading-[1.7] text-slate-600 font-medium">
               Easy Grade Tool is designed to provide powerful, immediate academic tools while maintaining complete transparency. Calculations execute directly within your browser. The site has no server or database: contact forms open your own email app, and Google Analytics counts visits as disclosed below.
             </p>
 
@@ -86,15 +86,19 @@ export const PrivacyPolicy: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">1</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Calculators Run Locally in the Browser</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Zero Server Storage: Calculators Run Locally in the Browser</h2>
               </div>
-              <p className="text-slate-600 leading-relaxed mb-3">
+              <p className="text-slate-600 leading-[1.7] mb-3">
                 All calculation tools provided on this website—including the <Link to="/" className="text-teal-700 font-semibold underline hover:text-teal-600">Quick Grade Chart</Link>, <Link to="/grade-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Weighted Grade Calculator</Link>, <Link to="/gpa-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">GPA Calculator</Link>, <Link to="/cgpa-to-percentage-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">CGPA to Percentage Calculator</Link>, <Link to="/percentage-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Percentage Calculator</Link>, <Link to="/tip-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Tip Calculator</Link>, <Link to="/loan-calculator" className="text-teal-700 font-semibold underline hover:text-teal-600">Loan &amp; Mortgage Calculator</Link>, and <Link to="/password-generator" className="text-teal-700 font-semibold underline hover:text-teal-600">Password Generator</Link>—execute entirely within your device&apos;s web browser using JavaScript and HTML5.
               </p>
               <div className="p-4 rounded-2xl bg-white/70 border border-slate-200/60 text-xs sm:text-sm text-slate-600 space-y-2">
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                   <span><strong>No calculation inputs are transmitted to our servers:</strong> Your course names, quiz scores, assignment weights, GPA scales, loan balances, interest rates, and generated passwords remain strictly inside your browser memory.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                  <span><strong>Zero server storage of your records:</strong> grades, scores, course lists and other saved calculator entries are stored only in your own browser (localStorage) — Easy Grade Tool keeps no database of personal academic records.</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
@@ -109,7 +113,7 @@ export const PrivacyPolicy: React.FC = () => {
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">2</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Contact Forms: Email Only, No Server</h2>
               </div>
-              <p className="text-slate-600 leading-relaxed mb-4">
+              <p className="text-slate-600 leading-[1.7] mb-4">
                 Easy Grade Tool is a static website with no application server and no database.
                 The subscribe, contact, report-an-issue and request-a-feature forms in the footer
                 do not send anything to a server: they open your own email app with a prefilled
@@ -123,9 +127,9 @@ export const PrivacyPolicy: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">3</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Analytics: Google Analytics</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Information We Collect Automatically: Analytics &amp; Server Logs</h2>
               </div>
-              <p className="text-slate-600 leading-relaxed mb-4">
+              <p className="text-slate-600 leading-[1.7] mb-4">
                 This site uses Google Analytics (measurement ID G-H9RJ2Q89XF, loaded from
                 googletagmanager.com after the page paints) to count visits and see which
                 calculators are used. Google Analytics may set cookies in your browser and
@@ -135,7 +139,18 @@ export const PrivacyPolicy: React.FC = () => {
                 the calculators — those never leave your browser. There are no ads and no
                 cross-site advertising identifiers on this site. You can block analytics with
                 your browser&apos;s tracking protection or an ad blocker and every calculator
-                will still work.
+                will still work. Like every website, the static hosting provider also keeps
+                standard server logs (requested page, time, browser type and IP address) for
+                security and reliability, and Google Search Console reports anonymized,
+                aggregated search performance — neither is used to identify individual visitors.
+              </p>
+              <p className="text-slate-600 leading-[1.7] mb-4">
+                <strong>Third-party advertising &amp; cookies (Google AdSense):</strong> Easy Grade
+                Tool carries no advertising today, so no AdSense or DoubleClick DART cookies are
+                set. If advertising is ever added, this policy and the{' '}
+                <Link to="/cookie-policy" className="text-teal-700 font-semibold underline">Cookie Policy</Link>{' '}
+                will be updated first, disclosing the ad cookies and the opt-out controls
+                (including Google&apos;s Ads Settings) before they are used.
               </p>
             </div>
 
@@ -145,16 +160,17 @@ export const PrivacyPolicy: React.FC = () => {
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">4</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Browser Storage &amp; Cookies</h2>
               </div>
-              <p className="text-slate-600 leading-relaxed mb-3">
+              <p className="text-slate-600 leading-[1.7] mb-3">
                 Apart from the Google Analytics cookies described above, we use browser{' '}
                 <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded font-mono">localStorage</code>{' '}
-                on your own device to remember interface preferences and calculator entries
-                (for example a saved GPA course list) between visits. That data stays in your
+                on your own device to remember calculator entries
+                (for example a saved GPA course list or Quick Grader state) between visits.
+                The site is light-mode only, so no theme preference is stored. That data stays in your
                 browser; it is not uploaded. Fonts are self-hosted, so no font requests go to
                 Google. A service worker caches the site&apos;s static files on your device so
                 the calculators work offline.
               </p>
-              <p className="text-slate-600 leading-relaxed text-xs sm:text-sm mt-3">
+              <p className="text-slate-600 leading-[1.7] text-xs sm:text-sm mt-3">
                 You can clear all browser-stored data at any time through your browser&apos;s
                 site settings.
               </p>
@@ -166,7 +182,7 @@ export const PrivacyPolicy: React.FC = () => {
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">5</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Unsubscribe, Access, or Delete Your Data</h2>
               </div>
-              <p className="text-slate-600 leading-relaxed mb-4">
+              <p className="text-slate-600 leading-[1.7] mb-4">
                 To unsubscribe from updates, or to have an email you sent us deleted, email{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>{' '}
                 with the subject &quot;Unsubscribe&quot; or &quot;Data Deletion Request&quot; and
@@ -179,10 +195,10 @@ export const PrivacyPolicy: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">6</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Contact Email &amp; Inquiries</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Data Privacy Contact</h2>
               </div>
-              <p className="text-slate-600 leading-relaxed mb-4 text-xs sm:text-sm">
-                If you have questions regarding this Privacy Policy, wish to exercise your data access or deletion rights, or have inquiries regarding our data handling practices, please contact us directly:
+              <p className="text-slate-600 leading-[1.7] mb-4 text-xs sm:text-sm">
+                If you have questions regarding this Privacy Policy, wish to exercise your data access or deletion rights, or have inquiries regarding our data handling practices, please contact the data privacy contact directly: Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan, <a href="tel:+923409290101" className="font-bold underline">03409290101</a> (call or WhatsApp, Monday – Saturday, 9:00 AM – 6:00 PM PKT), or by email:
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <a
@@ -196,9 +212,23 @@ export const PrivacyPolicy: React.FC = () => {
                   to="/terms"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-200 transition-colors"
                 >
-                  <span>Terms of Service &rarr;</span>
+                  <span>Terms of Use &rarr;</span>
                 </Link>
               </div>
+            </div>
+
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <span aria-hidden="true" className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-sm font-bold">7</span>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">External School, University &amp; Board Links</h2>
+              </div>
+              <p className="text-slate-600 leading-[1.7] mb-4">
+                Some pages link to external school, university, examination-board or reference
+                websites so you can check an official scale or ordinance. Clicking such a link
+                takes you to that organisation&apos;s own website, which is governed by its own
+                privacy policy and terms — Easy Grade Tool does not control, and is not
+                responsible for, data those sites collect.
+              </p>
             </div>
 
             {/* Last Updated line updated to today */}
