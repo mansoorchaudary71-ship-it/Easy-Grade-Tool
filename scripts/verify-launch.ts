@@ -768,22 +768,31 @@ export function runVerifyLaunch(): boolean {
   );
 
   // =========================================================================
-  // CHECK 16: Crawl depth - every sitemap URL is linked from the homepage HTML
+  // CHECK 16: Crawl depth - every sitemap URL within two clicks of homepage
+  // (footer keeps only necessary links since 2026-12-15; hub pages such as
+  // the blog index and CGPA guide carry the long-tail links at depth two)
   // =========================================================================
   const depthErrors: string[] = [];
   if (fs.existsSync(sitemapPath) && fs.existsSync(path.join(distDir, 'index.html'))) {
+    const linksOf = (html: string) =>
+      new Set([...html.matchAll(/href="(\/[^"#]*)"/g)].map((m) => m[1]));
     const home = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+    const reachable = linksOf(home);
+    for (const p of [...reachable]) {
+      const f = p === '/' ? path.join(distDir, 'index.html') : path.join(distDir, p.replace(/^\/+|\/+$/g, ''), 'index.html');
+      if (fs.existsSync(f)) for (const l of linksOf(fs.readFileSync(f, 'utf-8'))) reachable.add(l);
+    }
     const locs = [...fs.readFileSync(sitemapPath, 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     for (const loc of locs) {
       const p = loc.replace(prodHost, '') || '/';
       if (p === '/') continue;
-      if (!home.includes(`href="${p}"`)) depthErrors.push(`Homepage HTML has no link to ${p}`);
+      if (!reachable.has(p)) depthErrors.push(`No path within two clicks from homepage to ${p}`);
     }
   }
   recordCheck(
     'CHK-16',
     'Crawl Depth',
-    'Every sitemap URL is reachable in one click from the homepage',
+    'Every sitemap URL is reachable within two clicks from the homepage',
     depthErrors.length === 0,
     depthErrors.slice(0, 3).join('; ')
   );

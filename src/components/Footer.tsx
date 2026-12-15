@@ -8,8 +8,6 @@ import {
   Mail,
   Heart,
   ArrowUp,
-  Search,
-  Share2,
   Check,
   GraduationCap,
   Calculator,
@@ -29,11 +27,8 @@ import {
   Bug,
   PlusCircle,
   ArrowRight,
-  ChevronDown,
 } from 'lucide-react';
-import { getToolKeyFromPath, CONTACT_EMAIL, TOOL_PATHS } from '../data/constants';
-import { NAV_ITEMS } from '../data/navItems';
-import { CGPA_UNIVERSITY_INDEX } from '../data/cgpaUniversityIndex';
+import { getToolKeyFromPath, CONTACT_EMAIL } from '../data/constants';
 import { isSamePath } from '../utils/paths';
 import { ToolKey } from '../types';
 import { preloadTool } from '../utils/toolPreloader';
@@ -80,12 +75,7 @@ const FOOTER_PREMIUM_CSS = `
 .ft-btn:focus-visible{outline:3px solid #0056D2;outline-offset:2px}
 .ft-btn .ft-arrow{transition:transform .2s}.ft-btn:hover:not(:disabled) .ft-arrow{transform:translateX(3px)}
 .ft-msg{animation:ft-pop .35s cubic-bezier(.2,1.2,.3,1) both}
-.ft-more-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;padding:.3rem .85rem;border-radius:9999px;cursor:pointer;
   font-size:12px;font-weight:700;color:#0b408b;background:#f0f6ff;border:1px solid #c1cbdb;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
-.ft-more-btn:hover{background:#0056D2;color:#fff;border-color:#0056D2;transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(0,86,210,.9)}
-.ft-more-btn:focus-visible{outline:3px solid #0056D2;outline-offset:2px}
-.ft-more-chev{transition:transform .25s}
-.ft-more-in{animation:ft-reveal .28s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ft-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes ft-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(28px,18px) scale(1.12)}}
 @keyframes ft-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
@@ -95,70 +85,38 @@ const FOOTER_PREMIUM_CSS = `
 @keyframes ft-reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   .ft-btn:hover:not(:disabled){translate:none}
-  .ft-news,.ft-orb,.ft-float,.ft-spark,.ft-btn::after,.ft-msg,.ft-more-in{animation:none!important}
-  .ft-more-btn,.ft-more-chev,.ft-btn,.ft-btn .ft-arrow{transition:none!important}
-}
+  .ft-news,.ft-orb,.ft-float,.ft-spark,.ft-btn::after,.ft-msg,  }
 `;
 
-/**
- * Pages that are not in the top navigation but must stay one click from every page (and from the homepage),
- * which the launch audit (CHK-16) enforces for every sitemap URL.
- */
-/** Links shown before the "More" button in each footer column (all columns line up at this height). */
-const FOOTER_VISIBLE_LINKS = 4;
-
-const FOOTER_EXTRA_ACADEMIC_LINKS: { label: string; title: string; path: string }[] = [
-  { label: 'Grading Scales', title: 'Grading scale charts by number of questions', path: '/grading-scale/' },
-  { label: 'Weighted GPA', title: 'Weighted GPA calculator', path: '/weighted-gpa-calculator/' },
-  { label: 'Weighted vs Unweighted GPA', title: 'Weighted vs unweighted GPA explained', path: '/weighted-vs-unweighted-gpa/' },
-  { label: 'How Many Can I Miss', title: 'How many questions can you miss calculator', path: '/how-many-questions-can-i-miss/' },
-  { label: 'Semester GPA', title: 'Semester GPA calculator', path: '/semester-gpa-calculator/' },
-  { label: 'Cumulative GPA', title: 'Cumulative GPA calculator', path: '/cumulative-gpa-calculator/' },
-  // Competitor-gap pages (2026-10-28): footer links keep every new page one
-  // click from the homepage, which the launch audit (CHK-16) enforces.
-  { label: 'Target GPA Calculator', title: 'Target GPA calculator — plan the grades you need', path: '/target-gpa-calculator/' },
-  { label: 'Quiz Grade Calculator', title: 'Quiz grade calculator — score, percent and letter grade', path: '/quiz-grade-calculator/' },
-  { label: 'Assignment Grade Calculator', title: 'Assignment grade calculator — late and extra credit', path: '/assignment-grade-calculator/' },
-  { label: 'Points Grade Calculator', title: 'Points grade calculator — points to percent and letter', path: '/points-grade-calculator/' },
-  { label: 'Category Grade Calculator', title: 'Category grade calculator — weighted course grades', path: '/category-grade-calculator/' },
-  { label: 'GPA Converter', title: 'GPA converter — SGPA, CGPA and percent in one place', path: '/gpa-converter/' },
-  { label: 'IB Score to GPA', title: 'IB score to GPA converter — 1–7 to 4.0 scale', path: '/ib-score-to-gpa-converter/' },
-  // Teacher cluster (2026-12-12): footer links keep the new pages one click
-  // from the homepage for CHK-16 and give teachers a direct route in.
-  { label: 'Rubric Calculator', title: 'Rubric calculator — weighted criteria, levels and totals', path: '/rubric-calculator/' },
-  { label: 'Standards-Based Grading Calculator', title: 'Standards-based grading calculator — evidence, coverage and conversion', path: '/standards-based-grading-calculator/' },
-  { label: 'Late Penalty Calculator', title: 'Late penalty calculator — percent per day, grace, cap and floor', path: '/late-penalty-calculator/' },
-  { label: 'Class Average Calculator', title: 'Class average calculator — mean, median, spread and distribution', path: '/class-average-calculator/' },
-  { label: 'For Schools', title: 'Embed free grade calculators on your school website', path: '/for-schools/' },
-  { label: 'Blog', title: 'Grading guides and articles', path: '/blog/' },
-  { label: 'Grade 30 Tests in 15 Minutes', title: 'How to grade a stack of 30 tests in 15 minutes', path: '/blog/how-to-grade-30-tests-in-15-minutes/' },
-  { label: 'When to Curve Grades', title: 'When to curve grades: a teacher’s guide', path: '/blog/when-to-curve-grades/' },
-  { label: 'Grading Systems Explained', title: 'Grading systems explained: A–F, pass/fail, standards-based and more', path: '/blog/grading-systems-explained/' },
-  { label: 'High School vs College GPA', title: 'High school GPA vs college GPA: what actually changes', path: '/blog/high-school-vs-college-gpa/' },
-  { label: 'Easy Grade Calculator Guide', title: 'Easy grade calculator guide: formulas, half points and what-if grades', path: '/blog/easy-grade-calculator-guide/' },
-  // Guides engine + trust pages (2026-12-12): one-click footer routes for CHK-16.
-  { label: 'GPA Scale Explained', title: 'GPA scale explained: 4.0, weighted and plus/minus', path: '/blog/gpa-scale-explained/' },
-  { label: 'What Is a Good GPA?', title: 'What is a good GPA by school level', path: '/blog/what-is-a-good-gpa/' },
-  { label: 'How to Raise Your GPA', title: 'How to raise your GPA with credit-weighted maths', path: '/blog/how-to-raise-your-gpa/' },
-  { label: 'Percentage to Letter Grade Guide', title: 'Percentage to letter grade on common scales', path: '/blog/percentage-to-letter-grade-guide/' },
-  { label: 'How Final Exams Affect Your Grade', title: 'How final exam weight changes your course grade', path: '/blog/how-final-exams-affect-your-grade/' },
-  { label: 'How Grade Curving Works', title: 'Five grade curving methods compared', path: '/blog/how-grade-curving-works/' },
-  { label: 'Grades in Canvas', title: 'How Canvas calculates weighted assignment groups', path: '/blog/how-to-calculate-grades-in-canvas/' },
-  { label: 'Grades in Google Classroom', title: 'How Google Classroom calculates overall grades', path: '/blog/how-to-calculate-grades-in-google-classroom/' },
-  { label: 'Grades in Blackboard', title: 'How Blackboard LMS calculates Overall Grade', path: '/blog/how-to-calculate-grades-in-blackboard/' },
-  { label: 'Grades in Moodle', title: 'How Moodle grade aggregation works', path: '/blog/how-to-calculate-grades-in-moodle/' },
-  { label: 'How We Verify Calculations', title: 'How Easy Grade Tool verifies calculator formulas', path: '/how-we-verify-calculations/' },
-  { label: 'Editorial Policy', title: 'Authorship, sources, dates and corrections policy', path: '/editorial-policy/' },
-  // HEC Pakistan is a band-table page, not a university ordinance, so it is
-  // listed explicitly rather than generated from the university data below.
-  { label: 'HEC Pakistan CGPA to %', title: 'HEC Pakistan CGPA to percentage — band table', path: '/cgpa-to-percentage/hec-pakistan/' },
-  // One link per verified university CGPA page, generated from the same data
-  // as the pages so the footer can never drift out of sync with them.
-  ...CGPA_UNIVERSITY_INDEX.map((u) => ({
-    label: `${u.name.split(' (')[0]} CGPA to %`,
-    title: `${u.name} CGPA to percentage`,
-    path: `/cgpa-to-percentage/${u.id}/`,
-  })),
+/** Footer keeps only necessary links (user 2026-12-15): main calculators,
+ * guides hub + key guides, support, contact, and the six trust pages in the
+ * bottom bar. Every other page stays reachable in two clicks via its hub
+ * (blog index, CGPA guide, homepage calculator grid) — CHK-16 verifies that. */
+const FOOTER_COLUMNS: { heading: string; links: { label: string; title: string; path: string }[] }[] = [
+  {
+    heading: 'Grade Calculators',
+    links: [
+      { label: 'Test Grade Calculator', title: 'Test grade calculator', path: '/test-grade-calculator/' },
+      { label: 'Weighted Grade', title: 'Weighted grade calculator', path: '/grade-calculator/' },
+      { label: 'Final Exam Grade', title: 'Final exam grade calculator', path: '/final-exam-grade-calculator/' },
+      { label: 'Grade Curve', title: 'Grade curve calculator', path: '/grade-curve-calculator/' },
+      { label: 'Grading Scales', title: 'Grading scale charts by number of questions', path: '/grading-scale/' },
+      { label: 'GPA Calculator', title: 'GPA calculator', path: '/gpa-calculator/' },
+      { label: 'CGPA to Percentage', title: 'CGPA to percentage calculator', path: '/cgpa-to-percentage-calculator/' },
+    ],
+  },
+  {
+    heading: 'Guides',
+    links: [
+      { label: 'All Guides', title: 'Grading guides and articles', path: '/blog/' },
+      { label: 'Grading Systems Explained', title: 'Grading systems explained', path: '/blog/grading-systems-explained/' },
+      { label: 'GPA Scale Explained', title: 'GPA scale explained', path: '/blog/gpa-scale-explained/' },
+      { label: 'How to Raise Your GPA', title: 'How to raise your GPA', path: '/blog/how-to-raise-your-gpa/' },
+      { label: 'For Schools', title: 'Embed free grade calculators on your school website', path: '/for-schools/' },
+      { label: 'How We Verify Calculations', title: 'How Easy Grade Tool verifies calculator formulas', path: '/how-we-verify-calculations/' },
+      { label: 'Editorial Policy', title: 'Authorship, sources, dates and corrections policy', path: '/editorial-policy/' },
+    ],
+  },
 ];
 
 export const Footer: React.FC<FooterProps> = ({
@@ -180,19 +138,10 @@ export const Footer: React.FC<FooterProps> = ({
 
   // Share & copy states
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
-  const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
   // Newsletter subscribe form state
   const [subscribeEmail, setSubscribeEmail] = useState<string>('');
   const [subscribeMessage, setSubscribeMessage] = useState<{ text: string; isError?: boolean } | null>(null);
-  // Long footer link columns show a few links first and expand with the "More" button
-  // undefined = automatic (collapsed, or open when the visitor is on a hidden link); true/false = the visitor's own choice
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean | undefined>>({});
-  const setGroupOpen = (key: string) => (open: boolean) => setOpenGroups((g) => (g[key] === open ? g : { ...g, [key]: open }));
-  // A new page starts from the automatic state again, so the active link is never left hidden.
-  useEffect(() => {
-    setOpenGroups({});
-  }, [location.pathname]);
 
   // Contact form state
   const [contactName, setContactName] = useState<string>('');
@@ -435,47 +384,6 @@ export const Footer: React.FC<FooterProps> = ({
     }
   };
 
-  // 8. Working Share link button
-  const handleShareLink = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const currentUrl = typeof window !== 'undefined' ? window.location.href : SITE_URL;
-
-    if (typeof navigator !== 'undefined' && navigator.share) {
-      navigator
-        .share({
-          title: 'Easy Grade Tool',
-          text: 'Calculate weighted grades, semester GPA, and needed final exam scores easily.',
-          url: currentUrl,
-        })
-        .catch(() => {
-          copyUrlFallback(currentUrl);
-        });
-    } else {
-      copyUrlFallback(currentUrl);
-    }
-  };
-
-  const copyUrlFallback = (url: string) => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(() => {
-        setCopiedLink(true);
-        if (setToast) setToast('Calculator link copied to clipboard!');
-        setTimeout(() => setCopiedLink(false), 2500);
-      });
-    }
-  };
-
-  const handleOpenSearch = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (onOpenCommandPalette) {
-      onOpenCommandPalette();
-    } else {
-      window.dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true, bubbles: true })
-      );
-    }
-  };
-
   const toolIconMap: Record<ToolKey, React.ComponentType<{ className?: string }>> = {
     quick: GraduationCap,
     gpa: GraduationCap,
@@ -570,16 +478,6 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="cs-footer-panel relative pt-12 md:pt-14 transition-colors">
           <DecorLines variant="divider" className="cs-divider" />
           <div className="cs-container">
-            {/* Journey band (Asana grouped directory, journey form): the same
-                four-step flow as the homepage, so every page offers the path
-                from scores to a plan — not just a list of links. */}
-            <nav aria-label="From scores to a plan" className="nova2-foot-journey">
-              <p className="nova2-foot-journey-title">From scores to a plan:</p>
-              <Link to="/test-grade-calculator/"><span className="step-no" aria-hidden="true">1</span>Grade a test</Link>
-              <Link to="/grading-scale/"><span className="step-no" aria-hidden="true">2</span>Check the scale</Link>
-              <Link to="/gpa-calculator/"><span className="step-no" aria-hidden="true">3</span>Track the GPA</Link>
-              <Link to="/final-grade-planner/"><span className="step-no" aria-hidden="true">4</span>Plan the finish</Link>
-            </nav>
             <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10 pb-12">
               {/* Brand */}
               <div className="col-span-2 md:col-span-4 space-y-5">
@@ -593,111 +491,45 @@ export const Footer: React.FC<FooterProps> = ({
                   title="Go to Easy Grade Tool Home"
                 >
                   <Logo size="md" />
-                  {/* The logo is an SVG, so give the link real text for crawlers (invisible on screen). */}
                   <span className="sr-only">Easy Grade Tool Home</span>
                 </Link>
-
                 <p className="text-[13px] text-slate-500 leading-relaxed max-w-xs m-0">
-                  An offline-first, private-by-design calculation suite built for students, educators, and everyday planning. Fast, accurate, and completely tracker-free.
+                  Free grading calculators and guides for students and teachers — fast, accurate, and private by design.
                 </p>
-
-                {/* Quick action icons */}
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleOpenSearch}
-                    className={iconBtnCls}
-                    title="Search calculators (Ctrl+K or ⌘K)"
-                    aria-label="Open search command palette"
-                  >
-                    <Search className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleShareLink}
-                    className={iconBtnCls}
-                    title="Share current calculator or copy link"
-                    aria-label="Share current calculator"
-                  >
-                    {copiedLink ? <Check className="w-4 h-4 text-emerald-600" aria-hidden="true" /> : <Share2 className="w-4 h-4" aria-hidden="true" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={scrollToTop}
-                    className={iconBtnCls}
-                    title="Scroll back to top"
-                    aria-label="Scroll back to top"
-                  >
-                    <ArrowUp className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={scrollToTop}
+                  className={iconBtnCls}
+                  title="Scroll back to top"
+                  aria-label="Scroll back to top"
+                >
+                  <ArrowUp className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
 
-              {/* Calculators + More tools: original vertical lists, capped with a "More" button so every column is the same height */}
-              {(['academic', 'utility'] as const).map((group) => {
-                const isStaticPage =
-                  location.pathname.startsWith('/about') ||
-                  location.pathname.startsWith('/privacy') ||
-                  location.pathname.startsWith('/terms') ||
-                  location.pathname.startsWith('/methodology');
-                const items = [
-                  ...NAV_ITEMS.filter((t) => t.group === group).map((t) => ({
-                    label: t.label,
-                    title: t.title,
-                    path: t.path,
-                    toolKey: t.toolKey as ToolKey | null,
-                  })),
-                  ...(group === 'academic' ? FOOTER_EXTRA_ACADEMIC_LINKS.map((t) => ({ ...t, toolKey: null as ToolKey | null })) : []),
-                ];
-                const userChoice = openGroups[group];
-                const hasMore = items.length > FOOTER_VISIBLE_LINKS;
-                // Keep the expanded group open when the visitor is on one of its hidden pages.
-                const hiddenActive = items.slice(FOOTER_VISIBLE_LINKS).some((t) => !isStaticPage && isSamePath(location.pathname, t.path));
-                // An explicit click always wins; otherwise stay open only while the active page is a hidden link.
-                const showAll = userChoice ?? hiddenActive;
-                return (
-                  <div key={group} className="md:col-span-2">
-                    <h2 className={colHeadCls}>{group === 'academic' ? 'Grade Calculators' : 'More Tools'}</h2>
-                    <ul className="space-y-3 list-none p-0 m-0">
-                      {items.map((tool, idx) => {
-                        const isActive = !isStaticPage && isSamePath(location.pathname, tool.path);
-                        // Hidden items stay in the HTML (crawlable) but are not displayed until "More" is pressed.
-                        const isHidden = idx >= FOOTER_VISIBLE_LINKS && !showAll;
-                        return (
-                          <li key={tool.path} className={isHidden ? 'hidden' : idx >= FOOTER_VISIBLE_LINKS ? 'ft-more-in' : undefined}>
-                            <Link
-                              to={tool.path}
-                              onClick={() => {
-                                scrollToTop();
-                                // Skip for pages that share a tool key (e.g. Weighted/Final Exam) so we never jump back to Home.
-                                if (tool.toolKey && isSamePath(TOOL_PATHS[tool.toolKey], tool.path)) onSelectTool?.(tool.toolKey);
-                              }}
-                              className={`${linkCls} no-underline ${isActive ? '!text-[#2457F5] font-bold' : ''}`}
-                              aria-current={isActive ? 'page' : undefined}
-                              title={tool.title}
-                            >
-                              {tool.label}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                      {hasMore && (
-                        <li>
-                          <button
-                            type="button"
-                            onClick={() => setGroupOpen(group)(!showAll)}
-                            aria-expanded={showAll}
-                            className="ft-more-btn"
+              {FOOTER_COLUMNS.map((col) => (
+                <div key={col.heading} className="md:col-span-2">
+                  <h2 className={colHeadCls}>{col.heading}</h2>
+                  <ul className="space-y-3 list-none p-0 m-0">
+                    {col.links.map((tool) => {
+                      const isActive = isSamePath(location.pathname, tool.path);
+                      return (
+                        <li key={tool.path}>
+                          <Link
+                            to={tool.path}
+                            onClick={scrollToTop}
+                            className={`${linkCls} no-underline ${isActive ? '!text-[#2457F5] font-bold' : ''}`}
+                            aria-current={isActive ? 'page' : undefined}
+                            title={tool.title}
                           >
-                            <span>{showAll ? 'Show less' : `More (${items.length - FOOTER_VISIBLE_LINKS})`}</span>
-                            <ChevronDown className={`ft-more-chev w-3.5 h-3.5 ${showAll ? 'rotate-180' : ''}`} aria-hidden="true" />
-                          </button>
+                            {tool.label}
+                          </Link>
                         </li>
-                      )}
-                    </ul>
-                  </div>
-                );
-              })}
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
 
               {/* Support */}
               <div className="md:col-span-2">
