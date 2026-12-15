@@ -1,5 +1,5 @@
 import React, { useState, useId, useEffect } from 'react';
-import { ChevronDown, Search, HelpCircle, Sparkles } from 'lucide-react';
+import { Plus, Search, HelpCircle, Sparkles } from 'lucide-react';
 import { Helmet } from '../utils/helmet';
 
 /**
@@ -276,11 +276,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = '
                   itemScope
                   itemProp="mainEntity"
                   itemType="https://schema.org/Question"
-                  className={`overflow-hidden bg-slate-50/70 border border-slate-200/80 shadow-xs rounded-2xl mb-3 transition-all hover:shadow-md ${
-                    isOpen
-                      ? 'ring-2 ring-teal-500/20 border-teal-500/30 '
-                      : ''
-                  }`}
+                  className={`mb-faq-item mb-3 transition-all ${isOpen ? 'is-open' : ''}`}
                 >
                   <button
                     type="button"
@@ -296,14 +292,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = '
                     >
                       {item.question}
                     </span>
-                    <span
-                      className={`flex items-center justify-center w-8 h-8 rounded-full transition-transform duration-200 shrink-0 ${
-                        isOpen
-                          ? 'rotate-180 bg-[#2457F5] text-white shadow-xs'
-                          : 'bg-slate-100 text-slate-500 '
-                      }`}
-                    >
-                      <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                    <span className="mb-faq-toggle" aria-hidden="true">
+                      <Plus className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </button>
 
@@ -318,7 +308,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = '
                   >
                     <div
                       itemProp="text"
-                      className="faq-a px-5 pb-5 pt-3 border-t border-slate-100 "
+                      className="faq-a px-5 pb-5 pt-0"
                     >
                       {item.answer}
                     </div>

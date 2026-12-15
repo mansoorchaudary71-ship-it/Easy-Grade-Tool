@@ -77,12 +77,15 @@ export const FounderCard: React.FC = () => (
 
 export const TrustFaq: React.FC<{ faqs: { q: string; a: string }[] }> = ({ faqs }) => (
   <section aria-labelledby="trust-faq" className={card}>
-    <h2 id="trust-faq" className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Frequently asked questions</h2>
+    <h2 id="trust-faq" className="mb-faq-heading text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Frequently asked questions</h2>
     <div className="space-y-3">
       {faqs.map((f) => (
-        <details key={f.q} className="rounded-2xl border border-slate-200/70 bg-slate-50/60 px-4 py-3">
-          <summary className="cursor-pointer font-semibold text-slate-800 text-sm sm:text-base">{f.q}</summary>
-          <p className="text-sm sm:text-base leading-relaxed text-slate-600 mt-2 mb-0">{f.a}</p>
+        <details key={f.q} className="mb-faq-item">
+          <summary className="flex items-center justify-between gap-4 cursor-pointer font-semibold text-slate-800 text-sm sm:text-base px-4 sm:px-5 py-4">
+            <span>{f.q}</span>
+            <span className="mb-faq-toggle" aria-hidden="true">+</span>
+          </summary>
+          <p className="text-sm sm:text-base leading-relaxed text-slate-600 px-4 sm:px-5 pb-5 mt-0 mb-0">{f.a}</p>
         </details>
       ))}
     </div>

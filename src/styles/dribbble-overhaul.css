@@ -281,9 +281,38 @@ p { text-wrap: pretty; }
 [class~="bg-[#E0E4F0]"] { background-color: var(--db-tint); border-color: var(--db-border); }
 .uo-quick-output { background: var(--db-tint); border-color: var(--db-border); }
 
-/* FAQ */
+/* FAQ — MyBillPak accordion style (user screenshot 2026-12-15), EGT blue
+   accent: white rounded cards, hairline border, question left, circular
+   + / x toggle right, answer inside card, heading accent underline. */
 .faq-q { color: var(--db-ink); }
 .faq-a { color: var(--db-text); }
+.faq-title, .mb-faq-heading {
+  display: inline-block;
+  border-bottom: 3px solid var(--db-accent);
+  padding-bottom: 0.35rem;
+}
+.mb-faq-item {
+  background: #ffffff;
+  border: 1px solid var(--db-border);
+  border-radius: 1rem;
+  box-shadow: none;
+  overflow: hidden;
+}
+.mb-faq-item:hover { border-color: #d6d6da; box-shadow: var(--db-shadow-card); }
+.mb-faq-item.is-open { border-color: color-mix(in srgb, var(--db-accent) 35%, #ffffff); }
+.mb-faq-toggle {
+  display: flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem; flex-shrink: 0;
+  border: 1.5px solid var(--db-accent); border-radius: 9999px;
+  color: var(--db-accent); background: #ffffff;
+  font-size: 1rem; line-height: 1; font-weight: 500;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.mb-faq-item.is-open .mb-faq-toggle { transform: rotate(45deg); background: var(--db-tint); }
+details.mb-faq-item > summary { list-style: none; }
+details.mb-faq-item > summary::-webkit-details-marker { display: none; }
+details.mb-faq-item[open] .mb-faq-toggle { transform: rotate(45deg); background: var(--db-tint); }
+details.mb-faq-item[open] { border-color: color-mix(in srgb, var(--db-accent) 35%, #ffffff); }
 
 /* --------------------------------------------------------------------------
    7. Footer — tidy Dribbble: white, hairline top, muted links.
