@@ -121,39 +121,55 @@ CARDS.update({
     "og-cards/editorial-policy-1200x630.png": ("Editorial\nPolicy", "Authorship, sources, dates and corrections"),
 })
 
-def gradient(w, h, c1, c2):
-    img = Image.new("RGB", (w, h), c1)
-    px = img.load()
-    for y in range(h):
-        for x in range(w):
-            t = (x / w * 0.5 + y / h * 0.5)
-            px[x, y] = tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3))
-    return img
+
+# Cards that existed in public/og-cards but were missing from CARDS (added 2026-12-15
+# with the E Bars logo so every social preview carries the new brand).
+CARDS.update({
+    "og-cards/blog-1200x630.png": ("Grading Guides\n& Blog", "Practical grading, GPA and classroom guides"),
+    "og-cards/blog-how-to-grade-30-tests-in-15-minutes-1200x630.png": ("Grade 30 Tests\nin 15 Minutes", "A fast, fair workflow for teachers"),
+    "og-cards/blog-when-to-curve-grades-1200x630.png": ("When to Curve\nGrades", "Signs a test needs a curve, and when it does not"),
+    "og-cards/cgpa-calculator.png": ("CGPA Calculator", "CGPA to percentage and GPA conversions"),
+    "og-cards/cgpa-to-percentage-aicte-1200x630.png": ("AICTE CGPA\nto Percentage", "The AICTE conversion formula, worked out"),
+    "og-cards/cgpa-to-percentage-amravati-university-1200x630.png": ("Amravati University\nCGPA to Percentage", "University formula conversion, step by step"),
+    "og-cards/cgpa-to-percentage-bamu-1200x630.png": ("BAMU CGPA\nto Percentage", "University formula conversion, step by step"),
+    "og-cards/cgpa-to-percentage-bangalore-university-1200x630.png": ("Bangalore University\nCGPA to Percentage", "University formula conversion, step by step"),
+    "og-cards/cgpa-to-percentage-bits-pilani-1200x630.png": ("BITS Pilani CGPA\nto Percentage", "University formula conversion, step by step"),
+    "og-cards/cgpa-to-percentage-jntu-1200x630.png": ("JNTU CGPA\nto Percentage", "University formula conversion, step by step"),
+    "og-cards/cgpa-to-percentage-pune-university-direct-1200x630.png": ("Pune University\nCGPA to Percentage", "University formula conversion, step by step"),
+    "og-cards/cumulative-gpa-calculator-1200x630.png": ("Cumulative GPA\nCalculator", "Combine semesters into one overall GPA"),
+    "og-cards/for-schools-1200x630.png": ("Easy Grade Tool\nfor Schools", "Free grade calculators to embed and share"),
+    "og-cards/semester-gpa-calculator-1200x630.png": ("Semester GPA\nCalculator", "One term of courses on the 4.0 scale"),
+})
+
+INK = (13, 12, 34)
+PINK = (234, 76, 137)
+GREY = (61, 61, 78)
+MUTED = (110, 109, 122)
+HAIRLINE = (231, 231, 233)
 
 def make(path, title, sub):
     W, H = 1200, 630
-    img = gradient(W, H, (17, 21, 38), (10, 13, 24))
+    img = Image.new("RGB", (W, H), (255, 255, 255))
     d = ImageDraw.Draw(img, "RGBA")
-    d.ellipse((760, -220, 1380, 400), fill=(102, 118, 168, 40))
-    d.ellipse((-200, 380, 360, 940), fill=(102, 118, 168, 28))
     # brand logo mark (the same artwork as public/icon.svg, rendered into public/pwa-512x512.png)
     mark = Image.open(os.path.join(OUT, "pwa-512x512.png")).convert("RGBA").resize((72, 72), Image.LANCZOS)
-    img.paste(mark, (90, 76), mark)
-    # brand pill
-    pill_font = ImageFont.truetype(BOLD, 26)
-    d.rounded_rectangle((182, 86, 512, 138), radius=26, fill=(102, 118, 168, 40), outline=(102, 118, 168, 160), width=2)
-    d.text((210, 98), "EASY GRADE TOOL", font=pill_font, fill=(160, 172, 214))
+    img.paste(mark, (90, 70), mark)
+    # wordmark beside the mark
+    wm_font = ImageFont.truetype(BOLD, 40)
+    d.text((182, 86), "easy grade tool", font=wm_font, fill=INK)
+    wm_w = d.textlength("easy grade tool", font=wm_font)
+    d.text((182 + wm_w, 86), ".", font=wm_font, fill=PINK)
     # title
     size = 84 if "\n" not in title and len(title) < 22 else 72
     tf = ImageFont.truetype(BOLD, size)
-    y = 190
+    y = 200
     for line in title.split("\n"):
-        d.text((90, y), line, font=tf, fill=(255, 255, 255))
+        d.text((90, y), line, font=tf, fill=INK)
         y += int(size * 1.2)
-    d.text((90, y + 14), sub, font=ImageFont.truetype(REG, 34), fill=(148, 163, 184))
+    d.text((90, y + 14), sub, font=ImageFont.truetype(REG, 34), fill=GREY)
     # domain
-    d.rectangle((90, 520, 150, 524), fill=(102, 118, 168))
-    d.text((90, 540), "www.easygradetool.com", font=ImageFont.truetype(BOLD, 30), fill=(203, 213, 225))
+    d.rounded_rectangle((90, 516, 150, 524), radius=4, fill=PINK)
+    d.text((90, 540), "www.easygradetool.com", font=ImageFont.truetype(BOLD, 30), fill=MUTED)
     full = os.path.join(OUT, path)
     img.save(full, optimize=True)
     print("wrote", path, os.path.getsize(full) // 1024, "KB")
