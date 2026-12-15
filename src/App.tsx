@@ -12,6 +12,7 @@ import {
 import { HelmetProvider } from './utils/helmet';
 import { SiteHeader } from './components/SiteHeader';
 import { UpdatePrompt } from './components/UpdatePrompt';
+import { CookieConsent } from './components/CookieConsent';
 import { Toast } from './components/Toast';
 import { ThemeProvider } from './context/ThemeContext';
 import { TOOLS_LIST, TOOL_PATHS, getToolKeyFromPath } from './data/constants';
@@ -344,6 +345,7 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
         </div>
       </main>
       {!isEmbed && <UpdatePrompt />}
+      {!isEmbed && <CookieConsent />}
 
       {!isEmbed && (
       <Footer

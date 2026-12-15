@@ -46,18 +46,28 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-H9RJ2Q89XF');
-  // Load gtag.js after the page has painted (first interaction, or 6 s after load) so it never competes with
-  // the first render on slow mobile connections. Events queued above are sent as soon as it arrives.
+  // Consent-gated (2026-12-15): gtag.js loads ONLY after the visitor accepts
+  // analytics cookies in the cookie banner (localStorage egt-cookie-consent).
+  // The banner calls window.__egtLoadAnalytics() on Accept. Until then no
+  // analytics request is made and no analytics cookie is set.
   (function () {
     var started = false;
+    function consented() {
+      try {
+        var raw = window.localStorage.getItem('egt-cookie-consent');
+        return !!raw && JSON.parse(raw).analytics === true;
+      } catch (e) { return false; }
+    }
     function load() {
-      if (started) return;
+      if (started || !consented()) return;
       started = true;
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H9RJ2Q89XF';
       document.head.appendChild(s);
     }
+    window.__egtLoadAnalytics = load;
+    // Returning visitor who already accepted: load after paint as before.
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (t) {
       window.addEventListener(t, load, { once: true, passive: true });
     });

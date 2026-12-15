@@ -631,3 +631,43 @@ main a[class~="hover:bg-[#0b408b]"]:hover,main a[class~="hover:bg-emerald-700"]:
 main a[class~="bg-slate-100"]{color:var(--db-ink)!important}
 main a[class~="bg-slate-100"]:hover{background-color:var(--db-wash-hover)!important;color:var(--db-ink)!important;text-decoration:none}
 main a[class~="text-white"] svg{color:#fff}
+
+/* Cookie consent banner (user 2026-12-15): Dribbble bottom card/pill —
+   white, hairline, Mona Sans, dark pill Accept, soft pill Decline/Settings. */
+.egt-cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:9500;
+  display:flex;justify-content:center;padding:12px;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+  pointer-events:none;font-family:'Mona Sans','Plus Jakarta Sans','Inter',sans-serif}
+.egt-cookie-card{pointer-events:auto;width:min(880px,100%);background:#fff;
+  border:1px solid var(--db-border);border-radius:24px;
+  box-shadow:0 24px 48px -16px rgba(13,12,34,.22);
+  padding:20px 24px;display:flex;align-items:center;gap:24px;
+  animation:egt-cookie-in .35s ease both}
+@keyframes egt-cookie-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.egt-cookie-card{animation:none}}
+.egt-cookie-text{flex:1;min-width:0}
+.egt-cookie-title{margin:0 0 4px;font-size:17px;font-weight:700;color:var(--db-ink);letter-spacing:-.01em}
+.egt-cookie-body{margin:0;font-size:14px;line-height:1.55;color:var(--db-text)}
+.egt-cookie-link{color:var(--db-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.egt-cookie-link:hover{color:var(--db-accent)}
+.egt-cookie-actions{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.egt-cookie-btn{min-height:44px;padding:0 20px;border:0;border-radius:9999px;cursor:pointer;
+  font:inherit;font-size:15px;font-weight:600;transition:background-color .18s ease}
+.egt-cookie-btn-dark{background:var(--db-ink);color:#fff}
+.egt-cookie-btn-dark:hover{background:#3d3d4e}
+.egt-cookie-btn-soft{background:var(--db-wash);color:var(--db-ink)}
+.egt-cookie-btn-soft:hover{background:var(--db-wash-hover)}
+.egt-cookie-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--db-ink)}
+.egt-cookie-settings{margin-top:14px;border-top:1px solid var(--db-border);padding-top:6px}
+.egt-cookie-row{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 0;cursor:pointer}
+.egt-cookie-row strong{display:block;font-size:14px;color:var(--db-ink)}
+.egt-cookie-row small{display:block;font-size:13px;color:var(--db-muted);line-height:1.45}
+.egt-cookie-row input{width:20px;height:20px;flex-shrink:0;accent-color:var(--db-ink);cursor:pointer}
+.egt-cookie-row input:disabled{cursor:default;opacity:.55}
+@media (max-width:640px){
+  .egt-cookie-card{flex-direction:column;align-items:stretch;gap:16px;padding:18px;border-radius:20px}
+  .egt-cookie-actions{justify-content:stretch}
+  .egt-cookie-btn{flex:1;padding:0 12px}
+}
+@media print{.egt-cookie-banner{display:none}}
