@@ -42,6 +42,47 @@ const GroupButton: React.FC<{ group: NavGroup; onSelectTool: (tool: ToolKey) => 
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const [open, setOpen] = useState(false);
+  // Hover-opened menus close on mouse-leave; click/keyboard-opened menus are
+  // "pinned" and stay until toggled, Escape, outside click or focus leaves.
+  const hoverOpenedRef = useRef(false);
+  const focusOnOpenRef = useRef(false);
+  const openTimerRef = useRef<number | undefined>(undefined);
+  const closeTimerRef = useRef<number | undefined>(undefined);
+
+  const clearTimers = () => {
+    window.clearTimeout(openTimerRef.current);
+    window.clearTimeout(closeTimerRef.current);
+  };
+  useEffect(() => clearTimers, []);
+
+  const openMenu = (byHover: boolean) => {
+    clearTimers();
+    hoverOpenedRef.current = byHover;
+    focusOnOpenRef.current = !byHover;
+    setOpen(true);
+  };
+  const closeMenu = () => {
+    clearTimers();
+    hoverOpenedRef.current = false;
+    setOpen(false);
+  };
+
+  // Desktop hover intent (mouse/pen only, so touch taps keep click behaviour):
+  // short delay before opening so sweeping across the header doesn't flash
+  // menus, longer grace before closing so diagonal moves into the panel work.
+  const onPointerEnter = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch') return;
+    group.items.slice(0, 2).forEach((t) => void preloadForPath(t.path));
+    window.clearTimeout(closeTimerRef.current);
+    if (!open) openTimerRef.current = window.setTimeout(() => openMenu(true), 120);
+  };
+  const onPointerLeave = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch') return;
+    window.clearTimeout(openTimerRef.current);
+    if (open && hoverOpenedRef.current && !wrapRef.current?.contains(document.activeElement)) {
+      closeTimerRef.current = window.setTimeout(closeMenu, 300);
+    }
+  };
 
   const isStaticPage = STATIC_PREFIXES.some((p) => location.pathname.startsWith(p));
   const hasActive = !isStaticPage && group.items.some((t) => isSamePath(location.pathname, t.path));
@@ -50,17 +91,19 @@ const GroupButton: React.FC<{ group: NavGroup; onSelectTool: (tool: ToolKey) => 
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+      if (!wrapRef.current?.contains(e.target as Node)) closeMenu();
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpen(false);
+        closeMenu();
         buttonRef.current?.focus();
       }
     };
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
-    wrapRef.current?.querySelector<HTMLElement>('a[href]')?.focus();
+    // Only click/keyboard opens move focus into the menu; hover must not
+    // steal focus from wherever the user is typing/tabbing.
+    if (focusOnOpenRef.current) wrapRef.current?.querySelector<HTMLElement>('a[href]')?.focus();
     return () => {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
@@ -69,11 +112,20 @@ const GroupButton: React.FC<{ group: NavGroup; onSelectTool: (tool: ToolKey) => 
 
   // A route change closes any open menu.
   useEffect(() => {
-    setOpen(false);
+    closeMenu();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
   return (
-    <div ref={wrapRef} className="relative">
+    <div
+      ref={wrapRef}
+      className="relative"
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) closeMenu();
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"
@@ -81,8 +133,23 @@ const GroupButton: React.FC<{ group: NavGroup; onSelectTool: (tool: ToolKey) => 
         aria-expanded={open}
         aria-controls={panelId}
         data-active={hasActive}
-        onClick={() => setOpen((o) => !o)}
-        onMouseEnter={() => group.items.slice(0, 2).forEach((t) => void preloadForPath(t.path))}
+        onClick={() => {
+          // Clicking a hover-opened menu pins it open; clicking again closes.
+          if (open && hoverOpenedRef.current) {
+            hoverOpenedRef.current = false;
+            clearTimers();
+          } else if (open) {
+            closeMenu();
+          } else {
+            openMenu(false);
+          }
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown' && !open) {
+            e.preventDefault();
+            openMenu(false);
+          }
+        }}
         className={`cs-explore ${headerFocusRing}`}
       >
         <span>{group.heading}</span>
@@ -93,14 +160,16 @@ const GroupButton: React.FC<{ group: NavGroup; onSelectTool: (tool: ToolKey) => 
         />
       </button>
 
+      {/* pt-2 bridges the visual gap so hover doesn't drop between button and panel. */}
       <div
         id={panelId}
         role="group"
         aria-label={group.heading}
-        className={`absolute left-0 top-full z-50 mt-2 w-[300px] max-h-[calc(100vh-96px)] origin-top-left overflow-y-auto overscroll-contain rounded-xl border border-[#0F1114]/10 bg-white p-2 shadow-[0_12px_32px_rgba(13,12,34,0.10)] transition duration-150 ease-out motion-reduce:transition-none ${
+        className={`absolute left-0 top-full z-50 w-[300px] origin-top-left pt-2 transition duration-150 ease-out motion-reduce:transition-none ${
           open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible pointer-events-none -translate-y-1 scale-[0.98] opacity-0'
         }`}
       >
+       <div className="max-h-[calc(100vh-96px)] overflow-y-auto overscroll-contain rounded-xl border border-[#0F1114]/10 bg-white p-2 shadow-[0_12px_32px_rgba(13,12,34,0.10)]">
         <ul className="m-0 list-none space-y-0.5 p-0">
           {group.items.map((item) => {
             const Icon = item.icon;
@@ -111,7 +180,7 @@ const GroupButton: React.FC<{ group: NavGroup; onSelectTool: (tool: ToolKey) => 
                   to={item.path}
                   onClick={() => {
                     if (isSamePath(TOOL_PATHS[item.toolKey], item.path)) onSelectTool(item.toolKey);
-                    setOpen(false);
+                    closeMenu();
                   }}
                   onMouseEnter={() => void preloadForPath(item.path)}
                   onFocus={() => void preloadForPath(item.path)}
@@ -134,14 +203,16 @@ const GroupButton: React.FC<{ group: NavGroup; onSelectTool: (tool: ToolKey) => 
             );
           })}
         </ul>
+       </div>
       </div>
     </div>
   );
 };
 
 /**
- * Desktop primary navigation (xl and up): THREE buttons (Grade tools, GPA and percentages, Everyday tools),
- * each opening a dropdown with only its own tools. Rendered inside the single header row by <Navbar />.
+ * Desktop primary navigation (xl and up): FOUR buttons (Grade tools, GPA and percentages,
+ * Planning tools, Everyday tools), each opening a dropdown with only its own tools on
+ * hover (desktop) or click/keyboard/touch. Rendered inside the single header row by <Navbar />.
  * Below xl the same groups live in <MobileNavDrawer /> behind the hamburger button.
  */
 export const ToolNavBar: React.FC<ToolNavBarProps> = ({ onSelectTool }) => (
