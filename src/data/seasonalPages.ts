@@ -39,7 +39,7 @@ const hecPage: ToolPageEntry = {
     'Convert CGPA to percentage for Pakistan with the HEC band table: 3.00 CGPA = 71%. Free calculator for the 4.0 scale, with the linear estimate shown too.',
   badge: 'HEC band table',
   intro:
-    'CGPA to percentage Pakistan conversion has two answers, and they disagree: the HEC band table says 3.00 CGPA is 71%, while the linear formula says 75%. Enter a CGPA below and the converter shows both, labelled with when to use each — the band number for official forms, the linear number for everyday comparison.',
+    'CGPA to percentage Pakistan conversion has two answers, and they disagree: the HEC band table says 3.00 CGPA is 71%, while the linear formula says 75%. Enter a CGPA below and the converter shows both, labeled with when to use each — the band number for official forms, the linear number for everyday comparison.',
   keywords: [
     'cgpa to percentage pakistan',
     'hec cgpa to percentage',
@@ -49,7 +49,7 @@ const hecPage: ToolPageEntry = {
     'cgpa to percentage calculator pakistan 4.0 scale',
   ],
   featureList: [
-    'HEC official band table and the linear × 25 estimate, side by side',
+    'HEC-recommended band table and the linear × 25 estimate, side by side',
     'Reverse conversion: percentage back to a CGPA range',
     'Any CGPA from 0.00 to 4.00, converted instantly',
     'Per-university notes for NUST, LUMS, COMSATS, FAST and UET',
@@ -57,9 +57,9 @@ const hecPage: ToolPageEntry = {
   ],
   sections: [
     {
-      heading: 'The short answer: 3.00 CGPA is 71% officially, 75% by the linear rule',
+      heading: 'The short answer: 3.00 CGPA is 71% by the HEC table, 75% by the linear estimate',
       paragraphs: [
-        'A 3.00 CGPA is 71% under HEC\u2019s official table and 75% by the linear formula. For HEC attestation, FPSC/CSS forms and official equivalence, use 71%. The two numbers come from two different rules, and this page shows both so you never have to guess which one a form wants.',
+        'A 3.00 CGPA is 71% under the band table HEC recommends in its Policy Guidelines for Implementation of Uniform Semester System (§13.1) and 75% by the linear formula, which is an estimate. For HEC attestation, FPSC/CSS forms and official equivalence, use 71% unless your transcript prints its own percentage — the transcript figure wins. This page shows both numbers, labeled, so you never have to guess which one a form wants. Start from the [CGPA to percentage calculator](/cgpa-to-percentage-calculator/) if your scale is not the Pakistani 4.0 scale.',
       ],
     },
     {
@@ -89,7 +89,7 @@ const hecPage: ToolPageEntry = {
     {
       heading: 'Which number do I use?',
       paragraphs: [
-        'Official equivalence, HEC attestation, FPSC/CSS and government forms: use the band-table number. It is the only figure HEC\u2019s own table assigns, and it is what attestation practice uses.',
+        'Official equivalence, HEC attestation, FPSC/CSS and government forms: use the band-table number. It is the figure HEC\u2019s recommended table assigns, and it is what attestation practice uses. The table is a recommendation universities adopt, not a conversion HEC performs for you, so a percentage printed on your transcript or set by your university overrules it.',
         'Job applications and everyday comparison: the linear × 25 figure is commonly accepted, but it is an estimate. Say so if you quote it — a recruiter who checks against the HEC table will find a different number.',
         'Your university\u2019s own published rule overrules both. Most Pakistani universities follow the HEC table, but some publish their own grade-point tables: for example, a B+ is worth 3.50 grade points at NUST, while COMSATS works in thirds with an A− at 3.66. Among the ten universities students ask about most, only COMSATS and UET Lahore publish their own conversion rules — for the rest, the HEC table is the rule.',
       ],
@@ -134,6 +134,11 @@ const hecPage: ToolPageEntry = {
       question: 'How do I convert a percentage back to CGPA for HEC?',
       answer:
         'Use the band method in the converter above: a percentage identifies a band, and a band is a CGPA range — 75% only tells you the CGPA lies between 3.01 and 3.33. The one verified interpolation is in the 80–89 band: 87.5% gives about 3.53 (3.25 + (87.5 − 80) × 0.037). Other bands have no verified interpolation, so the converter shows the range, not a single number.',
+    },
+    {
+      question: 'My transcript prints a percentage that differs from the HEC table. Which do I quote?',
+      answer:
+        'Quote the transcript percentage. The HEC §13.1 band table is the recommended equivalence universities adopt; it does not overrule a percentage your university calculated from your actual marks. Use the band number when a form asks for HEC equivalence and no transcript percentage exists, and label the linear × 25 figure an estimate whenever you quote it. The [GPA converter](/gpa-converter/) covers SGPA, CGPA and 4.0-scale conversions in one place.',
     },
   ],
   faqHeading: {

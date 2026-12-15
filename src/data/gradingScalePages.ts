@@ -9,8 +9,10 @@ import {
   computeStats,
   percentToLetter,
   roundTo,
+  type LetterBand,
 } from '../utils/academicMath';
 import { buildQuickChart } from '../utils/gradeCalculations';
+import { RUN2_SIZE_CONTENT } from './gradingScaleRun2Content';
 
 /**
  * Generated, per-size landing pages for /grading-scale/N-questions/, the grading-scale index and the
@@ -44,6 +46,39 @@ function maxWrongByLetter(n: number): Record<string, number | null> {
     out[letter] = hits.length ? Math.max(...hits.map((r) => r.wrong)) : null;
   }
   return out;
+}
+
+/**
+ * Most wrong answers that still earn a letter family (A, B, C or D) on a scale,
+ * read from the chart rows so a band no whole-question score lands in (for
+ * example a C on a 5-question quiz) reports null instead of a misleading limit.
+ * Plus/minus families group A+/A/A- together, and so on.
+ */
+function maxWrongForFamily(n: number, scale: LetterBand[], family: string): { wrong: number; pct: string } | null {
+  const rows = buildQuickChart({ total: n, decimals: 1, bands: scale });
+  const hits = rows.filter((r) => r.letter.startsWith(family));
+  if (!hits.length) return null;
+  const worst = hits[hits.length - 1];
+  return { wrong: worst.wrong, pct: worst.formattedPercentage };
+}
+
+const missCell = (hit: { wrong: number; pct: string } | null): string =>
+  hit === null ? 'No score lands here' : `${hit.wrong} wrong · ${hit.pct}%`;
+
+/** Miss limits on all three scales, for the run-2 hand-written size pages. */
+function threeScaleMissTable(n: number) {
+  return {
+    heading: `How many can you miss on ${aOrAn(n)} ${n}-question test?`,
+    intro:
+      'The most wrong answers that still earn each letter, with the lowest percentage for that letter. The 7-point column uses this site’s version (A 93, B 86, C 79, D 72); schools set their own cutoffs, so check the syllabus.',
+    columns: ['Letter', 'Standard (90/80/70/60)', 'Plus/minus (A- to D-)', '7-point (93/86/79/72)'],
+    rows: (['A', 'B', 'C', 'D'] as const).map((family) => [
+      family,
+      missCell(maxWrongForFamily(n, SCALE_STANDARD, family)),
+      missCell(maxWrongForFamily(n, SCALE_PLUS_MINUS, family)),
+      missCell(maxWrongForFamily(n, SCALE_SEVEN_POINT, family)),
+    ]),
+  };
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -139,6 +174,42 @@ function maxWrongOnScale(n: number, scale: typeof SCALE_STANDARD, letter: string
 }
 
 export function buildQuestionCountPage(n: number): ToolPageEntry {
+  // Run 2, group 1 (2026-12-15): sizes 5-30 carry hand-written copy; the
+  // miss table and example rows are computed here so numbers cannot drift.
+  const curated = RUN2_SIZE_CONTENT[n];
+  if (curated) {
+    const ex = chartFor(n).find((r) => r.wrong === curated.exampleWrong)!;
+    const letterOn = (scale: LetterBand[]) => percentToLetter(roundTo(ex.rawPercentage, 1), scale).letter;
+    return {
+      slug: gradingScaleSlug(n),
+      path: gradingScalePath(n),
+      navLabel: `${n} Questions`,
+      h1: `Grading Scale for ${n} Questions`,
+      title: curated.title,
+      metaDescription: curated.metaDescription,
+      badge: curated.badge,
+      intro: curated.intro,
+      questions: n,
+      keywords: curated.keywords,
+      featureList: curated.featureList,
+      lookupTables: [threeScaleMissTable(n)],
+      sections: curated.sections,
+      example: {
+        heading: curated.exampleHeading,
+        scenario: curated.exampleScenario,
+        rows: [
+          { label: 'Correct answers', value: `${n - curated.exampleWrong} of ${n}` },
+          { label: 'Percentage', value: `${ex.formattedPercentage}%` },
+          { label: 'Standard A–F', value: ex.letter },
+          { label: 'Plus/minus', value: letterOn(SCALE_PLUS_MINUS) },
+          { label: '7-point (site version)', value: letterOn(SCALE_SEVEN_POINT) },
+        ],
+        takeaway: curated.exampleTakeaway,
+      },
+      faqs: curated.faqs,
+      related: curated.related,
+    };
+  }
   const p = 100 / n;
   const rows = chartFor(n);
   const rowFor = (wrong: number) => rows.find((r) => r.wrong === wrong)!;
@@ -337,29 +408,46 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
 
 /* ---------- index page ---------- */
 
+/**
+ * Hub rewrite, content program run 2 group 1 (2026-12-15). The keyword-mapped
+ * extras that used to append to this page now live here in edited form (the
+ * 20-point and 50-mark tables, the scale comparison), so seoExtras.ts appends
+ * nothing to /grading-scale/. Scale cutoffs are labeled conventions, not
+ * official rules: the standard and plus/minus scales are the common US ones,
+ * and the 7-point column is this site's version (A 93, B 86, C 79, D 72).
+ */
 export function buildGradingScaleIndexPage(): ToolPageEntry {
   const sample = [10, 20, 25, 50, 100].filter((n) => GRADING_SCALE_SIZES.includes(n));
-  // Worked rows for the new FAQs, read from the same chart math as the tools:
-  // 2 wrong on 25 = 23/25, 2 wrong on 10 = 8/10; 18/20, 16/20, 12/20 are
-  // 2, 4 and 8 wrong on a 20-question test; 45/50, 40/50, 30/50 are 5, 10
-  // and 20 wrong on a 50-question test.
-  const read25 = chartFor(25).find((x) => x.wrong === 2)!;
-  const read10 = chartFor(10).find((x) => x.wrong === 2)!;
-  const outOf20A = chartFor(20).find((x) => x.wrong === 2)!;
-  const outOf20B = chartFor(20).find((x) => x.wrong === 4)!;
-  const outOf20D = chartFor(20).find((x) => x.wrong === 8)!;
-  const outOf50A = chartFor(50).find((x) => x.wrong === 5)!;
-  const outOf50B = chartFor(50).find((x) => x.wrong === 10)!;
-  const outOf50D = chartFor(50).find((x) => x.wrong === 20)!;
+  const letterOn = (pct: number, scale: LetterBand[]) => percentToLetter(roundTo(pct, 1), scale).letter;
+  const scaleTable = (heading: string, intro: string, scale: LetterBand[], fLabel: string) => ({
+    heading,
+    intro,
+    columns: ['Letter', 'Percent range', 'GPA points'],
+    rows: bandRanges(scale)
+      .filter((b) => b.letter !== 'F')
+      .map((b) => [b.letter, `${b.from}–${b.to}%`, b.gpa.toFixed(1)])
+      .concat([['F', fLabel, '0.0']]),
+  });
+  const marksTable = (total: number, marks: number[]) => ({
+    heading: `Marks out of ${total}`,
+    intro: `Each mark is worth ${fmt(100 / total, 2)}%. Letters use the standard and plus/minus scales above.`,
+    columns: ['Marks', 'Percent', 'Standard', 'Plus/minus'],
+    rows: marks.map((m) => {
+      const pct = (m / total) * 100;
+      return [`${m} / ${total}`, `${fmt(pct, 1)}%`, letterOn(pct, SCALE_STANDARD), letterOn(pct, SCALE_PLUS_MINUS)];
+    }),
+  });
   return {
     slug: 'grading-scale',
     path: '/grading-scale/',
     navLabel: 'Grading Scales',
-    h1: 'Grading Scale Generator',
+    h1: 'Grading Scale Chart Generator',
     title: 'Grading Scale Chart — Free Generator for 5 to 100 Questions',
-    metaDescription: `Grading scale charts for every test size: pick ${GRADING_SCALE_SIZES[0]} to ${GRADING_SCALE_SIZES[GRADING_SCALE_SIZES.length - 1]} questions and see the percent and letter grade for every score. Free, printable, no sign-up.`,
+    metaDescription:
+      'Free grading scale chart generator: pick 5 to 100 questions and read the percent and letter grade for every score. Standard, plus/minus and 7-point, printable.',
     badge: 'Score charts',
-    intro: 'Choose the number of questions on your test to open a ready-made score chart. Each chart lists the percentage and letter grade for every number of wrong answers, on the standard and plus/minus scales.',
+    intro:
+      'This grading scale chart generator holds a ready-made chart for every common test size, from a 5-question exit ticket to a 100-question exam. Pick the number of questions, count the wrong answers on a paper, and read the percentage and letter grade straight across — on the standard scale, the plus/minus scale, or the 7-point scale labeled below. Every chart prints cleanly for the grade book.',
     keywords: [
       'grading scale chart',
       'grading scale generator',
@@ -372,76 +460,102 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
       'test score chart',
       'quiz grading scale',
     ],
-    featureList: ['Charts for 17 common test sizes', 'Standard and plus/minus letter grades', 'Printable, free, no sign-up'],
+    featureList: [
+      'Charts for 17 common test sizes, 5 to 100 questions',
+      'Standard, plus/minus and labeled 7-point scales',
+      'Printable, free, no sign-up',
+    ],
     lookupTables: [
+      scaleTable(
+        'Standard A–F grading scale (90/80/70/60)',
+        'The common US scale without plus or minus. Your school may use different cutoffs; the syllabus wins.',
+        SCALE_STANDARD,
+        'Below 60%'
+      ),
+      scaleTable(
+        'Plus/minus grading scale',
+        'The common US plus/minus scale. GPA points are the usual 4.0-scale values; some schools weight an A+ above 4.0.',
+        SCALE_PLUS_MINUS,
+        'Below 60%'
+      ),
+      scaleTable(
+        '7-point grading scale (this site’s version)',
+        'A 93, B 86, C 79, D 72. District variants exist, so match these cutoffs to your school before using the letters.',
+        SCALE_SEVEN_POINT,
+        'Below 72%'
+      ),
       {
-        heading: 'A–F grading scale (90/80/70/60)',
-        intro: 'The common US scale without plus or minus. Your school may use different cutoffs.',
-        columns: ['Letter', 'Percent range', 'GPA points'],
-        rows: bandRanges(SCALE_STANDARD)
-          .filter((b) => b.letter !== 'F')
-          .map((b) => [b.letter, `${b.from}–${b.to}%`, b.gpa.toFixed(1)])
-          .concat([['F', 'Below 60%', '0.0']]),
+        heading: 'What one wrong answer costs, by test size',
+        intro: 'Points lost per missed question, and the most misses that still earn an A on the standard scale.',
+        columns: ['Questions', 'Each question worth', 'Most misses for an A (standard)'],
+        rows: GRADING_SCALE_SIZES.map((n) => [
+          String(n),
+          `${fmt(100 / n, 2)}%`,
+          String(maxWrongForFamily(n, SCALE_STANDARD, 'A')?.wrong ?? 0),
+        ]),
       },
-      {
-        heading: 'Plus/minus grading scale',
-        intro: 'The common US plus/minus scale. GPA points are the usual 4.0-scale values.',
-        columns: ['Letter', 'Percent range', 'GPA points'],
-        rows: bandRanges(SCALE_PLUS_MINUS)
-          .filter((b) => b.letter !== 'F')
-          .map((b) => [b.letter, `${b.from}–${b.to}%`, b.gpa.toFixed(1)])
-          .concat([['F', 'Below 60%', '0.0']]),
-      },
+      marksTable(20, [20, 18, 16, 14, 12, 10, 8]),
+      marksTable(50, [50, 45, 40, 35, 30, 25]),
     ],
     sections: [
       {
-        heading: 'How these charts work',
+        heading: 'Pick the chart that matches your test',
         paragraphs: [
-          'Every chart uses the same rule: percentage = correct answers ÷ total questions × 100, then the letter grade is read from the scale. The standard scale is A 90, B 80, C 70, D 60. The plus/minus scale splits each letter into thirds.',
-          'Short quizzes swing the most: on a 10-question quiz one wrong answer is 10 points, while on a 100-question exam it is 1 point.',
-          'That is why the grading scale by questions is a separate chart for each test size: the same two misses mean something different on a 10-question quiz than on a 50-question test.',
+          'Short checks swing hardest: on the [5-question chart](/grading-scale/5-questions/) one miss costs 20 points and no score lands in the C band, while the [10-question chart](/grading-scale/10-questions/) moves in clean tens. Mid-size quizzes sit on the [12-question](/grading-scale/12-questions/), [15-question](/grading-scale/15-questions/), [16-question](/grading-scale/16-questions/) and [18-question](/grading-scale/18-questions/) charts, where one miss costs between 5.56% and 8.33%.',
+          'Unit and chapter tests usually land on the [20-question chart](/grading-scale/20-questions/) at 5% per question, the [25-question chart](/grading-scale/25-questions/) at 4%, or the [30-question chart](/grading-scale/30-questions/) at 3.33%. Longer exams have charts too, up to 100 questions. Each size page states its points per question, its miss limits on all three scales, and its rounding edges, so the chart you print matches the paper you set.',
         ],
       },
       {
-        heading: 'Standard or plus/minus: which scale should you use?',
+        heading: 'Three scales, three different answers',
         paragraphs: [
-          'Use the standard scale unless your syllabus says otherwise: it is the scale most US schools print, with A at 90, B at 80, C at 70 and D at 60. The plus/minus scale splits each letter into thirds, so the same percentage can read differently — a score that is a B on the standard scale may be a B+ or a B- on the plus/minus scale.',
-          'Check the syllabus before you print: if your teacher grades on plus/minus, open the chart for your test size and switch it to Plus / minus. The percentages do not change, only the letters beside them.',
+          'The percentage never changes between scales; the letter does. A score of 91% is an A on the standard scale, an A- on plus/minus, and a B on the 7-point scale labeled above. A score of 85% is a B, a plain B, and a C respectively. That is why each chart on this site names its scale, and why reporting the percentage beside the letter prevents most arguments.',
+          'Use the standard scale unless a syllabus says otherwise. Choose plus/minus when report cards carry A- and B+ grades, and choose the 7-point option only when its cutoffs — A 93, B 86, C 79, D 72 here — match your school, because districts publish variants with different lines. The guide to [grading systems explained](/blog/grading-systems-explained/) compares these scales on the same scores, and the [letter grade calculator](/letter-grade-calculator/) converts any single percentage on the scale you pick.',
         ],
       },
       {
-        heading: 'Printable grading chart for any test',
+        heading: 'Marks out of 20 and out of 50',
         paragraphs: [
-          'A printable grading chart saves you from dividing on every paper. Pick the number of questions on your test, open the chart and print it: you get a one-page printable grade scale chart that lists the percentage and letter grade for every number of wrong answers. Teachers who search for a teacher grading chart printable usually want exactly this, a sheet they can keep beside the stack of tests.',
-          `The same page works as a printable grader chart for quizzes, unit tests and finals. Charts are ready for ${GRADING_SCALE_SIZES.length} common test sizes, and the Quick Grade calculator on the home page builds one for any whole number of questions from 1 to 1000.`,
+          'Plenty of quizzes are marked out of 20 or 50 rather than counted in questions, and the tables above cover both. On a 20-point scale each mark is 5%, so 18 of 20 is 90% and an A, 16 of 20 is 80% and a B, and 12 of 20 is 60% and a D. The [20-question chart](/grading-scale/20-questions/) is the same table in question form.',
+          'Marks out of 50 are simpler still, at 2% per mark: 45 of 50 is 90%, 40 of 50 is 80%, and 30 of 50 is 60%. Divide marks earned by total marks and multiply by 100 for any other total, then read the letter from the scale your school uses — or enter the two numbers in the [test grade calculator](/test-grade-calculator/) and skip the division.',
         ],
       },
       {
-        heading: 'How do I print a grading chart for my class?',
-        paragraphs: ['Printing takes four steps:'],
+        heading: 'Print one chart, grade the whole stack',
+        paragraphs: ['A printed chart turns grading into counting. The routine that works for a class set:'],
         bullets: [
-          'Open the chart for your test size from the list above.',
-          'Check that the scale matches your syllabus, or set your own cutoffs in the Quick Grade calculator first.',
-          'Use the print button. The printed page contains only the chart, without the site navigation.',
-          'Keep the sheet beside the tests, or save the printout as a PDF for your class folder.',
+          'Open the chart for your test size and set the scale switch to standard or plus/minus before printing.',
+          'Use the print button; the printed page holds the chart without the site navigation, and it saves as a PDF for a class folder.',
+          'Count wrong answers on each paper, find that row, and write the percentage and letter at the top.',
+          'If an item is dropped after printing, regenerate the chart for the smaller size instead of adjusting percentages by hand.',
         ],
       },
       {
-        heading: 'Printable grading chart vs grading by hand',
+        heading: 'Odd sizes, custom cutoffs and half points',
         paragraphs: [
-          'Grading by hand means subtracting the wrong answers, dividing by the number of questions, multiplying by 100 and looking up the letter, again for every paper. A printable grading chart does that arithmetic once, so every student with the same score gets the same percentage and letter, and you only count wrong answers. Hand grading still fits essays and rubric work, where the score comes from your judgment rather than a count.',
+          'A test with 14, 22 or 37 questions has no page of its own here, and it does not need one: the [Quick Grade calculator](/) builds the same chart for any whole number of questions from 1 to 1000, with your own letter cutoffs if the standard lines do not fit your school. It also adds half-point rows, which matter most on short quizzes where half a question can cross a cutoff.',
+          'Custom cutoffs deserve one caution. A chart printed with an A line at 88% will disagree with every standard chart a student finds online, so label the printed sheet with the cutoffs it uses. The percentages stay honest either way; only the letters move.',
         ],
       },
       {
-        heading: 'What is the easiest printable grading tool for teachers?',
+        heading: 'Which calculator do you actually need?',
         paragraphs: [
-          'The easiest printable grading tool is a chart built for your exact test size: no formulas, no account and a layout that fits one page. The charts here do that for common test sizes, and the Quick Grade calculator covers every other size with your own letter cutoffs.',
+          'A chart answers “what grade is this paper?” when every question counts the same. Reach for a calculator when the question changes shape: the [quiz grade calculator](/quiz-grade-calculator/) for a short quiz with half-credit misses, the [test grade calculator](/test-grade-calculator/) when marks differ per item, and [how many questions can I miss](/how-many-questions-can-i-miss/) before a test, when the target letter matters more than the score.',
+          'After the papers are graded, the [grade curve calculator](/grade-curve-calculator/) shows what a curve would do to the class, and the [average grade calculator](/average-grade-calculator/) averages a student’s scores across several tests. Picking the tool that matches the question keeps the arithmetic — and the letter — defensible.',
         ],
       },
       {
-        heading: 'What one wrong answer costs',
-        paragraphs: ['Points lost per missed question for common test sizes:'],
-        bullets: sample.map((n) => `${n} questions: ${fmt(100 / n, 2)}% per question`),
+        heading: 'What a chart cannot decide for you',
+        paragraphs: [
+          'A lookup table settles arithmetic, not judgment. It cannot weigh an essay against a multiple-choice section, decide whether a blank answer deserves the same treatment as a wrong one, or tell a department whether mastery of one topic should offset weakness in another. Those calls belong to the teacher and the syllabus; the chart only guarantees that identical scores receive identical percentages once the calls are made.',
+          'That boundary is worth stating to students at the start of term. When the class knows which scale is in force, how partial credit is handled, and whether the lowest quiz disappears from the average, the chart becomes a shared reference instead of a surprise. Most grade disputes trace back to an unstated policy rather than a misread row, and a printed sheet pinned beside the board quietly prevents them.',
+        ],
+      },
+      {
+        heading: 'Scale notes and sources',
+        paragraphs: [
+          'There is no single official grading scale for US schools, so this page labels its conventions instead of presenting them as rules. The standard scale (A 90, B 80, C 70, D 60) and the plus/minus scale (A+ 97 down to D- 60) are the versions most commonly printed in syllabi. The 7-point scale shown here (A 93, B 86, C 79, D 72) is this site’s version; districts that use a 7-point scale publish their own cutoffs, and those published lines outrank this page.',
+          'Every percentage on the charts is correct answers divided by total questions, multiplied by 100, displayed to one decimal place with the letter read from the displayed value. How formulas are tested and corrected is set out in [how we verify calculations](/how-we-verify-calculations/). If your syllabus states different cutoffs, follow the syllabus and set those cutoffs in the home-page calculator.',
+        ],
       },
     ],
     example: {
@@ -451,67 +565,60 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
         const r = chartFor(n).find((x) => x.wrong === 2)!;
         return { label: `2 wrong out of ${n}`, value: `${r.formattedPercentage}% (${r.letter})` };
       }),
-      takeaway: 'The more questions a test has, the less any single miss matters.',
+      takeaway: 'The more questions a test has, the less any single miss matters — which is why each size has its own chart.',
     },
     faqs: [
       {
         question: 'What is a grading scale?',
-        answer: 'A grading scale is a table that turns a percentage into a letter grade. Find the percentage in the table and read the letter beside it: 90% and above is an A, 80% to 89% is a B, 70% to 79% is a C and 60% to 69% is a D on the standard scale.',
+        answer:
+          'A grading scale is a table that turns a percentage into a letter grade. On the standard scale, 90% and above is an A, 80–89% is a B, 70–79% is a C, 60–69% is a D, and below 60% is an F. Plus/minus and 7-point scales draw the lines in different places, as the tables above show.',
       },
       {
         question: 'How do I read a grading scale chart?',
-        answer: `Count the wrong answers on a paper, find that row in the chart for your test size, then read across to the percentage and the letter. A row for 2 wrong on a 25-question test reads ${read25.formattedPercentage}% (${read25.letter}), while the same 2 wrong on a 10-question test reads ${read10.formattedPercentage}% (${read10.letter}) — the test size changes the answer, which is why each size has its own chart.`,
+        answer:
+          'Count the wrong answers on a paper, find that row in the chart for your test size, and read across to the percentage and the letter. Two wrong on a 25-question test reads 92.0% and an A, while the same two wrong on a 10-question test reads 80.0% and a B.',
       },
       {
         question: 'What is a 20-point grading scale?',
-        answer: `On a 20-point grading scale each mark is worth 5%, so 18 out of 20 is ${outOf20A.formattedPercentage}% and an ${outOf20A.letter}, 16 out of 20 is ${outOf20B.formattedPercentage}% and a ${outOf20B.letter}, and 12 out of 20 is ${outOf20D.formattedPercentage}% and a ${outOf20D.letter}. Divide the marks earned by 20 and multiply by 100 to get the percentage, then read the letter from the scale your school uses.`,
+        answer:
+          'Treat the twenty marks as twenty equal slices of the grade, five percentage points apiece. Eighteen marks therefore reach 90% and an A, sixteen reach 80% and a B, and twelve reach 60% and a D under standard cutoffs. The marks-out-of-20 table above spells out the scores teachers look up most.',
       },
       {
         question: 'What is a grading scale for 50 marks?',
-        answer: `On a grading scale for 50 marks each mark is worth 2%, so 45 out of 50 is ${outOf50A.formattedPercentage}% and an ${outOf50A.letter}, 40 out of 50 is ${outOf50B.formattedPercentage}% and a ${outOf50B.letter}, and 30 out of 50 is ${outOf50D.formattedPercentage}% and a ${outOf50D.letter}. Divide the marks earned by 50 and multiply by 100, then read the letter from the scale your school uses.`,
+        answer:
+          'Doubling the mark gives the percentage, since every mark out of fifty carries two points. Forty-five marks become 90% and an A, forty become 80% and a B, and thirty become 60% and a D under standard cutoffs, with the full ladder in the table above.',
       },
       {
         question: 'Can I use these charts for a quiz as well as a test?',
-        answer: `Yes. A quiz grading scale works exactly like a test grading scale: count the wrong answers, look up the row and read the percentage and letter. Short quizzes are where the chart helps most, because one wrong answer moves the score further — ${fmt(100 / 10, 2)}% on a 10-question quiz, against ${fmt(100 / 100, 2)}% on a 100-question test.`,
+        answer:
+          'Yes. A quiz grading scale works exactly like a test grading scale: count the wrong answers and read the row. Short quizzes are where the chart helps most, because one miss moves the score further — 10% on a 10-question quiz against 1% on a 100-question exam.',
       },
       {
         question: 'Which grading scale do these charts use?',
-        answer: 'The standard chart uses A 90, B 80, C 70, D 60. The plus/minus chart uses A+ 97, A 93, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 63, D- 60. If your teacher uses different cutoffs, set them in the Quick Grade calculator.',
+        answer:
+          'The standard chart uses A 90, B 80, C 70, D 60. The plus/minus chart uses A+ 97, A 93, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 63, D- 60. The 7-point scale on this site uses A 93, B 86, C 79, D 72. If your teacher uses different cutoffs, set them in the Quick Grade calculator.',
       },
       {
         question: 'My test has a different number of questions. What now?',
-        answer: 'Use the Quick Grade calculator on the home page. It builds the same chart for any whole number of questions from 1 to 1000.',
+        answer:
+          'Use the Quick Grade calculator on the home page. It builds the same chart for any whole number of questions from 1 to 1000, with standard, plus/minus, 7-point or custom cutoffs and optional half points.',
       },
       {
         question: 'Do the charts round the percentage?',
-        answer: 'Yes, to one decimal place. The letter grade is chosen from that rounded percentage, so the two always agree.',
-      },
-      {
-        question: 'Can I print a chart?',
-        answer: 'Yes. Open a chart and use the print button, or open the Quick Grade calculator for a full printable chart with your own cutoffs.',
+        answer:
+          'Yes, to one decimal place: 11 of 12 correct is 91.666…% and displays as 91.7%. The letter grade is chosen from that displayed percentage, so the two always agree.',
       },
       {
         question: 'How do I print a grading chart for my class?',
-        answer: 'Open the chart for your test size, check that the scale matches your syllabus and use the print button. The printed page contains only the chart. If you need custom cutoffs, set them in the Quick Grade calculator first and print from there.',
-      },
-      {
-        question: 'What is the easiest printable grading tool for teachers?',
-        answer: 'A chart made for your test size is the easiest: you count the wrong answers on a paper and read the percentage and letter straight across. Start with the chart for your number of questions, or use the Quick Grade calculator for any other size.',
-      },
-      {
-        question: 'Is a printable grading chart faster than grading by hand?',
-        answer: 'For tests with right and wrong answers, yes. Looking up a row takes seconds, while repeating the division and the letter conversion on every paper takes longer and invites rounding errors. Grade essays and rubric-based work by hand.',
-      },
-      {
-        question: 'Is there a printable grade scale chart for every test size?',
-        answer: 'There are ready-made charts for the most common test sizes, and the Quick Grade calculator builds the same chart for any whole number of questions from 1 to 1000, so a printable grade scale chart is always available for your test.',
+        answer:
+          'Open the chart for your test size, set the scale switch to match your syllabus, and use the print button. The printed page contains only the chart, and it can be saved as a PDF for your class folder.',
       },
     ],
     related: [
       { path: '/', label: 'Quick Grade calculator', blurb: 'Any test size, custom cutoffs, class tally.' },
+      { path: '/quiz-grade-calculator/', label: 'Quiz grade calculator', blurb: 'Short quizzes with half-credit misses.' },
       { path: '/test-grade-calculator/', label: 'Test grade calculator', blurb: 'Points earned out of points possible.' },
       { path: '/how-many-questions-can-i-miss/', label: 'How many questions can you miss', blurb: 'Miss allowances for every grade and test size.' },
-      { path: '/quiz-grade-calculator/', label: 'Quiz grade calculator', blurb: 'Grade a short quiz by questions missed, with half-credit misses.' },
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent to letter and GPA points.' },
       { path: '/average-grade-calculator/', label: 'Average grade calculator', blurb: 'Mean, median and letter for a list of scores.' },
     ],

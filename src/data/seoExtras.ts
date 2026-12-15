@@ -1,6 +1,6 @@
 import type { ToolPageEntry, ToolPageFaq, ToolPageSection, ToolPageTable } from './toolPages';
 import { SEO_KEYWORDS_BY_PATH } from './seoKeywordMap';
-import { aOrAn } from './gradingScaleSizes';
+import { RUN2_GROUP1_SIZES, aOrAn } from './gradingScaleSizes';
 import { SCALE_PLUS_MINUS, SCALE_STANDARD, percentToLetter, roundTo } from '../utils/academicMath';
 
 /**
@@ -69,6 +69,10 @@ function scoreAnswer(x: number, n: number): string {
 }
 
 export function scaleExtras(n: number, path: string): SeoExtra {
+  // Content program run 2, group 1 (2026-12-15): these sizes carry hand-written
+  // copy in gradingScaleRun2Content.ts, including the specific-score FAQs this
+  // module used to generate, so nothing is appended here.
+  if (RUN2_GROUP1_SIZES.includes(n)) return {};
   const kws = kwFor(path);
   if (!kws.length) return {};
   const used = new Set<string>();
@@ -230,60 +234,6 @@ export function scaleExtras(n: number, path: string): SeoExtra {
  * ==================================================================================== */
 
 const faq = (question: string, answer: string): ToolPageFaq => ({ question, answer });
-
-/* ---------- /grading-scale/ ---------- */
-function gradingScaleIndexExtras(): SeoExtra {
-  const marks20 = [20, 18, 16, 14, 12, 10, 8].map((m) => [`${m} / 20`, `${f1(pct(m, 20))}%`, std(pct(m, 20)), pm(pct(m, 20))]);
-  const marks50 = [50, 45, 40, 35, 30, 25].map((m) => [`${m} / 50`, `${f1(pct(m, 50))}%`, std(pct(m, 50)), pm(pct(m, 50))]);
-  return {
-    sections: [
-      {
-        heading: 'Grading Scales Compared: Which One Does a School Use?',
-        paragraphs: [
-          'Not every classroom reads a score the same way. Most US schools publish a letter scale in the syllabus, usually 90/80/70/60 for A to D, sometimes with plus and minus steps. A grade chart is simply that scale laid out as a table, so a student can look up a percentage and see the letter beside it.',
-          'The same idea has a few common names. A grading scale chart, a grade table and a score scale all describe a percentage-to-letter lookup, and a teacher grading scale is the version one teacher or department has chosen. Where a department publishes a different teacher grader scale from the school default, the department version wins for that class.',
-        ],
-      },
-      {
-        heading: 'Grading Scale for Teachers: Printable, Online and Ready to Use',
-        paragraphs: [
-          'A grading scale for teachers has one job: make a stack of papers quick to mark without redoing the arithmetic for every student. The charts on this site are generated for the test size, so a teacher only counts wrong answers and reads the result.',
-          'An online grading scale has two advantages over a laminated card. It can be set to custom cutoffs, and it prints cleanly as a single page. Anyone who prefers to look things up on screen can open the grading scale online for any of the common test sizes listed above.',
-          'The classic cardboard EZ grader slide chart works by sliding a window to the number of questions and reading the percentage beside each wrong-answer count. The digital version does the same thing: an EZ grader chart for any whole number of questions, plus an EZ grader scale that can be switched between standard and plus/minus letters. The Quick Grade calculator is the easy grader chart for sizes that do not have a page of their own.',
-        ],
-      },
-      {
-        heading: '20-Point Grading Scale and Grading Scale for 50 Marks',
-        paragraphs: [
-          'Plenty of quizzes are marked out of 20 or 50 rather than 100. A 20 point grading scale is just the percentage scale with each mark worth 5%, and a grading scale 20 points wide works out the same way on any size: divide the mark by the total and multiply by 100.',
-          'Marks out of 50 are even simpler because each mark is worth 2%. The grading scale for 50 marks below uses the common 90/80/70/60 cutoffs; a school with different cutoffs only changes the letter column.',
-        ],
-      },
-      {
-        heading: 'Percentage Charts for Students: Grade Percentage, Score Lists and Lookups',
-        paragraphs: [
-          'Students tend to want the same thing in different words. A percentage chart for grades answers “what letter is this score?”, a grade percentage chart answers “what percent is this letter?”, and a percentage wise grade chart shows both columns side by side. A grading percentage chart and a grading score chart are variations on the same table.',
-          'For homework and revision, a grade list with percentage is the quickest way to see where each letter starts. A grading chart for students works best when the cutoffs match the class syllabus, so the plus/minus table above is worth checking against the course handout.',
-          'The Quick Grade calculator works as a grading scale calculator for any test length. A short quiz shows the effect clearly: on an 8 question grading scale each answer is worth 12.5%, so a single miss drops a perfect paper to 87.5%, a B on the standard scale.',
-        ],
-      },
-      {
-        heading: 'Other Grading Systems at a Glance',
-        paragraphs: [
-          'A US letter scale is only one of many. Typical conventions elsewhere include UK degree classes (first at 70% and above, upper second 60–69%, lower second 50–59%, third 40–49%), German school marks from 1 (very good) to 6 (insufficient), and the 10-point CGPA scales used by many Indian universities, which the CGPA to percentage calculator converts. Individual institutions can differ, so the official regulations are the final word.',
-        ],
-      },
-    ],
-    tables: [
-      { heading: 'Marks out of 20 (20-point scale)', intro: 'Each mark is worth 5%.', columns: ['Marks', 'Percent', 'Standard', 'Plus/minus'], rows: marks20 },
-      { heading: 'Marks out of 50', intro: 'Each mark is worth 2%.', columns: ['Marks', 'Percent', 'Standard', 'Plus/minus'], rows: marks50 },
-    ],
-    faqs: [
-      faq('Which letter scale is the most common in US schools?', 'The 90/80/70/60 scale for A, B, C and D is the most widely printed, with plus and minus steps added by many high schools and colleges. Because schools differ, the syllabus is the reference to follow.'),
-      faq('How is a score out of 20 or 50 turned into a letter grade?', 'Divide the marks earned by the total marks and multiply by 100, then read the letter from the scale. 18 out of 20 is 90% and 45 out of 50 is 90%, both an A on the standard scale.'),
-    ],
-  };
-}
 
 /* ---------- /test-grade-calculator/ ---------- */
 function testGradeExtras(): SeoExtra {
@@ -474,7 +424,7 @@ function highSchoolExtras(): SeoExtra {
 }
 
 const MANUAL: Record<string, () => SeoExtra> = {
-  '/grading-scale/': gradingScaleIndexExtras,
+  // '/grading-scale/' hub: hand-written in gradingScalePages.ts (run 2, group 1, 2026-12-15); no extras appended.
   '/test-grade-calculator/': testGradeExtras,
   '/average-grade-calculator/': averageGradeExtras,
   '/letter-grade-calculator/': letterGradeExtras,

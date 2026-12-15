@@ -6,6 +6,7 @@ import { ToolHeading } from './ToolHeading';
 import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL, BASE_CANONICAL_ORIGIN } from '../data/seoConfig';
 import { FounderCard, trustSchema } from './TrustShared';
+import { EmailIcon } from './ContactIcons';
 
 /**
  * Terms of Service view component.
@@ -47,7 +48,7 @@ export const TermsOfService: React.FC = () => {
               <span>Terms of Use Overview</span>
             </h2>
             <p className="text-sm sm:text-base leading-[1.7] text-slate-600 font-medium">
-              Welcome to <strong>Easy Grade Tool</strong>. By accessing or using our website, tools, and calculators, you agree to comply with and be bound by these Terms of Use. Easy Grade Tool is operated by Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan. Personal and classroom use is free; automated scraping, bots and commercial resale of the tools or content are not permitted. The original guides, interface and calculators belong to Easy Grade Tool (Muhammad Mansoor Haider) and these terms are governed by the laws of Pakistan, Lahore jurisdiction. If you disagree with any portion of these terms, please do not use our services.
+              Welcome to <strong>Easy Grade Tool</strong>. By accessing or using our website, tools, and calculators, you agree to comply with and be bound by these Terms of Use. Easy Grade Tool is operated by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan. Personal and classroom use is free; automated scraping, bots and commercial resale of the tools or content are not permitted. The original guides, interface and calculators belong to Easy Grade Tool (Muhammad Mansoor Haidar) and these terms are governed by the laws of Pakistan, Lahore jurisdiction. If you disagree with any portion of these terms, please do not use our services.
             </p>
             <p className="text-xs text-slate-500 mt-2 font-mono">
               Last updated: December 2026 • Effective immediately
@@ -144,7 +145,7 @@ export const TermsOfService: React.FC = () => {
                 6. Intellectual Property
               </h2>
               <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
-                The original guides, user interface design, logos, graphics, calculators and algorithmic implementations of Easy Grade Tool belong to Easy Grade Tool (Muhammad Mansoor Haider) and are protected by applicable copyright and trademark laws. You retain full, exclusive ownership of any original course names, grades, or personal notes you enter into the application.
+                The original guides, user interface design, logos, graphics, calculators and algorithmic implementations of Easy Grade Tool belong to Easy Grade Tool (Muhammad Mansoor Haidar) and are protected by applicable copyright and trademark laws. You retain full, exclusive ownership of any original course names, grades, or personal notes you enter into the application.
               </p>
             </div>
 
@@ -200,12 +201,12 @@ export const TermsOfService: React.FC = () => {
                 <span>12. Contact &amp; Inquiries</span>
               </h2>
               <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
-                If you have questions, feedback, or concerns regarding these Terms of Use or our grading methodology, please reach out to Muhammad Mansoor Haider (H3, Johar Town, Lahore, Pakistan; call or WhatsApp 03409290101, Monday – Saturday, 9:00 AM – 6:00 PM PKT) at{' '}
+                If you have questions, feedback, or concerns regarding these Terms of Use or our grading methodology, please reach out to Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call or WhatsApp 03409290101, Monday – Saturday, 9:00 AM – 6:00 PM PKT) at{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-teal-700 underline font-semibold hover:text-teal-600"
+                  className="inline-flex items-center gap-1.5 text-teal-700 underline font-semibold hover:text-teal-600"
                 >
-                  {CONTACT_EMAIL}
+                  <EmailIcon className="w-3.5 h-3.5 shrink-0" />{CONTACT_EMAIL}
                 </a>{' '}
                 or submit an inquiry via our contact form in the site footer.
               </p>

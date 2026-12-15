@@ -2,10 +2,10 @@ import React, { useState, useEffect, useRef, useId } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Link } from './SlashLink';
 import { DecorLines } from './DecorLines';
+import { EmailIcon } from './ContactIcons';
 import {
   Shield,
   Sparkles,
-  Mail,
   Heart,
   ArrowUp,
   Check,
@@ -20,7 +20,6 @@ import {
   KeyRound,
   X,
   AlertTriangle,
-  Send,
   CheckCircle2,
   FileText,
   MessageSquare,
@@ -450,6 +449,7 @@ export const Footer: React.FC<FooterProps> = ({
                 />
                 <button type="submit" className="cs-btn cs-btn-primary">
                   <>
+                      <EmailIcon />
                       <span>Subscribe</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </>
@@ -582,7 +582,7 @@ export const Footer: React.FC<FooterProps> = ({
                       title={`Copy direct email address: ${CONTACT_EMAIL}`}
                     >
                       <span className="w-6 h-6 rounded-md bg-[#2457F5] text-white flex items-center justify-center shrink-0">
-                        {copiedEmail ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Mail className="w-3.5 h-3.5" aria-hidden="true" />}
+                        {copiedEmail ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <EmailIcon className="w-3.5 h-3.5 shrink-0" />}
                       </span>
                       <span className="break-all">{copiedEmail ? 'Copied!' : CONTACT_EMAIL}</span>
                     </button>
@@ -613,7 +613,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="cs-footer-bottom">
             <div className="cs-container py-5 text-xs text-slate-500 ">
               <p className="m-0 text-center md:text-left">
-                &copy; {currentYear} Easy Grade Tool, operated by Muhammad Mansoor Haider. Independent calculator site — not affiliated with any school, university, examination board or education department. Engineered with{' '}
+                &copy; {currentYear} Easy Grade Tool, operated by Muhammad Mansoor Haidar. Independent calculator site — not affiliated with any school, university, examination board or education department. Engineered with{' '}
                 <Heart className="w-3 h-3 text-rose-500 fill-rose-500 inline -mt-0.5" aria-hidden="true" /> for students and educators.
               </p>
             </div>
@@ -658,9 +658,9 @@ export const Footer: React.FC<FooterProps> = ({
                   Send questions, formula inquiries, or feedback directly to our team at{' '}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="font-medium text-teal-600 underline underline-offset-2 hover:text-teal-700 "
+                    className="inline-flex items-center gap-1.5 font-medium text-teal-600 underline underline-offset-2 hover:text-teal-700 "
                   >
-                    {CONTACT_EMAIL}
+                    <EmailIcon className="w-3.5 h-3.5 shrink-0" />{CONTACT_EMAIL}
                   </a>.
                 </p>
               </div>
@@ -762,7 +762,7 @@ export const Footer: React.FC<FooterProps> = ({
                     className="text-xs font-mono text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-1 cursor-pointer"
                     title={`Copy direct email address: ${CONTACT_EMAIL}`}
                   >
-                    <Mail className="w-3.5 h-3.5" />
+                    <EmailIcon className="w-3.5 h-3.5 shrink-0" />
                     <span>Copy email ({CONTACT_EMAIL})</span>
                   </button>
 
@@ -780,7 +780,7 @@ export const Footer: React.FC<FooterProps> = ({
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full transition-all cursor-pointer shadow-xs disabled:opacity-60"
                     >
                       <>
-                          <Send className="w-3.5 h-3.5" />
+                          <EmailIcon className="w-3.5 h-3.5 shrink-0" />
                           <span>Send via email</span>
                         </>
                     </button>
@@ -1086,7 +1086,7 @@ export const Footer: React.FC<FooterProps> = ({
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full transition-all cursor-pointer shadow-xs disabled:opacity-60"
                   >
                     <>
-                        <Send className="w-3.5 h-3.5" />
+                        <EmailIcon className="w-3.5 h-3.5 shrink-0" />
                         <span>Send via email</span>
                       </>
                   </button>

@@ -5,7 +5,6 @@ import {
   BookOpen,
   Calculator,
   Globe2,
-  Mail,
   ShieldCheck,
   CheckCircle2,
   HelpCircle,
@@ -13,6 +12,7 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
+import { EmailIcon } from './ContactIcons';
 import { SEO } from './SEO';
 import { ToolHeading } from './ToolHeading';
 import { AmbientAura } from './AmbientAura';
@@ -92,7 +92,7 @@ export const AboutMethodology: React.FC = () => {
             </ul>
             <p className="text-sm sm:text-base leading-[1.7] text-slate-600 m-0">
               <strong>Corrections policy:</strong> found a wrong result or an outdated formula? Email{' '}
-              <a className="underline font-semibold break-all" href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a> with the calculator, the numbers you entered and the result you expected. Verified errors are fixed and the review date above is updated.
+              <a className="inline-flex items-center gap-1.5 underline font-semibold break-all" href={`mailto:${CORRECTIONS_EMAIL}`}><EmailIcon className="w-3.5 h-3.5 shrink-0" />{CORRECTIONS_EMAIL}</a> with the calculator, the numbers you entered and the result you expected. Verified errors are fixed and the review date above is updated.
             </p>
           </section>
 
@@ -371,15 +371,15 @@ export const AboutMethodology: React.FC = () => {
             </div>
 
             <p className="text-sm sm:text-base text-slate-600 leading-[1.7]">
-              <strong>Easy Grade Tool</strong> is designed and maintained by Muhammad Mansoor Haider, its founder and lead operator. There is no separate engineering or editorial team: the same person builds the calculators, checks the formulas and answers correction emails.
+              <strong>Easy Grade Tool</strong> is designed and maintained by Muhammad Mansoor Haidar, its founder and lead operator. There is no separate engineering or editorial team: the same person builds the calculators, checks the formulas and answers correction emails.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-white/80 border border-slate-200/60 space-y-1">
                 <div className="text-xs font-mono text-slate-500 uppercase tracking-wider">Maintainer &amp; Support</div>
-                <div className="font-bold text-sm text-slate-900 ">Muhammad Mansoor Haider — Founder &amp; Lead Operator</div>
+                <div className="font-bold text-sm text-slate-900 ">Muhammad Mansoor Haidar — Founder &amp; Lead Operator</div>
                 <div className="text-xs text-slate-600 font-medium">
-                  Direct communication: <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal-600 hover:underline font-semibold break-all">{CONTACT_EMAIL}</a>
+                  Direct communication: <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 text-teal-600 hover:underline font-semibold break-all"><EmailIcon className="w-3.5 h-3.5 shrink-0" />{CONTACT_EMAIL}</a>
                 </div>
               </div>
 
@@ -400,7 +400,7 @@ export const AboutMethodology: React.FC = () => {
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition-all shadow-sm shadow-teal-700/20 shrink-0"
               >
-                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                <EmailIcon className="w-3.5 h-3.5 shrink-0" />
                 <span>Contact Maintainer</span>
               </a>
             </div>

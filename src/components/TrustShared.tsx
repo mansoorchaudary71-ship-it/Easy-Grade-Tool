@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MessageCircle, MapPin, Clock, User } from 'lucide-react';
+import { Phone, MapPin, Clock, User } from 'lucide-react';
 import { BASE_CANONICAL_ORIGIN, CONTACT_EMAIL } from '../data/seoConfig';
+import { WhatsAppIcon, EmailIcon } from './ContactIcons';
 
 /** Company & Trust entity data (user brief 2026-12-15, adapted for Easy Grade Tool). */
 export const TRUST = {
-  founder: 'Muhammad Mansoor Haider',
+  founder: 'Muhammad Mansoor Haidar',
   role: 'Founder & Lead Operator',
   address: 'H3, Johar Town, Lahore, Pakistan',
   phoneDisplay: '03409290101',
@@ -66,13 +67,13 @@ export const FounderCard: React.FC = () => (
     <ul className="space-y-2 text-sm sm:text-base text-slate-600 list-none p-0 m-0">
       <li className="flex gap-2"><MapPin className="w-4 h-4 mt-1 shrink-0 text-teal-600" aria-hidden="true" />{TRUST.address}</li>
       <li className="flex gap-2"><Phone className="w-4 h-4 mt-1 shrink-0 text-teal-600" aria-hidden="true" /><a className="underline font-semibold" href={TRUST.tel}>{TRUST.phoneDisplay}</a></li>
-      <li className="flex gap-2"><Mail className="w-4 h-4 mt-1 shrink-0 text-teal-600" aria-hidden="true" /><a className="underline font-semibold break-all" href={`mailto:${TRUST.email}`}>{TRUST.email}</a></li>
+      <li className="flex gap-2"><EmailIcon className="w-4 h-4 mt-1 shrink-0 text-teal-600" /><a className="underline font-semibold break-all" href={`mailto:${TRUST.email}`}>{TRUST.email}</a></li>
       <li className="flex gap-2"><Clock className="w-4 h-4 mt-1 shrink-0 text-teal-600" aria-hidden="true" />Support hours: {TRUST.hours}</li>
     </ul>
     <div className="flex flex-wrap gap-3">
       <a href={TRUST.tel} className={`${btn} bg-[#0056D2] text-white hover:bg-[#0b408b]`}><Phone className="w-4 h-4" aria-hidden="true" />Call now</a>
-      <a href={TRUST.whatsapp} target="_blank" rel="noopener noreferrer" className={`${btn} bg-emerald-600 text-white hover:bg-emerald-700`}><MessageCircle className="w-4 h-4" aria-hidden="true" />WhatsApp</a>
-      <a href={`mailto:${TRUST.email}`} className={`${btn} bg-slate-100 text-slate-800 hover:bg-slate-200`}><Mail className="w-4 h-4" aria-hidden="true" />Email</a>
+      <a href={TRUST.whatsapp} target="_blank" rel="noopener noreferrer" className={`${btn} bg-emerald-600 text-white hover:bg-emerald-700`}><WhatsAppIcon />WhatsApp</a>
+      <a href={`mailto:${TRUST.email}`} className={`${btn} bg-slate-100 text-slate-800 hover:bg-slate-200`}><EmailIcon />Email</a>
     </div>
     <p className="text-xs font-mono text-slate-500 m-0">Last updated: {TRUST.updated}</p>
   </section>
@@ -123,7 +124,7 @@ export const MailtoForm: React.FC = () => {
       <label className="block text-sm font-semibold text-slate-700">Message
         <textarea aria-label="Message" rows={5} className={input} value={message} onChange={(e) => setMessage(e.target.value)} />
       </label>
-      <a href={href} className={`${btn} bg-[#0056D2] text-white hover:bg-[#0b408b]`}><Mail className="w-4 h-4" aria-hidden="true" />Open email app to send</a>
+      <a href={href} className={`${btn} bg-[#0056D2] text-white hover:bg-[#0b408b]`}><EmailIcon />Open email app to send</a>
     </section>
   );
 };
