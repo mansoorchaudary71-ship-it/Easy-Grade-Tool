@@ -617,3 +617,17 @@ main :is(button,a)[class~="bg-blue-600"]:hover{background-color:#3d3d4e}
   .cs-explore{padding:0 .55rem;font-size:15px}
   header .egt-header-search{width:230px}
 }
+
+/* Contact/trust buttons fix (user 2026-12-15): dark pill text was ink-on-ink
+   because `main a` link colour outranked .text-white; hover turned pink.
+   White text on dark fills, ink on soft fills, every state. */
+main a[class~="text-white"],main button[class~="text-white"],
+main a[class~="bg-[#0056D2]"],main a[class~="bg-emerald-600"],
+main a[class~="bg-blue-600"],main a[class~="bg-[#1A41C9]"]{color:#fff!important}
+main a[class~="text-white"]:hover,main a[class~="text-white"]:focus-visible,
+main a[class~="bg-[#0056D2]"]:hover,main a[class~="bg-emerald-600"]:hover{color:#fff!important;text-decoration:none}
+main a[class~="bg-[#0056D2]"]:hover,main a[class~="bg-emerald-600"]:hover,
+main a[class~="hover:bg-[#0b408b]"]:hover,main a[class~="hover:bg-emerald-700"]:hover{background-color:#3d3d4e!important}
+main a[class~="bg-slate-100"]{color:var(--db-ink)!important}
+main a[class~="bg-slate-100"]:hover{background-color:var(--db-wash-hover)!important;color:var(--db-ink)!important;text-decoration:none}
+main a[class~="text-white"] svg{color:#fff}
