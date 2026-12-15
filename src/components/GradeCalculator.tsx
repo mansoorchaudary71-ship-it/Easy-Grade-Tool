@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Link } from './SlashLink';
-import { Plus, X, RotateCcw, Target, Download, Printer, Check, Copy, Search } from 'lucide-react';
+import { Plus, X, RotateCcw, Target, Download, Printer, Check, Copy } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { gradeTone } from '../utils/gradeTone';
 import { SegmentedControl } from './ui/SegmentedControl';
@@ -237,19 +237,6 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
   const isHero = calcTab === 'quick-chart' && isHomeRoute;
   const bannerChildren = isHero ? (
     <>
-      <div className="mt-6 print:hidden">
-        {onOpenCommandPalette ? (
-          <button type="button" onClick={onOpenCommandPalette} className="uo-hero-search" aria-label="Search all calculators">
-            <Search className="size-5 shrink-0" aria-hidden="true" />
-            <span>Search calculators…</span>
-          </button>
-        ) : (
-          <a href="#nova2-explore" className="uo-hero-search">
-            <Search className="size-5 shrink-0" aria-hidden="true" />
-            <span>Search calculators…</span>
-          </a>
-        )}
-      </div>
       <div className="cs-banner-actions">
         <Link to="/grade-calculator/" className="cs-btn cs-btn-primary">Grade calculator</Link>
         <Link to="/gpa-calculator/" className="cs-btn cs-btn-outline">GPA calculator</Link>
