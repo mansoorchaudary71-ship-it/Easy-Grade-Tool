@@ -62,7 +62,7 @@ export const SEO_HOME: RouteSeoConfig = {
     'Free EZ grader for teachers: enter questions and wrong answers to get every percentage and letter grade. Custom scale, printable chart, no sign-up.',
   canonicalPath: '/',
   canonicalUrl: `${BASE_CANONICAL_ORIGIN}/`,
-  ogImagePlaceholder: OG_IMAGES.quick,
+  ogImagePlaceholder: `${BASE_CANONICAL_ORIGIN}/og-image.png`,
   ogType: 'website',
   keywords: [
     'easy grade calculator',
