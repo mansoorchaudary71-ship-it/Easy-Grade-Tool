@@ -1,6 +1,6 @@
-import React, { useId, useRef, useState } from 'react';
+import React, { useId, useState } from 'react';
 import {
-  ArrowRight, Calculator, GraduationCap, Banknote, ClipboardCheck, Users,
+  ArrowRight, Calculator, GraduationCap, ClipboardCheck, Users,
   ShieldCheck, WifiOff, Printer, Zap, Target, FileText, Hash, Sigma, HelpCircle, Table,
 } from 'lucide-react';
 import { Link } from './SlashLink';
@@ -12,58 +12,6 @@ import { SITEMAP_PAGE_COUNT } from '../data/pageDates';
 /* -------------------------------------------------------------------------- */
 /* Data (every link is an existing page; paths use the trailing-slash form)    */
 /* -------------------------------------------------------------------------- */
-
-interface Persona {
-  id: string;
-  tab: string;
-  icon: typeof Calculator;
-  title: string;
-  text: string;
-  links: { label: string; path: string }[];
-}
-
-const PERSONAS: Persona[] = [
-  {
-    id: 'students',
-    tab: 'Students',
-    icon: GraduationCap,
-    title: 'Know where you stand before the final',
-    text: 'Work out your course grade, see exactly what you need on the final exam and keep your GPA on track.',
-    links: [
-      { label: 'Grade calculator', path: '/grade-calculator/' },
-      { label: 'Final exam grade calculator', path: '/final-exam-grade-calculator/' },
-      { label: 'GPA calculator', path: '/gpa-calculator/' },
-    ],
-  },
-  {
-    id: 'teachers',
-    tab: 'Teachers',
-    icon: ClipboardCheck,
-    title: 'Grade a stack of tests in minutes',
-    text: 'Look up the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.',
-    links: [
-      { label: 'Quick Grade chart', path: '/' },
-      { label: 'Grading scale charts', path: '/grading-scale/' },
-      { label: 'Grade curve calculator', path: '/grade-curve-calculator/' },
-      { label: 'Rubric calculator', path: '/rubric-calculator/' },
-      { label: 'Class average calculator', path: '/class-average-calculator/' },
-      { label: 'How many questions can I miss?', path: '/how-many-questions-can-i-miss/' },
-      { label: 'Grading guides and blog', path: '/blog/' },
-    ],
-  },
-  {
-    id: 'everyone',
-    tab: 'Everyone',
-    icon: Users,
-    title: 'Everyday maths without the spreadsheet',
-    text: 'Percentages, tips, loans and mortgages: type the numbers and get a clear answer straight away.',
-    links: [
-      { label: 'Percentage calculator', path: '/percentage-calculator/' },
-      { label: 'Tip calculator', path: '/tip-calculator/' },
-      { label: 'Loan calculator', path: '/loan-calculator/' },
-    ],
-  },
-];
 
 const TRUST: { icon: typeof Calculator; title: string; text: string }[] = [
   { icon: Zap, title: 'Free, no sign-up', text: 'Open a calculator and start. There is no account, paywall or trial.' },
@@ -143,17 +91,13 @@ const GRID_CHIPS: { id: 'all' | ToolChip; label: string }[] = [
 
 /**
  * Landing sections shown under the Quick Grade tool on the home page (Coursera-style):
- *   1. "Explore calculators" tabbed shelves  2. "What brings you here today?" tabs   3. "Why people choose" tiles
+ *   quick answers, flow, all-calculators grid, what's new, why-choose tiles, search escape hatch.
  * Server-render safe (no window access while rendering). Headings start at h2: the page's single h1 lives in <ToolHeading />.
  * onOpenCommandPalette is wired from App through GradeCalculator; when absent the
  * escape hatch falls back to an anchor link to the shelves.
  */
 export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ onOpenCommandPalette }) => {
   const baseId = useId();
-  const [active, setActive] = useState(0);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const persona = PERSONAS[active];
-  const PersonaIcon = persona.icon;
   /* UI overhaul 2026-11-30: All Tools grid filter. Client-side only — no
      reload. Non-matching cards are hidden, not unmounted, so every tool
      link stays in the prerendered HTML (same pattern as the shelves). */
@@ -162,17 +106,6 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
     ? ALL_GRID_TOOLS.length
     : ALL_GRID_TOOLS.filter((t) => t.chip === toolFilter).length;
 
-  const onTabKey = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let next = index;
-    if (e.key === 'ArrowRight') next = (index + 1) % PERSONAS.length;
-    else if (e.key === 'ArrowLeft') next = (index - 1 + PERSONAS.length) % PERSONAS.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = PERSONAS.length - 1;
-    else return;
-    e.preventDefault();
-    setActive(next);
-    tabRefs.current[next]?.focus();
-  };
 
   return (
     <div className="mt-10 print:hidden">
@@ -294,85 +227,7 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
         </ul>
       </section>
 
-      {/* 4. What brings you here today? */}
-      <section aria-labelledby={`${baseId}-who`} className="cs-section">
-        <h2 id={`${baseId}-who`} className="cs-h2">What brings you here today?</h2>
-        <DecorLines variant="squiggle" className="cs-squiggle" />
-        <p className="cs-lead">Choose what describes you and jump straight to the tools people like you use most.</p>
-        <div role="tablist" aria-label="Who are you?" className="cs-tabs">
-          {PERSONAS.map((p, i) => (
-            <button
-              key={p.id}
-              ref={(el) => { tabRefs.current[i] = el; }}
-              type="button"
-              role="tab"
-              id={`${baseId}-tab-${p.id}`}
-              aria-selected={active === i}
-              aria-controls={`${baseId}-panel`}
-              tabIndex={active === i ? 0 : -1}
-              onClick={() => setActive(i)}
-              onKeyDown={(e) => onTabKey(e, i)}
-              className="cs-tab"
-            >
-              {p.tab}
-            </button>
-          ))}
-        </div>
-        <div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${persona.id}`} className="cs-panel">
-          <DecorLines variant="arcs" className="cs-panel-arcs" />
-          <div>
-            <span className="cs-cat-icon" aria-hidden="true"><PersonaIcon className="size-6" strokeWidth={2} /></span>
-            <h3>{persona.title}</h3>
-            <p>{persona.text}</p>
-            <Link to={persona.links[0].path} className="cs-btn cs-btn-primary">
-              {persona.links[0].label}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <ul className="cs-panel-links">
-            {persona.links.map((l) => (
-              <li key={l.path}>
-                <Link to={l.path} onMouseEnter={() => void preloadForPath(l.path)}>
-                  <span>{l.label}</span>
-                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 5. Why grading eats your Sunday — pain, agitation, solution (Asana).
-          No statistics: every pain is a plain, verifiable frustration, and the
-          fix line states only what the tools actually do. */}
-      <section aria-labelledby={`${baseId}-pain`} className="cs-section">
-        <p className="cs-eyebrow">Why grading eats your Sunday</p>
-        <h2 id={`${baseId}-pain`} className="cs-h2">Sound familiar?</h2>
-        <DecorLines variant="squiggle" className="cs-squiggle" />
-        <ul className="nova2-pain-grid">
-          <li className="nova2-pain-card">
-            <h3>Grades live in five places</h3>
-            <p>One spreadsheet, one gradebook, one stack of papers — and none of them agree with each other.</p>
-          </li>
-          <li className="nova2-pain-card">
-            <h3>One wrong weight ruins the average</h3>
-            <p>A final worth 30% typed as 3% quietly changes every student&apos;s grade, and nobody notices until report cards.</p>
-          </li>
-          <li className="nova2-pain-card">
-            <h3>“What do I need on the final?” — again</h3>
-            <p>Every student asks it, and every answer means recomputing the whole course grade by hand.</p>
-          </li>
-        </ul>
-        <div className="nova2-pain-fix">
-          <p><strong>This is exactly what Easy Grade Tool is built to fix:</strong> type the numbers once, get the answer instantly — no sign-up, no spreadsheet, no student data stored.</p>
-          <Link to="/grade-calculator/" className="cs-btn cs-btn-primary">
-            Start with the grade calculator
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      {/* 6. Why people choose Easy Grade Tool */}
+      {/* Why people choose Easy Grade Tool */}
       <section aria-labelledby={`${baseId}-why`} className="cs-section pb-2">
         <h2 id={`${baseId}-why`} className="cs-h2">Why people choose Easy Grade Tool</h2>
         <DecorLines variant="squiggle" className="cs-squiggle" />
@@ -391,7 +246,7 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
         </div>
       </section>
 
-      {/* 7. Escape hatch (Typeform): for visitors who fit no shelf, search wins. */}
+      {/* Escape hatch (Typeform): for visitors who fit no shelf, search wins. */}
       <section aria-labelledby={`${baseId}-escape`} className="cs-section pb-2">
         <div className="nova2-escape">
           <h2 id={`${baseId}-escape`} className="cs-h2">Looking for a specific calculator?</h2>
