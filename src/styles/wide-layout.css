@@ -1,0 +1,75 @@
+/* Wide desktop layout (user 2026-12-16): use the screen's horizontal
+   extent on desktop to cut vertical scrolling. Container grows from
+   1240/1280px to 1600px, card grids gain columns, and long-form tool
+   sections flow in two readable columns. Prose measure stays capped
+   (FAQ/guide ~1100px shell, paragraphs keep their own max-widths).
+   Desktop only — tablet/mobile layout is untouched. Imported last so
+   these unlayered rules win over earlier sheets and Tailwind layers. */
+
+@media (min-width: 1024px) {
+  :root { --cs-container: 1600px; }
+
+  /* Shell: header, tool nav, main, footer container */
+  header > div { max-width: 1600px; padding-inline: 2rem; }
+  .topbar-inner, .tool-nav-inner { max-width: 1600px; padding-inline: 2rem; }
+  .main-wrap { max-width: 1600px; padding-inline: 2rem; }
+  .cs-container { max-width: 1600px; padding-inline: 2rem; }
+
+  /* Page frames that were capped at max-w-5xl (1024px):
+     tool article, tool layout, related/figure blocks, quick grader. */
+  main .max-w-5xl { max-width: 1504px; }
+
+  /* Homepage hero: give the visual column more room */
+  .hero3 { grid-template-columns: minmax(0, 1fr) 520px; padding-inline: 3rem; }
+
+  /* Card grids: more columns, less scrolling */
+  .uo-tools-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  main ul.grid.sm\:grid-cols-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cs-section > .grid.sm\:grid-cols-2 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
+  }
+  .nova-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .nova-new { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Tool-page long-form sections: two readable columns instead of one
+     narrow 896px column. The FAQ wrapper (content-auto) is excluded and
+     keeps a capped measure below. */
+  main article > div.max-w-4xl:not(.content-auto) {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 3.5rem;
+    align-items: start;
+  }
+  main article > div.max-w-4xl:not(.content-auto) > * { margin-top: 0 !important; }
+
+  /* Lookup tables, FAQ and guide shell: full article width.
+     Paragraph measure stays readable inside the wide frame. */
+  main article > section.max-w-4xl { max-width: none; }
+  main article > div.max-w-4xl.content-auto { max-width: none; }
+  .guide-shell, .seo-content.guide-shell { max-width: 1504px; }
+  .guide-card p, .guide-card li { max-width: 82ch; }
+  main article > div.max-w-4xl.content-auto p { max-width: 82ch; }
+
+  /* Trust/info page frames (About/Contact/Privacy/Terms/Disclaimer):
+     widen the frame, cap paragraph measure for readability. */
+  main .max-w-4xl.mx-auto { max-width: 1152px; }
+  main .max-w-4xl.mx-auto p { max-width: 82ch; }
+
+  /* Precision/math hero instrument gets a wider lab column */
+  .mh-hero { grid-template-columns: minmax(0, 1.25fr) minmax(360px, .75fr); }
+}
+
+@media (min-width: 1024px) and (max-width: 1599px) {
+  /* Keep the header search pill readable at 1280–1440 with 6 nav groups */
+  header > div { gap: 1rem; }
+  .cs-explore { padding: 0 .4rem; font-size: 14.5px; }
+  header .egt-header-search { width: 180px; flex: none; }
+}
+
+@media (min-width: 1700px) {
+  /* Very wide screens: fifth card column inside the 1600px container */
+  .uo-tools-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  main ul.grid.sm\:grid-cols-2 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

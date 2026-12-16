@@ -91,12 +91,10 @@ const GRID_CHIPS: { id: 'all' | ToolChip; label: string }[] = [
 
 /**
  * Landing sections shown under the Quick Grade tool on the home page (Coursera-style):
- *   quick answers, flow, all-calculators grid, what's new, why-choose tiles, search escape hatch.
+ *   quick answers, flow, all-calculators grid, what's new, why-choose tiles.
  * Server-render safe (no window access while rendering). Headings start at h2: the page's single h1 lives in <ToolHeading />.
- * onOpenCommandPalette is wired from App through GradeCalculator; when absent the
- * escape hatch falls back to an anchor link to the shelves.
  */
-export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ onOpenCommandPalette }) => {
+export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = () => {
   const baseId = useId();
   /* UI overhaul 2026-11-30: All Tools grid filter. Client-side only — no
      reload. Non-matching cards are hidden, not unmounted, so every tool
@@ -246,22 +244,6 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
         </div>
       </section>
 
-      {/* Escape hatch (Typeform): for visitors who fit no shelf, search wins. */}
-      <section aria-labelledby={`${baseId}-escape`} className="cs-section pb-2">
-        <div className="nova2-escape">
-          <h2 id={`${baseId}-escape`} className="cs-h2">Looking for a specific calculator?</h2>
-          <p>Search every tool by name — faster than browsing the shelves. Prefer to read first? The <Link to="/blog/" className="font-semibold underline">grading guides and blog</Link> explain grading systems, curves and GPA in plain language.</p>
-          {onOpenCommandPalette ? (
-            <button type="button" onClick={onOpenCommandPalette} className="cs-btn cs-btn-primary">
-              Search calculators (Ctrl+K)
-            </button>
-          ) : (
-            <a href="#all-calculators" className="cs-btn cs-btn-primary">
-              Browse all calculators
-            </a>
-          )}
-        </div>
-      </section>
     </div>
   );
 };

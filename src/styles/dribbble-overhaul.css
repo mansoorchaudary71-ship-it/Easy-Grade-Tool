@@ -282,8 +282,14 @@ p { text-wrap: pretty; }
 .uo-quick-output { background: var(--db-tint); border-color: var(--db-border); }
 
 /* FAQ — clean white accordion card (user reference 2026-12-16):
-   heading outside, one rounded bordered card, divider rows, bold
-   question, plain blue + at right, no blue line under the heading. */
+   heading outside, one rounded bordered card, divider rows, plain
+   blue + at right, no blue line under the heading. Typography is
+   Dribbble-light Mona Sans throughout: heading 600, question 500,
+   answer 400 (user instruction 2026-12-16). */
+.faq-section .faq-title, .faq-section .mb-faq-heading,
+.faq-section .faq-q, .faq-section .faq-a {
+  font-family: 'Mona Sans', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
 .faq-section .faq-title, .faq-section .mb-faq-heading {
   display: block;
   border-bottom: 0;
@@ -292,8 +298,8 @@ p { text-wrap: pretty; }
   color: var(--db-ink);
   font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
   line-height: 1.18;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 .mb-faq-list {
   background: #ffffff;
@@ -332,13 +338,15 @@ p { text-wrap: pretty; }
   color: var(--db-ink);
   font-size: 1.0625rem;
   line-height: 1.4;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 .faq-section .faq-a {
   color: var(--db-text);
   font-size: 0.9375rem;
   line-height: 1.75;
+  font-weight: 400;
+  letter-spacing: 0;
   padding: 0 1.5rem 1.4rem;
   margin: 0;
 }

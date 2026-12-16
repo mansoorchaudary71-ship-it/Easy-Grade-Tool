@@ -1,18 +1,23 @@
 import React from 'react';
+import {
+  ArrowRight, Calculator, ClipboardCheck, GraduationCap, Hash, Percent, Target, TrendingUp,
+} from 'lucide-react';
 import { Link } from './SlashLink';
 import { HOME_FAQS } from '../data/homeContent';
 import { SemanticGuideImage } from './SemanticGuideImage';
 import { ContentSection } from './GuideShell';
 import { FaqAccordion, FaqHeading } from './FaqAccordion';
 
+/* Card No.2 Category Gradient Rail (2026-12-16): same compact 118px rail
+   cards as the homepage calculator grid; rail colour = category. */
 const MORE = [
-  { to: '/grade-calculator/', title: 'Grade calculator', text: 'Grade one test or paper: points, percent and letter.' },
-  { to: '/final-exam-grade-calculator/', title: 'Final exam calculator', text: 'Find the score you need on the final for your target grade.' },
-  { to: '/test-grade-calculator/', title: 'Test grade calculator', text: 'Percentage and letter for one test, with bonus points.' },
-  { to: '/grade-curve-calculator/', title: 'Grade curve calculator', text: 'Four curving methods with before and after scores.' },
-  { to: '/letter-grade-calculator/', title: 'Letter grade calculator', text: 'Percent to letter and GPA points on common scales.' },
-  { to: '/gpa-calculator/', title: 'GPA calculator', text: 'Semester and cumulative GPA with credit hours.' },
-  { to: '/cgpa-to-percentage-calculator/', title: 'CGPA to percentage', text: '10, 5 and 4-point conversions by university.' },
+  { to: '/grade-calculator/', title: 'Grade calculator', text: 'Points, percent and letter for one paper.', icon: Calculator, cat: 'grades' },
+  { to: '/final-exam-grade-calculator/', title: 'Final exam calculator', text: 'Score needed on the final for your target.', icon: Target, cat: 'planning' },
+  { to: '/test-grade-calculator/', title: 'Test grade calculator', text: 'Percent and letter, bonus included.', icon: ClipboardCheck, cat: 'grades' },
+  { to: '/grade-curve-calculator/', title: 'Grade curve calculator', text: 'Four curving methods, before and after.', icon: TrendingUp, cat: 'teacher' },
+  { to: '/letter-grade-calculator/', title: 'Letter grade calculator', text: 'Percent to letter and GPA points.', icon: Hash, cat: 'grades' },
+  { to: '/gpa-calculator/', title: 'GPA calculator', text: 'Semester and cumulative GPA.', icon: GraduationCap, cat: 'gpa' },
+  { to: '/cgpa-to-percentage-calculator/', title: 'CGPA to percentage', text: '10, 5 and 4-point scales by university.', icon: Percent, cat: 'gpa' },
 ];
 
 const H2_MAIN = 'text-3xl font-bold mb-6 text-slate-800 tracking-tight';
@@ -346,15 +351,26 @@ export const QuickGradeGuide: React.FC = () => (
 
     <div className="guide-shell print:hidden space-y-3" style={{ marginTop: '3rem' }}>
       <h2 className="text-2xl font-bold tracking-tight text-slate-900 m-0">More grade calculators</h2>
-      <ul className="grid sm:grid-cols-2 gap-3 list-none p-0 m-0">
-        {MORE.map((m) => (
-          <li key={m.to}>
-            <Link to={m.to} className="glow-surface block h-full rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-600 transition-colors no-underline">
-              <span className="block font-bold text-slate-900 ">{m.title}</span>
-              <span className="block text-sm text-slate-600 ">{m.text}</span>
-            </Link>
-          </li>
-        ))}
+      <ul className="uo-tools-grid list-none p-0 m-0">
+        {MORE.map((m) => {
+          const Icon = m.icon;
+          return (
+            <li key={m.to}>
+              <Link to={m.to} className={`uo-tool-card cat-${m.cat}`} >
+                <span className="uo-tool-row">
+                  <h3 className="uo-tool-title">{m.title}</h3>
+                  <span className="uo-tool-icon" aria-hidden="true">
+                    <Icon className="size-4" strokeWidth={2} />
+                  </span>
+                </span>
+                <p className="uo-tool-desc" >{m.text}</p>
+                <span className="uo-tool-tag">
+                  Open <ArrowRight className="size-4" aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </div>
 

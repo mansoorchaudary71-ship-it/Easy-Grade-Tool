@@ -10,6 +10,7 @@ import { OG_IMAGES } from '../data/seoConfig';
 import { ACADEMIC_REVIEWER, CONTENT_REVIEWED_ON, SITE_OWNER } from '../data/siteIdentity';
 import { FaqAccordion, PAGE_FAQ_HEADINGS } from './FaqAccordion';
 import { FigureGallery } from './FigureGallery';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 import { getRegistryFigures } from '../data/pageFigures';
 
 /**
@@ -304,9 +305,12 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
       )}
 
       {tool && (
-        <section aria-label={`${entry.h1} tool`} data-print-area data-print-title={entry.h1}>
-          {tool}
-        </section>
+        <>
+          <section aria-label={`${entry.h1} tool`} data-print-area data-print-title={entry.h1}>
+            {tool}
+          </section>
+          <ToolDownloadButtons title={entry.h1} />
+        </>
       )}
 
       {entry.lookupTables?.map((table) => (
