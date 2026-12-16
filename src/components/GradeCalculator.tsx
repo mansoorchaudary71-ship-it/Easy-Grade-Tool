@@ -282,7 +282,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
               <button type="submit">Grade it</button>
             </form>
             <div className="hero3-trust">
-              <div><strong>110</strong><small>Free pages</small></div>
+              <div><strong>113</strong><small>Free pages</small></div>
               <div><strong>0</strong><small>Sign-up</small></div>
               <div><strong>100%</strong><small>In browser</small></div>
             </div>

@@ -63,6 +63,12 @@ CARDS.update({
     "og-cards/gpa-converter-1200x630.png": ("GPA Converter", "SGPA, CGPA, percentage and 4.0 GPA in one place"),
 })
 
+CARDS.update({
+    "og-cards/gcf-calculator-1200x630.png": ("GCF Calculator", "Greatest common factor with Euclid steps"),
+    "og-cards/pythagorean-theorem-calculator-1200x630.png": ("Pythagorean Theorem\nCalculator", "Find any side of a right triangle"),
+    "og-cards/mean-median-mode-calculator-1200x630.png": ("Mean Median Mode\nCalculator", "Centre of a data set in one step"),
+})
+
 # One card per verified university CGPA page. Read from
 # src/data/cgpaUniversities.ts so the list matches the pages exactly: only
 # verified entries, excluding the generic 'normal' standard formula.

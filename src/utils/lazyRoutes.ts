@@ -36,6 +36,7 @@ const loaders = {
   blogToolPage: () => import('../components/groups/BlogToolPage').then((m) => ({ default: m.BlogToolPage as ComponentType<any> })),
   cgpaToolPage: () => import('../components/groups/CgpaToolPage').then((m) => ({ default: m.CgpaToolPage as ComponentType<any> })),
   gapToolPage: () => import('../components/groups/GapToolPage').then((m) => ({ default: m.GapToolPage as ComponentType<any> })),
+  mathToolPage: () => import('../components/groups/MathToolPage').then((m) => ({ default: m.MathToolPage as ComponentType<any> })),
   teacherToolPage: () => import('../components/groups/TeacherToolPage').then((m) => ({ default: m.TeacherToolPage as ComponentType<any> })),
   palette: () => import('../components/CommandPalette').then((m) => ({ default: m.CommandPalette as ComponentType<any> })),
 };
@@ -62,6 +63,7 @@ export const LazyWhatIfToolPage = lazy(loaders.whatIfToolPage);
 export const LazyBlogToolPage = lazy(loaders.blogToolPage);
 export const LazyCgpaToolPage = lazy(loaders.cgpaToolPage);
 export const LazyGapToolPage = lazy(loaders.gapToolPage);
+export const LazyMathToolPage = lazy(loaders.mathToolPage);
 export const LazyTeacherToolPage = lazy(loaders.teacherToolPage);
 export const LazyPalette = lazy(loaders.palette);
 
@@ -77,6 +79,7 @@ const WHAT_IF_SLUGS = new Set([
   '/what-if-grade-calculator', '/extra-credit-calculator', '/drop-lowest-score-calculator',
   '/zero-impact-calculator', '/points-needed-for-an-a-calculator', '/semester-grade-calculator',
 ]);
+const MATH_SLUGS = new Set(['/gcf-calculator','/pythagorean-theorem-calculator','/mean-median-mode-calculator']);
 const TEACHER_SLUGS = new Set([
   '/rubric-calculator', '/standards-based-grading-calculator',
   '/late-penalty-calculator', '/class-average-calculator',
@@ -110,6 +113,7 @@ export function preloadForPath(pathname: string): Promise<unknown> {
   if (WHAT_IF_SLUGS.has(p)) return loaders.whatIfToolPage();
   if (p === '/blog' || p.startsWith('/blog/')) return loaders.blogToolPage();
   if (p === '/ib-score-to-gpa-converter' || p.startsWith('/cgpa-to-percentage/')) return loaders.cgpaToolPage();
+  if (MATH_SLUGS.has(p)) return loaders.mathToolPage();
   if (TEACHER_SLUGS.has(p)) return loaders.teacherToolPage();
   if (GAP_SLUGS.has(p)) return loaders.gapToolPage();
   return Promise.resolve();
