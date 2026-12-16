@@ -26,14 +26,10 @@ const ghostControl =
   'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#0d0c22] transition-colors duration-150 hover:bg-[#f3f3f4] active:scale-95 ';
 
 /**
- * Dribbble-style header (user 2026-12-15): logo left, plain-text nav links,
- * For Schools text link, and a VISIBLE working search pill at the END of
- * the header (soft wash, circular pink button, live results dropdown).
- * The old Quick Grade CTA button is removed; the search pill no longer
- * hides until scroll and no longer hands off to the command palette
- * (Ctrl/Cmd+K still opens the palette from App).
- * Below lg the search collapses to an icon at the header's end that expands
- * a full-width search row under the header.
+ * Header (user 2026-12-16): logo left, plain-text nav links, For Schools
+ * text link, and ONLY a search icon button at the END of the header.
+ * Pressing the icon opens a full-width search bar below the header
+ * (live results dropdown; Ctrl/Cmd+K still opens the palette from App).
  */
 export const Navbar: React.FC<NavbarProps> = ({
   onSelectTool,
@@ -41,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
@@ -53,9 +49,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     /Mac|iPod|iPhone|iPad/i.test(navigator.userAgent || '');
   const shortcutLabel = isMac ? '⌘K' : 'Ctrl+K';
 
-  // A route change collapses the mobile search row.
+  // A route change collapses the search row.
   useEffect(() => {
-    setMobileSearchOpen(false);
+    setSearchOpen(false);
   }, [location.pathname]);
 
   return (
@@ -101,28 +97,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Link
               to="/for-schools/"
               title="Embed free grade calculators on your school website"
-              className={`hidden h-11 shrink-0 items-center whitespace-nowrap px-2 text-[15px] font-semibold text-[#0d0c22] no-underline transition-colors duration-150 hover:text-[#2563eb] lg:inline-flex xl:hidden min-[1400px]:inline-flex ${headerFocusRing} `}
+              className={`hidden h-11 shrink-0 items-center whitespace-nowrap px-2 text-[15px] font-semibold text-[#0d0c22] no-underline transition-colors duration-150 hover:text-[#2563eb] lg:inline-flex ${headerFocusRing} `}
             >
               For Schools
             </Link>
 
-            {/* Visible working search pill at the end of the header (lg and up). */}
-            <HeaderSearch
-              idSuffix="desktop"
-              onSelectTool={onSelectTool}
-              className="hidden lg:block lg:w-[340px] xl:w-[140px] 2xl:w-[280px]"
-            />
-
-            {/* Mobile: search icon at the header end, expands the row below. */}
+            {/* Search icon button only; opens the full-width bar below. */}
             <button
               type="button"
-              onClick={() => setMobileSearchOpen((o) => !o)}
-              aria-label={mobileSearchOpen ? 'Close search' : 'Open search'}
-              aria-expanded={mobileSearchOpen}
-              aria-controls="mobile-header-search"
-              className={`${ghostControl} lg:hidden ${headerFocusRing}`}
+              onClick={() => setSearchOpen((o) => !o)}
+              aria-label={searchOpen ? 'Close search' : 'Open search'}
+              aria-expanded={searchOpen}
+              aria-controls="header-search-row"
+              className={`${ghostControl} ${headerFocusRing}`}
             >
-              {mobileSearchOpen ? (
+              {searchOpen ? (
                 <X className="size-5" strokeWidth={ICON_STROKE} aria-hidden="true" />
               ) : (
                 <Search className="size-5" strokeWidth={ICON_STROKE} aria-hidden="true" />
@@ -131,16 +120,24 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Mobile full-width search row */}
-        {mobileSearchOpen && (
-          <div id="mobile-header-search" className="px-4 pb-3 lg:hidden">
-            <HeaderSearch
-              idSuffix="mobile"
-              onSelectTool={onSelectTool}
-              autoFocus
-              onNavigate={() => setMobileSearchOpen(false)}
-              className="w-full"
-            />
+        {/* Full-width search bar below the header */}
+        {searchOpen && (
+          <div
+            id="header-search-row"
+            className="border-t border-[#f3f3f4] px-4 py-3 sm:px-6 lg:px-8"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setSearchOpen(false);
+            }}
+          >
+            <div className="mx-auto w-full max-w-[1600px]">
+              <HeaderSearch
+                idSuffix="header-row"
+                onSelectTool={onSelectTool}
+                autoFocus
+                onNavigate={() => setSearchOpen(false)}
+                className="w-full"
+              />
+            </div>
           </div>
         )}
       </header>

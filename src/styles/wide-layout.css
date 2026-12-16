@@ -62,10 +62,8 @@
 }
 
 @media (min-width: 1024px) and (max-width: 1599px) {
-  /* Keep the header search pill readable at 1280–1440 with 6 nav groups */
   header > div { gap: 1rem; }
   .cs-explore { padding: 0 .4rem; font-size: 14.5px; }
-  header .egt-header-search { width: 180px; flex: none; }
 }
 
 @media (min-width: 1700px) {
