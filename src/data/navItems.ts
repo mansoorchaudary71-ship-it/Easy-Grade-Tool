@@ -38,8 +38,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Points for an A', title: 'Points needed for an A calculator', path: '/points-needed-for-an-a-calculator/', group: 'academic', toolKey: 'quick', icon: Target },
   { label: 'Semester Grade', title: 'Semester grade calculator: quarters and terms', path: '/semester-grade-calculator/', group: 'academic', toolKey: 'quick', icon: BookOpen },
   { label: 'CGPA to %', title: 'CGPA to percentage calculator', path: '/cgpa-to-percentage-calculator/', group: 'academic', toolKey: 'cgpa', icon: Calculator },
-  { label: 'GCF', title: 'GCF calculator: greatest common factor', path: '/gcf-calculator/', group: 'academic', toolKey: 'quick', icon: Sigma },
-  { label: 'Pythagorean', title: 'Pythagorean theorem calculator', path: '/pythagorean-theorem-calculator/', group: 'academic', toolKey: 'quick', icon: Sigma },
+  { label: 'GCF Calculator', title: 'GCF calculator: greatest common factor', path: '/gcf-calculator/', group: 'academic', toolKey: 'quick', icon: Sigma },
+  { label: 'Pythagorean Theorem', title: 'Pythagorean theorem calculator', path: '/pythagorean-theorem-calculator/', group: 'academic', toolKey: 'quick', icon: Sigma },
   { label: 'Mean Median Mode', title: 'Mean median mode calculator', path: '/mean-median-mode-calculator/', group: 'academic', toolKey: 'quick', icon: Sigma },
   { label: 'Percentage', title: 'Percentage calculator', path: '/percentage-calculator/', group: 'academic', toolKey: 'percentage', icon: Percent },
   { label: 'Tip', title: 'Tip calculator', path: '/tip-calculator/', group: 'utility', toolKey: 'tip', icon: Lightbulb },
@@ -76,9 +76,6 @@ export const TOOL_GROUPS: NavGroup[] = [
       '/grade-curve-calculator/',
       '/average-grade-calculator/',
       '/letter-grade-calculator/',
-      '/gcf-calculator/',
-      '/pythagorean-theorem-calculator/',
-      '/mean-median-mode-calculator/',
     ]),
   },
   {
@@ -97,6 +94,11 @@ export const TOOL_GROUPS: NavGroup[] = [
       '/points-needed-for-an-a-calculator/',
       '/semester-grade-calculator/',
     ]),
+  },
+  {
+    id: 'math',
+    heading: 'Math tools',
+    items: byPath(['/gcf-calculator/', '/pythagorean-theorem-calculator/', '/mean-median-mode-calculator/']),
   },
   {
     id: 'everyday',

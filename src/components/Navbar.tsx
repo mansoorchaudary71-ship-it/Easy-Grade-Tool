@@ -110,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <HeaderSearch
               idSuffix="desktop"
               onSelectTool={onSelectTool}
-              className="hidden lg:block lg:w-[340px] xl:w-[320px] 2xl:w-[380px]"
+              className="hidden lg:block lg:w-[340px] xl:w-[250px] 2xl:w-[340px]"
             />
 
             {/* Mobile: search icon at the header end, expands the row below. */}

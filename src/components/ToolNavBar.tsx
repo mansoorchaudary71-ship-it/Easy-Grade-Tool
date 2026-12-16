@@ -210,8 +210,8 @@ const GroupButton: React.FC<{ group: NavGroup; onSelectTool: (tool: ToolKey) => 
 };
 
 /**
- * Desktop primary navigation (xl and up): FOUR buttons (Grade tools, GPA and percentages,
- * Planning tools, Everyday tools), each opening a dropdown with only its own tools on
+ * Desktop primary navigation (xl and up): FIVE buttons (Grade tools, GPA and percentages,
+ * Planning tools, Math tools, Everyday tools), each opening a dropdown with only its own tools on
  * hover (desktop) or click/keyboard/touch. Rendered inside the single header row by <Navbar />.
  * Below xl the same groups live in <MobileNavDrawer /> behind the hamburger button.
  */
