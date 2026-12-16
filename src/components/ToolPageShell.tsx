@@ -348,12 +348,8 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
 
       <FigureGallery heading={`Charts and examples: ${entry.h1}`} figures={getRegistryFigures(entry)} />
 
-      <div className="max-w-4xl content-auto">
-        <FaqAccordion items={faqItems} heading={entry.faqHeading ?? PAGE_FAQ_HEADINGS[slug]} />
-      </div>
-
       <section aria-label="Related calculators" className="space-y-3 print:hidden content-auto">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">Related grade calculators</h2>
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">Related tools and guides</h2>
         <ul className="grid sm:grid-cols-2 gap-3 list-none p-0 m-0">
           {entry.related.map((r) => (
             <li key={r.path}>
@@ -368,6 +364,10 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
           ))}
         </ul>
       </section>
+
+      <div className="max-w-4xl content-auto">
+        <FaqAccordion items={faqItems} heading={entry.faqHeading ?? PAGE_FAQ_HEADINGS[slug]} />
+      </div>
 
       <footer className="max-w-3xl text-xs text-slate-500 flex items-start gap-2 print:hidden">
         <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-teal-700 " aria-hidden="true" />
