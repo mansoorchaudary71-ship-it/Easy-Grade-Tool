@@ -10,6 +10,7 @@ import { GUIDE_IMAGES } from '../data/guideImages';
 import { SemanticGuideImage } from './SemanticGuideImage';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 
 interface PasswordGeneratorProps {
   setToast: (msg: string) => void;
@@ -284,6 +285,8 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ setToast }
           </div>
         </section>
       </div>
+
+      <div className="mt-6"><ToolDownloadButtons title="Password Generator" /></div>
 
       {/* Optimized Educational & SEO Content for Password Generator */}
       <ContentSection labelledBy="password-guide-title">

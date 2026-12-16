@@ -24,7 +24,6 @@ import { CGPA_UNIVERSITY_INDEX } from './data/cgpaUniversityIndex';
 import { LEGACY_REDIRECTS } from './data/legacyRedirects';
 import { Footer } from './components/Footer';
 import { PageExtras } from './components/PageExtras';
-import { StandaloneDownloadBar } from './components/ToolDownloadButtons';
 import { SEOHead } from './components/SEOHead';
 import { preloadAllTools } from './utils/toolPreloader';
 import { normalizePath } from './utils/paths';
@@ -352,7 +351,6 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
               <Route path="*" element={<NotFound />} />
             </Routes>
             {!isEmbed && <PageExtras pathname={location.pathname} />}
-            {!isEmbed && <StandaloneDownloadBar pathname={location.pathname} />}
           </Suspense>
         </div>
       </main>

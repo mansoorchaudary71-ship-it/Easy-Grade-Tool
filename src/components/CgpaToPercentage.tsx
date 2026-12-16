@@ -35,6 +35,7 @@ import { SEO } from './SEO';
 import { SEO_ROUTES } from '../data/seoConfig';
 import { AmbientAura } from './AmbientAura';
 import { CgpaEducationalGuide } from './CgpaEducationalGuide';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 import { triggerHapticFeedback as triggerHaptic } from '../utils/haptics';
 
 interface CgpaToPercentageProps {
@@ -1367,6 +1368,8 @@ export const CgpaToPercentage: React.FC<CgpaToPercentageProps> = ({
           </div>
         )}
       </section>
+
+      <div className="mt-6"><ToolDownloadButtons title="CGPA to Percentage Calculator" /></div>
 
       {/* PART 3: EDUCATIONAL GUIDE, REFERENCE TABLES, UNIVERSITY DIRECTORY & FAQ */}
       <CgpaEducationalGuide />

@@ -18,6 +18,7 @@ import './styles/math-hero.css';
 import './styles/precision-hero.css';
 import './styles/figure-gallery.css';
 import './styles/wide-layout.css';
+import './styles/newsletter-1b.css';
 import { preloadForPath } from './utils/lazyRoutes';
 import { installPrintFocus } from './utils/printFocus';
 

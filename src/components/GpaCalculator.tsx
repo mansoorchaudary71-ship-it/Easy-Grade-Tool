@@ -16,6 +16,7 @@ import { GUIDE_IMAGES } from '../data/guideImages';
 import { SemanticGuideImage } from './SemanticGuideImage';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 
 interface GpaCalculatorProps {
   setToast?: (msg: string) => void;
@@ -531,6 +532,8 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
           </div>
         </section>
       </div>
+
+      <div className="mt-6"><ToolDownloadButtons title="GPA Calculator" /></div>
 
       {/* Optimized Educational & SEO Content for GPA Calculator */}
       <ContentSection labelledBy="gpa-guide-title">

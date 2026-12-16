@@ -11,6 +11,7 @@ import { SemanticGuideImage } from './SemanticGuideImage';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
 import { ScrollableTableContainer } from './ScrollableTableContainer';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 
 interface PaymentResultCardProps {
   principal: number;
@@ -442,6 +443,8 @@ export const LoanCalculator: React.FC<LoanCalculatorProps> = ({ setToast }) => {
           setToast={setToast}
         />
       </div>
+
+      <div className="mt-6"><ToolDownloadButtons title="Loan Calculator" /></div>
 
       <AmortizationScheduleTable
         principal={principal}

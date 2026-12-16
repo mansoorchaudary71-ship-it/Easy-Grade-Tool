@@ -15,6 +15,7 @@ import { GradeCalculator } from './GradeCalculator';
 import { BASE_CANONICAL_ORIGIN } from '../data/constants';
 import { FaqAccordion, PAGE_FAQ_HEADINGS } from './FaqAccordion';
 import { ToolContentGuide } from './ToolContentGuide';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 import { renderRichText } from '../utils/richText';
 import { solveFinalExam } from '../utils/finalExam';
 
@@ -307,6 +308,8 @@ export const ProgrammaticCalculatorView: React.FC<ProgrammaticCalculatorViewProp
               />
           </>
         </section>
+
+        <ToolDownloadButtons title="Final Exam Grade Calculator" />
 
         <ToolContentGuide guide="final-exam" />
 

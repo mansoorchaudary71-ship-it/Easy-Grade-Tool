@@ -9,6 +9,7 @@ import { GUIDE_IMAGES } from '../data/guideImages';
 import { SemanticGuideImage } from './SemanticGuideImage';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 
 interface PercentageCalculatorProps {
   setToast?: (msg: string) => void;
@@ -197,6 +198,8 @@ export const PercentageCalculator: React.FC<PercentageCalculatorProps> = () => {
           </div>
         </section>
       </div>
+
+      <div className="mt-6"><ToolDownloadButtons title="Percentage Calculator" /></div>
 
       {/* Educational content for the Percentage Calculator (rewritten for readability and topical depth) */}
       <ContentSection labelledBy="percentage-guide-title">

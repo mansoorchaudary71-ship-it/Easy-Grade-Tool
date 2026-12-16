@@ -20,6 +20,7 @@ import { triggerHapticFeedback, DEFAULT_HAPTIC_DURATION } from '../utils/haptics
 import { SEO_HOME, SEO_ROUTES } from '../data/seoConfig';
 import { EducationalGuide } from './EducationalGuide';
 import { HomeSections } from './HomeSections';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 import { GRADING_SCALE_SIZES, gradingScalePath } from '../data/gradingScaleSizes';
 
 export interface GradeCalculatorProps {
@@ -316,6 +317,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
       {calcTab === 'quick-chart' ? (
         <div id="panel-quick-chart" className="w-full max-w-full pt-1">
           <QuickGrader setToast={setToast} />
+          {!hideSeo && <div className="mt-6"><ToolDownloadButtons title="Grade Calculator" /></div>}
           <nav aria-label="Grading scale charts by test size" className="mt-8 rounded-[28px] bg-white border border-white/80 p-5 sm:p-6 print:hidden">
             <h2 className="text-lg font-bold text-slate-800 m-0">Ready-made grading scale charts</h2>
             <p className="text-sm text-slate-700 mt-1 mb-4">Pick your test size for the percentage and letter grade of every score.</p>
@@ -729,6 +731,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
         </div>
       )}
 
+      {calcTab !== 'quick-chart' && !hideSeo && <div className="mt-6"><ToolDownloadButtons title="Grade Calculator" /></div>}
       {!hideSeo && <EducationalGuide activeTool="quick" />}
     </>
   );

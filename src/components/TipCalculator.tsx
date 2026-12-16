@@ -11,6 +11,7 @@ import { SemanticGuideImage } from './SemanticGuideImage';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
 import { ScrollableTableContainer } from './ScrollableTableContainer';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 
 interface TipCalculatorProps {
   setToast?: (msg: string) => void;
@@ -195,6 +196,8 @@ export const TipCalculator: React.FC<TipCalculatorProps> = () => {
           </div>
         </section>
       </div>
+
+      <div className="mt-6"><ToolDownloadButtons title="Tip Calculator" /></div>
 
       {/* Optimized Educational & SEO Content for Tip Calculator */}
       <ContentSection labelledBy="tip-guide-title">

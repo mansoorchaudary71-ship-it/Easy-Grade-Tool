@@ -6,7 +6,7 @@ import { FileSpreadsheet, FileText, Check } from 'lucide-react';
  * browser from the current inputs/results (utils/toolDownloads, lazy-loaded
  * so tool pages stay light until a download is requested).
  */
-export const ToolDownloadButtons: React.FC<{ title: string; sticky?: boolean }> = ({ title, sticky }) => {
+export const ToolDownloadButtons: React.FC<{ title: string }> = ({ title }) => {
   const [done, setDone] = useState<'xlsx' | 'pdf' | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -33,9 +33,7 @@ export const ToolDownloadButtons: React.FC<{ title: string; sticky?: boolean }> 
   return (
     <div
       className="print:hidden"
-      style={sticky
-        ? { position: 'fixed', right: 16, bottom: 16, zIndex: 60, display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }
-        : { display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}
+      style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}
       aria-label={`Download ${title} results`}
     >
       <button type="button" onClick={() => run('xlsx')} disabled={busy}
@@ -48,31 +46,10 @@ export const ToolDownloadButtons: React.FC<{ title: string; sticky?: boolean }> 
         {done === 'pdf' ? <Check className="size-4" aria-hidden="true" /> : <FileText className="size-4" aria-hidden="true" />}
         {done === 'pdf' ? 'PDF downloaded' : 'Download PDF'}
       </button>
-      {!sticky && (
-        <span style={{ fontSize: 13, color: '#64748b' }}>
-          Your current inputs and results, as a proper spreadsheet or PDF report.
-        </span>
-      )}
+      <span style={{ fontSize: 13, color: '#64748b' }}>
+        Your current inputs and results, as a proper spreadsheet or PDF report.
+      </span>
     </div>
   );
 };
 
-/** Standalone calculator routes (not registry/ToolPageShell pages). */
-const STANDALONE_TITLES: Record<string, string> = {
-  '/': 'Grade Calculator',
-  '/grade-calculator': 'Grade Calculator',
-  '/gpa-calculator': 'GPA Calculator',
-  '/cgpa-to-percentage-calculator': 'CGPA to Percentage Calculator',
-  '/tip-calculator': 'Tip Calculator',
-  '/percentage-calculator': 'Percentage Calculator',
-  '/loan-calculator': 'Loan Calculator',
-  '/mortgage-calculator': 'Mortgage Calculator',
-  '/password-generator': 'Password Generator',
-  '/final-exam-grade-calculator': 'Final Exam Grade Calculator',
-};
-
-export const StandaloneDownloadBar: React.FC<{ pathname: string }> = ({ pathname }) => {
-  const title = STANDALONE_TITLES[pathname.replace(/\/$/, '') || '/'];
-  if (!title) return null;
-  return <ToolDownloadButtons title={title} sticky />;
-};

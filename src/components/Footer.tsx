@@ -419,19 +419,15 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Newsletter band (Coursera-style pale-blue strip above the link columns). Subscribe opens a prefilled email — static hosting has no backend. */}
         <section aria-label="Newsletter" className="cs-news">
           <div className="cs-container">
-          <div className="cs-news-card">
-            <DecorLines variant="waves" className="cs-news-lines" />
-            <DecorLines variant="arcs" className="cs-news-arcs" />
-            <DecorLines variant="plane" className="cs-news-plane" />
-          <div className="cs-news-inner">
-            <div className="min-w-0">
-              <h2 className="cs-news-title">Get updates on new grade formulas &amp; academic tools</h2>
-              <p className="cs-news-sub">
-                Free study updates when new grading scales, curve calculators and semester planning tools are added. No spam, unsubscribe anytime.
-              </p>
-            </div>
-            <div className="min-w-0">
-              <form onSubmit={handleSubscribe} noValidate className="cs-news-form">
+          <div className="cs-news-card nl1b">
+            <div className="nl1b-arc" aria-hidden="true" />
+            <p className="nl1b-eyebrow"><span className="nl1b-dot" aria-hidden="true" /> Free study updates</p>
+            <h2 className="nl1b-title">Get updates on new grade formulas &amp; academic tools</h2>
+            <p className="nl1b-sub">
+              Free study updates when new grading scales, curve calculators and semester planning tools are added.
+            </p>
+            <div className="nl1b-formwrap">
+              <form onSubmit={handleSubscribe} noValidate className="nl1b-pill">
                 <label htmlFor={subscribeEmailId} className="sr-only">
                   Email address for updates
                 </label>
@@ -445,19 +441,16 @@ export const Footer: React.FC<FooterProps> = ({
                   }}
                   placeholder="Enter your email"
                   autoComplete="email"
-                  className="cs-input min-w-0 flex-1"
+                  className="nl1b-input"
                 />
-                <button type="submit" className="cs-btn cs-btn-primary">
-                  <>
-                      <EmailIcon className="w-5 h-5 shrink-0" />
-                      <span>Subscribe</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </>
+                <button type="submit" className="nl1b-btn">
+                  <span>Subscribe</span>
+                  <ArrowRight className="nl1b-arrow w-4 h-4" aria-hidden="true" />
                 </button>
               </form>
-              <p className="cs-news-fine">
-                By subscribing, you agree to our{' '}
-                <Link to="/privacy" onClick={scrollToTop} className="underline underline-offset-2">
+              <p className="nl1b-fine">
+                No spam, unsubscribe anytime · By subscribing, you agree to our{' '}
+                <Link to="/privacy" onClick={scrollToTop}>
                   Privacy Policy
                 </Link>
                 .
@@ -465,7 +458,7 @@ export const Footer: React.FC<FooterProps> = ({
               {subscribeMessage && (
                 <div
                   role="status"
-                  className={`mt-3 max-w-md text-sm font-semibold px-4 py-2.5 rounded-2xl flex items-center gap-2 border ${
+                  className={`nl1b-msg text-sm font-semibold px-4 py-2.5 rounded-2xl flex items-center justify-center gap-2 border ${
                     subscribeMessage.isError
                       ? 'bg-rose-50 text-rose-800 border-rose-200'
                       : 'bg-emerald-50 text-emerald-800 border-emerald-200'
@@ -480,7 +473,11 @@ export const Footer: React.FC<FooterProps> = ({
                 </div>
               )}
             </div>
-          </div>
+            <div className="nl1b-chips" aria-hidden="true">
+              <span className="nl1b-chip">✓ Grading scales</span>
+              <span className="nl1b-chip">✓ Curve calculators</span>
+              <span className="nl1b-chip">✓ Semester planning</span>
+            </div>
           </div>
           </div>
         </section>

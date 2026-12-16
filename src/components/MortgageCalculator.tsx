@@ -11,6 +11,7 @@ import { SemanticGuideImage } from './SemanticGuideImage';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
 import { ScrollableTableContainer } from './ScrollableTableContainer';
+import { ToolDownloadButtons } from './ToolDownloadButtons';
 
 interface MortgageCalculatorProps {
   setToast?: (msg: string) => void;
@@ -139,6 +140,8 @@ export const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({ setToast
           />
         </div>
       </div>
+
+      <div className="mt-6"><ToolDownloadButtons title="Mortgage Calculator" /></div>
 
       {/* Optimized Educational & SEO Content for Mortgage Calculator */}
       <ContentSection labelledBy="mortgage-guide-title">
