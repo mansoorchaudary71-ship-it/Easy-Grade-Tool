@@ -270,9 +270,11 @@ export interface ToolPageShellProps {
   tool?: React.ReactNode;
   /** Long-form guide block (core pages); sections render when absent. */
   guide?: React.ReactNode;
+  /** Custom hero (math tools 2C Precision Balance); replaces ToolHeading. Must carry the H1 + intro. */
+  hero?: React.ReactNode;
 }
 
-export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool, guide }) => {
+export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool, guide, hero }) => {
   // Same ids the prerender step uses for the FAQPage schema, so visible FAQs and structured data always match.
   const faqItems = entry.faqs.map((f, i) => ({ id: `${slug}-faq-${i}`, category: slug, question: f.question, answer: f.answer }));
 
@@ -291,12 +293,14 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
         breadcrumbLabel={entry.navLabel}
       />
 
-      <ToolHeading
-        badge={entry.navLabel}
-        title={entry.h1}
-        description={entry.intro}
-        steps={JOURNEY_STEPS[slug] ?? (slug.startsWith('cgpa-to-percentage/') ? CGPA_STEPS : undefined)}
-      />
+      {hero ?? (
+        <ToolHeading
+          badge={entry.navLabel}
+          title={entry.h1}
+          description={entry.intro}
+          steps={JOURNEY_STEPS[slug] ?? (slug.startsWith('cgpa-to-percentage/') ? CGPA_STEPS : undefined)}
+        />
+      )}
 
       <p className="max-w-4xl text-sm text-slate-500 -mt-6 m-0">
         {SITE_OWNER ? <>By <span className="font-semibold text-slate-700 ">{SITE_OWNER.name}</span>, {SITE_OWNER.jobTitle.toLowerCase()}{getPageLastModified(entry.path) ? ' · ' : null}</> : null}

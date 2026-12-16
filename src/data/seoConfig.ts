@@ -91,7 +91,7 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
   about: {
     title: 'About Easy Grade Tool — Free Grading Tools for Teachers',
     description:
-      'About Easy Grade Tool: free EZ Grader charts, GPA and grade calculators built by Muhammad Mansoor Haider, with transparent formulas and verification.',
+      'About Easy Grade Tool: free EZ Grader charts, GPA and grade calculators built by Muhammad Mansoor Haidar, with transparent formulas and verification.',
     canonicalPath: '/about/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/about/`,
     ogImagePlaceholder: OG_IMAGES.default,
@@ -163,7 +163,7 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
   contact: {
     title: 'Contact Easy Grade Tool — Support & Corrections',
     description:
-      'Contact Easy Grade Tool for calculator help, formula corrections and feedback. Email, call or WhatsApp Muhammad Mansoor Haider, Mon–Sat 9 AM–6 PM PKT.',
+      'Contact Easy Grade Tool for calculator help, formula corrections and feedback. Email, call or WhatsApp Muhammad Mansoor Haidar, Mon–Sat 9 AM–6 PM PKT.',
     canonicalPath: '/contact/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/contact/`,
     ogImagePlaceholder: OG_IMAGES.default,

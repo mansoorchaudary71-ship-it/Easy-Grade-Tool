@@ -14,6 +14,7 @@ import './styles/dribbble-type.css';
 import './styles/warm-background.css';
 import './styles/ui-overhaul.css';
 import './styles/dribbble-overhaul.css';
+import './styles/math-hero.css';
 import { preloadForPath } from './utils/lazyRoutes';
 import { installPrintFocus } from './utils/printFocus';
 
