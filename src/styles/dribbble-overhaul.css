@@ -858,3 +858,22 @@ main a[class~="text-white"] svg{color:#fff}
   .hero3-cube.c3{width:58px;height:58px;font-size:18px;right:8px;bottom:8px}
 }
 @media print{.hero3{display:none}}
+
+/* Card No.2 Category Gradient Rail (2026-12-16): compact 118px calculator
+   cards, one homepage grid. Left rail colour = category. */
+.uo-tools-grid{gap:.875rem}
+.uo-tool-card{position:relative;overflow:hidden;min-height:118px;height:118px;padding:16px 18px 14px 22px;gap:0;border-radius:18px;border:1px solid #e7e7e9;background:#fff;box-shadow:0 6px 18px rgba(13,12,34,.05)}
+.uo-tool-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(#2563eb,#60a5fa)}
+.uo-tool-card.cat-gpa::before{background:linear-gradient(#1d4ed8,#38bdf8)}
+.uo-tool-card.cat-planning::before{background:linear-gradient(#0d0c22,#2563eb)}
+.uo-tool-card.cat-math::before{background:linear-gradient(#f59e0b,#fbbf24)}
+.uo-tool-card.cat-finance::before{background:linear-gradient(#0d0c22,#f59e0b)}
+.uo-tool-card.cat-teacher::before{background:linear-gradient(#2563eb,#f59e0b)}
+.uo-tool-card.cat-everyday::before{background:linear-gradient(#64748b,#94a3b8)}
+.uo-tool-row{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.uo-tool-icon{width:34px;height:34px;flex:none;border-radius:9999px;background:#f3f3f4;color:#0d0c22}
+.uo-tool-title{font-size:16.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uo-tool-desc{font-size:13.5px;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.uo-tool-tag{margin-top:auto;min-height:0;padding:6px 12px;background:#eef4ff;border:0;color:#2563eb;font-size:13px;font-weight:700}
+.uo-tool-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(13,12,34,.10)}
+@media(prefers-reduced-motion:reduce){.uo-tool-card:hover{transform:none}}

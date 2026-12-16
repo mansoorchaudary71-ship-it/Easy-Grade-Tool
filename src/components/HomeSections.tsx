@@ -13,21 +13,6 @@ import { SITEMAP_PAGE_COUNT } from '../data/pageDates';
 /* Data (every link is an existing page; paths use the trailing-slash form)    */
 /* -------------------------------------------------------------------------- */
 
-const CATEGORY_META: Record<string, { icon: typeof Calculator; blurb: string }> = {
-  grades: {
-    icon: Calculator,
-    blurb: 'Sunday-night grade math, done in 30 seconds: weighted grades, the score you need on the final, curves, test scores and letter grades.',
-  },
-  gpa: {
-    icon: GraduationCap,
-    blurb: 'Stop guessing your GPA: GPA, weighted GPA, CGPA to percentage and everyday percentage maths, worked out instantly.',
-  },
-  everyday: {
-    icon: Banknote,
-    blurb: 'Everyday maths without the spreadsheet: tip, loan and mortgage calculators, plus a password generator that never leaves your device.',
-  },
-};
-
 interface Persona {
   id: string;
   tab: string;
@@ -96,7 +81,7 @@ const TRUST: { icon: typeof Calculator; title: string; text: string }[] = [
 /* index title). Every path below is an existing route in App.tsx.           */
 /* -------------------------------------------------------------------------- */
 
-type ToolChip = 'gpa' | 'final' | 'weighted' | 'percentage';
+type ToolChip = 'grades' | 'gpa' | 'planning' | 'math' | 'finance' | 'teacher' | 'everyday';
 
 interface GridTool {
   label: string;
@@ -107,44 +92,28 @@ interface GridTool {
   chip?: ToolChip;
 }
 
-const CHIP_FOR_PATH: Record<string, ToolChip> = {
-  '/gpa-calculator/': 'gpa',
-  '/weighted-gpa-calculator/': 'gpa',
-  '/semester-gpa-calculator/': 'gpa',
-  '/cumulative-gpa-calculator/': 'gpa',
-  '/high-school-gpa-calculator/': 'gpa',
-  '/college-gpa-calculator/': 'gpa',
-  '/gpa-to-letter-grade/': 'gpa',
-  '/letter-grade-to-gpa/': 'gpa',
-  '/cgpa-to-percentage-calculator/': 'gpa',
-  '/final-exam-grade-calculator/': 'final',
-  '/final-grade-planner/': 'final',
-  '/grade-calculator/': 'weighted',
-  '/average-grade-calculator/': 'weighted',
-  '/': 'percentage',
-  '/percentage-calculator/': 'percentage',
-  '/test-grade-calculator/': 'percentage',
-  '/letter-grade-calculator/': 'percentage',
-};
-
 /** Extra ToolPage routes that NAV_ITEMS does not list. Descriptions are the
     subtitle half of each page's own title (competitorGapPages.ts /
     gpaPages.ts), except the grading-scale hub (gradingScalePages.ts index
     title) and how-many-questions (its metaDescription, first sentence). */
 const EXTRA_GRID_TOOLS: GridTool[] = [
-  { label: 'Target GPA', desc: 'Plan the grades you need', path: '/target-gpa-calculator/', icon: Target, chip: 'final' },
-  { label: 'Quiz Grade', desc: 'Quick quiz scores & percent', path: '/quiz-grade-calculator/', icon: ClipboardCheck, chip: 'percentage' },
-  { label: 'Assignment Grade', desc: 'Late & extra credit', path: '/assignment-grade-calculator/', icon: FileText, chip: 'percentage' },
-  { label: 'Points Grade', desc: 'Points earned vs possible', path: '/points-grade-calculator/', icon: Hash, chip: 'weighted' },
-  { label: 'Category Grade', desc: 'Weighted course grades', path: '/category-grade-calculator/', icon: Sigma, chip: 'weighted' },
+  { label: 'Target GPA', desc: 'Plan the grades you need', path: '/target-gpa-calculator/', icon: Target, chip: 'planning' },
+  { label: 'Quiz Grade', desc: 'Quick quiz scores & percent', path: '/quiz-grade-calculator/', icon: ClipboardCheck, chip: 'grades' },
+  { label: 'Assignment Grade', desc: 'Late & extra credit', path: '/assignment-grade-calculator/', icon: FileText, chip: 'grades' },
+  { label: 'Points Grade', desc: 'Points earned vs possible', path: '/points-grade-calculator/', icon: Hash, chip: 'grades' },
+  { label: 'Category Grade', desc: 'Weighted course grades', path: '/category-grade-calculator/', icon: Sigma, chip: 'grades' },
   { label: 'GPA Converter', desc: 'SGPA, CGPA & percent in one place', path: '/gpa-converter/', icon: GraduationCap, chip: 'gpa' },
-  { label: 'How Many Can I Miss', desc: 'Find the most questions you can get wrong on a test and still earn an A, B or C.', path: '/how-many-questions-can-i-miss/', icon: HelpCircle, chip: 'percentage' },
-  { label: 'Grading Scale', desc: 'Free generator for 5 to 100 questions', path: '/grading-scale/', icon: Table, chip: 'percentage' },
-  { label: 'Rubric Calculator', desc: 'Weighted criteria, levels & totals', path: '/rubric-calculator/', icon: ClipboardCheck, chip: 'weighted' },
-  { label: 'Standards-Based Grading', desc: 'Evidence profile, coverage & conversion', path: '/standards-based-grading-calculator/', icon: Target, chip: 'weighted' },
-  { label: 'Late Penalty', desc: 'Percent per day, grace, cap & floor', path: '/late-penalty-calculator/', icon: FileText, chip: 'percentage' },
-  { label: 'Class Average', desc: 'Mean, median, SD & distribution', path: '/class-average-calculator/', icon: Users, chip: 'percentage' },
+  { label: 'How Many Can I Miss', desc: 'Find the most questions you can get wrong on a test and still earn an A, B or C.', path: '/how-many-questions-can-i-miss/', icon: HelpCircle, chip: 'grades' },
+  { label: 'Grading Scale', desc: 'Free generator for 5 to 100 questions', path: '/grading-scale/', icon: Table, chip: 'grades' },
+  { label: 'Rubric Calculator', desc: 'Weighted criteria, levels & totals', path: '/rubric-calculator/', icon: ClipboardCheck, chip: 'teacher' },
+  { label: 'Standards-Based Grading', desc: 'Evidence profile, coverage & conversion', path: '/standards-based-grading-calculator/', icon: Target, chip: 'teacher' },
+  { label: 'Late Penalty', desc: 'Percent per day, grace, cap & floor', path: '/late-penalty-calculator/', icon: FileText, chip: 'teacher' },
+  { label: 'Class Average', desc: 'Mean, median, SD & distribution', path: '/class-average-calculator/', icon: Users, chip: 'teacher' },
 ];
+
+const CATEGORY_FOR_PATH: Record<string, ToolChip> = Object.fromEntries(
+  TOOL_GROUPS.flatMap((g) => g.items.map((i) => [i.path, g.id as ToolChip])),
+);
 
 const ALL_GRID_TOOLS: GridTool[] = [
   ...NAV_ITEMS.map((n) => ({
@@ -152,17 +121,20 @@ const ALL_GRID_TOOLS: GridTool[] = [
     desc: n.title,
     path: n.path,
     icon: n.icon,
-    chip: CHIP_FOR_PATH[n.path],
+    chip: CATEGORY_FOR_PATH[n.path] ?? 'grades',
   })),
   ...EXTRA_GRID_TOOLS,
 ];
 
 const GRID_CHIPS: { id: 'all' | ToolChip; label: string }[] = [
   { id: 'all', label: 'All Calculators' },
-  { id: 'gpa', label: 'GPA & CGPA' },
-  { id: 'final', label: 'Final Exam' },
-  { id: 'weighted', label: 'Weighted Grade' },
-  { id: 'percentage', label: 'Percentage & Scale' },
+  { id: 'grades', label: 'Grade tools' },
+  { id: 'gpa', label: 'GPA & percentages' },
+  { id: 'planning', label: 'Planning tools' },
+  { id: 'math', label: 'Math tools' },
+  { id: 'finance', label: 'Finance tools' },
+  { id: 'teacher', label: 'Teacher tools' },
+  { id: 'everyday', label: 'Everyday tools' },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -182,8 +154,6 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const persona = PERSONAS[active];
   const PersonaIcon = persona.icon;
-  const [shelfActive, setShelfActive] = useState(0);
-  const shelfRefs = useRef<(HTMLButtonElement | null)[]>([]);
   /* UI overhaul 2026-11-30: All Tools grid filter. Client-side only — no
      reload. Non-matching cards are hidden, not unmounted, so every tool
      link stays in the prerendered HTML (same pattern as the shelves). */
@@ -202,18 +172,6 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
     e.preventDefault();
     setActive(next);
     tabRefs.current[next]?.focus();
-  };
-
-  const onShelfKey = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let next = index;
-    if (e.key === 'ArrowRight') next = (index + 1) % TOOL_GROUPS.length;
-    else if (e.key === 'ArrowLeft') next = (index - 1 + TOOL_GROUPS.length) % TOOL_GROUPS.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = TOOL_GROUPS.length - 1;
-    else return;
-    e.preventDefault();
-    setShelfActive(next);
-    shelfRefs.current[next]?.focus();
   };
 
   return (
@@ -263,77 +221,13 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
         </ol>
       </section>
 
-      {/* 2. Explore calculators — tabbed shelves (Typeform shelves + Asana switcher).
-          Every panel is rendered and only hidden, so no homepage link is lost from
-          the prerendered HTML; tabs only switch which shelf is visible. */}
-      <section aria-labelledby={`${baseId}-explore`} className="cs-section pt-4" id="nova2-explore">
-        <p className="cs-eyebrow">Explore</p>
-        <h2 id={`${baseId}-explore`} className="cs-h2">Calculators for every kind of grade and number</h2>
-        <DecorLines variant="squiggle" className="cs-squiggle" />
-        <p className="cs-lead">Pick a shelf, or press Ctrl+K to search every tool.</p>
-        <div role="tablist" aria-label="Calculator categories" className="nova2-shelf-tabs">
-          {TOOL_GROUPS.map((group, i) => {
-            const meta = CATEGORY_META[group.id] ?? { icon: Calculator, blurb: '' };
-            const Icon = meta.icon;
-            return (
-              <button
-                key={group.id}
-                ref={(el) => { shelfRefs.current[i] = el; }}
-                type="button"
-                role="tab"
-                id={`${baseId}-shelf-tab-${group.id}`}
-                aria-selected={shelfActive === i}
-                aria-controls={`${baseId}-shelf-panel-${group.id}`}
-                tabIndex={shelfActive === i ? 0 : -1}
-                onClick={() => setShelfActive(i)}
-                onKeyDown={(e) => onShelfKey(e, i)}
-                className="nova2-shelf-tab"
-              >
-                <Icon className="size-5" strokeWidth={2} aria-hidden="true" />
-                {group.heading}
-              </button>
-            );
-          })}
-        </div>
-        {TOOL_GROUPS.map((group, i) => {
-          const meta = CATEGORY_META[group.id] ?? { icon: Calculator, blurb: '' };
-          return (
-            <div
-              key={group.id}
-              role="tabpanel"
-              id={`${baseId}-shelf-panel-${group.id}`}
-              aria-labelledby={`${baseId}-shelf-tab-${group.id}`}
-              hidden={shelfActive !== i}
-              className="nova2-shelf-panel"
-            >
-              <p className="cs-lead">{meta.blurb}</p>
-              <ul className="nova2-shelf-list">
-                {group.items.map((item) => (
-                  <li key={item.path}>
-                    <Link to={item.path} title={item.title} onMouseEnter={() => void preloadForPath(item.path)} onFocus={() => void preloadForPath(item.path)}>
-                      <span>{item.label}</span>
-                      <ArrowRight className="size-4 shrink-0 opacity-60" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {group.items[0] && (
-                <Link to={group.items[0].path} className="cs-card-link">
-                  Start with {group.items[0].label} <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              )}
-            </div>
-          );
-        })}
-      </section>
-
-      {/* 2b. All calculators — Dribbble card grid + Coursera clarity, filtered
+      {/* All calculators — Dribbble card grid + Coursera clarity, filtered
           by pill chips without a reload (UI overhaul 2026-11-30). */}
       <section aria-labelledby={`${baseId}-all-tools`} className="cs-section pt-4" id="all-calculators">
         <p className="cs-eyebrow">All tools</p>
         <h2 id={`${baseId}-all-tools`} className="cs-h2">Every calculator, one grid</h2>
         <DecorLines variant="squiggle" className="cs-squiggle" />
-        <p className="cs-lead">Pick a category to narrow the grid — the page never reloads.</p>
+        <p className="cs-lead">Every calculator in one grid. Pick a category to narrow it — the page never reloads.</p>
         <div className="uo-chips" role="group" aria-label="Filter calculators by category">
           {GRID_CHIPS.map((c) => (
             <button
@@ -358,14 +252,16 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
               <li key={tool.path} hidden={!shown}>
                 <Link
                   to={tool.path}
-                  className="uo-tool-card"
+                  className={`uo-tool-card cat-${tool.chip ?? 'grades'}`}
                   onMouseEnter={() => void preloadForPath(tool.path)}
                   onFocus={() => void preloadForPath(tool.path)}
                 >
-                  <span className="uo-tool-icon" aria-hidden="true">
-                    <Icon className="size-5" strokeWidth={2} />
+                  <span className="uo-tool-row">
+                    <h3 className="uo-tool-title">{tool.label}</h3>
+                    <span className="uo-tool-icon" aria-hidden="true">
+                      <Icon className="size-4" strokeWidth={2} />
+                    </span>
                   </span>
-                  <h3 className="uo-tool-title">{tool.label}</h3>
                   <p className="uo-tool-desc">{tool.desc}</p>
                   <span className="uo-tool-tag">
                     Open <ArrowRight className="size-4" aria-hidden="true" />
@@ -505,7 +401,7 @@ export const HomeSections: React.FC<{ onOpenCommandPalette?: () => void }> = ({ 
               Search calculators (Ctrl+K)
             </button>
           ) : (
-            <a href="#nova2-explore" className="cs-btn cs-btn-primary">
+            <a href="#all-calculators" className="cs-btn cs-btn-primary">
               Browse all calculators
             </a>
           )}

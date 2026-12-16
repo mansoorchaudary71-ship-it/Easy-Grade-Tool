@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Calculator } from 'lucide-react';
 import { Link } from './SlashLink';
 import { ToolHeading } from './ToolHeading';
 import { SEO } from './SEO';
@@ -352,10 +352,14 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
             <li key={r.path}>
               <Link
                 to={r.path}
-                className="glow-surface block h-full rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-600 transition-colors no-underline"
+                className="uo-tool-card cat-grades no-underline"
               >
-                <span className="block font-bold text-slate-900 ">{r.label}</span>
-                <span className="block text-sm text-slate-600 ">{r.blurb}</span>
+                <span className="uo-tool-row">
+                  <span className="uo-tool-title">{r.label}</span>
+                  <span className="uo-tool-icon" aria-hidden="true"><Calculator className="size-4" strokeWidth={2} /></span>
+                </span>
+                <span className="uo-tool-desc">{r.blurb}</span>
+                <span className="uo-tool-tag">Open <ArrowRight className="size-4" aria-hidden="true" /></span>
               </Link>
             </li>
           ))}
