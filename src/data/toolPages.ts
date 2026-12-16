@@ -14,6 +14,7 @@ import { CGPA_GROUP_PAGES } from './groups/cgpaPages';
 import { GAP_GROUP_PAGES } from './groups/gapPages';
 import { TEACHER_GROUP_PAGES } from './groups/teacherPages';
 import { MATH_GROUP_PAGES } from './groups/mathPages';
+import { FINANCE_GROUP_PAGES } from './groups/financePages';
 import type { ToolPageEntry } from './toolPageTypes';
 
 export type {
@@ -38,6 +39,7 @@ export const TOOL_PAGES: Record<string, ToolPageEntry> = {
   ...GAP_GROUP_PAGES,
   ...TEACHER_GROUP_PAGES,
   ...MATH_GROUP_PAGES,
+  ...FINANCE_GROUP_PAGES,
 };
 
 export const TOOL_PAGE_LIST: ToolPageEntry[] = Object.values(TOOL_PAGES);

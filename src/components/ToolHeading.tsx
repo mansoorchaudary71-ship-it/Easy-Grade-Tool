@@ -1,5 +1,5 @@
 import React from 'react';
-import { DecorLines } from './DecorLines';
+import { PrecisionInstrument, instrumentKindFor } from './PrecisionHero';
 
 interface ToolHeadingProps {
   badge?: string;
@@ -17,12 +17,18 @@ interface ToolHeadingProps {
   /** Page-specific journey steps. When omitted, the generic calculator steps are used.
       ToolPage passes its own steps so the banner text stays unique per page (CHK-08). */
   steps?: { title: string; sub: string }[];
+  /** Page slug, used to pick the per-tool precision instrument. */
+  slug?: string;
+  /** Worked-example chips (label/value) shown under the intro. */
+  chips?: { label: string; value: string }[];
 }
 
 /**
- * Page banner used by every tool and info page (Coursera-style): a pale-blue band with a small blue eyebrow,
- * a large left-aligned heading and a calm grey sub-heading. Colours, radius and type sizes live in
- * styles/coursera.css (.cs-banner, .cs-banner-title, .cs-banner-sub, .cs-eyebrow). Changing it here restyles every page.
+ * Page hero used by every tool and info page: 2C Precision Instrument
+ * (user pick 2026-12-16) — glass laboratory card + gauge dial, deep blue
+ * + amber, instrument adapted per category/tool. Replaces the old flat
+ * banner card everywhere; math/finance tools keep bespoke heroes via
+ * ToolPageShell's hero prop. Styles: styles/math-hero.css + precision-hero.css.
  */
 export const ToolHeading: React.FC<ToolHeadingProps> = ({
   badge,
@@ -35,6 +41,8 @@ export const ToolHeading: React.FC<ToolHeadingProps> = ({
   headingTag = 'h1',
   hideSteps = false,
   steps,
+  slug,
+  chips,
 }) => {
   const journeySteps = steps ?? [
     { title: 'Enter your numbers', sub: 'Type scores, grades or credits.' },
@@ -44,24 +52,36 @@ export const ToolHeading: React.FC<ToolHeadingProps> = ({
   const descText = description || copy;
   const eyebrowText = badge || eyebrow;
   const HeadingTag = headingTag;
+  const kind = instrumentKindFor(
+    `${slug ?? ''} ${eyebrowText ?? ''} ${typeof title === 'string' ? title : ''}`,
+  );
 
   return (
-    <div className="chrome-bar cs-banner mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-      <DecorLines variant="rings" className="cs-banner-lines" />
-      <div className="relative z-10 min-w-0">
-        {eyebrowText && <p className="cs-eyebrow">{eyebrowText}</p>}
-        <HeadingTag className="cs-banner-title [text-wrap:balance]">{title}</HeadingTag>
-        {descText && <p className="cs-banner-sub">{descText}</p>}
+    <div className="mh-hero mb-6 sm:mb-8">
+      <div className="mh-copy">
+        {eyebrowText && <p className="mh-eyebrow">{eyebrowText}</p>}
+        <HeadingTag className="mh-title">{title}</HeadingTag>
+        {descText && <p className="mh-sub">{descText}</p>}
+        {chips && chips.length > 0 && (
+          <div className="mh-chips">
+            {chips.slice(0, 3).map((c, i) => (
+              <span key={c.label} className={i === 0 ? 'mh-chip mh-chip-amber' : 'mh-chip'}>
+                {c.label} <b>{c.value}</b>
+              </span>
+            ))}
+          </div>
+        )}
         {children}
         {!hideSteps && (
-          <ol className="nova-steps" aria-label="How it works">
+          <ol className="nova-steps mh-steps" aria-label="How it works">
             {journeySteps.map((s) => (
               <li key={s.title}><strong>{s.title}</strong><span>{s.sub}</span></li>
             ))}
           </ol>
         )}
+        {action}
       </div>
-      {action && <div className="relative z-10 shrink-0">{action}</div>}
+      <PrecisionInstrument kind={kind} />
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import {
   GraduationCap, Calculator, Target, ClipboardCheck, TrendingUp, Type, Percent,
-  Lightbulb, Banknote, House, KeyRound, BookOpen, Sigma,
+  Lightbulb, Banknote, House, KeyRound, BookOpen, Sigma, Receipt, TrendingUp as GrowthIcon,
 } from 'lucide-react';
 import { ToolKey } from '../types';
 
@@ -41,6 +41,9 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'GCF Calculator', title: 'GCF calculator: greatest common factor', path: '/gcf-calculator/', group: 'academic', toolKey: 'quick', icon: Sigma },
   { label: 'Pythagorean Theorem', title: 'Pythagorean theorem calculator', path: '/pythagorean-theorem-calculator/', group: 'academic', toolKey: 'quick', icon: Sigma },
   { label: 'Mean Median Mode', title: 'Mean median mode calculator', path: '/mean-median-mode-calculator/', group: 'academic', toolKey: 'quick', icon: Sigma },
+  { label: 'HELOC Calculator', title: 'HELOC calculator: limit and payments', path: '/heloc-calculator/', group: 'utility', toolKey: 'loan', icon: House },
+  { label: 'Texas Paycheck', title: 'Texas paycheck calculator: take-home pay', path: '/texas-paycheck-calculator/', group: 'utility', toolKey: 'loan', icon: Receipt },
+  { label: 'Future Value', title: 'Future value calculator: compound growth', path: '/future-value-calculator/', group: 'utility', toolKey: 'loan', icon: GrowthIcon },
   { label: 'Percentage', title: 'Percentage calculator', path: '/percentage-calculator/', group: 'academic', toolKey: 'percentage', icon: Percent },
   { label: 'Tip', title: 'Tip calculator', path: '/tip-calculator/', group: 'utility', toolKey: 'tip', icon: Lightbulb },
   { label: 'Loan', title: 'Loan calculator', path: '/loan-calculator/', group: 'utility', toolKey: 'loan', icon: Banknote },
@@ -101,9 +104,14 @@ export const TOOL_GROUPS: NavGroup[] = [
     items: byPath(['/gcf-calculator/', '/pythagorean-theorem-calculator/', '/mean-median-mode-calculator/']),
   },
   {
+    id: 'finance',
+    heading: 'Finance tools',
+    items: byPath(['/heloc-calculator/', '/texas-paycheck-calculator/', '/future-value-calculator/', '/loan-calculator/', '/mortgage-calculator/']),
+  },
+  {
     id: 'everyday',
     heading: 'Everyday tools',
-    items: byPath(['/tip-calculator/', '/loan-calculator/', '/mortgage-calculator/', '/password-generator/']),
+    items: byPath(['/tip-calculator/', '/password-generator/']),
   },
 ];
 

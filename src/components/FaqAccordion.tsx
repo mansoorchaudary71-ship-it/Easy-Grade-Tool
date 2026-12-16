@@ -1,5 +1,5 @@
 import React, { useState, useId, useEffect } from 'react';
-import { Plus, Search, HelpCircle, Sparkles } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { Helmet } from '../utils/helmet';
 
 /**
@@ -109,10 +109,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = '
   const config: Required<FaqHeading> = heading ? { ...DEFAULT_FAQ_HEADING, ...heading } : DEFAULT_FAQ_HEADING;
   const activeItems = items;
 
-  // Open first two items by default
-  const defaultOpen = new Set(activeItems.slice(0, 2).map((item) => item.id));
-  const [openIds, setOpenIds] = useState<Set<string>>(defaultOpen);
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set());
   const baseId = useId();
 
 
@@ -127,24 +124,6 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = '
       return next;
     });
   };
-
-  const expandAll = () => {
-    setOpenIds(new Set(filteredItems.map((item) => item.id)));
-  };
-
-  const collapseAll = () => {
-    setOpenIds(new Set());
-  };
-
-  // Filter items based on search query
-  const filteredItems = activeItems.filter((item) => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return true;
-    return (
-      item.question.toLowerCase().includes(query) ||
-      item.answer.toLowerCase().includes(query)
-    );
-  });
 
   // Schema.org FAQPage JSON-LD structured data for rich SEO snippets
   const faqSchema = {
@@ -178,6 +157,11 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = '
     };
   }, [faqSchema]);
 
+  const topic = config.title.replace(/\s*(FAQs?|Frequently Asked Questions.*)$/i, '').trim();
+  const headingText = /^frequently asked questions/i.test(config.title)
+    ? config.title
+    : `Frequently asked questions about the ${/^[A-Z][A-Z]/.test(topic) ? topic : topic.charAt(0).toLowerCase() + topic.slice(1)}`;
+
   return (
     <>
       {/* Schema.org FAQPage structured data injected into <head> for Google 'People Also Ask' rich snippets */}
@@ -195,154 +179,24 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = '
         itemScope
         itemType="https://schema.org/FAQPage"
       >
-        <div className="guide-card font-sans">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-600 font-mono mb-1">
-              <HelpCircle className="w-4 h-4" aria-hidden="true" />
-              <span>{config.eyebrow}</span>
-            </div>
-            <h2
-              id={`${baseId}-faq-title`}
-              className="faq-title"
-            >
-              {config.title}
-            </h2>
-            <p className="faq-desc">
-              {config.description}
-            </p>
-          </div>
-
-          {/* Expand / Collapse Controls */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={expandAll}
-              className="px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100/90 hover:bg-slate-200/90 rounded-full transition-all border border-slate-200/60 shadow-xs cursor-pointer"
-            >
-              Expand All
-            </button>
-            <button
-              type="button"
-              onClick={collapseAll}
-              className="px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100/90 hover:bg-slate-200/90 rounded-full transition-all border border-slate-200/60 shadow-xs cursor-pointer"
-            >
-              Collapse All
-            </button>
-          </div>
-        </div>
-
-        {/* Search Bar */}
-        <div className="relative mb-6">
-          <Search
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            aria-label="Search frequently asked questions"
-            placeholder={`Search ${config.title.toLowerCase()}...`}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-stone-50 border border-stone-200 text-stone-900 focus:bg-white focus:ring-2 focus:ring-teal-600 focus:border-teal-600 rounded-2xl pl-11 pr-4 py-3.5 shadow-inner text-base sm:text-sm placeholder-slate-400 font-medium transition-all duration-200"
-          />
-        </div>
-
-        {/* Accordion List */}
-        <div className="space-y-3" role="region" aria-label="Questions and Answers List">
-          {filteredItems.length === 0 ? (
-            <div className="p-8 text-center bg-white/70 backdrop-blur-md rounded-2xl border border-dashed border-slate-300 ">
-              <p className="text-sm text-slate-500 ">
-                No questions found matching &ldquo;{searchQuery}&rdquo;. Try another search term.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="mt-3 px-4 py-2 text-xs font-bold text-slate-700 bg-slate-100/90 rounded-full hover:bg-slate-200 transition-all border border-slate-200/60 shadow-xs cursor-pointer"
-              >
-                Reset Search
-              </button>
-            </div>
-          ) : (
-            filteredItems.map((item) => {
-              const isOpen = openIds.has(item.id);
-              const questionId = `${baseId}-q-${item.id}`;
-              const answerId = `${baseId}-a-${item.id}`;
-
-              return (
-                <div
-                  key={item.id}
-                  itemScope
-                  itemProp="mainEntity"
-                  itemType="https://schema.org/Question"
-                  className={`mb-faq-item mb-3 transition-all ${isOpen ? 'is-open' : ''}`}
-                >
-                  <button
-                    type="button"
-                    id={questionId}
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => toggleItem(item.id)}
-                    className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/30 cursor-pointer"
-                  >
-                    <span
-                      itemProp="name"
-                      className="faq-q tracking-tight"
-                    >
-                      {item.question}
-                    </span>
-                    <span className="mb-faq-toggle" aria-hidden="true">
-                      <Plus className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </button>
-
-                  <div
-                    id={answerId}
-                    role="region"
-                    aria-labelledby={questionId}
-                    itemScope
-                    itemProp="acceptedAnswer"
-                    itemType="https://schema.org/Answer"
-                    className={`overflow-hidden ${isOpen ? 'block' : 'hidden'}`}
-                  >
-                    <div
-                      itemProp="text"
-                      className="faq-a px-5 pb-5 pt-0"
-                    >
-                      {item.answer}
-                    </div>
-                  </div>
+        <h2 id={`${baseId}-faq-title`} className="faq-title">{headingText}</h2>
+        <div className="mb-faq-list" role="region" aria-label="Questions and Answers List">
+          {activeItems.map((item) => {
+            const isOpen = openIds.has(item.id);
+            const questionId = `${baseId}-q-${item.id}`;
+            const answerId = `${baseId}-a-${item.id}`;
+            return (
+              <div key={item.id} itemScope itemProp="mainEntity" itemType="https://schema.org/Question" className={`mb-faq-item ${isOpen ? 'is-open' : ''}`}>
+                <button type="button" id={questionId} aria-expanded={isOpen} aria-controls={answerId} onClick={() => toggleItem(item.id)} className="mb-faq-button">
+                  <span itemProp="name" className="faq-q">{item.question}</span>
+                  <span className="mb-faq-toggle" aria-hidden="true"><Plus aria-hidden="true" /></span>
+                </button>
+                <div id={answerId} role="region" aria-labelledby={questionId} itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer" className={isOpen ? 'block' : 'hidden'}>
+                  <div itemProp="text" className="faq-a">{item.answer}</div>
                 </div>
-              );
-            })
-          )}
-        </div>
-
-        {/* Helpful User Support Footer Card */}
-        <div className="mt-8 p-5 sm:p-6 bg-slate-50/70 border border-slate-200/80 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#2457F5] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#2457F5]/20">
-              <Sparkles className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 ">
-                Interactive Tools Available
-              </h3>
-              <p className="text-xs text-slate-600 font-medium">
-                {config.ctaText}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="px-5 py-2.5 text-xs font-bold text-slate-900 bg-slate-100/90 border border-slate-200/60 rounded-full hover:bg-slate-200/90 transition-all shrink-0 shadow-xs cursor-pointer"
-          >
-            Back to Top Calculator ↑
-          </button>
-        </div>
+              </div>
+            );
+          })}
         </div>
       </section>
     </>

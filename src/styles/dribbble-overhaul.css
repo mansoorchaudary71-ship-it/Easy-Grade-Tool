@@ -281,38 +281,85 @@ p { text-wrap: pretty; }
 [class~="bg-[#E0E4F0]"] { background-color: var(--db-tint); border-color: var(--db-border); }
 .uo-quick-output { background: var(--db-tint); border-color: var(--db-border); }
 
-/* FAQ — MyBillPak accordion style (user screenshot 2026-12-15), EGT blue
-   accent: white rounded cards, hairline border, question left, circular
-   + / x toggle right, answer inside card, heading accent underline. */
-.faq-q { color: var(--db-ink); }
-.faq-a { color: var(--db-text); }
-.faq-title, .mb-faq-heading {
-  display: inline-block;
-  border-bottom: 3px solid var(--db-accent);
-  padding-bottom: 0.35rem;
+/* FAQ — clean white accordion card (user reference 2026-12-16):
+   heading outside, one rounded bordered card, divider rows, bold
+   question, plain blue + at right, no blue line under the heading. */
+.faq-section .faq-title, .faq-section .mb-faq-heading {
+  display: block;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 0 0 1.5rem;
+  color: var(--db-ink);
+  font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.mb-faq-list {
+  background: #ffffff;
+  border: 1px solid var(--db-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: none;
 }
 .mb-faq-item {
   background: #ffffff;
-  border: 1px solid var(--db-border);
-  border-radius: 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--db-border);
+  border-radius: 0;
   box-shadow: none;
   overflow: hidden;
+  margin: 0;
 }
-.mb-faq-item:hover { border-color: #d6d6da; box-shadow: var(--db-shadow-card); }
-.mb-faq-item.is-open { border-color: color-mix(in srgb, var(--db-accent) 35%, #ffffff); }
+.mb-faq-item:last-child { border-bottom: 0; }
+.mb-faq-item:hover, .mb-faq-item.is-open, details.mb-faq-item[open] {
+  border-color: var(--db-border);
+  box-shadow: none;
+}
+.mb-faq-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 1.5rem;
+  text-align: left;
+  background: #ffffff;
+  cursor: pointer;
+}
+.mb-faq-button:focus-visible { outline: 2px solid var(--db-accent); outline-offset: -2px; }
+.faq-section .faq-q {
+  color: var(--db-ink);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.faq-section .faq-a {
+  color: var(--db-text);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  padding: 0 1.5rem 1.4rem;
+  margin: 0;
+}
 .mb-faq-toggle {
   display: flex; align-items: center; justify-content: center;
-  width: 1.75rem; height: 1.75rem; flex-shrink: 0;
-  border: 1.5px solid var(--db-accent); border-radius: 9999px;
-  color: var(--db-accent); background: #ffffff;
-  font-size: 1rem; line-height: 1; font-weight: 500;
-  transition: transform 0.2s ease, background 0.2s ease;
+  width: 1.5rem; height: 1.5rem; flex-shrink: 0;
+  border: 0; border-radius: 0;
+  color: var(--db-accent); background: transparent;
+  font-size: 1.35rem; line-height: 1; font-weight: 400;
+  transition: transform 0.2s ease;
 }
-.mb-faq-item.is-open .mb-faq-toggle { transform: rotate(45deg); background: var(--db-tint); }
+.mb-faq-toggle svg { width: 1.15rem; height: 1.15rem; }
+.mb-faq-item.is-open .mb-faq-toggle { transform: rotate(45deg); background: transparent; }
 details.mb-faq-item > summary { list-style: none; }
 details.mb-faq-item > summary::-webkit-details-marker { display: none; }
-details.mb-faq-item[open] .mb-faq-toggle { transform: rotate(45deg); background: var(--db-tint); }
-details.mb-faq-item[open] { border-color: color-mix(in srgb, var(--db-accent) 35%, #ffffff); }
+details.mb-faq-item[open] .mb-faq-toggle { transform: rotate(45deg); background: transparent; }
+@media (max-width: 640px) {
+  .mb-faq-button { padding: 1.1rem 1.15rem; gap: 1rem; }
+  .faq-section .faq-a { padding: 0 1.15rem 1.15rem; }
+  .faq-section .faq-q { font-size: 1rem; }
+}
 
 /* --------------------------------------------------------------------------
    7. Footer — tidy Dribbble: white, hairline top, muted links.
@@ -614,8 +661,8 @@ main :is(button,a)[class~="bg-blue-600"]:hover{background-color:#3d3d4e}
 .egt-header-search-input:focus,.egt-header-search-input:focus-visible{
   outline:none!important;border:0!important;box-shadow:none!important;background:transparent!important}
 @media (min-width:1280px) and (max-width:1399px){
-  .cs-explore{padding:0 .55rem;font-size:15px}
-  header .egt-header-search{width:230px}
+  .cs-explore{padding:0 .4rem;font-size:14.5px}
+  header .egt-header-search{width:140px}
 }
 
 /* Contact/trust buttons fix (user 2026-12-15): dark pill text was ink-on-ink

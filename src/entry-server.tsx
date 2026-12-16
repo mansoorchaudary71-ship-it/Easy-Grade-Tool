@@ -25,6 +25,7 @@ import { CgpaToolPage } from './components/groups/CgpaToolPage';
 import { GapToolPage } from './components/groups/GapToolPage';
 import { TeacherToolPage } from './components/groups/TeacherToolPage';
 import { MathToolPage } from './components/groups/MathToolPage';
+import { FinanceToolPage } from './components/groups/FinanceToolPage';
 
 /**
  * Server-side / static site generation (SSG) render function.
@@ -60,6 +61,7 @@ export function render(url: string = '/'): string {
           GapToolPage,
           TeacherToolPage,
           MathToolPage,
+          FinanceToolPage,
         }}
       />
     </React.StrictMode>

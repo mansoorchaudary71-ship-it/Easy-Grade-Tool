@@ -67,6 +67,9 @@ CARDS.update({
     "og-cards/gcf-calculator-1200x630.png": ("GCF Calculator", "Greatest common factor with Euclid steps"),
     "og-cards/pythagorean-theorem-calculator-1200x630.png": ("Pythagorean Theorem\nCalculator", "Find any side of a right triangle"),
     "og-cards/mean-median-mode-calculator-1200x630.png": ("Mean Median Mode\nCalculator", "Centre of a data set in one step"),
+    "og-cards/heloc-calculator-1200x630.png": ("HELOC Calculator", "Credit limit, draw and repayment payments"),
+    "og-cards/texas-paycheck-calculator-1200x630.png": ("Texas Paycheck\nCalculator", "Take-home pay, Texas tax $0"),
+    "og-cards/future-value-calculator-1200x630.png": ("Future Value\nCalculator", "Compound growth with monthly deposits"),
 })
 
 # One card per verified university CGPA page. Read from

@@ -8,7 +8,6 @@ import { toolPageCanonical } from '../data/toolPageFinalize';
 import { renderRichText } from '../utils/richText';
 import { OG_IMAGES } from '../data/seoConfig';
 import { ACADEMIC_REVIEWER, CONTENT_REVIEWED_ON, SITE_OWNER } from '../data/siteIdentity';
-import { getPageLastModified } from '../data/pageDates';
 import { FaqAccordion, PAGE_FAQ_HEADINGS } from './FaqAccordion';
 import { FigureGallery } from './FigureGallery';
 import { getRegistryFigures } from '../data/pageFigures';
@@ -297,18 +296,12 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
         <ToolHeading
           badge={entry.navLabel}
           title={entry.h1}
+          slug={slug}
+          chips={entry.example.rows.slice(0, 3)}
           description={entry.intro}
           steps={JOURNEY_STEPS[slug] ?? (slug.startsWith('cgpa-to-percentage/') ? CGPA_STEPS : undefined)}
         />
       )}
-
-      <p className="max-w-4xl text-sm text-slate-500 -mt-6 m-0">
-        {SITE_OWNER ? <>By <span className="font-semibold text-slate-700 ">{SITE_OWNER.name}</span>, {SITE_OWNER.jobTitle.toLowerCase()}{getPageLastModified(entry.path) ? ' · ' : null}</> : null}
-        {/* Per-page real last-change date (pageDates.ts), identical to the
-            sitemap lastmod and schema dateModified. Omitted, never faked,
-            when no date is recorded for the page. */}
-        {getPageLastModified(entry.path) ? <>Last updated {formatDate(getPageLastModified(entry.path)!)}</> : null}
-      </p>
 
       {tool && (
         <section aria-label={`${entry.h1} tool`} data-print-area data-print-title={entry.h1}>
@@ -370,7 +363,7 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
       </section>
 
       <div className="max-w-4xl content-auto">
-        <FaqAccordion items={faqItems} heading={entry.faqHeading ?? PAGE_FAQ_HEADINGS[slug]} />
+        <FaqAccordion items={faqItems} heading={entry.faqHeading ?? PAGE_FAQ_HEADINGS[slug] ?? { title: entry.h1 }} />
       </div>
 
       <footer className="max-w-3xl text-xs text-slate-500 flex items-start gap-2 print:hidden">

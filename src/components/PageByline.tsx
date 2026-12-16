@@ -1,38 +1,20 @@
 import React from 'react';
-import { SITE_OWNER } from '../data/siteIdentity';
-import { getPageLastModified } from '../data/pageDates';
-
-const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
 
 /**
- * Visible author/date byline for the flagship component pages (homepage,
- * grade, GPA, CGPA hub, final exam), which do not render through ToolPage
- * and so missed the byline the registry pages already carry (mass audit
- * 2026-12-12). Same wording and same honest per-page date source
- * (pageDates.ts) as the ToolPage byline; the date is omitted, never faked,
- * when no date is recorded for the page.
+ * Visible author/date byline removed at the owner's request (2026-12-16):
+ * the "By Muhammad Mansoor Haidar, founder & lead operator · Last updated
+ * <date>" line no longer renders below hero cards on any page.
+ *
+ * Author attribution is unchanged where it matters for trust/SEO: author
+ * structured data (SEO.tsx / siteIdentity.ts), the About/Contact founder
+ * cards, and the footer trust line all still name the owner. Per-page
+ * last-modified dates also still feed the sitemap lastmod and schema
+ * dateModified via pageDates.ts — only the visible line is gone.
+ *
+ * The component is kept (rendering nothing) so existing call sites on the
+ * flagship pages (homepage, grade, GPA, CGPA hub, final exam) need no
+ * changes.
  */
-export const PageByline: React.FC<{ path: string; className?: string }> = ({ path, className }) => {
-  const modified = getPageLastModified(path);
-  if (!SITE_OWNER && !modified) return null;
-  return (
-    <p className={className ?? 'max-w-4xl text-sm text-slate-500 m-0'}>
-      {SITE_OWNER ? (
-        <>
-          By <span className="font-semibold text-slate-700">{SITE_OWNER.name}</span>,{' '}
-          {SITE_OWNER.jobTitle.toLowerCase()}
-          {modified ? ' · ' : null}
-        </>
-      ) : null}
-      {modified ? <>Last updated {formatDate(modified)}</> : null}
-    </p>
-  );
-};
+export const PageByline: React.FC<{ path: string; className?: string }> = () => null;
 
 export default PageByline;
