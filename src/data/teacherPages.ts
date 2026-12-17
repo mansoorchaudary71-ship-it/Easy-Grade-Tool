@@ -55,7 +55,7 @@ const rubricPage: ToolPageEntry = {
     'Free rubric calculator for weighted criteria, total points and level rubrics, with excused criteria, contributions and three level conversions.',
   badge: 'For teachers',
   intro:
-    'A rubric calculator turns criterion-by-criterion judgements into one defensible score without hiding how the total was built. Enter each criterion, its maximum and its weight; the calculator shows the weighted result, the straight total-points result, every contribution, and what happens when a criterion is excused.',
+    'A rubric calculator turns criterion-by-criterion judgements into one defensible score without hiding how the total was built. Enter each criterion.',
   keywords: [
     'rubric calculator',
     'rubric score calculator',
@@ -75,36 +75,36 @@ const rubricPage: ToolPageEntry = {
     {
       heading: 'How a weighted rubric score is calculated',
       paragraphs: [
-        'Weighted mode first converts every criterion into its own percentage, then averages those percentages using the weights. The formula is 100 × Σ(weight × earned ÷ maximum) ÷ Σ(weight). That order matters: a thesis criterion marked out of 20 can carry 40% of the grade, while mechanics marked out of 10 carries only 10%, even though the raw point scales point in the opposite direction.',
-        'The contribution table is the audit trail. It shows each criterion percentage, its normalised weight and the percentage points it contributes to the final score. If a result looks surprising, the teacher can see whether one heavily weighted criterion, a wrong maximum or an excused row caused it instead of re-adding the rubric by hand.',
+        'Weighted mode first converts every criterion into its own percentage, then averages those percentages using the weights. The formula is 100 ×.',
+        'The contribution table is the audit trail. It shows each criterion percentage, its normalised weight and the percentage points it contributes to the.',
       ],
     },
     {
       heading: 'Weighted criteria versus total points',
       paragraphs: [
-        'Total-points mode adds every earned point and divides by every possible point. That is correct when the point allocations already express importance: a 30-point evidence section is meant to count three times as much as a 10-point mechanics section. Weighted mode is correct when importance is stated separately from the marking scale, as it is in many analytic rubrics.',
-        'In the worked example, weighted criteria produce 84.0%, while total points produce 85.3%. Neither number is an error. They answer different design questions, which is why the calculator displays both and labels the selected method in the result instead of quietly choosing for the teacher.',
+        'Total-points mode adds every earned point and divides by every possible point. That is correct when the point allocations already express importance.',
+        'In the worked example, weighted criteria produce 84.0%, while total points produce 85.3%. Neither number is an error. They answer different design.',
       ],
     },
     {
       heading: 'Converting rubric levels without pretending one answer is official',
       paragraphs: [
-        'A level is a quality descriptor, not a share of the work. On a 1–4 rubric, straight division treats level 2 as 50%, even when the descriptor may mean developing rather than half the work completed. Scaled-from-floor conversion lets the lowest level count as a chosen percentage, such as 50%, and spreads the remaining levels between that floor and 100%. From-the-minimum conversion treats the lowest level as 0% and the highest as 100%.',
-        'For levels 4, 3, 3 and 2, the average level is 3. Straight division gives 75.0%, a 50% floor gives 83.3%, and from-the-minimum gives 66.7%. The calculator puts those outcomes side by side because the school or department must choose the policy; arithmetic cannot choose it. If descriptors are not equally spaced, assign explicit points to levels or report the criterion profile instead of forcing a percentage.',
+        'A level is a quality descriptor, not a share of the work. On a 1–4 rubric, straight division treats level 2 as 50%, even when the descriptor may mean.',
+        'For levels 4, 3, 3 and 2, the average level is 3. Straight division gives 75.0%, a 50% floor gives 83.3%, and from-the-minimum gives 66.7%. The.',
       ],
     },
     {
       heading: 'Excused criteria, missing work and weights that do not total 100',
       paragraphs: [
-        'Excused and not-assessed criteria are removed from both the numerator and the denominator. The remaining weights are renormalised proportionally. That is different from entering zero: zero says the student produced work that earned no credit, while excused says there is no evidence to judge. The result states how many criteria were excluded so the denominator is never hidden.',
-        'Weights also do not need to total 100. Relative weights of 3, 2 and 1 are interpreted as 50%, 33.3% and 16.7% after normalisation. The normalised column lets the teacher confirm that relative parts were understood as intended before the score is copied into a gradebook.',
+        'Excused and not-assessed criteria are removed from both the numerator and the denominator. The remaining weights are renormalised proportionally..',
+        'Weights also do not need to total 100. Relative weights of 3, 2 and 1 are interpreted as 50%, 33.3% and 16.7% after normalisation. The normalised.',
       ],
     },
     {
       heading: 'Caps, extra credit and checking a surprising result',
       paragraphs: [
-        'The cap switch decides whether a criterion can exceed its maximum. With capping on, extension work cannot push a criterion beyond 100%. With capping off, above-maximum points are counted and the final percentage can exceed the ordinary scale. Either choice is legitimate only when students knew the rule in advance, so the selected policy belongs beside the result.',
-        'When a rubric total looks wrong, check five things in order: the maximum on each row, whether weights were entered as points, whether an excused criterion was typed as zero, whether total-points mode was selected accidentally, and whether rounding happened before a letter boundary was applied. The breakdown table is designed to make each of those checks visible.',
+        'The cap switch decides whether a criterion can exceed its maximum. With capping on, extension work cannot push a criterion beyond 100%. With capping.',
+        'When a rubric total looks wrong, check five things in order: the maximum on each row, whether weights were entered as points, whether an excused.',
       ],
     },
   ],
@@ -148,32 +148,32 @@ const rubricPage: ToolPageEntry = {
     {
       question: 'Why is my weighted rubric percentage different from total earned divided by total possible?',
       answer:
-        'Raw points create their own weighting: a criterion marked out of 30 automatically counts more than one marked out of 10. Explicit weights can intentionally change that influence. This calculator shows both results so the teacher can see whether the difference comes from the rubric design rather than an adding mistake.',
+        'Raw points create their own weighting: a criterion marked out of 30 automatically counts more than one marked out of 10. Explicit weights can.',
     },
     {
       question: 'Do rubric weights have to add up to 100?',
       answer:
-        'No. The calculator divides by the total included weight, so relative weights such as 3, 2 and 1 become 50%, 33.3% and 16.7%. The normalised-weight column shows the interpretation before the score is recorded.',
+        'No. The calculator divides by the total included weight, so relative weights such as 3, 2 and 1 become 50%.',
     },
     {
       question: 'What happens if a student is excused from one rubric criterion?',
       answer:
-        'Mark that row Excused. Its weight leaves the denominator and the remaining criteria are renormalised. It is not treated as zero, because excused means there is no evidence to judge; zero means assessed work earned no credit.',
+        'Mark that row Excused. Its weight leaves the denominator and the remaining criteria are renormalised. It is.',
     },
     {
       question: 'How do I convert rubric levels such as 4, 3, 3 and 2 to a percentage?',
       answer:
-        'The average level is 3 on a 1–4 scale. Straight division gives 75%, scaling from a 50% floor gives 83.3%, and measuring from the minimum gives 66.7%. Choose the conversion your school has adopted; the calculator displays all three rather than calling one official.',
+        'The average level is 3 on a 1–4 scale. Straight division gives 75%, scaling from a 50% floor gives 83.3%, and measuring from the minimum gives 66.7%..',
     },
     {
       question: 'Can earned points exceed the criterion maximum?',
       answer:
-        'Only when the cap switch is off and the rubric policy allows above-maximum or extension points. With capping on, each criterion stops at 100%. The result should be recorded with that policy so a score above the ordinary maximum is explainable.',
+        'Only when the cap switch is off and the rubric policy allows above-maximum or extension points. With capping on, each criterion stops at 100%. The.',
     },
     {
       question: 'Is this a rubric generator or a rubric score calculator?',
       answer:
-        'It scores work against a rubric that already exists. It does not write descriptors or choose criteria. Enter the criteria from your rubric, the marks or levels awarded, and the weights; the calculator handles the arithmetic and audit trail.',
+        'It scores work against a rubric that already exists. It does not write descriptors or choose criteria. Enter.',
     },
   ],
   related: [
@@ -227,7 +227,7 @@ const standardsPage: ToolPageEntry = {
     'Free standards-based grading calculator: summarise evidence by standard, show coverage, compare aggregation rules and apply your own conversion table.',
   badge: 'Proficiency profile first',
   intro:
-    'A standards-based grading calculator summarises evidence for each learning standard before it produces any combined grade. Enter attempts in chronological order, choose the aggregation rule your school uses, and see the proficiency profile, evidence coverage and — only if needed — a conversion from your own editable table.',
+    'A standards-based grading calculator summarises evidence for each learning standard before it produces any combined grade. Enter attempts in.',
   keywords: [
     'standards-based grading calculator',
     'standards based grade calculator',
@@ -247,43 +247,43 @@ const standardsPage: ToolPageEntry = {
     {
       heading: 'Start with the proficiency profile, not a percentage',
       paragraphs: [
-        'Standards-based grading records what a student can currently do against each standard. The profile might read 4, 3, 2 across three standards, with a fourth not yet assessed. That pattern carries information a single percentage destroys: one standard is secure, one is developing, one needs support and one has no evidence yet.',
-        'This calculator therefore treats the profile as the primary result. A combined proficiency summary is shown with its coverage, and a percentage appears only after the teacher enables a conversion table. That order prevents a reporting-system requirement from overwriting the educational meaning of the evidence.',
+        'Standards-based grading records what a student can currently do against each standard. The profile might read 4, 3, 2 across three standards, with a.',
+        'This calculator therefore treats the profile as the primary result. A combined proficiency summary is shown with its coverage, and a percentage.',
       ],
     },
     {
       heading: 'Why there is no universal standards-based conversion',
       paragraphs: [
-        'Schools define proficiency descriptors, scale ranges, evidence rules and reporting translations locally. A level 3 in one system may describe meeting the standard; in another it may be one step below the expected endpoint. Because the descriptors differ, no percentage table can honestly claim to be the standards-based conversion for every classroom.',
-        'The conversion table here is editable and labelled as an example until the teacher replaces it. If a district publishes its own mapping, enter those values. If it publishes ranges instead of representative percentages, report the range rather than inventing a midpoint. The converted value must always travel with the table and rule that produced it.',
+        'Schools define proficiency descriptors, scale ranges, evidence rules and reporting translations locally. A level 3 in one system may describe meeting.',
+        'The conversion table here is editable and labelled as an example until the teacher replaces it. If a district publishes its own mapping, enter those.',
       ],
     },
     {
       heading: 'Choosing an evidence rule: recent, highest, mean, median, mode or decaying',
       paragraphs: [
-        'Each aggregation rule answers a different question. Most-recent evidence asks what the latest performance showed. Highest evidence asks what the student has demonstrated at their best. Mean and median summarise the whole evidence set, with median less affected by one extreme attempt. Mode reports the most frequent level and exposes ties instead of forcing a winner.',
-        'Evidence of 4, 2, 3 makes the distinction concrete: most-recent and median give 3, highest gives 4, and the mean is also 3.0. Those are not competing approximations of one hidden truth. They are different reporting decisions, so the selected rule is printed beside the result and can be changed to compare outcomes before a report is finalised.',
+        'Each aggregation rule answers a different question. Most-recent evidence asks what the latest performance showed. Highest evidence asks what the.',
+        'Evidence of 4, 2, 3 makes the distinction concrete: most-recent and median give 3, highest gives 4, and the mean is also 3.0. Those are not competing.',
       ],
     },
     {
       heading: 'How a decaying average weights newer evidence',
       paragraphs: [
-        'A decaying average keeps older evidence in the calculation while allowing newer evidence to move the summary faster. With a newest-evidence weight of 60%, evidence 2, 3, 4 becomes 2.6 after the second attempt and 3.44 after the third. Reversing the order would produce a lower summary because the weak attempt is now the most recent.',
-        'The weight is a policy choice, not a mathematical constant. A higher weight reacts quickly to growth or decline; a lower weight is steadier but slower to recognise change. The calculator exposes the percentage instead of hiding a gradebook default, and the result remains a calculated index unless local descriptors define fractional summaries.',
+        'A decaying average keeps older evidence in the calculation while allowing newer evidence to move the summary faster. With a newest-evidence weight of.',
+        'The weight is a policy choice, not a mathematical constant. A higher weight reacts quickly to growth or decline; a lower weight is steadier but.',
       ],
     },
     {
       heading: 'Combining standards, weighting and evidence coverage',
       paragraphs: [
-        'Standards can carry relative weights when some outcomes matter more in a reporting period. The combined summary divides by the weight of standards with usable evidence, so weights do not need to total 100. Coverage is calculated separately: if three of four equally weighted standards are evidenced, weighted coverage is 75%, even though the combined summary is based on three standards.',
-        'That coverage figure must stay beside the combined value. A summary of 3.33 from two secure standards is not comparable with 3.33 across a complete report. Standards below the minimum-evidence threshold are flagged as insufficient rather than being filled with zero, the scale minimum or the class average.',
+        'Standards can carry relative weights when some outcomes matter more in a reporting period. The combined summary divides by the weight of standards.',
+        'That coverage figure must stay beside the combined value. A summary of 3.33 from two secure standards is not comparable with 3.33 across a complete.',
       ],
     },
     {
       heading: 'Missing work, insufficient evidence and professional judgement',
       paragraphs: [
-        'Missing, excused, not yet assessed and low proficiency are different states. Missing work may have a consequence under school policy, but it is not evidence that the student is at the lowest proficiency level. Blank evidence therefore stays out of the numeric summary and appears in coverage instead.',
-        'Arithmetic also cannot repair thin or inconsistent evidence. One attempt can produce a summary under every rule, but it cannot show consistency. A fractional result such as 3.44 should not be renamed with a descriptor unless the school defines fractional bands. Use the profile, trend and evidence count together when deciding whether more evidence is needed.',
+        'Missing, excused, not yet assessed and low proficiency are different states. Missing work may have a consequence under school policy, but it is not.',
+        'Arithmetic also cannot repair thin or inconsistent evidence. One attempt can produce a summary under every rule, but it cannot show consistency. A.',
       ],
     },
   ],
@@ -320,32 +320,32 @@ const standardsPage: ToolPageEntry = {
     {
       question: 'Is there a standard percentage for each proficiency level?',
       answer:
-        'No universal conversion is assumed. Proficiency descriptors and reporting tables are defined locally, so this calculator leaves the conversion table editable and labels prefilled values as examples. Replace them with your school’s published mapping before reporting a percentage.',
+        'No universal conversion is assumed. Proficiency descriptors and reporting tables are defined locally, so this calculator leaves the conversion table.',
     },
     {
       question: 'Should I use the most recent score or the highest score for a standard?',
       answer:
-        'Most-recent evidence describes current performance; highest evidence describes the best performance demonstrated. A declining sequence makes the difference obvious. Choose the rule your reporting policy specifies, and use the profile to see whether more evidence would settle the judgement.',
+        'Most-recent evidence describes current performance; highest evidence describes the best performance demonstrated. A declining sequence makes the.',
     },
     {
       question: 'How does a decaying average calculator work?',
       answer:
-        'It starts with the first score, then repeatedly blends in each newer score. With a 60% newest-evidence weight, evidence 2, 3, 4 becomes 2.6 and then 3.44. Older evidence still counts, but each new attempt moves the summary more than the one before it.',
+        'It starts with the first score, then repeatedly blends in each newer score. With a 60% newest-evidence weight, evidence 2, 3, 4 becomes 2.6 and then.',
     },
     {
       question: 'How should a standard with no evidence be counted?',
       answer:
-        'Report it as not yet assessed or insufficient evidence and show coverage. Do not substitute zero or the lowest level, because absence of evidence is not evidence of low proficiency. The combined summary uses evidenced standards only.',
+        'Report it as not yet assessed or insufficient evidence and show coverage. Do not substitute zero or the.',
     },
     {
       question: 'Why can converting before averaging differ from averaging before converting?',
       answer:
-        'Conversion tables are not necessarily linear, so the order changes the result. This tool averages standard summaries first, then applies the editable table with stated interpolation. If your school converts each standard first, follow that policy and record the order used.',
+        'Conversion tables are not necessarily linear, so the order changes the result. This tool averages standard summaries first, then applies the editable.',
     },
     {
       question: 'Can a fractional summary such as 3.44 be reported as a proficiency level?',
       answer:
-        'Only if local descriptors define fractional summaries. Otherwise 3.44 is a calculated index, useful for comparison beside the evidence profile but not automatically a named proficiency level.',
+        'Only if local descriptors define fractional summaries. Otherwise 3.44 is a calculated index, useful for.',
     },
   ],
   related: [
@@ -393,7 +393,7 @@ const latePage: ToolPageEntry = {
     'Free late penalty calculator for percent-per-day, compound, flat-points, grace days, caps, floors and cutoffs, with a policy chart and class list.',
   badge: 'Apply the written policy',
   intro:
-    'A late penalty calculator applies a stated submission policy exactly: percentage of points possible, percentage of the earned score, compound percentage or flat points per day. Add grace days, a maximum deduction, a lowest-grade floor or a cutoff, and see the adjusted score plus the cost of one more day.',
+    'A late penalty calculator applies a stated submission policy exactly: percentage of points possible, percentage of the earned score, compound.',
   keywords: [
     'late penalty calculator',
     'late assignment penalty calculator',
@@ -413,43 +413,43 @@ const latePage: ToolPageEntry = {
     {
       heading: 'Percentage of possible, percentage of earned and flat points are different policies',
       paragraphs: [
-        'Ten percent per day can mean three different deductions. Percentage of points possible deducts 10% of the assignment total each day: on a 50-point assignment, that is 5 points daily. Percentage of the earned score deducts 10% of what the student scored: a 45-point paper loses 4.5 points on the first day. Flat points deduct the same number regardless of assignment size.',
-        'The basis must be named before the arithmetic means anything. This calculator keeps the four modes separate and prints the raw deduction, applied deduction and final score, so a student or parent can reproduce the result from the syllabus wording.',
+        'Ten percent per day can mean three different deductions. Percentage of points possible deducts 10% of the assignment total each day: on a 50-point.',
+        'The basis must be named before the arithmetic means anything. This calculator keeps the four modes separate and prints the raw deduction, applied.',
       ],
     },
     {
       heading: 'Simple percentage versus compound percentage',
       paragraphs: [
-        'Simple percentage deduction removes the same share of the original score each chargeable day. A score of 90 losing 10% simple for three days loses 27 points and finishes at 63. Compound deduction removes 10% of the remaining score each day, so the daily deduction shrinks and the same paper finishes at 65.61.',
-        'The first day looks identical under both rules, which is why the distinction is often missed in policy documents. If a syllabus says only “10% per day,” the teacher still needs to state the basis and whether the percentage is simple or compound before applying it consistently.',
+        'Simple percentage deduction removes the same share of the original score each chargeable day. A score of 90 losing 10% simple for three days loses 27.',
+        'The first day looks identical under both rules, which is why the distinction is often missed in policy documents. If a syllabus says only “10% per.',
       ],
     },
     {
       heading: 'Grace days and counting part of a day',
       paragraphs: [
-        'Grace days are subtracted before charging begins. Work submitted four days late under a one-day grace period has three chargeable days. The result shows both counts, because “four days late” and “three days charged” are both true and explain different parts of the outcome.',
-        'Part-day rules also change the answer. Rounding up charges a whole day for any part-day after grace; completed-days counting charges only full days; exact-fraction counting charges proportionally. Weekends are included unless the written policy defines school days. The calculator does not assume a national school calendar.',
+        'Grace days are subtracted before charging begins. Work submitted four days late under a one-day grace period has three chargeable days. The result.',
+        'Part-day rules also change the answer. Rounding up charges a whole day for any part-day after grace; completed-days counting charges only full days.',
       ],
     },
     {
       heading: 'Caps, floors and cutoffs, in that order',
       paragraphs: [
-        'A cap limits the total deduction, a floor sets the lowest final percentage, and a cutoff turns work beyond a stated lateness into zero. The order matters, so the calculator fixes it: grace and part-day counting first, cutoff check, raw deduction, cap, zero bound, then floor. The floor never raises a score that was already below it before the penalty.',
-        'In the worked example, 45/50 three days late at 10% of points possible per day loses 15 points and becomes 30/50, or 60%. A 70% floor changes the recorded result to 35/50. Showing raw and applied deductions separately makes that policy effect transparent.',
+        'A cap limits the total deduction, a floor sets the lowest final percentage, and a cutoff turns work beyond a stated lateness into zero. The order.',
+        'In the worked example, 45/50 three days late at 10% of points possible per day loses 15 points and becomes 30/50, or 60%. A 70% floor changes the.',
       ],
     },
     {
       heading: 'Excused, missing and zero-score work',
       paragraphs: [
-        'Excused work receives no deduction and is labelled as excused rather than on time. Missing work is different again: there is no original score to penalise. A no-credit cutoff can be recorded as a policy outcome, but the calculator should not manufacture an adjusted score from an assignment that does not exist.',
-        'A genuine zero also behaves differently by mode. Percentage-of-earned and compound deductions remove nothing from zero, while percentage-of-possible and flat-points deductions are bounded at zero. The audit line shows when a penalty had no numeric effect instead of implying that more points were removed.',
+        'Excused work receives no deduction and is labelled as excused rather than on time. Missing work is different again: there is no original score to.',
+        'A genuine zero also behaves differently by mode. Percentage-of-earned and compound deductions remove nothing from zero, while percentage-of-possible.',
       ],
     },
     {
       heading: 'Writing a late policy students can reproduce',
       paragraphs: [
-        'A reproducible policy states the rate, the basis, the time unit, grace, part-day counting, any cap or floor, the cutoff and the excused-work route. “Five percent per day” alone leaves at least three of those decisions unstated. The policy chart generated here lets a teacher test the wording against several lateness values before publishing it.',
-        'The one-more-day line answers the practical student question: what does waiting until tomorrow cost under this exact policy? The optional class list applies the same rule to many scores at once, which is useful when a whole set of assignments arrives after a deadline.',
+        'A reproducible policy states the rate, the basis, the time unit, grace, part-day counting, any cap or floor, the cutoff and the excused-work route..',
+        'The one-more-day line answers the practical student question: what does waiting until tomorrow cost under this exact policy? The optional class list.',
       ],
     },
   ],
@@ -492,32 +492,32 @@ const latePage: ToolPageEntry = {
     {
       question: 'What is the difference between 10% per day simple and 10% per day compound?',
       answer:
-        'Simple deduction removes 10% of the original score every day. Compound deduction removes 10% of the remaining score, so later deductions are smaller. On 90 points over three days, simple leaves 63 while compound leaves 65.61.',
+        'Simple deduction removes 10% of the original score every day. Compound deduction removes 10% of the remaining.',
     },
     {
       question: 'Does a grace period move the due date or reduce chargeable days?',
       answer:
-        'In this calculator it subtracts grace days before charging. Four days late with one grace day means three chargeable days. The result shows both numbers so the policy can be checked against the submission time.',
+        'In this calculator it subtracts grace days before charging. Four days late with one grace day means three.',
     },
     {
       question: 'Are weekends counted as late days?',
       answer:
-        'They are counted when the policy uses calendar days. If the policy uses school days, count only the days your school defines as school days and enter that chargeable count. The calculator does not assume a country or district calendar.',
+        'They are counted when the policy uses calendar days. If the policy uses school days, count only the days your.',
     },
     {
       question: 'What happens when the late penalty is larger than the original score?',
       answer:
-        'The final score stops at zero unless a floor applies. Raw deduction and applied deduction are shown separately, because a calculated deduction of 40 points on a 50-point paper with a 25-point floor does not mean 40 points were actually removed.',
+        'The final score stops at zero unless a floor applies. Raw deduction and applied deduction are shown separately, because a calculated deduction of 40.',
     },
     {
       question: 'Is five points per day the same as five percent per day?',
       answer:
-        'No. Five points is fixed. Five percent depends on the basis: 5% of a 50-point assignment is 2.5 points, while 5% of a 45-point earned score is 2.25 points. The calculator keeps those bases separate.',
+        'No. Five points is fixed. Five percent depends on the basis: 5% of a 50-point assignment is 2.5 points, while.',
     },
     {
       question: 'Can the calculator penalise work that was never submitted?',
       answer:
-        'There is no original score to adjust. Missing work and a no-credit cutoff are policy states, not deduction calculations. Enter a score only when work exists; use the cutoff field to model the stated consequence for very late work.',
+        'There is no original score to adjust. Missing work and a no-credit cutoff are policy states, not deduction.',
     },
   ],
   related: [
@@ -558,7 +558,7 @@ const classAveragePage: ToolPageEntry = {
     'Free class average calculator for a whole roster: mean, median, mode, quartiles, standard deviation, distribution, pass rate and excluded scores.',
   badge: 'Whole-class statistics',
   intro:
-    'A class average calculator summarises one score per student for the whole class: mean, median, mode, quartiles, standard deviation, letter distribution and pass rate. Paste the roster scores, mark absent or excused students so they leave the denominator, and see whether the centre or the spread needs attention.',
+    'A class average calculator summarises one score per student for the whole class: mean, median, mode, quartiles, standard deviation, letter.',
   keywords: [
     'class average calculator',
     'calculate class average',
@@ -578,43 +578,43 @@ const classAveragePage: ToolPageEntry = {
     {
       heading: 'What “class average” usually means',
       paragraphs: [
-        'Class average normally means the arithmetic mean: add every included student score and divide by the number of included students. The denominator is the decision that matters most. Twenty-four included scores, two excused students and one missing score produce a mean over 24, not over 27, unless school policy explicitly counts missing work as zero.',
-        'This page is for a roster, not one student. The average-grade calculator follows an individual across assignments; the class-average calculator describes a group after one assessment. Keeping that boundary clear prevents a class mean from being mistaken for any particular student’s grade.',
+        'Class average normally means the arithmetic mean: add every included student score and divide by the number of included students. The denominator is.',
+        'This page is for a roster, not one student. The average-grade calculator follows an individual across assignments; the class-average calculator.',
       ],
     },
     {
       heading: 'Mean versus median when scores are uneven',
       paragraphs: [
-        'The mean uses every score, so one very low or very high result pulls it. The median is the middle score and changes less when an extreme value moves. Scores of 40, 70, 80, 90 and 100 have a mean of 76 but a median of 80; the gap tells the teacher that the low score is dragging the centre down.',
-        'Neither summary is automatically the honest one. The mean answers how the total points were shared across the class. The median answers what the middle student scored. Reporting both, with the range and distribution, gives a fuller picture than choosing whichever number looks better.',
+        'The mean uses every score, so one very low or very high result pulls it. The median is the middle score and changes less when an extreme value moves..',
+        'Neither summary is automatically the honest one. The mean answers how the total points were shared across the class. The median answers what the.',
       ],
     },
     {
       heading: 'Entering scores by list, frequency or section',
       paragraphs: [
-        'Paste scores separated by commas, spaces or new lines. Repeated values can be entered as frequencies, so 70x3 means three students scored 70. Use x, absent or excused for records that should be counted in the audit trail but excluded from the denominator. Unrecognised tokens are listed rather than silently dropped.',
-        'When scores are out of a maximum other than 100, each score is converted to a percentage before the statistics are calculated. That keeps a 45/50 and a 90% on the same scale. Do not mix raw points and percentages in one list; choose the points-possible value that applies to every entered score.',
+        'Paste scores separated by commas, spaces or new lines. Repeated values can be entered as frequencies, so 70x3 means three students scored 70. Use x.',
+        'When scores are out of a maximum other than 100, each score is converted to a percentage before the statistics are calculated. That keeps a 45/50 and.',
       ],
     },
     {
       heading: 'Missing, excused, absent and zero scores',
       paragraphs: [
-        'A real zero is evidence of performance and stays in the mean. An excused or absent student has no score for that assessment and leaves the denominator by default. The difference is large: scores 60, 70, 80 and 90 average 75, but converting one excused record to zero drops the mean to 60 without any change in demonstrated learning.',
-        'If a school policy counts missing work as zero, that choice should be visible rather than hidden in the parser. Enter the zero deliberately or compare the excluded and zero scenarios before reporting. The calculator states how many records were excluded beside the mean.',
+        'A real zero is evidence of performance and stays in the mean. An excused or absent student has no score for that assessment and leaves the.',
+        'If a school policy counts missing work as zero, that choice should be visible rather than hidden in the parser. Enter the zero deliberately or.',
       ],
     },
     {
       heading: 'Spread: range, quartiles and standard deviation',
       paragraphs: [
-        'Two classes can share a mean and need different teaching responses. Range shows the distance from lowest to highest. Quartiles show where the middle half of students sits; this calculator uses Tukey halves and states the method because quartile conventions vary between tools.',
-        'Standard deviation summarises typical distance from the mean. Population SD divides by the number of students and describes the entered class as the complete group. Sample SD divides by one less and treats the class as a sample from a larger group. The label matters: scores 70, 80, 90 and 100 give population SD 11.18 but sample SD 12.91.',
+        'Two classes can share a mean and need different teaching responses. Range shows the distance from lowest to highest. Quartiles show where the middle.',
+        'Standard deviation summarises typical distance from the mean. Population SD divides by the number of students and describes the entered class as the.',
       ],
     },
     {
       heading: 'Distribution, pass thresholds, trimming and combining sections',
       paragraphs: [
-        'The distribution bands and letter breakdown show whether scores cluster near the mean or split into groups. A pass rate is calculated only from the threshold the teacher enters, with scores exactly on the threshold counted as meeting it. No universal pass mark or “good average” benchmark is assumed.',
-        'Trimming is a sensitivity check, not a silent replacement for the class average: the untrimmed mean stays visible beside any trimmed result. Combining sections requires weighting by student count. Section averages of 80 for 20 students, 90 for 10 and 60 for 10 combine to 77.5%, not the unweighted 76.7% produced by averaging the averages.',
+        'The distribution bands and letter breakdown show whether scores cluster near the mean or split into groups. A pass rate is calculated only from the.',
+        'Trimming is a sensitivity check, not a silent replacement for the class average: the untrimmed mean stays visible beside any trimmed result..',
       ],
     },
   ],
@@ -649,32 +649,32 @@ const classAveragePage: ToolPageEntry = {
     {
       question: 'Should the class average be the mean or the median?',
       answer:
-        'The mean is the usual arithmetic class average. The median is a companion summary showing the middle student. When they differ, extreme scores are pulling the mean; report both with the range or distribution instead of choosing one silently.',
+        'The mean is the usual arithmetic class average. The median is a companion summary showing the middle student. When they differ, extreme scores are.',
     },
     {
       question: 'How are absent or excused students counted in a class average?',
       answer:
-        'Enter x, absent or excused. Those records are counted in the audit line but excluded from the denominator. A real zero is different: enter 0 and it stays in the mean as assessed performance.',
+        'Enter x, absent or excused. Those records are counted in the audit line but excluded from the denominator. A.',
     },
     {
       question: 'Why is averaging two class averages sometimes wrong?',
       answer:
-        'Sections with different student counts must be weighted by size. Averages of 80 for 20 students, 90 for 10 and 60 for 10 combine to 77.5%. Simply averaging 80, 90 and 60 gives 76.7% because it pretends the sections are equal.',
+        'Sections with different student counts must be weighted by size. Averages of 80 for 20 students, 90 for 10.',
     },
     {
       question: 'What is the difference between population and sample standard deviation for a class?',
       answer:
-        'Population SD divides by the number of students and describes the entered class as the complete group. Sample SD divides by one less and treats the class as a sample. The calculator labels the selected type because the same scores produce different values.',
+        'Population SD divides by the number of students and describes the entered class as the complete group. Sample SD divides by one less and treats the.',
     },
     {
       question: 'Does dropping the lowest score change the official class average?',
       answer:
-        'It creates a trimmed sensitivity view. The untrimmed mean remains visible, with the number dropped and number kept stated. Use the trimmed value as the official average only if school policy defines the class average that way.',
+        'It creates a trimmed sensitivity view. The untrimmed mean remains visible, with the number dropped and number.',
     },
     {
       question: 'Does a score exactly on the pass threshold count as passing?',
       answer:
-        'Yes in this calculator: the pass rate counts scores at or above the threshold you enter. If local policy requires strictly greater than the threshold, adjust the threshold or interpret the count accordingly and state the rule.',
+        'Yes in this calculator: the pass rate counts scores at or above the threshold you enter. If local policy.',
     },
   ],
   related: [

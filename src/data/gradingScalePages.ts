@@ -70,7 +70,7 @@ function threeScaleMissTable(n: number) {
   return {
     heading: `How many can you miss on ${aOrAn(n)} ${n}-question test?`,
     intro:
-      'The most wrong answers that still earn each letter, with the lowest percentage for that letter. The 7-point column uses this site’s version (A 93, B 86, C 79, D 72); schools set their own cutoffs, so check the syllabus.',
+      'The most wrong answers that still earn each letter, with the lowest percentage for that letter. The 7-point.',
     columns: ['Letter', 'Standard (90/80/70/60)', 'Plus/minus (A- to D-)', '7-point (93/86/79/72)'],
     rows: (['A', 'B', 'C', 'D'] as const).map((family) => [
       family,
@@ -117,51 +117,51 @@ interface SizeGuide { heading: string; format: string; faqQ: string; faqA: strin
 const SIZE_GUIDES: Record<number, SizeGuide> = {
   35: {
     heading: 'Grading a 35-question unit test',
-    format: 'Thirty-five questions often means a unit test with a few sections, such as 25 multiple-choice items plus 10 short answers. If every item counts the same, each is worth 2.857% and the chart applies as printed. If the short answers carry double weight, count points instead of questions: the test is then worth 45 points, not 35, and a points-based calculation is the honest route.',
+    format: 'Thirty-five questions often means a unit test with a few sections, such as 25 multiple-choice items plus 10 short answers. If every item counts the.',
     faqQ: 'Why does one wrong answer on 35 questions drop me almost 3 points?',
-    faqA: 'Because 100 ÷ 35 = 2.857%, so a single miss moves 100% to 97.1%. Three misses still leave an A on the standard scale, but the fourth drops the score to 88.6%, a B. On a 7-point scale (A 93, B 86, C 79, D 72) the A line is tighter: only 2 misses keep an A.',
+    faqA: 'Because 100 ÷ 35 = 2.857%, so a single miss moves 100% to 97.1%. Three misses still leave an A on the standard scale, but the fourth drops the score.',
   },
   40: {
     heading: 'Grading a 40-question chapter test',
-    format: 'Forty questions is a common chapter-test size, and the arithmetic is friendly: each question is exactly 2.5%, so scores land on whole or half percentages (97.5%, 95%, 92.5% and so on) with no rounding debate. A 40-question test marked out of 80 points works the same way, at 2 points per question.',
+    format: 'Forty questions is a common chapter-test size, and the arithmetic is friendly: each question is exactly 2.5%, so scores land on whole or half.',
     faqQ: 'How many can I miss on 40 questions and still get a B?',
-    faqA: 'Up to 8 wrong on the standard 90/80/70/60 scale: 32 correct is exactly 80%. On the plus/minus scale 8 wrong is a B- (the B band starts at 83%, which allows 6 misses), and on a 7-point scale (A 93, B 86, C 79, D 72) a B allows 5 misses.',
+    faqA: 'Up to 8 wrong on the standard 90/80/70/60 scale: 32 correct is exactly 80%. On the plus/minus scale 8 wrong.',
   },
   45: {
     heading: 'Grading a 45-question midterm',
-    format: 'Forty-five questions shows up on midterms that mix formats, for example 30 multiple-choice items, 10 true/false items and 5 short answers. Equal weighting makes each item worth 2.222%. Watch the A line: 4 misses give 91.1% (an A), while 5 misses give 88.9% (a B), so one question crosses the boundary.',
+    format: 'Forty-five questions shows up on midterms that mix formats, for example 30 multiple-choice items, 10 true/false items and 5 short answers. Equal.',
     faqQ: 'Is 40 out of 45 an A?',
-    faqA: 'No. 40 ÷ 45 × 100 = 88.9%, which is a B on the standard scale and a B+ on the plus/minus scale. An A on 45 questions needs at least 41 correct (91.1%). On a 7-point scale (A 93, B 86, C 79, D 72), 40 of 45 is also a B.',
+    faqA: 'No. 40 ÷ 45 × 100 = 88.9%, which is a B on the standard scale and a B+ on the plus/minus scale. An A on 45.',
   },
   50: {
     heading: 'Grading a 50-question exam',
-    format: 'Fifty questions is the easiest size to grade by hand: each question is exactly 2%, so double the number correct to get the percentage. Twenty-five correct is 50%, 40 correct is 80% and 45 correct is 90%. The same shortcut works for a 50-mark paper, where each mark is 2%.',
+    format: 'Fifty questions is the easiest size to grade by hand: each question is exactly 2%, so double the number correct to get the percentage. Twenty-five.',
     faqQ: 'What is 38 out of 50 as a grade?',
-    faqA: '38 ÷ 50 × 100 = 76%, a C on the standard scale and a C on the plus/minus scale (73-76% is a C, 77% starts C+). On a 7-point scale (A 93, B 86, C 79, D 72) 76% is a D, because that scale sets the C line at 79%.',
+    faqA: '38 ÷ 50 × 100 = 76%, a C on the standard scale and a C on the plus/minus scale (73-76% is a C, 77% starts.',
   },
   60: {
     heading: 'Grading a 60-question final',
-    format: 'Sixty questions suits a final exam or a two-part test, such as 40 multiple-choice items plus 20 short answers. Each equal item is worth 1.667%. Scores repeat every three questions in a pattern (98.3%, 96.7%, 95%, 93.3%...), so the chart saves repeated division on a long stack of papers.',
+    format: 'Sixty questions suits a final exam or a two-part test, such as 40 multiple-choice items plus 20 short answers. Each equal item is worth 1.667%..',
     faqQ: 'How many wrong on 60 questions is still an A?',
-    faqA: 'Up to 6 wrong: 54 correct is exactly 90%. Seven wrong is 88.3%, a B on the standard scale and a B+ on the plus/minus scale. On a 7-point scale (A 93, B 86, C 79, D 72) an A allows 4 misses, since 56 correct is 93.3%.',
+    faqA: 'Up to 6 wrong: 54 correct is exactly 90%. Seven wrong is 88.3%, a B on the standard scale and a B+ on the.',
   },
   75: {
     heading: 'Grading a 75-question exam',
-    format: 'Seventy-five questions appears on longer finals and some standardized-style practice tests. Each question is worth 1.333%, so the letter changes slowly: 7 misses still leave an A (90.7%) and the eighth miss drops the score to 89.3%, a B. Guessing penalties, where a teacher uses them, change this math and need a points calculation instead.',
+    format: 'Seventy-five questions appears on longer finals and some standardized-style practice tests. Each question is worth 1.333%, so the letter changes.',
     faqQ: 'What grade is 60 out of 75?',
-    faqA: '60 ÷ 75 × 100 = 80%, exactly a B on the standard scale and a B- on the plus/minus scale (80-82% is B-). On a 7-point scale (A 93, B 86, C 79, D 72) 80% is a C. One more correct answer, 61 of 75, is 81.3%.',
+    faqA: '60 ÷ 75 × 100 = 80%, exactly a B on the standard scale and a B- on the plus/minus scale (80-82% is B-). On a.',
   },
   80: {
     heading: 'Grading an 80-question exam',
-    format: 'Eighty questions is a full-length exam size, often two sections of 40. Each question is worth exactly 1.25%, so percentages land on quarters (98.75%, 97.5%, 96.25%) and the chart rounds them to one decimal. Section weights matter here: if one section counts double, grade by points, not by question count.',
+    format: 'Eighty questions is a full-length exam size, often two sections of 40. Each question is worth exactly 1.25%, so percentages land on quarters (98.75%.',
     faqQ: 'How many can I miss on 80 questions for an A?',
-    faqA: 'Up to 8 wrong on the standard scale: 72 correct is exactly 90%. On the plus/minus scale, an A (93-96%) allows 5 misses and an A+ (97% and above) allows 2. On a 7-point scale (A 93, B 86, C 79, D 72) an A also allows 5 misses.',
+    faqA: 'Up to 8 wrong on the standard scale: 72 correct is exactly 90%. On the plus/minus scale, an A (93-96%) allows.',
   },
   100: {
     heading: 'Grading a 100-question exam',
-    format: 'One hundred questions needs no conversion at all: the number correct is the percentage. Eighty-seven correct is 87%, a B on the standard scale and a B+ on the plus/minus scale. The chart still helps when a teacher uses a 7-point scale (A 93, B 86, C 79, D 72), where the same 87% is a B, or when half points make the total 100 points across fewer questions.',
+    format: 'One hundred questions needs no conversion at all: the number correct is the percentage. Eighty-seven correct is 87%, a B on the standard scale and a.',
     faqQ: 'Is 89 out of 100 an A if my school rounds up?',
-    faqA: 'On the standard 90/80/70/60 scale, 89% is a B (a B+ on the plus/minus scale). Some teachers round 89.5% and above to an A, but 89 of 100 is exactly 89.0%, so there is nothing to round. Only a stated rounding policy in the syllabus changes that answer.',
+    faqA: 'On the standard 90/80/70/60 scale, 89% is a B (a B+ on the plus/minus scale). Some teachers round 89.5% and above to an A, but 89 of 100 is exactly.',
   },
 };
 
@@ -447,7 +447,7 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
       'Free grading scale chart generator: pick 5 to 100 questions and read the percent and letter grade for every score. Standard, plus/minus and 7-point, printable.',
     badge: 'Score charts',
     intro:
-      'This grading scale chart generator holds a ready-made chart for every common test size, from a 5-question exit ticket to a 100-question exam. Pick the number of questions, count the wrong answers on a paper, and read the percentage and letter grade straight across — on the standard scale, the plus/minus scale, or the 7-point scale labeled below. Every chart prints cleanly for the grade book.',
+      'This grading scale chart generator holds a ready-made chart for every common test size, from a 5-question exit ticket to a 100-question exam. Pick.',
     keywords: [
       'grading scale chart',
       'grading scale generator',
@@ -501,22 +501,22 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
       {
         heading: 'Choose question count: pick the chart that matches your test',
         paragraphs: [
-          'Short checks swing hardest: on the [5-question chart](/grading-scale/5-questions/) one miss costs 20 points and no score lands in the C band, while the [10-question chart](/grading-scale/10-questions/) moves in clean tens. Mid-size quizzes sit on the [12-question](/grading-scale/12-questions/), [15-question](/grading-scale/15-questions/), [16-question](/grading-scale/16-questions/) and [18-question](/grading-scale/18-questions/) charts, where one miss costs between 5.56% and 8.33%.',
-          'Unit and chapter tests usually land on the [20-question chart](/grading-scale/20-questions/) at 5% per question, the [25-question chart](/grading-scale/25-questions/) at 4%, or the [30-question chart](/grading-scale/30-questions/) at 3.33%. Longer exams have charts too, up to 100 questions. Each size page states its points per question, its miss limits on all three scales, and its rounding edges, so the chart you print matches the paper you set.',
+          'Short checks swing hardest: on the [5-question chart](/grading-scale/5-questions/) one miss costs 20 points and no score lands in the C band, while.',
+          'Unit and chapter tests usually land on the [20-question chart](/grading-scale/20-questions/) at 5% per question, the [25-question.',
         ],
       },
       {
         heading: 'Three scales, three different answers',
         paragraphs: [
-          'The percentage never changes between scales; the letter does. A score of 91% is an A on the standard scale, an A- on plus/minus, and a B on the 7-point scale labeled above. A score of 85% is a B, a plain B, and a C respectively. That is why each chart on this site names its scale, and why reporting the percentage beside the letter prevents most arguments.',
-          'Use the standard scale unless a syllabus says otherwise. Choose plus/minus when report cards carry A- and B+ grades, and choose the 7-point option only when its cutoffs — A 93, B 86, C 79, D 72 here — match your school, because districts publish variants with different lines. The guide to [grading systems explained](/blog/grading-systems-explained/) compares these scales on the same scores, and the [letter grade calculator](/letter-grade-calculator/) converts any single percentage on the scale you pick.',
+          'The percentage never changes between scales; the letter does. A score of 91% is an A on the standard scale, an A- on plus/minus, and a B on the.',
+          'Use the standard scale unless a syllabus says otherwise. Choose plus/minus when report cards carry A- and B+ grades, and choose the 7-point option.',
         ],
       },
       {
         heading: 'Marks out of 20 and out of 50',
         paragraphs: [
-          'Plenty of quizzes are marked out of 20 or 50 rather than counted in questions, and the tables above cover both. On a 20-point scale each mark is 5%, so 18 of 20 is 90% and an A, 16 of 20 is 80% and a B, and 12 of 20 is 60% and a D. The [20-question chart](/grading-scale/20-questions/) is the same table in question form.',
-          'Marks out of 50 are simpler still, at 2% per mark: 45 of 50 is 90%, 40 of 50 is 80%, and 30 of 50 is 60%. Divide marks earned by total marks and multiply by 100 for any other total, then read the letter from the scale your school uses — or enter the two numbers in the [test grade calculator](/test-grade-calculator/) and skip the division.',
+          'Plenty of quizzes are marked out of 20 or 50 rather than counted in questions, and the tables above cover both. On a 20-point scale each mark is 5%.',
+          'Marks out of 50 are simpler still, at 2% per mark: 45 of 50 is 90%, 40 of 50 is 80%, and 30 of 50 is 60%. Divide marks earned by total marks and.',
         ],
       },
       {
@@ -532,29 +532,29 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
       {
         heading: 'Odd sizes, custom cutoffs and half points',
         paragraphs: [
-          'A test with 14, 22 or 37 questions has no page of its own here, and it does not need one: the [Quick Grade calculator](/) builds the same chart for any whole number of questions from 1 to 1000, with your own letter cutoffs if the standard lines do not fit your school. It also adds half-point rows, which matter most on short quizzes where half a question can cross a cutoff.',
-          'Custom cutoffs deserve one caution. A chart printed with an A line at 88% will disagree with every standard chart a student finds online, so label the printed sheet with the cutoffs it uses. The percentages stay honest either way; only the letters move.',
+          'A test with 14, 22 or 37 questions has no page of its own here, and it does not need one: the [Quick Grade calculator](/) builds the same chart for.',
+          'Custom cutoffs deserve one caution. A chart printed with an A line at 88% will disagree with every standard chart a student finds online, so label.',
         ],
       },
       {
         heading: 'Which calculator do you actually need?',
         paragraphs: [
-          'A chart answers “what grade is this paper?” when every question counts the same. Reach for a calculator when the question changes shape: the [quiz grade calculator](/quiz-grade-calculator/) for a short quiz with half-credit misses, the [test grade calculator](/test-grade-calculator/) when marks differ per item, and [how many questions can I miss](/how-many-questions-can-i-miss/) before a test, when the target letter matters more than the score.',
-          'After the papers are graded, the [grade curve calculator](/grade-curve-calculator/) shows what a curve would do to the class, and the [average grade calculator](/average-grade-calculator/) averages a student’s scores across several tests. Picking the tool that matches the question keeps the arithmetic — and the letter — defensible.',
+          'A chart answers “what grade is this paper?” when every question counts the same. Reach for a calculator when the question changes shape: the [quiz.',
+          'After the papers are graded, the [grade curve calculator](/grade-curve-calculator/) shows what a curve would do to the class, and the [average grade.',
         ],
       },
       {
         heading: 'What a chart cannot decide for you',
         paragraphs: [
-          'A lookup table settles arithmetic, not judgment. It cannot weigh an essay against a multiple-choice section, decide whether a blank answer deserves the same treatment as a wrong one, or tell a department whether mastery of one topic should offset weakness in another. Those calls belong to the teacher and the syllabus; the chart only guarantees that identical scores receive identical percentages once the calls are made.',
-          'That boundary is worth stating to students at the start of term. When the class knows which scale is in force, how partial credit is handled, and whether the lowest quiz disappears from the average, the chart becomes a shared reference instead of a surprise. Most grade disputes trace back to an unstated policy rather than a misread row, and a printed sheet pinned beside the board quietly prevents them.',
+          'A lookup table settles arithmetic, not judgment. It cannot weigh an essay against a multiple-choice section, decide whether a blank answer deserves.',
+          'That boundary is worth stating to students at the start of term. When the class knows which scale is in force, how partial credit is handled, and.',
         ],
       },
       {
         heading: 'Scale notes and sources',
         paragraphs: [
-          'There is no single official grading scale for US schools, so this page labels its conventions instead of presenting them as rules. The standard scale (A 90, B 80, C 70, D 60) and the plus/minus scale (A+ 97 down to D- 60) are the versions most commonly printed in syllabi. The 7-point scale shown here (A 93, B 86, C 79, D 72) is this site’s version; districts that use a 7-point scale publish their own cutoffs, and those published lines outrank this page.',
-          'Every percentage on the charts is correct answers divided by total questions, multiplied by 100, displayed to one decimal place with the letter read from the displayed value. How formulas are tested and corrected is set out in [how we verify calculations](/how-we-verify-calculations/). If your syllabus states different cutoffs, follow the syllabus and set those cutoffs in the home-page calculator.',
+          'There is no single official grading scale for US schools, so this page labels its conventions instead of presenting them as rules. The standard scale.',
+          'Every percentage on the charts is correct answers divided by total questions, multiplied by 100, displayed to one decimal place with the letter read.',
         ],
       },
     ],
@@ -571,37 +571,37 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
       {
         question: 'What is a grading scale?',
         answer:
-          'A grading scale is a table that turns a percentage into a letter grade. On the standard scale, 90% and above is an A, 80–89% is a B, 70–79% is a C, 60–69% is a D, and below 60% is an F. Plus/minus and 7-point scales draw the lines in different places, as the tables above show.',
+          'A grading scale is a table that turns a percentage into a letter grade. On the standard scale, 90% and above is an A, 80–89% is a B, 70–79% is a C.',
       },
       {
         question: 'How do I read a grading scale chart?',
         answer:
-          'Count the wrong answers on a paper, find that row in the chart for your test size, and read across to the percentage and the letter. Two wrong on a 25-question test reads 92.0% and an A, while the same two wrong on a 10-question test reads 80.0% and a B.',
+          'Count the wrong answers on a paper, find that row in the chart for your test size, and read across to the percentage and the letter. Two wrong on a.',
       },
       {
         question: 'What is a 20-point grading scale?',
         answer:
-          'Treat the twenty marks as twenty equal slices of the grade, five percentage points apiece. Eighteen marks therefore reach 90% and an A, sixteen reach 80% and a B, and twelve reach 60% and a D under standard cutoffs. The marks-out-of-20 table above spells out the scores teachers look up most.',
+          'Treat the twenty marks as twenty equal slices of the grade, five percentage points apiece. Eighteen marks therefore reach 90% and an A, sixteen reach.',
       },
       {
         question: 'What is a grading scale for 50 marks?',
         answer:
-          'Doubling the mark gives the percentage, since every mark out of fifty carries two points. Forty-five marks become 90% and an A, forty become 80% and a B, and thirty become 60% and a D under standard cutoffs, with the full ladder in the table above.',
+          'Doubling the mark gives the percentage, since every mark out of fifty carries two points. Forty-five marks become 90% and an A, forty become 80% and.',
       },
       {
         question: 'Can I use these charts for a quiz as well as a test?',
         answer:
-          'Yes. A quiz grading scale works exactly like a test grading scale: count the wrong answers and read the row. Short quizzes are where the chart helps most, because one miss moves the score further — 10% on a 10-question quiz against 1% on a 100-question exam.',
+          'Yes. A quiz grading scale works exactly like a test grading scale: count the wrong answers and read the row. Short quizzes are where the chart helps.',
       },
       {
         question: 'Which grading scale do these charts use?',
         answer:
-          'The standard chart uses A 90, B 80, C 70, D 60. The plus/minus chart uses A+ 97, A 93, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 63, D- 60. The 7-point scale on this site uses A 93, B 86, C 79, D 72. If your teacher uses different cutoffs, set them in the Quick Grade calculator.',
+          'The standard chart uses A 90, B 80, C 70, D 60. The plus/minus chart uses A+ 97, A 93, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 63, D-.',
       },
       {
         question: 'My test has a different number of questions. What now?',
         answer:
-          'Use the Quick Grade calculator on the home page. It builds the same chart for any whole number of questions from 1 to 1000, with standard, plus/minus, 7-point or custom cutoffs and optional half points.',
+          'Use the Quick Grade calculator on the home page. It builds the same chart for any whole number of questions.',
       },
       {
         question: 'Do the charts round the percentage?',
@@ -611,7 +611,7 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
       {
         question: 'How do I print a grading chart for my class?',
         answer:
-          'Open the chart for your test size, set the scale switch to match your syllabus, and use the print button. The printed page contains only the chart, and it can be saved as a PDF for your class folder.',
+          'Open the chart for your test size, set the scale switch to match your syllabus, and use the print button. The.',
       },
     ],
     related: [
@@ -641,61 +641,61 @@ export function buildAverageGradePage(): ToolPageEntry {
     title: 'Average Grade Calculator - Mean, Median & Letter Grade',
     metaDescription: 'Free average grade calculator: paste scores to get the mean, median, highest and lowest score and the letter grade for tests, quizzes and assignments.',
     badge: 'Mean and median',
-    intro: 'An average grade is the mean of scores that count equally: add them up and divide by how many there are. Paste scores separated by commas, spaces or new lines to get the mean, median, highest and lowest score and the letter grade.',
+    intro: 'An average grade is the mean of scores that count equally: add them up and divide by how many there are..',
     keywords: ['average grade calculator', 'calculate average grade', 'mean of test scores', 'average of my grades'],
     featureList: ['Mean, median, highest and lowest score', 'Letter grade on standard or plus/minus scale', 'Flags values it cannot read instead of ignoring them'],
     sections: [
       {
         heading: 'How to calculate an average grade',
         paragraphs: [
-          'Add up all the scores and divide by how many there are: average = sum of scores ÷ number of scores. This is the arithmetic mean, and it treats every score as equally important.',
+          'Add up all the scores and divide by how many there are: average = sum of scores ÷ number of scores. This is.',
           'If your categories have different weights, such as exams worth more than homework, a plain average is not your course grade. Use the weighted grade calculator for that.',
         ],
       },
       {
         heading: 'Mean, median and why both matter',
         paragraphs: [
-          'The median is the middle score when the list is sorted. One very low or very high score pulls the mean but barely moves the median, so comparing them shows whether a single outlier is driving your average.',
+          'The median is the middle score when the list is sorted. One very low or very high score pulls the mean but.',
           'Scores out of different totals should be converted to percentages first. A 9 out of 10 and a 45 out of 50 are both 90%, but averaging 9 and 45 gives a meaningless 27.',
         ],
       },
       {
         heading: 'Averaging scores with different totals',
         paragraphs: [
-          'Tests are rarely all marked out of the same number. Convert each result to a percentage, then average the percentages: a 9 out of 10, a 45 out of 50 and an 18 out of 25 become 90%, 90% and 72%, which average 84%.',
-          'Adding the raw points instead gives 72 out of 85, or 84.7%. That figure leans toward the longer assessments, so it fits a course where every point counts the same. Your syllabus tells you which method your instructor uses.',
+          'Tests are rarely all marked out of the same number. Convert each result to a percentage, then average the.',
+          'Adding the raw points instead gives 72 out of 85, or 84.7%. That figure leans toward the longer assessments.',
         ],
       },
       {
         heading: 'When the median tells a different story',
         paragraphs: [
-          'Take five quiz results of 90, 92, 88, 91 and 30. The mean is 78.2%, yet four of the five sit around 90%. The median is 90%, which describes a typical result far better. When the two numbers drift apart, one unusual score is doing the damage, and it is worth asking whether your instructor drops it.',
+          'Take five quiz results of 90, 92, 88, 91 and 30. The mean is 78.2%, yet four of the five sit around 90%. The median is 90%, which describes a typical.',
           'If the mean and median land within a point or two of each other, the scores are evenly spread and either number is a fair summary.',
         ],
       },
       {
         heading: 'Dropping the lowest score',
         paragraphs: [
-          'Remove the lowest value and average what is left. Dropping the 79 from 88, 92, 79, 95 and 84 leaves 359 across four scores, so the average rises from 87.6% to 89.75%. Only do this where the syllabus allows it; the calculator cannot know your instructor’s policy.',
+          'Remove the lowest value and average what is left. Dropping the 79 from 88, 92, 79, 95 and 84 leaves 359 across four scores, so the average rises from.',
         ],
       },
       {
         heading: 'What score lifts your average to a target?',
         paragraphs: [
-          'Multiply the target by the number of scores you will have, then subtract the total you already hold. From 438 points across five tests, an 88% average after six tests needs 88 × 6 − 438 = 90 on the sixth. A 90% average would need 102, which is out of reach without extra credit, so you would have to plan across several tests.',
+          'Multiply the target by the number of scores you will have, then subtract the total you already hold. From 438 points across five tests, an 88%.',
         ],
       },
       {
         heading: 'Common averaging mistakes',
         paragraphs: [
-          'Averaging percents from unequal totals without noticing: 90% on a 10-point quiz and 60% on a 50-point test average 75% equally, but pool to 39 out of 60, or 65%. Equal weighting is correct only when the syllabus counts each assessment once. Including an excused absence as 0 is the other classic slip — scores of 88, 92 and an excused absence average 90%, while entering the absence as zero gives 60%.',
-          'A letter grade cannot be averaged directly either. Convert each letter to its percent range midpoint or GPA points first, and remember the midpoint is an estimate: two B grades could be 80% and 89%, not two 85s.',
+          'Averaging percents from unequal totals without noticing: 90% on a 10-point quiz and 60% on a 50-point test average 75% equally, but pool to 39 out of.',
+          'A letter grade cannot be averaged directly either. Convert each letter to its percent range midpoint or GPA.',
         ],
       },
       {
         heading: 'Average and median in Excel or Google Sheets',
         paragraphs: [
-          'Put your percentages in one column, say A1:A5, then use =AVERAGE(A1:A5) for the mean and =MEDIAN(A1:A5) for the middle value. To drop the lowest score, use =(SUM(A1:A5)-MIN(A1:A5))/(COUNT(A1:A5)-1). Paste the same numbers here when you want the letter and a quick cross-check.',
+          'Put your percentages in one column, say A1:A5, then use =AVERAGE(A1:A5) for the mean and =MEDIAN(A1:A5) for the middle value. To drop the lowest.',
         ],
       },
     ],
@@ -713,7 +713,7 @@ export function buildAverageGradePage(): ToolPageEntry {
     faqs: [
       {
         question: 'How do I calculate my average grade?',
-        answer: 'Add all your scores and divide by the number of scores. If every score is out of 100 this is your average percentage. If scores have different totals, convert each one to a percentage first.',
+        answer: 'Add all your scores and divide by the number of scores. If every score is out of 100 this is your average.',
       },
       {
         question: 'Is the average grade the same as my course grade?',
@@ -721,7 +721,7 @@ export function buildAverageGradePage(): ToolPageEntry {
       },
       {
         question: 'What is the difference between the mean and the median?',
-        answer: 'The mean adds everything and divides by the count. The median is the middle value of the sorted list. They differ when a few scores are much higher or lower than the rest.',
+        answer: 'The mean adds everything and divides by the count. The median is the middle value of the sorted list. They.',
       },
       {
         question: 'Why did the calculator leave out one of my values?',
@@ -729,15 +729,15 @@ export function buildAverageGradePage(): ToolPageEntry {
       },
       {
         question: 'Should I average percentages or add up all the points?',
-        answer: 'Averaging percentages gives every assessment equal weight, while adding raw points lets longer assessments count for more. Results of 9/10, 45/50 and 18/25 average 84% by percentage but come to 84.7% by pooled points. Follow the method your syllabus names.',
+        answer: 'Averaging percentages gives every assessment equal weight, while adding raw points lets longer assessments count for more. Results of 9/10, 45/50 and.',
       },
       {
         question: 'How do I drop the lowest score from an average?',
-        answer: 'Take it out of the list and average the rest. Scores of 88, 92, 79, 95 and 84 average 87.6%; without the 79 they average 89.75%. Only drop a score when your instructor’s policy allows it.',
+        answer: 'Take it out of the list and average the rest. Scores of 88, 92, 79, 95 and 84 average 87.6%; without the 79.',
       },
       {
         question: 'What score do I need on the next test to reach a target average?',
-        answer: 'Multiply the target by the number of scores including the next one, then subtract the sum so far. With a total of 438 over five tests, an 88% average needs 90 on the sixth.',
+        answer: 'Multiply the target by the number of scores including the next one, then subtract the sum so far. With a.',
       },
     ],
     related: [

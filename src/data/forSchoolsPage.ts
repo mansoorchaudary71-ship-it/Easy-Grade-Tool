@@ -16,7 +16,7 @@ export function buildForSchoolsPage(): ToolPageEntry {
       'Add a free EZ Grader or GPA calculator to your school website. No ads in the tool, no sign-up, nothing uploaded. Copy the embed code and paste it in.',
     badge: 'For schools & districts',
     intro:
-      'Add a free EZ Grader chart or GPA calculator to your school, district or classroom website in about two minutes. No ads inside the calculator, no sign-up for students, and nothing anyone types is uploaded: every calculation runs in the visitor’s own browser. Pick a calculator above, copy the code, and paste it into any page.',
+      'Add a free EZ Grader chart or GPA calculator to your school, district or classroom website in about two minutes. No ads inside the calculator, no.',
     keywords: [
       'embed grade calculator',
       'ez grader for school website',
@@ -35,7 +35,7 @@ export function buildForSchoolsPage(): ToolPageEntry {
       {
         heading: 'How to add the calculator to your site',
         paragraphs: [
-          'Choose the calculator and width in the configurator above and copy the code it gives you. Paste it into your website editor where an “embed” or “HTML” block is available: most school website platforms (Google Sites, WordPress, Wix, Squarespace, Schoology and Canvas pages) accept it directly.',
+          'Choose the calculator and width in the configurator above and copy the code it gives you. Paste it into your website editor where an “embed” or.',
         ],
         bullets: [
           'In Google Sites: Insert → Embed → Embed code, paste, and set the height the configurator suggests.',
@@ -47,20 +47,20 @@ export function buildForSchoolsPage(): ToolPageEntry {
       {
         heading: 'The free licence, in plain language',
         paragraphs: [
-          'You may embed these calculators on any school, district, classroom or PTA website, free of charge, for as long as you like. The small credit line that appears under the embed (“by Easy Grade Tool”) must stay in place: it is the whole price of the licence.',
-          'You may not resell the embed, place it on a page that exists mainly to sell products, or remove or hide the credit line. If you need the credit line styled differently to match your site, keep the same words and links and adjust only colours and size.',
+          'You may embed these calculators on any school, district, classroom or PTA website, free of charge, for as long as you like. The small credit line.',
+          'You may not resell the embed, place it on a page that exists mainly to sell products, or remove or hide the credit line. If you need the credit line.',
         ],
       },
       {
         heading: 'Privacy: what happens to grades typed into the embed',
         paragraphs: [
-          'Nothing leaves the visitor’s device. The calculators run entirely in the browser, send no grades, names or scores to any server, and set no tracking cookies of their own. Settings a visitor chooses (such as a grading scale) are remembered only in their own browser. That makes the embed safe to offer on pages students use without accounts.',
+          'Nothing leaves the visitor’s device. The calculators run entirely in the browser, send no grades, names or scores to any server, and set no tracking.',
         ],
       },
       {
         heading: 'Which calculator should you embed?',
         paragraphs: [
-          'For a teacher resources or homework-help page, the EZ Grader chart is the most-used: it answers “what grade is X out of Y?” for a whole class at a glance. For a counselling or college-planning page, choose the weighted GPA calculator or the semester GPA calculator. The grade curve calculator suits department and teacher pages.',
+          'For a teacher resources or homework-help page, the EZ Grader chart is the most-used: it answers “what grade is X out of Y?” for a whole class at a.',
         ],
       },
     ],
@@ -80,12 +80,12 @@ export function buildForSchoolsPage(): ToolPageEntry {
       {
         question: 'Is the embed really free for schools?',
         answer:
-          'Yes. Schools, districts, teachers and PTAs may embed the calculators free of charge, with no time limit. The only condition is that the credit line under the embed stays in place and visible.',
+          'Yes. Schools, districts, teachers and PTAs may embed the calculators free of charge, with no time limit. The.',
       },
       {
         question: 'Does the embedded calculator collect student data?',
         answer:
-          'No. All calculations run in the visitor’s browser. No grades, names or scores are sent to Easy Grade Tool or anyone else, and the embed sets no tracking cookies of its own.',
+          'No. All calculations run in the visitor’s browser. No grades, names or scores are sent to Easy Grade Tool or.',
       },
       {
         question: 'Can I remove the “by Easy Grade Tool” credit line?',
@@ -95,7 +95,7 @@ export function buildForSchoolsPage(): ToolPageEntry {
       {
         question: 'The embed does not appear on our site. What should we check?',
         answer:
-          'Most school platforms require the code to be pasted into an Embed, HTML or iframe block rather than the normal text editor, and some district-managed sites block outside embeds entirely. Ask your webmaster to allow iframes from www.easygradetool.com. If it still fails, email support@easygradetool.com with your page address and we will help.',
+          'Most school platforms require the code to be pasted into an Embed, HTML or iframe block rather than the normal text editor, and some district-managed.',
       },
       {
         question: 'Can we embed more than one calculator?',

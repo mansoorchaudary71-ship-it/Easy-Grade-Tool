@@ -244,7 +244,7 @@ function testGradeExtras(): SeoExtra {
       {
         heading: 'Scores Out of Unusual Totals',
         paragraphs: [
-          'Quizzes are rarely a tidy 10 or 100 points. A pop quiz might have 14 questions, a unit test 28, a final project 200 points, and an unusual test such as a 51 question exam is graded with exactly the same formula: points earned ÷ points possible × 100. The table below shows how a handful of awkward totals land, including scores with decimals from half-point and quarter-point marking.',
+          'Quizzes are rarely a tidy 10 or 100 points. A pop quiz might have 14 questions, a unit test 28, a final project 200 points, and an unusual test such.',
           `A 160/200 grade is exactly ${f1(pct(160, 200))}%, the same as 16 out of 20. Combining two results works the same way: 74 plus 80 is 154 points, which across two 100-point tests is an average of ${f1((74 + 80) / 2)}%.`,
           `Counting mistakes instead of points gives the same answer. With 8 questions wrong out of 50 a student has 42 right, which is ${g(42, 50)}. A student who missed 7 questions out of 50 earns ${f1(pct(43, 50))}%, and 6 questions wrong out of 30 lands on ${f1(pct(24, 30))}%.`,
         ],
@@ -252,9 +252,9 @@ function testGradeExtras(): SeoExtra {
       {
         heading: 'Ways to Use the Test Grade Calculator',
         paragraphs: [
-          'The tool adapts to the way a teacher or student already works. As a quiz grade calculator it takes the points from a short check-in; as a paper grading calculator it turns marks on a printed exam into a percentage; and teachers who want a paper grader calculator for a whole class can pair it with the Quick Grade chart on the home page.',
-          'Anyone who has just handed in a test can use it as a grade after test calculator: enter the points the paper was worth and the points the teacher gave. If the question is only how many were missed, a questions wrong calculator such as the Quick Grade chart is quicker, because it lists the grade for every wrong-answer count.',
-          'The result also works as a good score calculator in the practical sense: 80% and above is a B or better on the standard scale, and 90% and above is an A. To grade questions on a quiz fairly, give every question the same value unless the paper states otherwise, and use points rather than question counts when marks differ.',
+          'The tool adapts to the way a teacher or student already works. As a quiz grade calculator it takes the points from a short check-in; as a paper.',
+          'Anyone who has just handed in a test can use it as a grade after test calculator: enter the points the paper was worth and the points the teacher.',
+          'The result also works as a good score calculator in the practical sense: 80% and above is a B or better on the standard scale, and 90% and above is.',
         ],
       },
     ],
@@ -287,32 +287,32 @@ function averageGradeExtras(): SeoExtra {
         heading: 'Your Average Versus the Whole Class',
         paragraphs: [
           `Teachers use the dedicated class-average tool to see how a whole test went, not just one student. Add every included student’s score and divide by the number included: scores of ${klass.join(', ')} give a mean of ${f1(classAvg)}%. Comparing that figure with the median shows whether a few very low or very high papers are pulling it.`,
-          'Students can turn the idea around. A single student’s own mean across several tests, set against the figure the teacher reports for the whole room, shows whether a recent grade was an outlier or a trend.',
+          'Students can turn the idea around. A single student’s own mean across several tests, set against the figure.',
         ],
       },
       {
         heading: 'Averaging Letter Grades',
         paragraphs: [
           `Letters cannot be averaged directly, so each one is converted to grade points first. A, B+, B− and A− are ${letters.join(', ')} points; the mean is ${f2(letterAvg)}, which sits between a B+ (3.3) and an A− (3.7). A grade average calculator letter workflow ends with the GPA to letter grade converter, which explains how to read a value between two letters.`,
-          'The same page also acts as a letter grade average calculator when every score is entered as a percentage: the average percentage is converted to a letter on the chosen scale.',
+          'The same page also acts as a letter grade average calculator when every score is entered as a percentage: the.',
         ],
       },
       {
         heading: 'Many Names, One Average Grade Calculator',
         paragraphs: [
-          'The calculator goes by many names, and all of them describe the same job. People look for a grade average calculator, an average score calculator, an average mark calculator or a test average calculator when they have a list of results and want one number. The same tool is an average test scores calculator and an average test grade calculator for a set of quizzes, an averaging grades calculator for a term, and an average of grades calculator for a report card.',
-          'Other searches add small variations: an average calculator grades tool, a grades calculator average, or simply a quick way to see the mean and the middle value side by side. The page above handles all of them with the same input: one score per line, commas or spaces.',
+          'The calculator goes by many names, and all of them describe the same job. People look for a grade average calculator, an average score calculator, an.',
+          'Other searches add small variations: an average calculator grades tool, a grades calculator average, or simply a quick way to see the mean and the.',
         ],
       },
     ],
     faqs: [
-      faq('How to calculate your average grade?', 'Add every score and divide by how many scores there are. Averaging grades that come from different totals means turning each into a percentage first, so that a 9 out of 10 and a 45 out of 50 count equally.'),
-      faq('How to calculate average grade percentage?', 'Convert each result to a percentage, add the percentages and divide by the number of results. Weighted courses need the weighted grade calculator instead, because categories count for different amounts.'),
+      faq('How to calculate your average grade?', 'Add every score and divide by how many scores there are. Averaging grades that come from different totals.'),
+      faq('How to calculate average grade percentage?', 'Convert each result to a percentage, add the percentages and divide by the number of results. Weighted.'),
       faq('How to get the average of your grades?', 'List the grades as numbers, add them and divide by the count. Letter grades are converted to grade points first, then averaged.'),
-      faq('How do you find out your average for grades?', 'Collect every score for the period, make sure they use the same total, then divide the sum by the number of scores. The calculator above does this as soon as the scores are pasted in.'),
+      faq('How do you find out your average for grades?', 'Collect every score for the period, make sure they use the same total, then divide the sum by the number of.'),
       faq('What is the average of 79 and 100?', `Add them and divide by two: (79 + 100) ÷ 2 = ${f1((79 + 100) / 2)}. A 95 and a 100 give a ${f1((95 + 100) / 2)} average in the same way, which is a 95 100 average of ${f1((95 + 100) / 2)}%.`),
       faq('How to calculate average grade?', 'The recipe never changes: total of the scores ÷ number of scores. Use percentages for a percentage result, or with grade points for a GPA-style result.'),
-      faq('What is the median grade?', 'It is the middle score once the list is sorted from lowest to highest. With an even number of scores it is the mean of the two middle ones. It resists outliers better than the average does.'),
+      faq('What is the median grade?', 'It is the middle score once the list is sorted from lowest to highest. With an even number of scores it is.'),
     ],
   };
 }
@@ -326,7 +326,7 @@ function letterGradeExtras(): SeoExtra {
         heading: 'Borderline Scores: 60, 70 and 80',
         paragraphs: [
           `A 60 letter grade is a D on the 90/80/70/60 scale, and a 60 score is the lowest passing mark at many schools; others set the pass line higher, so a 60 can be an F in some syllabi. At 70 the grade becomes a C, and 80 as a letter grade reads as a B. On a plus/minus scale the same three numbers sit at the very bottom of D−, C− and B−.`,
-          'A sample grade calculation shows the steps. A student has 87 out of 100: 87% is a B on the standard scale and a B+ on the plus/minus scale, worth 3.0 or 3.3 grade points. The calculator above does the same lookup instantly for any percentage.',
+          'A sample grade calculation shows the steps. A student has 87 out of 100: 87% is a B on the standard scale and a B+ on the plus/minus scale, worth 3.0.',
         ],
       },
     ],
@@ -356,8 +356,8 @@ function curveExtras(): SeoExtra {
       {
         heading: 'Ranked Curves and Grading Scale Curves',
         paragraphs: [
-          'A ranked curve gives letters by class position instead of by raw percentage. In ranked curve calculator grading, a teacher might award an A to the top 10% of a class of 20 (two students) and a B to the next 20% (four students). It is common in large courses, but it makes a student’s letter depend on classmates, so it is worth confirming that the syllabus allows it.',
-          'A grading scale curve calculator works in the other direction: the percentages stay as they are and the cutoffs move, for example an A starting at 85 instead of 90. Teachers who want a class curve calculator for either approach can compare the methods side by side above and keep whichever fits the policy.',
+          'A ranked curve gives letters by class position instead of by raw percentage. In ranked curve calculator grading, a teacher might award an A to the.',
+          'A grading scale curve calculator works in the other direction: the percentages stay as they are and the cutoffs move, for example an A starting at 85.',
         ],
       },
     ],
@@ -368,7 +368,7 @@ function curveExtras(): SeoExtra {
 function gpaToLetterExtras(): SeoExtra {
   return {
     faqs: [
-      faq('What letter grade is a GPA with all Bs?', 'All Bs give a 3.0 GPA on the common 4.0 scale, however many courses there are, as long as each B counts 3.0 points. Mixing in B+ (3.3) or B- (2.7) courses moves the average a little either way, and the result then sits between two letters rather than on one.'),
+      faq('What letter grade is a GPA with all Bs?', 'All Bs give a 3.0 GPA on the common 4.0 scale, however many courses there are, as long as each B counts 3.0 points. Mixing in B+ (3.3) or B- (2.7).'),
     ],
   };
 }
@@ -376,8 +376,8 @@ function gpaToLetterExtras(): SeoExtra {
 function cumulativeExtras(): SeoExtra {
   return {
     faqs: [
-      faq('What is an overall GPA?', 'Overall GPA is another name for cumulative GPA: every term combined, weighted by credits. It is not the average of your semester GPAs unless every semester carried the same number of credits.'),
-      faq('Can I work out my cumulative GPA without a transcript?', 'Yes, if you know your previous cumulative GPA and credits plus this semester’s GPA and credits — those four numbers are all the formula needs. A transcript only matters for confirming the credits your school counts as GPA-bearing, since pass/fail, withdrawn and some transfer credits may be excluded.'),
+      faq('What is an overall GPA?', 'Overall GPA is another name for cumulative GPA: every term combined, weighted by credits. It is not the.'),
+      faq('Can I work out my cumulative GPA without a transcript?', 'Yes, if you know your previous cumulative GPA and credits plus this semester’s GPA and credits — those four numbers are all the formula needs. A.'),
     ],
   };
 }
@@ -385,7 +385,7 @@ function cumulativeExtras(): SeoExtra {
 function semesterExtras(): SeoExtra {
   return {
     faqs: [
-      faq('If I get a 4.0 this semester, what will my cumulative GPA be?', 'It depends on the record behind it. A 4.0 over 15 credits lifts a 3.20 cumulative on 60 credits to 3.36: (192 + 60) ÷ 75. The same perfect term moves a first-year record far more than a final-year one, because the new credits are a larger share of the total.'),
+      faq('If I get a 4.0 this semester, what will my cumulative GPA be?', 'It depends on the record behind it. A 4.0 over 15 credits lifts a 3.20 cumulative on 60 credits to 3.36: (192 + 60) ÷ 75. The same perfect term moves.'),
     ],
   };
 }
@@ -397,19 +397,19 @@ function collegeExtras(): SeoExtra {
       {
         heading: 'What counts and what does not on a university transcript',
         paragraphs: [
-          'University transcripts hold a few entries that behave differently from ordinary letter grades. Pass/fail courses usually earn credit without touching the average, a withdrawal (W) is normally ignored, and an incomplete (I) stays out until the instructor posts a final mark. Transfer credits often arrive without grade points at all, so the GPA a student sees on a new campus may start from zero even with a full year of credit.',
+          'University transcripts hold a few entries that behave differently from ordinary letter grades. Pass/fail courses usually earn credit without touching.',
           `Credit hours do the heavy lifting. A 4-credit lecture graded A- (3.7) and a 1-credit lab graded A (4.0) combine as (4 × 3.7 + 1 × 4.0) ÷ 5 = ${f2(lab)}, not the plain mean of 3.85. The bigger course pulls the result toward its own grade — the same credit weighting the [semester GPA calculator](/semester-gpa-calculator/) applies to one term.`,
         ],
       },
       {
         heading: 'Honors cutoffs and academic standing',
         paragraphs: [
-          'Dean’s list, Latin honors and academic probation lines are set by each institution, and they differ enough that no single cutoff is safe to plan around. Check your catalog or student handbook for the exact GPA each distinction requires, then use the [cumulative GPA calculator](/cumulative-gpa-calculator/) to see how far your current record sits from that line.',
+          'Dean’s list, Latin honors and academic probation lines are set by each institution, and they differ enough that no single cutoff is safe to plan.',
         ],
       },
     ],
     faqs: [
-      faq('How do I calculate a GPA for one college course?', 'One course has a percentage and a letter, not a GPA. The weighted grade calculator finds that course grade from its categories, and the letter then supplies the grade points this page averages across courses.'),
+      faq('How do I calculate a GPA for one college course?', 'One course has a percentage and a letter, not a GPA. The weighted grade calculator finds that course grade.'),
     ],
   };
 }
@@ -417,8 +417,8 @@ function collegeExtras(): SeoExtra {
 function highSchoolExtras(): SeoExtra {
   return {
     faqs: [
-      faq('Does the calculator handle honors and AP classes?', 'Yes. Set each course to regular, honors or AP level and the bonus you enter for that level is added before averaging. Many districts use +0.5 for honors and +1.0 for AP, but your school’s own table is the one to follow.'),
-      faq('How are credits treated for high school courses?', 'Each course’s grade points are multiplied by its credit value, then divided by total credits. Most high schools count every full-year class as one credit, so the credit step often changes nothing; half-credit semester courses should be entered at 0.5.'),
+      faq('Does the calculator handle honors and AP classes?', 'Yes. Set each course to regular, honors or AP level and the bonus you enter for that level is added before.'),
+      faq('How are credits treated for high school courses?', 'Each course’s grade points are multiplied by its credit value, then divided by total credits. Most high schools count every full-year class as one.'),
     ],
   };
 }

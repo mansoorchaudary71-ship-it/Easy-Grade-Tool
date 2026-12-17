@@ -83,7 +83,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Add more scores if the grade has parts',
-        text: 'If the grade comes from several pieces of work, enter each one. For a course split into weighted categories, use the category grade calculator; for one final exam, use the final exam grade calculator.',
+        text: 'If the grade comes from several pieces of work, enter each one. For a course split into weighted categories.',
       },
       {
         name: 'Print or save the result',
@@ -103,7 +103,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Turn each letter into grade points',
-        text: 'Use the 4.0 scale: A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps (A- = 3.7, B+ = 3.3). If your school counts A+ as 4.3 (a few use 4.33), set that in the calculator.',
+        text: 'Use the 4.0 scale: A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps (A- = 3.7, B+ = 3.3)..',
       },
       {
         name: 'Multiply grade points by credit hours',
@@ -117,7 +117,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Project the cumulative figure',
-        text: 'Add your previous GPA and credits to see the cumulative result. Try different grades for the next term to project where your overall GPA lands — the calculator shows the combined figure live, before grades post.',
+        text: 'Add your previous GPA and credits to see the cumulative result. Try different grades for the next term to.',
       },
     ],
   },
@@ -197,7 +197,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Test the semester GPA you need',
-        text: 'Try a higher semester GPA to see what it does to the cumulative figure. If the semester GPA needed for a target is above 4.0, the target cannot be reached in one semester.',
+        text: 'Try a higher semester GPA to see what it does to the cumulative figure. If the semester GPA needed for a.',
       },
     ],
   },
@@ -290,7 +290,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Sort the three verdicts',
-        text: 'Secured means the target holds even with 0% on the final. Possible means the required score is between 0% and 100%. Impossible means the required score is above 100% — no final score reaches that target.',
+        text: 'Secured means the target holds even with 0% on the final. Possible means the required score is between 0% and.',
       },
       {
         name: 'Rank revision time by the gap',
@@ -319,7 +319,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Read the grade and letter for each scenario',
-        text: 'Check the 100% row first: if even a perfect score does not reach your target, the target is out of reach on graded work alone and the honest goal is the highest grade the table shows.',
+        text: 'Check the 100% row first: if even a perfect score does not reach your target, the target is out of reach on.',
       },
     ],
   },
@@ -419,7 +419,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Read the verdict',
-        text: 'Secured means the target holds even with 0 on the next assessment. Possible means the required score is between 0% and 100%. Impossible means it is above 100% — the calculator shows the highest grade a perfect score can reach instead.',
+        text: 'Secured means the target holds even with 0 on the next assessment. Possible means the required score is.',
       },
     ],
   },
@@ -469,7 +469,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Re-target or add credits if it is impossible',
-        text: 'A required average above your scale ceiling cannot be met. Lower the target to the highest reachable GPA shown, or spread the plan over more planned credits and solve again.',
+        text: 'A required average above your scale ceiling cannot be met. Lower the target to the highest reachable GPA.',
       },
     ],
   },
@@ -553,7 +553,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Find the final exam weight in your syllabus',
-        text: 'Write the weight as a decimal: a 25% final is 0.25. If your class uses points, divide the exam points by the course total — a 100-point exam in a 600-point course is 0.167.',
+        text: 'Write the weight as a decimal: a 25% final is 0.25. If your class uses points, divide the exam points by the.',
       },
       {
         name: 'Choose your target course grade',
@@ -561,7 +561,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Apply the formula',
-        text: 'Required score = (target − current × (1 − weight)) ÷ weight. With 84%, a 25% final and an 80% target: (80 − 84 × 0.75) ÷ 0.25 = 68%. If the answer is above 100% the target is out of reach; if it is zero or below, the target is already secured.',
+        text: 'Required score = (target − current × (1 − weight)) ÷ weight. With 84%, a 25% final and an 80% target: (80 − 84 × 0.75) ÷ 0.25 = 68%. If the answer is.',
       },
     ],
   },
@@ -609,7 +609,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Check how many more you can miss',
-        text: 'The most misses that still keep a grade is the largest whole number of misses at or above that grade’s cutoff. On a 20-question quiz you can miss at most 2 for an A and 4 for a B.',
+        text: 'The most misses that still keep a grade is the largest whole number of misses at or above that grade’s.',
       },
     ],
   },
@@ -761,7 +761,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
   '/cgpa-to-percentage/hec-pakistan': {
     name: 'How to Convert CGPA to Percentage for Pakistan (HEC)',
     description:
-      'Convert a CGPA to a percentage for Pakistan with the HEC band table: enter the CGPA, read the official band percentage and the linear estimate, and use the band number for official forms.',
+      'Convert a CGPA to a percentage for Pakistan with the HEC band table: enter the CGPA, read the official band.',
     totalTime: 'PT1M',
     steps: [
       {

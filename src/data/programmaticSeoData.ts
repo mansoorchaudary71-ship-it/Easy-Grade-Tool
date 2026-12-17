@@ -81,9 +81,9 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
     targetAudience: 'college',
     badge: 'Final Exam Target Solver',
     summary:
-      'Enter your current grade, the final exam weight and your target course grade to get the minimum exam score that reaches it — or a plain verdict when the target is already secured or out of reach.',
+      'Enter your current grade, the final exam weight and your target course grade to get the minimum exam score.',
     intentContext:
-      'This page solves one class backwards: from a target course grade to the one exam score that reaches it. Required score = (target − current grade × (1 − exam weight)) ÷ exam weight. At 84% with a final worth 25%, an 80% course grade needs 68% on the exam, a 90% A would need 108% and is out of reach, and a 60% pass mark is already secured. For several classes at once use the [final grade planner](/final-grade-planner/); to test guessed scores instead of solving for a target, use the [what-if grade calculator](/what-if-grade-calculator/). See also [how final exams affect your grade](/blog/how-final-exams-affect-your-grade/) for weight and possible swing, and [when to curve grades](/blog/when-to-curve-grades/) for the fairness checks.',
+      'This page solves one class backwards: from a target course grade to the one exam score that reaches it. Required score = (target − current grade × (1.',
     mode: 'weighted',
     scale: 'standard',
     courseName: 'Final Exam Preparation',
@@ -93,7 +93,7 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
     workedExample: {
       title: 'Step-by-Step Worked Final Exam Calculation Example',
       scenario:
-        'A student currently holds an 84.0% (B) in Organic Chemistry based on 75% of completed semester coursework. The upcoming cumulative final exam counts for the remaining 25% of the total course grade. The student evaluates three targets: aiming for an A (90.0%), reaching an achievable B+ (86.0%), and securing a minimum B (80.0%).',
+        'A student currently holds an 84.0% (B) in Organic Chemistry based on 75% of completed semester coursework. The upcoming cumulative final exam counts.',
       inputs: [
         { label: 'Current Grade', value: '84.0%' },
         { label: 'Completed Coursework Weight', value: '75% (0.75)' },
@@ -115,14 +115,14 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
           formula: 'Max Possible Grade = Banked Points + (100% on Final × Final Exam Weight)',
           math: '63.0 + (100 × 0.25) = 63.0 + 25.0 = 88.0%',
           explanation:
-            'Even with a flawless 100% score on the final exam, the highest grade mathematically achievable is 88.0% (B+). An overall A (90.0%) is not mathematically possible without instructor curves or extra credit.',
+            'Even with a flawless 100% score on the final exam, the highest grade mathematically achievable is 88.0% (B+)..',
         },
         {
           step: 'Step 3: Solve for the required exam percentage across targets',
           formula: 'Required Score = (Target Grade - Banked Points) ÷ Final Exam Weight',
           math: 'For A (90%): (90.0 - 63.0) ÷ 0.25 = 108.0% | For B+ (86%): (86.0 - 63.0) ÷ 0.25 = 92.0% | For B (80%): (80.0 - 63.0) ÷ 0.25 = 68.0%',
           explanation:
-            'For an A (90.0%), you would need 108.0%, which is impossible; the highest grade you can reach is 88.0%. However, an 86.0% (B+) is realistic and requires 92.0% on the final exam, while locking in an 80.0% (B) requires only 68.0%.',
+            'For an A (90.0%), you would need 108.0%, which is impossible; the highest grade you can reach is 88.0%..',
         },
       ],
       outcomes: [
@@ -174,7 +174,7 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
           formula: 'Required Exam Score = Points Needed ÷ Exam Points',
           math: '68 ÷ 100 = 68.0%',
           explanation:
-            '68 points on a 100-point exam is 68%. The same answer comes from the percentage formula: the current grade is 412 ÷ 500 = 82.4%, the exam weight is 100 ÷ 600 = 16.7%, and (80 − 82.4 × 0.833) ÷ 0.167 = 68.0%.',
+            '68 points on a 100-point exam is 68%. The same answer comes from the percentage formula: the current grade is.',
         },
       ],
       outcomes: [
@@ -218,13 +218,13 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
       },
     ],
     roundingPolicy:
-      'The solver works from your exact numbers and shows the required score to one decimal place, using ordinary rounding (67.94% shows as 67.9%). It does not round the answer up, so treat the shown figure as a minimum: a required 67.9% means 67.9% or higher, and aiming one point above it covers the rounding. A required score above 100% is flagged as out of reach, and a required score at or below 0% is flagged as already secured — the tool never hides either case behind a rounded number.',
+      'The solver works from your exact numbers and shows the required score to one decimal place, using ordinary rounding (67.94% shows as 67.9%). It does.',
     audienceComparison: {
       heading: 'Who This Calculator Is For vs. General Grade Calculator',
       whoItIsFor:
         'Students entering finals week who know their current course grade and need a realistic study target for one upcoming exam.',
       howItDiffers:
-        'A general grade calculator averages homework, quizzes and midterm grades forward to give your present score. This calculator works backwards from a target to answer one question: "What minimum score do I need on the final?" For every class at once, use the final grade planner; for guessed scores, use the what-if grade calculator.',
+        'A general grade calculator averages homework, quizzes and midterm grades forward to give your present score. This calculator works backwards from a.',
       parentLinkText: 'Weighted Course Grade Calculator',
       parentLinkPath: '/grade-calculator/',
     },
@@ -234,42 +234,42 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
         category: 'final-exam',
         question: 'What do I need to get on my final if I have 84% and the exam is worth 25%?',
         answer:
-          'With 84% on the 75% already graded, the course so far contributes 63.0 points. A final of 68% reaches an 80% B, a final of 100% tops out at 88%, and a 90% A is out of reach because it would need 108%. A final of 0% would leave 63.0%.',
+          'With 84% on the 75% already graded, the course so far contributes 63.0 points. A final of 68% reaches an 80%.',
       },
       {
         id: 'faq-final-fail',
         category: 'final-exam',
         question: 'If I have a 95 in a class and fail the final, what happens to my grade?',
         answer:
-          'It depends on the exam weight. With a final worth 20% and a failing 50 on it, a 95 becomes 0.80 × 95 + 0.20 × 50 = 86%. With a final worth 30% the same 50 gives 81.5%. Even a zero on a 20% final leaves 76%.',
+          'It depends on the exam weight. With a final worth 20% and a failing 50 on it, a 95 becomes 0.80 × 95 + 0.20 ×.',
       },
       {
         id: 'faq-final-what-did-i-get',
         category: 'final-exam',
         question: 'What did I get on my final if only the course grade was posted?',
         answer:
-          'Reverse the formula: exam score = (course grade − current grade × (1 − weight)) ÷ weight. A posted 82% with an 80% grade before a 25% final gives (82 − 60) ÷ 0.25 = 88% on the exam.',
+          'Reverse the formula: exam score = (course grade − current grade × (1 − weight)) ÷ weight. A posted 82% with.',
       },
       {
         id: 'faq-final-how-much-worth',
         category: 'final-exam',
         question: 'How much are final exams worth in a typical course?',
         answer:
-          'Many syllabi give the final between 10% and 30% of the course, though some courses use 40% or more and others skip an exam entirely. The syllabus lists the exact figure, and the calculator takes it as the weight.',
+          'Many syllabi give the final between 10% and 30% of the course, though some courses use 40% or more and others.',
       },
       {
         id: 'faq-final-min-grade-pass',
         category: 'final-exam',
         question: 'What is the minimum grade to pass a course?',
         answer:
-          'Many schools pass at 60% (a D), many programs require 70% (a C) for major courses, and graduate programs often set 80%. Use that number as the target and the calculator shows the exam score needed.',
+          'Many schools pass at 60% (a D), many programs require 70% (a C) for major courses, and graduate programs.',
       },
       {
         id: 'faq-final-over-100',
         category: 'final-exam',
         question: 'What does it mean if my required final exam score is over 100%?',
         answer:
-          'A required score above 100% means your target cannot be reached with ordinary exam points. You would need extra credit, a curve from your instructor, or a more realistic target such as the next letter down.',
+          'A required score above 100% means your target cannot be reached with ordinary exam points. You would need.',
       },
       {
         id: 'faq-final-negative-score',
@@ -283,14 +283,14 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
         category: 'final-exam',
         question: 'How do dropped quiz or exam scores affect my final exam calculation?',
         answer:
-          'Recalculate your current percentage after removing the dropped score, then enter that figure here. Dropping a low score raises your standing, which lowers the mark you need on exam day.',
+          'Recalculate your current percentage after removing the dropped score, then enter that figure here. Dropping a.',
       },
       {
         id: 'faq-final-find-weight',
         category: 'final-exam',
         question: 'How do I find how much my final exam is worth?',
         answer:
-          'Check the grading breakdown in your syllabus. If it lists percentages, use the number beside the exam. If your class adds up raw points, divide the exam’s points by the course total: a 200-point exam in a 1,000-point course is worth 20%.',
+          'Check the grading breakdown in your syllabus. If it lists percentages, use the number beside the exam. If.',
       },
       {
         id: 'faq-final-keep-b',
@@ -304,28 +304,28 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
         category: 'final-exam',
         question: 'If my final is worth 20 percent, what score do I need for an A?',
         answer:
-          'With the exam worth 20%, the rest of the course counts for 80%, so the score you need is (90 − current × 0.8) ÷ 0.2 for a 90% A. Holding 95% needs 70% on the exam, holding 90% needs 90%, holding 85% needs 110% (not possible without extra credit) and holding 80% needs 130%.',
+          'With the exam worth 20%, the rest of the course counts for 80%, so the score you need is (90 − current × 0.8) ÷ 0.2 for a 90% A. Holding 95% needs.',
       },
       {
         id: 'faq-final-heavier-weight',
         category: 'final-exam',
         question: 'How does a heavier final exam weight change the score I need?',
         answer:
-          'A heavier exam means less is banked, so it matters more. With a 78% average on the 60% of the course already marked, a 40% weighting and an 80% target, you bank 46.8 points and need (80 − 46.8) ÷ 0.40 = 83%.',
+          'A heavier exam means less is banked, so it matters more. With a 78% average on the 60% of the course already.',
       },
       {
         id: 'faq-final-how-much-change',
         category: 'final-exam',
         question: 'How much can the final change my grade?',
         answer:
-          'By at most the exam weight, in percentage points. Every point on the final moves the course grade by the exam weight as a decimal, so on a 25% final a 20-point swing on the exam moves the course grade by 5 points. With 84% banked on 75% of the course, the final can move the result across a 25-point range, from 63.0% with a zero to 88.0% with a perfect paper.',
+          'By at most the exam weight, in percentage points. Every point on the final moves the course grade by the exam weight as a decimal, so on a 25% final.',
       },
       {
         id: 'faq-final-worth-40',
         category: 'final-exam',
         question: 'What do I need on my final if it is worth 40% of my grade?',
         answer:
-          'Bank 60% of your current grade first, then divide what is left by 0.40. With 84% and a 40% final you bank 50.4 points: an A (90%) needs (90 − 50.4) ÷ 0.40 = 99%, a B (80%) needs 74%, and a C (70%) needs 49%.',
+          'Bank 60% of your current grade first, then divide what is left by 0.40. With 84% and a 40% final you bank.',
       },
     ],
     searchVolumeTier: 'high',

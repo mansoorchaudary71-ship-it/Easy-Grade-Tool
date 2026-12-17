@@ -53,12 +53,12 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       p(
         'A ',
         ['weighted grade calculator', true],
-        ' builds one course grade from categories that count for different shares of the total. Enter each category average with its syllabus weight — homework, quizzes, tests, a final — and you get the course percentage and letter grade. Use it when the syllabus lists weights; for one test, use the test grade calculator instead.',
+        ' builds one course grade from categories that count for different shares of the total. Enter each category average with its syllabus weight —.',
       ),
 
       h2('How a weighted course grade is calculated'),
       p(
-        'Multiply each category average by its weight, add the products, then divide by the total weight you entered: course grade = (score × weight + score × weight + …) ÷ total weight. A category weighted 50% moves the result five times as much as one weighted 10%, however many assignments each contains.',
+        'Multiply each category average by its weight, add the products, then divide by the total weight you entered: course grade = (score × weight + score ×.',
       ),
       ol(
         'Copy the categories and weights from the syllabus grading section, exactly as printed.',
@@ -73,15 +73,15 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
 
       h2('Work still to come: omit it, do not zero it'),
       p(
-        'Mid-term, some categories have no scores yet. Leave those rows out and the calculator divides by the weights entered so far, giving your standing on graded work. Entering 0% for a final you have not taken treats it as failed and understates the grade badly. The same rule applies inside a category: an excused assignment is removed, a missing one that earned a zero stays in.',
+        'Mid-term, some categories have no scores yet. Leave those rows out and the calculator divides by the weights entered so far, giving your standing on.',
       ),
       p(
-        'Weights do not have to total 100. Weights of 20, 30 and 40 give the same result as 22.2, 33.3 and 44.4 because only the ratios matter. If your entered weights total far from the syllabus total, though, a category is probably missing — check before trusting the letter.',
+        'Weights do not have to total 100. Weights of 20, 30 and 40 give the same result as 22.2, 33.3 and 44.4 because only the ratios matter. If your.',
       ),
 
       h2('Points grade calculator: weighted mode or points mode?'),
       p(
-        'Check the syllabus wording. Percentages beside categories mean Weighted (%) mode. A course graded by adding every point earned and dividing by every point possible needs Points mode, where a 200-point exam naturally outweighs a 10-point quiz. Mixing the two — weighting categories and also pooling their raw points — double-counts size and gives a number no syllabus would produce. The ',
+        'Check the syllabus wording. Percentages beside categories mean Weighted (%) mode. A course graded by adding every point earned and dividing by every.',
         ['points grade calculator', 'link', '/points-grade-calculator/'],
         ' shows the pooled-points method on its own.',
       ),
@@ -120,7 +120,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       p(
         'A ',
         ['final exam grade calculator', true],
-        ' (also called a final grade calculator) answers the question every student asks in finals week: what score do I need on the last exam to finish the course where I want to? Enter your current standing, the exam’s weight and your target, and the tool solves for the mark required. It suits college and high school classes, whether the course runs on percentages or on points.',
+        ' (also called a final grade calculator) answers the question every student asks in finals week: what score do I need on the last exam to finish the.',
       ),
 
       h2('How Do I Calculate What I Need on My Final?'),
@@ -145,17 +145,17 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       h3('What score do I need to pass?'),
       p(
-        'Take a student with a 72% average and an exam worth 30%. To finish at 60%, the coursework banks 72 × 0.70 = 50.4 points, and (60 − 50.4) ÷ 0.30 = 32%. A 32% on the exam is enough to pass. If the program requires 70%, the same student needs (70 − 50.4) ÷ 0.30 = 65.3%.',
+        'Take a student with a 72% average and an exam worth 30%. To finish at 60%, the coursework banks 72 × 0.70 = 50.4 points, and (60 − 50.4) ÷ 0.30 =.',
       ),
       h3('Grade needed on final for an A, B or C'),
       p(
-        'Using the same 84% standing and 25% weighting as the example above, a B (80%) needs 68% on the exam and a B+ (86%) needs 92%. An A (90%) would need 108%, which is impossible without extra credit or a curve, so compare every answer with 100% before you plan around it.',
+        'Using the same 84% standing and 25% weighting as the example above, a B (80%) needs 68% on the exam and a B+ (86%) needs 92%. An A (90%) would need.',
       ),
 
       h2('Final Exam Grade Calculator by Points'),
       h3('How do I find the final exam grade I need when my class uses points?'),
       p(
-        'You can skip percentages and work in points. Multiply your target percentage by the total points in the course, then subtract the points you have already earned. A student with 412 of 500 points, a 100-point exam and an 80% target needs 0.80 × 600 − 412 = 68 points, which is ',
+        'You can skip percentages and work in points. Multiply your target percentage by the total points in the course, then subtract the points you have.',
         ['68 out of 100', true],
         '. To use the calculator instead, enter the current percentage (82.4%) and the exam’s share of the total points (100 ÷ 600, or 16.7%).',
       ),
@@ -163,38 +163,38 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       h2('Final Exam Grade Calculator for College and High School'),
       h3('How do I include a midterm and other graded work?'),
       p(
-        'Everything marked before the exam belongs in your current percentage. Homework worth 20% at 90% and a midterm worth 30% at 70% bank 18 + 21 = 39 points out of the 50 that are graded, so you stand at 78%. With the exam covering the other 50% and a goal of 80%, it must earn (80 − 39) ÷ 0.50 = 82%. Not sure where you stand? The weighted grade calculator finds it.',
+        'Everything marked before the exam belongs in your current percentage. Homework worth 20% at 90% and a midterm worth 30% at 70% bank 18 + 21 = 39.',
       ),
       h3('What if the year has quarters, or the final has two parts?'),
       p(
-        'For two quarters worth 40% each and an exam worth 20%, quarter results of 85% and 78% give a running total of 81.5%. Reaching 80% then takes (80 − 81.5 × 0.80) ÷ 0.20 = 74% on the exam. When a high school exam is split into a written paper and a culminating task, add the two weights and treat them as one block; the answer is the average you need across both parts.',
+        'For two quarters worth 40% each and an exam worth 20%, quarter results of 85% and 78% give a running total of 81.5%. Reaching 80% then takes (80 −.',
       ),
       h3('What is the lowest final exam score that still earns a C?'),
       p(
-        'Choose the lowest C on your scale as the target. With a 76% standing and a 20% exam, the work so far banks 60.8 points, and (70 − 60.8) ÷ 0.20 = 46%. The same method gives the minimum for any letter: change the target and read the new score.',
+        'Choose the lowest C on your scale as the target. With a 76% standing and a 20% exam, the work so far banks 60.8 points, and (70 − 60.8) ÷ 0.20 = 46%..',
       ),
 
       h2('Dropped, Replaced or Missing Final Exams'),
       h3('How does a final exam that replaces my lowest test work?'),
       p(
-        'The exam score takes the place of your lowest test, so your course total rises by the gap between the two scores multiplied by that test’s weight. If each test is worth 10%, the lowest was 60% and the replacement earns 85%, you gain 0.10 × 25 = 2.5 points. To plan it, enter your tests in the weighted grade calculator and swap in a hypothetical score for the low one.',
+        'The exam score takes the place of your lowest test, so your course total rises by the gap between the two scores multiplied by that test’s weight. If.',
       ),
       h3('How do I calculate a semester grade without a final exam?'),
       p(
-        'Without an exam, your semester result is simply the weighted average of everything marked, so there is nothing to solve for; the weighted grade calculator handles that case. If a dropped score changes your standing, recalculate before using this page.',
+        'Without an exam, your semester result is simply the weighted average of everything marked, so there is nothing to solve for; the weighted grade.',
       ),
       h3('What if my instructor curves the final?'),
       p(
-        'Compare the required score with your expected score after the curve. A raw 70% with a 5-point curve counts as 75%, so aim for the raw score that, with the curve added, reaches the number the calculator shows. The grade curve calculator compares four common curving methods.',
+        'Compare the required score with your expected score after the curve. A raw 70% with a 5-point curve counts as 75%, so aim for the raw score that.',
       ),
 
       h2('How Much Does the Final Exam Affect My Grade?'),
       p(
-        'Every point on the exam moves your course total by the exam’s weight. On a 25% weighting, ten extra points add 2.5 to the course percentage, and on a 40% weighting they add 4. Once you know the percentage, the GPA calculator turns the letter into grade points for your semester or cumulative GPA.',
+        'Every point on the exam moves your course total by the exam’s weight. On a 25% weighting, ten extra points add 2.5 to the course percentage, and on a.',
       ),
       h3('Final exam grade formula for Excel or Google Sheets'),
       p(
-        'Put your current percentage in A1, the target in B1 and the exam weight as a decimal in C1, then use =(B1-A1*(1-C1))/C1. The inputs 84, 80 and 0.25 return 68. A negative result means the target is already secured, and a result above 100 means it is out of reach without extra credit.',
+        'Put your current percentage in A1, the target in B1 and the exam weight as a decimal in C1, then use =(B1-A1*(1-C1))/C1. The inputs 84, 80 and 0.25.',
       ),
 
       h2('How to Read the Final Exam Score Needed'),
@@ -206,7 +206,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
 
       h2('Final Grade Calculator vs. Weighted Grade Calculator'),
       p(
-        'A weighted grade calculator tells you where you stand now by combining every graded category. A final exam grade calculator tells you what the last assessment must deliver. Use both: find your current weighted average first, then feed it into this page.',
+        'A weighted grade calculator tells you where you stand now by combining every graded category. A final exam grade calculator tells you what the last.',
       ),
 
       h2('Turn the Number into a Study Plan'),
@@ -219,12 +219,12 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
 
       h2('Common Mistakes When Solving for a Final Score'),
       p(
-        'Enter the grade before the final, not a gradebook average that already counts the ungraded final as a zero. That placeholder zero pulls the current grade down and inflates the required score. If your gradebook includes one, rebuild the current grade from the graded categories with the ',
+        'Enter the grade before the final, not a gradebook average that already counts the ungraded final as a zero. That placeholder zero pulls the current.',
         ['weighted grade calculator', 'link', '/grade-calculator/'],
         ' first.',
       ),
       p(
-        'Use the exam weight from your own syllabus, and convert points before entering them: a 100-point final in a 600-point course is a 16.7% weight, not 100. Aiming for the target percentage on the exam itself is the other classic slip — at 84% with a 25% final, scoring 80% on the exam finishes the course at 83%, because the required score for an 80% course grade is 68%, not 80%.',
+        'Use the exam weight from your own syllabus, and convert points before entering them: a 100-point final in a 600-point course is a 16.7% weight, not.',
       ),
       h2('Which Planning Tool Fits Your Question?'),
       ul(
@@ -255,12 +255,12 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       p(
         'A ',
         ['test grade calculator', true],
-        ' turns a raw score into a percentage and a letter grade in one step. Enter what you earned and what the test was worth, add any extra credit, bonus marks or a late penalty, and see how your result compares with each cutoff. It is free, works for school and college tests and quizzes, and shows how far you were from the next letter up.',
+        ' turns a raw score into a percentage and a letter grade in one step. Enter what you earned and what the test was worth, add any extra credit, bonus.',
       ),
 
       h2('How to Calculate Test Percentage'),
       p(
-        'Every test percentage uses one formula: points earned ÷ points possible × 100. The sections below show how it works in the situations students and teachers meet most often.',
+        'Every test percentage uses one formula: points earned ÷ points possible × 100. The sections below show how it.',
       ),
       h3('How to calculate grade percentage'),
       p(
@@ -284,17 +284,17 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       h3('What percentage is X out of Y questions?'),
       p(
-        'Replace X with the questions you got right and Y with the total number of questions: percentage = X ÷ Y × 100. For example, 18 out of 24 questions is 75%, and 47 out of 60 questions is 78.3%.',
+        'Replace X with the questions you got right and Y with the total number of questions: percentage = X ÷ Y ×.',
       ),
       h3('Wrong answers to percentage'),
       p(
-        'If you only know how many questions you missed, subtract them first: (total − wrong) ÷ total × 100. Missing 4 questions on a 25-question test gives 21 ÷ 25 = 84%. Each question on a 25-question test is worth 4 percentage points, so every extra miss costs 4%.',
+        'If you only know how many questions you missed, subtract them first: (total − wrong) ÷ total × 100. Missing 4 questions on a 25-question test gives.',
       ),
 
       h2('Test Grade Calculator Based on Points or Number of Questions'),
       h3('How does a test grade calculator based on points work?'),
       p(
-        'Many tests give questions different values, such as 2-mark multiple choice, 5-mark short answers and a 10-mark essay. Add up everything you earned, then divide by the total available. Scores of 12, 20 and 9 on three sections worth 15, 25 and 10 give 41 out of 50, or 82%. Type the two totals into the calculator and it does the rest.',
+        'Many tests give questions different values, such as 2-mark multiple choice, 5-mark short answers and a 10-mark essay. Add up everything you earned.',
       ),
       h3('Multiple choice test grade calculator: how much is each question worth?'),
       p(
@@ -307,7 +307,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       h3('Test grade calculator with partial credit and half points'),
       p(
-        'Add partial credit to your total as a decimal before you divide. A paper with 38.5 out of 50 is 77%. The earned box accepts decimals such as 7.5, so half and quarter marks need no rounding.',
+        'Add partial credit to your total as a decimal before you divide. A paper with 38.5 out of 50 is 77%. The.',
       ),
 
       h2('Using the Test Score Percentage Calculator'),
@@ -321,7 +321,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       h2('What Test Grade Do I Need? Points to Pass and Points for Each Letter'),
       h3('What test grade do I need to pass?'),
       p(
-        'Multiply the total available by the pass mark. A 60% pass mark on a 50-point test is 30, a 70% pass mark on a 40-point test is 28, and 60% on a 25-point test is 15. Your syllabus sets the pass mark, so check it before you plan.',
+        'Multiply the total available by the pass mark. A 60% pass mark on a 50-point test is 30, a 70% pass mark on a.',
       ),
       h3('How many points do I need for an A, B, C or D?'),
       p('On a 50-point test with the common 10-point scale, the cutoffs are:'),
@@ -341,7 +341,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
 
       h2('From Test Percentage to Letter Grade'),
       p(
-        'The percentage is math; the letter is policy. On the common 10-point scale 90% and up is an A, 80–89% a B, 70–79% a C, 60–69% a D and anything below 60% an F. On a plus/minus scale the same 88% becomes a B+. Your syllabus decides which scale applies, which is why the calculator lets you switch.',
+        'The percentage is math; the letter is policy. On the common 10-point scale 90% and up is an A, 80–89% a B, 70–79% a C, 60–69% a D and anything below.',
       ),
 
       h2('Test Grade Calculator with Extra Credit, Bonus Points and Penalties'),
@@ -359,47 +359,47 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       h2('What If? How a Test Score Affects Your Overall Grade'),
       h3('What if I get a certain score on my next test?'),
       p(
-        'Type the score you hope for into the earned box and read the percentage and letter, or compare it with the needed-score table to see the lowest result that reaches your target. Because every field updates as you type, you can try several scores in a few seconds.',
+        'Type the score you hope for into the earned box and read the percentage and letter, or compare it with the needed-score table to see the lowest.',
       ),
       h3('How much will one test affect my overall grade?'),
       p(
-        'A test moves your course grade by its weight times the change in your score. If a test counts for 20% of the course, a 90% instead of a 70% adds 0.20 × 20 = 4 percentage points to the course grade. This calculator grades one test, so enter the test as an assessment in the weighted grade calculator to see the effect on the whole course.',
+        'A test moves your course grade by its weight times the change in your score. If a test counts for 20% of the course, a 90% instead of a 70% adds 0.20.',
       ),
       h3('Dropping the lowest test or replacing it with the final exam'),
       p(
-        'Work out each test percentage first. To drop the lowest, remove it and average the others: 72%, 85%, 90% and 88% average 83.75%, but without the 72% they average 87.7%. If the final exam replaces your lowest test, put the final percentage in its place when it is higher. The average grade calculator and the final exam calculator handle the next step.',
+        'Work out each test percentage first. To drop the lowest, remove it and average the others: 72%, 85%, 90% and 88% average 83.75%, but without the 72%.',
       ),
       h3('Weighted test grades: tests versus quizzes'),
       p(
-        'When tests count more than quizzes, average each group, multiply by its weight and add the results. A test average of 84% at 70% weight and a quiz average of 92% at 30% weight give 0.70 × 84 + 0.30 × 92 = 86.4%.',
+        'When tests count more than quizzes, average each group, multiply by its weight and add the results. A test.',
       ),
 
       h2('Test Grade Calculator for Teachers, Students, High School and College'),
       p(
-        'Students use a test grade calculator to check a score before the grade is posted and to see what a retake or extra-credit question would change. Teachers use it to grade one paper at a time, and the Quick Grade chart lists the score for every number of wrong answers when a whole class needs grading from one sheet. The math is the same in high school and college. The scale and any rounding rule come from your syllabus.',
+        'Students use a test grade calculator to check a score before the grade is posted and to see what a retake or extra-credit question would change..',
       ),
       h3('Is this the right calculator for AP, SAT or IELTS scores?'),
       p(
-        'No. Those exams are scored with official conversion tables, not with a simple earned-over-possible percentage. This page is for classroom tests, quizzes and exams marked in points. To see how a single test fits into the semester, use the weighted grade calculator, and use the final exam calculator to plan the last big score.',
+        'No. Those exams are scored with official conversion tables, not with a simple earned-over-possible percentage. This page is for classroom tests.',
       ),
 
       h2('Partial Credit, Dropped Questions and Changing Denominators'),
       p(
-        'A test denominator is not sacred. If a question is dropped after marking because it was ambiguous, the fair calculation removes both its points from the total and any marks students earned on it, unless the teacher announces a different remedy such as awarding everyone full credit. Those remedies produce different percentages: removing a 4-point item from a 50-point test makes the denominator 46, while awarding full credit keeps 50 and adds points to every numerator.',
+        'A test denominator is not sacred. If a question is dropped after marking because it was ambiguous, the fair calculation removes both its points from.',
       ),
       p(
-        'Partial credit works the opposite way: the denominator stays fixed while rubric points accumulate inside it. A constructed-response item worth 6 points might award 2 for method, 2 for evidence and 2 for the conclusion. Enter the awarded total, not the number of questions touched. When a score looks impossible, reconcile three figures separately: points earned, points possible after any dropped items, and bonus points added outside the denominator.',
+        'Partial credit works the opposite way: the denominator stays fixed while rubric points accumulate inside it. A constructed-response item worth 6.',
       ),
       h2('Why Two Tests With the Same Percentage Are Not Equal Evidence'),
       p(
-        'Eighteen out of 20 and 90 out of 100 both equal 90%, but they do not carry the same information. On the shorter test, one question is worth five percentage points, so a single careless error can move the letter. On the longer test, one question is worth one point and the result is less sensitive to a single item. The percentage calculation is identical; the measurement precision is not.',
+        'Eighteen out of 20 and 90 out of 100 both equal 90%, but they do not carry the same information. On the shorter test, one question is worth five.',
       ),
       p(
-        'That distinction matters when a teacher drops a lowest quiz or averages several assessments. A short quiz can swing wildly from week to week without proving that understanding changed by the same amount. Before reacting to one percentage, check the denominator and the weight of the assessment in the course grade.',
+        'That distinction matters when a teacher drops a lowest quiz or averages several assessments. A short quiz can swing wildly from week to week without.',
       ),
       h2('Common test-grading mistakes'),
       p(
-        'Dividing by the questions attempted instead of the questions set inflates the score: 40 correct out of 45 attempted on a 50-question test is 80%, not 88.9%, unless the unattempted questions were excused. Adding bonus points to both the earned and possible totals is the second slip — bonus normally raises only the earned side, which is how a score can pass 100%.',
+        'Dividing by the questions attempted instead of the questions set inflates the score: 40 correct out of 45 attempted on a 50-question test is 80%, not.',
       ),
       p(
         'For a short quiz graded by misses, use the ',
@@ -424,37 +424,37 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       p(
         'A ',
         ['grade curve calculator', true],
-        ' adjusts raw test scores with a rule applied to every student, then shows the before-and-after scores, the class mean and median, and the letter grade each student ends up with. It helps teachers choose a fair curve and helps students estimate what a curve might do. This free online tool curves five ways and works for any maximum score.',
+        ' adjusts raw test scores with a rule applied to every student, then shows the before-and-after scores, the class mean and median, and the letter.',
       ),
 
       h2('What Is a Grade Curve?'),
       p(
-        'Curving means changing raw scores with one consistent rule, usually because a test turned out harder than intended or a question was unclear. It is an instructor decision, not something a student can claim.',
+        'Curving means changing raw scores with one consistent rule, usually because a test turned out harder than.',
       ),
       h3('Curve vs. bell curve'),
       p(
-        'Four of the methods below move every score by a fixed rule, so the order of students and the gaps between them stay recognizable, and none of them can lower a score. The fifth, the bell curve, rescales the class onto a target average and spread using each score’s distance from the class mean, which can leave a score lower than the raw one. The results table always shows both numbers, so nothing changes silently.',
+        'Four of the methods below move every score by a fixed rule, so the order of students and the gaps between them stay recognizable, and none of them.',
       ),
 
       h2('How to Curve Grades: The Five Methods'),
       h3('How do you grade on a curve with flat points?'),
-      p('Add the same number of points to everyone: curved score = raw score + k. A +5 curve turns a 70 into a 75 and keeps every gap between students the same, which makes it a linear grade curve.'),
+      p('Add the same number of points to everyone: curved score = raw score + k. A +5 curve turns a 70 into a 75 and.'),
       h3('How do you curve a test so the top score is 100?'),
-      p('Add the difference between the maximum score and the highest raw score: curved score = raw score + (maximum − highest score). If the best score was 85 out of 100, everyone gains 15 points.'),
+      p('Add the difference between the maximum score and the highest raw score: curved score = raw score + (maximum −.'),
       h3('What is a square root grade curve?'),
-      p('For a 100-point test, curved score = 10 × √raw score. A 64 becomes 80 and a 36 becomes 60, so low scores gain the most and the spread of the class narrows. A cube-root curve works the same way with a stronger lift, but this calculator offers the square root.'),
+      p('For a 100-point test, curved score = 10 × √raw score. A 64 becomes 80 and a 36 becomes 60, so low scores gain the most and the spread of the class.'),
       h3('What is a cube-root grade curve?'),
-      p('The cube-root curve is the square-root curve with a stronger lift: curved score = 100 × the cube root of (raw score ÷ 100). On a 100-point test a raw 27 becomes 64.6, a raw 64 becomes 86.2 and a raw 8 becomes 43.1. A raw score in the twenties lands in the sixties, while a raw score already in the eighties barely moves, so the ranking stays the same but the gaps between students shrink sharply. Use it only when the test itself was misjudged — an ambiguous question, a topic taught late, a paper set too long. On a fair test it over-rewards low scores and flattens distinctions the grades were meant to keep.'),
+      p('The cube-root curve is the square-root curve with a stronger lift: curved score = 100 × the cube root of (raw score ÷ 100). On a 100-point test a raw.'),
       h3('How does a bell curve work?'),
-      p('Turn each score into a z-score, (score − class mean) ÷ standard deviation, then rebuild it on the distribution you want: new score = target average + target spread × z. The rank order is untouched, but the class is stretched or squeezed onto a normal-looking spread. Choose the Bell curve method above and set the average (75 is a common target) and the spread (10 puts most students between 55 and 95).'),
+      p('Turn each score into a z-score, (score − class mean) ÷ standard deviation, then rebuild it on the distribution you want: new score = target average +.'),
       h3('How do you curve grades using the class average?'),
-      p('Shift every score by the gap between your target mean and the actual mean: curved score = raw score + (target − mean). If the class mean is 64 and the department expects 75, add 11 points to each score, so a 58 becomes 69.'),
+      p('Shift every score by the gap between your target mean and the actual mean: curved score = raw score + (target.'),
 
       h2('Grade Curve Calculator with Mean, Median and Standard Deviation'),
       h3('How do I find the class mean and median?'),
-      p('The mean is the sum of all scores divided by the number of scores, and the median is the middle score once they are sorted. For 55, 62, 70, 78 and 85 both come to 70. The calculator shows the mean and median before and after the curve, so you can see how far each method moves the class.'),
+      p('The mean is the sum of all scores divided by the number of scores, and the median is the middle score once they are sorted. For 55, 62, 70, 78 and 85.'),
       h3('How do I curve grades using the mean and standard deviation?'),
-      p('Convert each score to a z-score, (score − mean) ÷ standard deviation, then rebuild it with the mean and spread you want: new score = target mean + target spread × z. With a class mean of 70 and a standard deviation of 10, an 80 has z = 1, so a target mean of 78 and spread of 8 gives 86. That is exactly what the Bell curve method above does: pick it, set the average and spread, and every score is rebuilt for you.'),
+      p('Convert each score to a z-score, (score − mean) ÷ standard deviation, then rebuild it with the mean and spread you want: new score = target mean +.'),
 
       h2('How to Use the Grade Curve Calculator'),
       ol(
@@ -467,11 +467,11 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
 
       h2('Grade Curve Calculator from Points, for Exams and Final Grades'),
       h3('How do I curve a test that is not out of 100?'),
-      p('Enter the points the test was worth as the maximum score. The square-root curve then becomes maximum × √(raw ÷ maximum), so a 36 on a 50-point test becomes 42.4, and the cap and top-score method use your maximum too.'),
+      p('Enter the points the test was worth as the maximum score. The square-root curve then becomes maximum × √(raw.'),
       h3('Can I curve a final exam or a final grade?'),
-      p('Yes. Paste the final exam scores and apply the curve, then enter the curved scores in the weighted grade calculator to see course grades. Many schools curve single assessments rather than the finished course grade, so check the policy first.'),
+      p('Yes. Paste the final exam scores and apply the curve, then enter the curved scores in the weighted grade calculator to see course grades. Many.'),
       h3('What is my letter grade after the curve?'),
-      p('Every curved score in the results table carries a letter on the A–F or plus/minus scale. A raw 74 with a +8 curve becomes 82, which is a B on the A–F scale and a B- on plus/minus.'),
+      p('Every curved score in the results table carries a letter on the A–F or plus/minus scale. A raw 74 with a +8.'),
 
       h2('Choosing a Fair Curve'),
       ul(
@@ -479,10 +479,10 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
         'Use top score to 100 when the test was harder than intended and nobody reached full marks.',
         'Use the square-root curve when many scores are low and you want to lift the bottom most.',
         'Use the target average when your department expects a particular class mean.',
-        'Use the bell curve when your policy grades on a normal distribution: set the average and spread your department expects, and check the top scores first, because a bell curve can pull them down.',
+        'Use the bell curve when your policy grades on a normal distribution: set the average and spread your.',
       ),
       p(
-        'Capping at the maximum hides what happens at the top: scores of 97 and 99 can both become 100 after a +5 curve. View the uncapped values first, then decide what your gradebook should record.',
+        'Capping at the maximum hides what happens at the top: scores of 97 and 99 can both become 100 after a +5.',
       ),
       p(
         'Deciding whether to curve at all is a separate question from which method to use — see ',
@@ -492,27 +492,27 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
 
       h2('Explaining a Curve to a Class Without Losing Trust'),
       p(
-        'A curve announced with the grades feels like a favour; a curve announced before the test feels like policy. State the method in the syllabus or on the paper itself — “scores will be curved to a class average of 78” — so students hear the rule before they hear their own result.',
+        'A curve announced with the grades feels like a favour; a curve announced before the test feels like policy. State the method in the syllabus or on.',
       ),
       p(
-        'Show the before-and-after table, not just the final letters. When students can see that every score moved by the same rule, and that no one’s rank changed unless the method says so, the argument ends. Keep the raw score visible next to the curved one: hiding the raw score is what makes a fair curve look like grade inflation.',
+        'Show the before-and-after table, not just the final letters. When students can see that every score moved by the same rule, and that no one’s rank.',
       ),
       p(
-        'Never curve down silently. If the method would lower anyone’s score, say so in advance and explain why, or cap the curve at each student’s raw score. A curve that can only help is easy to defend; a curve that quietly takes points away is not.',
+        'Never curve down silently. If the method would lower anyone’s score, say so in advance and explain why, or cap the curve at each student’s raw score..',
       ),
 
       h2('How to Grade on a Curve in Excel or Google Sheets'),
       p(
-        'Put the raw scores in column A. A flat +5 curve capped at 100 is =MIN(100, A2+5), a target average of 78 is =MIN(100, A2+(78-AVERAGE($A$2:$A$30))), and the square-root curve is =10*SQRT(A2). Fill the formula down the column. The calculator does the same sum without setup and adds the mean, median and letters.',
+        'Put the raw scores in column A. A flat +5 curve capped at 100 is =MIN(100, A2+5), a target average of 78 is =MIN(100, A2+(78-AVERAGE($A$2:$A$30))).',
       ),
 
       h2('Curved Grades and the Gradebook'),
       p(
-        'After curving, enter the curved scores in the weighted grade calculator to see course grades, and check the cutoffs behind each letter with the letter grade calculator. Teachers can compare all five curves on the same class before posting grades, and students in high school or college can paste the scores they know to estimate the effect. The official curve is always the instructor’s decision.',
+        'After curving, enter the curved scores in the weighted grade calculator to see course grades, and check the cutoffs behind each letter with the.',
       ),
       h2('Edge cases: small classes, ties at the cap, curving twice'),
       p(
-        'A bell curve on a class of five is mostly noise: one outlier stretches the standard deviation and moves everyone else. Flat points or a target average behave predictably at that size. Capping at 100 creates ties — raw 97 and 99 both become 100 after a flat +5 — so decide whether rank at the top still matters before capping. And curve once, on raw scores: curving an already curved set compounds the lift and no longer matches the announced rule.',
+        'A bell curve on a class of five is mostly noise: one outlier stretches the standard deviation and moves everyone else. Flat points or a target.',
       ),
       p(
         'Before curving, check the class spread with the ',
@@ -545,7 +545,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       h2('Understanding the A–F Grading Scale'),
       h3('How does the A to F grading scale work?'),
       p(
-        'The A to F grading scale sorts percentages into five bands. On the common 10-point scale an A is 90–100%, a B is 80–89%, a C is 70–79%, a D is 60–69% and an F is anything below 60%. Each letter carries GPA points: A = 4.0, B = 3.0, C = 2.0, D = 1.0 and F = 0.0.',
+        'The A to F grading scale sorts percentages into five bands. On the common 10-point scale an A is 90–100%, a B is 80–89%, a C is 70–79%, a D is 60–69%.',
       ),
       h3('Letter grade percentage chart'),
       ul(
@@ -564,7 +564,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       h3('What percentage do you need to get an A?'),
       p(
-        'Most classes need 90%, and some schools require 93%. Check your syllabus: under a 93 cutoff a 91.5% is an A-, not an A, and the rounding rule decides what happens to an 89.5%.',
+        'Most classes need 90%, and some schools require 93%. Check your syllabus: under a 93 cutoff a 91.5% is an A-.',
       ),
       h3('What percentage is a B grade?'),
       p(
@@ -580,11 +580,11 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       h3('How do I calculate my letter grade?'),
       p(
-        'First turn your score into a percentage: points earned ÷ points possible × 100. Then match the percentage to your scale. For example, 42 out of 50 is 42 ÷ 50 × 100 = 84%, which is a B on both common scales.',
+        'First turn your score into a percentage: points earned ÷ points possible × 100. Then match the percentage to.',
       ),
       h3('How do I convert points or a score to a letter grade?'),
       p(
-        'Points, scores and numbers all work the same way: divide by the total possible, multiply by 100, and enter the percentage. If you have several assessments with different weights, build the course percentage in the weighted grade calculator first.',
+        'Points, scores and numbers all work the same way: divide by the total possible, multiply by 100, and enter the percentage. If you have several.',
       ),
 
       h2('What Letter Grade Is My Score? Common Percentages'),
@@ -609,11 +609,11 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       h3('Standard versus plus/minus: the same percent, different letters'),
       p(
-        'The same percent can carry two different letters, and the difference is purely the scale. On the standard scale the bands are wide — A from 90, B from 80, C from 70, D from 60 — while the plus/minus scale splits each band into three. The worked comparison: 91% is an A on the standard scale and an A- on plus/minus; 83% is a B on both; 79% is a C on the standard scale and a C+ on plus/minus; 68% is a D on the standard scale and a D+ on plus/minus. The practical consequence is GPA points, not just letters: on the plus/minus scale a 91 earns 3.7 points while a 93 earns 4.0, so two students who both hold “an A” on the standard scale can differ by 0.3 GPA points.',
+        'The same percent can carry two different letters, and the difference is purely the scale. On the standard scale the bands are wide — A from 90, B.',
       ),
       h3('What letter grade is 70%, and is a 30 out of 50 a bad grade?'),
       p(
-        'A 70% (35 out of 50) is a C on the standard scale and a C- on the plus/minus scale. A 30 out of 50 is 60%, a D or a D-, which passes at most schools but only just. For comparison, 48 out of 50 is 96%, an A.',
+        'A 70% (35 out of 50) is a C on the standard scale and a C- on the plus/minus scale. A 30 out of 50 is 60%, a.',
       ),
       h3('What letter grade is an 85 in college?'),
       p(
@@ -623,7 +623,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       h2('Letter Grade to GPA Calculator: Points on the 4.0 Scale'),
       h3('How do I convert a percentage to a 4.0 GPA?'),
       p(
-        'Convert the percentage to a letter, then read the points for that letter. The calculator shows both at once. A 92% is an A (4.0) on the standard scale and an A- (3.7) on the plus/minus scale.',
+        'Convert the percentage to a letter, then read the points for that letter. The calculator shows both at once..',
       ),
       h3('How many GPA points does each letter grade earn?'),
       ul(
@@ -635,11 +635,11 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
       ),
       h3('Is GPA determined by letter grade?'),
       p(
-        'Yes. Each course’s letter becomes grade points, the points are multiplied by the course’s credit hours, and the total is divided by the total credits. The percentage behind the letter is not part of the GPA, only the letter is.',
+        'Yes. Each course’s letter becomes grade points, the points are multiplied by the course’s credit hours, and.',
       ),
       h3('Is a 3.9 GPA an A, and are all B’s a 3.5 GPA?'),
       p(
-        'A 3.9 is an A average. With equal-credit courses, one B among ten A grades gives exactly 3.9. All B grades give a 3.0, not a 3.5: a 3.5 needs about half A grades and half B grades.',
+        'A 3.9 is an A average. With equal-credit courses, one B among ten A grades gives exactly 3.9. All B grades.',
       ),
       h3('Is a 2.7 GPA a B-?'),
       p(
@@ -652,29 +652,29 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
 
       h2('Letter Grades for College, High School and Teachers'),
       p(
-        'Colleges and universities often use the plus/minus scale and weight each course by its credit hours. Many high schools use the plain A–F scale, and some add extra points for honors or AP courses, which this calculator does not include. Teachers can use the same cutoff table to turn a class percentage into a report-card letter.',
+        'Colleges and universities often use the plus/minus scale and weight each course by its credit hours. Many high schools use the plain A–F scale, and.',
       ),
       p(
-        'Outside the US the rules differ. Canadian schools often use a 4.0 or 4.3 letter scale that varies by province and university, and many Australian universities grade with High Distinction, Distinction, Credit and Pass instead of A–F. Use your institution’s published table for those.',
+        'Outside the US the rules differ. Canadian schools often use a 4.0 or 4.3 letter scale that varies by province and university, and many Australian.',
       ),
 
       h2('Why Your School’s Scale May Differ'),
       p(
-        'Seven-point scales that start an A at 93, cutoffs at 94 or 95, and an A+ worth 4.3 all exist, and so do different rounding rules. When your syllabus lists cutoffs, they override any generic chart, including this one.',
+        'Seven-point scales that start an A at 93, cutoffs at 94 or 95, and an A+ worth 4.3 all exist, and so do.',
       ),
       h3('How to check your school’s scale'),
       p(
-        'The syllabus is the first place to look: most teachers print their scale on the first page. If it is not there, the student handbook or the registrar’s grading policy page carries the official version, and that version overrules any calculator’s default. Watch for the two common variants: the 7-point scale starts A at 93, B at 86, C at 79 and D at 72 — two to three points higher per band than the standard scale — and some schools run a 10-point scale with no plus/minus at all. If your school uses one of these and you grade against the standard scale, every boundary score will be wrong by a letter.',
+        'The syllabus is the first place to look: most teachers print their scale on the first page. If it is not there, the student handbook or the.',
       ),
 
       h2('From Letter Grade to GPA and Final Grade'),
       p(
-        'A letter turns into grade points, and grade points are weighted by credit hours. Take the letters you find here to the GPA calculator to get your semester and cumulative GPA. To apply a curve before converting, use the grade curve calculator, and to find the final exam score you need for a target letter, use the final exam grade calculator.',
+        'A letter turns into grade points, and grade points are weighted by credit hours. Take the letters you find here to the GPA calculator to get your.',
       ),
 
       h2('What is a B+ letter grade?'),
       p(
-        'A B+ is a letter grade on the plus/minus scale. It sits one step above a plain B and one step below an A−, and it is the grade most students mean when they ask what a high-80s percent is worth.',
+        'A B+ is a letter grade on the plus/minus scale. It sits one step above a plain B and one step below an A−.',
       ),
       ul(
         'Percent range on the plus/minus scale: 87–89.99%',
@@ -684,29 +684,29 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
         'Points below an A−: A− starts at 90%, so 87% is 3 points short of an A−',
       ),
       p(
-        'An 87% is the lowest percent that earns a B+ — 86% is still a B on both scales. On the standard A–F scale the same 87% is simply a B (3.0 GPA points), which is why two students with the same percent can report different letters: the percent is a fact, the letter is the school’s interpretation of it.',
+        'An 87% is the lowest percent that earns a B+ — 86% is still a B on both scales. On the standard A–F scale the same 87% is simply a B (3.0 GPA.',
       ),
 
       h2('Conduct Marks, Effort Codes and Incomplete Letters'),
       p(
-        'Not every letter printed near a subject grade is an academic letter grade. Report cards may add conduct, effort, attendance or citizenship codes beside the achievement mark, sometimes using the same A-to-F alphabet for a completely different judgement. Converting an effort code through this calculator would invent GPA points the school never awarded. Convert only the academic grade attached to the course credit.',
+        'Not every letter printed near a subject grade is an academic letter grade. Report cards may add conduct, effort, attendance or citizenship codes.',
       ),
       p(
-        'An incomplete is also not a low letter grade waiting for conversion. It records unfinished work and normally carries no GPA points until the missing assessment is completed or the deadline converts it under school policy. If a portal shows I, NG or a blank beside a percentage from completed work, treat the percentage as progress information rather than a final letter.',
+        'An incomplete is also not a low letter grade waiting for conversion. It records unfinished work and normally carries no GPA points until the missing.',
       ),
       h2('Reading a Percentage Beside a Letter on a Transcript'),
       p(
-        'Some transcripts print both a percentage and a letter, and the pair can look inconsistent when the percentage was rounded for display. A printed 90 beside a B+ may have begun as 89.6 under a scale where A- starts at 90.0 and the school rounds only the displayed percentage, not the underlying grade. The reverse also happens: 89 beside an A- can reflect a local cutoff at 89 or a rounding rule applied before the letter was assigned.',
+        'Some transcripts print both a percentage and a letter, and the pair can look inconsistent when the percentage was rounded for display. A printed 90.',
       ),
       p(
-        'Do not repair such a pair by choosing whichever value looks better. Ask which figure the institution treats as official. Admissions offices and scholarship programmes usually recalculate from letters and credits, while a teacher’s gradebook may preserve the exact percentage. If you are entering the result into a GPA calculator, use the transcript letter; if you are checking whether one more point would have changed the outcome, use the unrounded percentage from the gradebook.',
+        'Do not repair such a pair by choosing whichever value looks better. Ask which figure the institution treats as official. Admissions offices and.',
       ),
       p(
-        'Transfer records add another layer because the receiving school may preserve the sending school’s letter while discarding its percentage. That is not evidence that the percentage was wrong. It means the letter is the portable record and the percentage belonged to a local scale that does not travel with the credit.',
+        'Transfer records add another layer because the receiving school may preserve the sending school’s letter while discarding its percentage. That is not.',
       ),
       h2('Common letter-grade mistakes'),
       p(
-        'Treating a midpoint as a real score is the most frequent error: a B recorded as 85% for a transfer form may have been anywhere from 80% to 89.99%. Rounding before converting is the second: 89.5% is a B on the standard scale unless the school rounds to 90 first, and that policy, not the calculator, decides. Finally, an A+ is worth 4.0 at most schools, not 4.3 — entering 4.3 inflates a GPA the registrar will not recognise.',
+        'Treating a midpoint as a real score is the most frequent error: a B recorded as 85% for a transfer form may have been anywhere from 80% to 89.99%..',
       ),
       p(
         'Start from points with the ',

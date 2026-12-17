@@ -33,7 +33,7 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       'Free test grade calculator: enter points earned and points possible for the percentage and letter grade — 37 out of 45 is 82.2%, a B, with bonus points.',
     badge: 'Single test or quiz',
     intro:
-      'Type the points you earned and the points the test was worth. You get the percentage, the letter grade on your chosen scale, and the points you would have needed for the next grade up.',
+      'Type the points you earned and the points the test was worth. You get the percentage, the letter grade on.',
     keywords: [
       'test grade calculator',
       'test score percentage calculator',
@@ -54,36 +54,36 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       {
         heading: 'Score to percentage: how a test grade is calculated',
         paragraphs: [
-          'A test grade is the share of the available points you earned: percentage = points earned ÷ points possible × 100. If a test is worth 50 points and you scored 42, the result is 42 ÷ 50 = 0.84, or 84%.',
-          'The letter comes from the grading scale your teacher or school uses, not from the math itself. On the common 10-point scale 84% is a B; on a plus/minus scale it is a B. The same 89.6% can be a B+ on one scale and a B on another, which is why this calculator lets you switch scales.',
+          'A test grade is the share of the available points you earned: percentage = points earned ÷ points possible ×.',
+          'The letter comes from the grading scale your teacher or school uses, not from the math itself. On the common 10-point scale 84% is a B; on a.',
         ],
       },
       {
         heading: 'Extra credit and late penalties',
         paragraphs: [
-          'Most teachers add extra-credit points to the points you earned and leave the points possible unchanged, so a student can finish above 100%. Others cap the result at 100%. This calculator adds bonus points to the numerator and shows the uncapped percentage, so you can see both outcomes and apply your teacher’s rule.',
-          'Penalties work the other way. A late-work deduction of 5 points is subtracted from the points earned before dividing. If your teacher takes a percentage off instead, subtract that percentage from the final result.',
+          'Most teachers add extra-credit points to the points you earned and leave the points possible unchanged, so a student can finish above 100%. Others.',
+          'Penalties work the other way. A late-work deduction of 5 points is subtracted from the points earned before.',
         ],
       },
       {
         heading: 'What score do I need on the next test?',
         paragraphs: [
-          'Multiply the target percentage by the points possible. To reach 90% on a 35-point quiz you need 0.90 × 35 = 31.5 points. Because teachers award whole or half points, you would round up to 32 in practice. The “points needed” table under the calculator does this for every grade boundary at once.',
-          'A single test is only one part of a course grade. To see how it moves your overall average, enter it as an assessment in the weighted grade calculator, or work backwards from your target with the final exam calculator.',
+          'Multiply the target percentage by the points possible. To reach 90% on a 35-point quiz you need 0.90 × 35 = 31.5 points. Because teachers award whole.',
+          'A single test is only one part of a course grade. To see how it moves your overall average, enter it as an.',
         ],
       },
       {
         heading: 'Partial credit, dropped questions and changing denominators',
         paragraphs: [
-          'A test denominator is not sacred. If a question is dropped after marking because it was ambiguous, the fair calculation removes both its points from the total and any marks students earned on it, unless the teacher announces a different remedy such as awarding everyone full credit. Those remedies produce different percentages: removing a 4-point item from a 50-point test makes the denominator 46, while awarding full credit keeps 50 and adds points to every numerator.',
-          'Partial credit works the opposite way: the denominator stays fixed while rubric points accumulate inside it. A constructed-response item worth 6 points might award 2 for method, 2 for evidence and 2 for the conclusion. Enter the awarded total, not the number of questions touched. When a score looks impossible, reconcile three figures separately: points earned, points possible after any dropped items, and bonus points added outside the denominator.',
+          'A test denominator is not sacred. If a question is dropped after marking because it was ambiguous, the fair calculation removes both its points from.',
+          'Partial credit works the opposite way: the denominator stays fixed while rubric points accumulate inside it. A constructed-response item worth 6.',
         ],
       },
       {
         heading: 'Why two tests with the same percentage are not equal evidence',
         paragraphs: [
-          'Eighteen out of 20 and 90 out of 100 both equal 90%, but they do not carry the same information. On the shorter test, one question is worth five percentage points, so a single careless error can move the letter. On the longer test, one question is worth one point and the result is less sensitive to a single item. The percentage calculation is identical; the measurement precision is not.',
-          'That distinction matters when a teacher drops a lowest quiz or averages several assessments. A short quiz can swing wildly from week to week without proving that understanding changed by the same amount. Before reacting to one percentage, check the denominator and the weight of the assessment in the course grade.',
+          'Eighteen out of 20 and 90 out of 100 both equal 90%, but they do not carry the same information. On the shorter test, one question is worth five.',
+          'That distinction matters when a teacher drops a lowest quiz or averages several assessments. A short quiz can swing wildly from week to week without.',
         ],
       },
     ],
@@ -104,12 +104,12 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       {
         question: 'How do I calculate my test grade?',
         answer:
-          'Divide the points you earned by the points the test was worth and multiply by 100. For example, 42 out of 50 is 84%. Then compare the percentage with your teacher’s grading scale to get the letter.',
+          'Divide the points you earned by the points the test was worth and multiply by 100. For example, 42 out of 50.',
       },
       {
         question: 'How do I add extra credit to a test grade?',
         answer:
-          'Add the bonus points to the points you earned, keep the points possible the same, and divide. 42 + 2 bonus on a 50-point test is 44 ÷ 50 = 88%. Some teachers cap the result at 100%, so check your syllabus.',
+          'Add the bonus points to the points you earned, keep the points possible the same, and divide. 42 + 2 bonus on.',
       },
       {
         question: 'Can a test grade be higher than 100%?',
@@ -119,32 +119,32 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       {
         question: 'How many questions can I miss and still get a B?',
         answer:
-          'Multiply the points possible by 0.20 and round down. On a 25-question test worth one point each you can miss up to 5 questions and keep 80%, the usual B cutoff. The points-needed table shows this for any test size.',
+          'Multiply the points possible by 0.20 and round down. On a 25-question test worth one point each you can miss.',
       },
       {
         question: 'Is this the same as the Quick Grade chart?',
         answer:
-          'The Quick Grade chart lists the score for every possible number of wrong answers so a teacher can grade a whole stack from one printed sheet. This calculator grades one result at a time and handles bonus points and penalties.',
+          'The Quick Grade chart lists the score for every possible number of wrong answers so a teacher can grade a.',
       },
       {
         question: 'What is a passing grade on a test?',
         answer:
-          'On the common 10-point scale 60% is the lowest passing mark (a D) and anything under 60% is an F. Some schools and programs set the pass mark at 70%, and some instructors set their own cutoff for a single test, so the syllabus decides.',
+          'On the common 10-point scale 60% is the lowest passing mark (a D) and anything under 60% is an F. Some.',
       },
       {
         question: 'How do I apply a late penalty to a test score?',
         answer:
-          'If the penalty is in points, subtract it from the points earned before dividing: 42 earned minus a 5-point penalty is 37 out of 50, or 74%. If the penalty is a percentage, calculate the score first and then take that many percentage points off the result.',
+          'If the penalty is in points, subtract it from the points earned before dividing: 42 earned minus a 5-point penalty is 37 out of 50, or 74%. If the.',
       },
       {
         question: 'How do I convert wrong answers to a percentage?',
         answer:
-          'Subtract the wrong answers from the total, divide by the total and multiply by 100. Missing 4 questions on a 25-question test gives 21 ÷ 25 × 100 = 84%. Each question on that test is worth 4 percentage points.',
+          'Subtract the wrong answers from the total, divide by the total and multiply by 100. Missing 4 questions on a.',
       },
       {
         question: 'How do I turn a score out of 20, 25 or 30 into a percentage?',
         answer:
-          'Divide the points you earned by the points possible and multiply by 100. A 17 out of 20 is 85%, a 22 out of 25 is 88%, and a 26 out of 30 is 86.7%. The calculator does this for any test size and shows the letter grade next to it.',
+          'Divide the points you earned by the points possible and multiply by 100. A 17 out of 20 is 85%, a 22 out of.',
       },
     ],
     related: [
@@ -196,20 +196,20 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
           'Top score to 100: curved score = raw score + (100 − highest raw score). The best score becomes 100 and everyone shifts up by the same amount.',
           'Square-root curve: curved score = 10 × √raw score (for a 100-point test). Low scores gain more than high scores, so the spread narrows.',
           'Target average: curved score = raw score + (target mean − current mean). The class average lands exactly on the value you choose.',
-          'Bell curve: each score is converted to a z-score, (score − class mean) ÷ standard deviation, then rebuilt on the average and spread you choose. Rank order never changes, but unlike the other four methods a bell curve can move a score down as well as up.',
+          'Bell curve: each score is converted to a z-score, (score − class mean) ÷ standard deviation, then rebuilt on the average and spread you choose. Rank.',
         ],
       },
       {
         heading: 'Which method fits which situation',
         paragraphs: [
-          'Use flat points when a single question was ambiguous or a topic was not taught: it is easy to explain and fair to every student. Use top score to 100 when the test was harder than intended and no one reached full marks.',
-          'The square-root curve helps most when many scores are low, but it changes the ranking of gaps: a 36 becomes 60 (+24) while an 81 becomes 90 (+9). Use the target-average method when your department expects a particular class mean, for example 78%.',
+          'Use flat points when a single question was ambiguous or a topic was not taught: it is easy to explain and.',
+          'The square-root curve helps most when many scores are low, but it changes the ranking of gaps: a 36 becomes 60 (+24) while an 81 becomes 90 (+9). Use.',
         ],
       },
       {
         heading: 'Things to check before you publish curved grades',
         paragraphs: [
-          'Capping at 100 compresses the top of the class: two students at 97 and 99 can both become 100 after a flat +5 curve. Turn the cap off to see the uncapped values, then decide what your gradebook should record.',
+          'Capping at 100 compresses the top of the class: two students at 97 and 99 can both become 100 after a flat +5.',
           'A curve is an instructor decision. Students use this tool to estimate where a curve might put them; the official result is whatever your instructor or syllabus applies.',
         ],
       },
@@ -225,13 +225,13 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
         { label: 'Bell curve (average 75, spread 10)', value: fmtList(curveBell) },
       ],
       takeaway:
-        'The target-average curve adds 8 points to everyone so the mean moves from 70 to 78. The square-root curve lifts the lowest score the most (55 becomes 74.2) and the highest the least (85 becomes 92.2).',
+        'The target-average curve adds 8 points to everyone so the mean moves from 70 to 78. The square-root curve.',
     },
     faqs: [
       {
         question: 'How do you curve a test?',
         answer:
-          'Pick one rule and apply it to every score: add the same points to everyone, raise the top score to 100, take the square root, shift scores so the class average hits a target, or rescale the class onto a bell curve. Paste the scores above to compare the results.',
+          'Pick one rule and apply it to every score: add the same points to everyone, raise the top score to 100, take the square root, shift scores so the.',
       },
       {
         question: 'What is a square root curve?',
@@ -241,7 +241,7 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       {
         question: 'Does curving lower anyone’s grade?',
         answer:
-          'Four of the five methods here never lower a score: flat points, top score to 100, square root and target average only move scores up or keep them level. The bell curve is different by design: it rescales the whole class onto a chosen average and spread, so a score far above the class mean can come down. Check the before-and-after table before you apply it.',
+          'Four of the five methods here never lower a score: flat points, top score to 100, square root and target average only move scores up or keep them.',
       },
       {
         question: 'Should curved scores be capped at 100?',
@@ -251,27 +251,27 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       {
         question: 'Can students curve their own grade?',
         answer:
-          'Only the instructor decides whether and how a curve is applied. Students can paste the class scores they know about to estimate the effect, but the official grade is the instructor’s.',
+          'Only the instructor decides whether and how a curve is applied. Students can paste the class scores they know.',
       },
       {
         question: 'What is the difference between these curves and a bell curve?',
         answer:
-          'Flat points, top score, square root and target average move every score by one fixed rule, so the gaps between students stay recognisable. The bell curve method rescales scores by their distance from the class mean (the z-score), then rebuilds them on the average and spread you set, so the shape of the class distribution changes while the rank order stays the same. Ask your instructor which policy applies.',
+          'Flat points, top score, square root and target average move every score by one fixed rule, so the gaps between students stay recognisable. The bell.',
       },
       {
         question: 'How does the bell curve method work?',
         answer:
-          'Each raw score becomes a z-score: (score − class mean) ÷ standard deviation. The curved score is then bell average + z × bell spread. With the defaults (average 75, spread 10), a student exactly one standard deviation above the class mean receives 85, and a student one below receives 65, whatever the raw scores were.',
+          'Each raw score becomes a z-score: (score − class mean) ÷ standard deviation. The curved score is then bell average + z × bell spread. With the.',
       },
       {
         question: 'How do I find the class mean and median before curving?',
         answer:
-          'The mean is the sum of all scores divided by the number of scores, and the median is the middle score once they are sorted. For 55, 62, 70, 78 and 85 the sum is 350, so the mean is 70 and the median is 70. The calculator shows both before and after the curve.',
+          'The mean is the sum of all scores divided by the number of scores, and the median is the middle score once they are sorted. For 55, 62, 70, 78 and 85.',
       },
       {
         question: 'How many points should I add to curve a test?',
         answer:
-          'There is no single right number, because it depends on your goal. To bring the class average from 70 up to 78 you add 8 points, and to make an 85 the top score of 100 you add 15. Try each method on your own scores and compare the results before deciding.',
+          'There is no single right number, because it depends on your goal. To bring the class average from 70 up to 78 you add 8 points, and to make an 85 the.',
       },
     ],
     related: [
@@ -295,7 +295,7 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       'Free letter grade calculator: enter any percent to see its letter grade and GPA points on A–F and plus/minus scales, with full cutoff tables for any score.',
     badge: 'Percent ↔ letter',
     intro:
-      'Enter a percentage to see its letter grade and GPA points, or pick a letter to see the percentage range and midpoint. Switch between the standard A–F scale and the common plus/minus scale.',
+      'Enter a percentage to see its letter grade and GPA points, or pick a letter to see the percentage range and.',
     keywords: [
       'letter grade calculator',
       'percent to letter grade',
@@ -315,44 +315,44 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       {
         heading: 'The two scales most US classes use',
         paragraphs: [
-          'The standard scale has five letters with 10-point bands: A 90–100, B 80–89, C 70–79, D 60–69, F below 60. The plus/minus scale splits each band into thirds: for example B+ starts at 87, B at 83 and B- at 80.',
+          'The standard scale has five letters with 10-point bands: A 90–100, B 80–89, C 70–79, D 60–69, F below 60. The.',
           'Both tables below are generated from the same data the calculator uses, so what you read is what you get. The cutoffs shown are the most common ones, not a universal law.',
         ],
       },
       {
         heading: 'Why your school’s cutoffs may differ',
         paragraphs: [
-          'Schools set their own scales. Some start an A at 93 instead of 90, some treat 89.5 as 90 after rounding, and some give an A+ a higher value than an A (4.3 instead of 4.0). If the syllabus lists cutoffs, those override everything on this page.',
-          'Two practical checks avoid surprises: ask whether the percentage is rounded before the letter is assigned, and whether the plus/minus scale applies to final course grades or only to individual assignments.',
+          'Schools set their own scales. Some start an A at 93 instead of 90, some treat 89.5 as 90 after rounding, and some give an A+ a higher value than an A.',
+          'Two practical checks avoid surprises: ask whether the percentage is rounded before the letter is assigned.',
         ],
       },
       {
         heading: 'What GPA is a 73%? Common percentages in GPA points',
         paragraphs: [
           'A 73% is a C on both common scales, worth 2.0 on the 4.0 scale. On the plus/minus scale it is the lowest C: 70 to 72.99 is a C- (1.7) and 77 starts a C+ (2.3).',
-          'The same logic applies to other scores. A 90% is an A (4.0) on the standard scale or an A- (3.7) on the plus/minus scale, and an 85% is a B (3.0) on both. Use the calculator above for any other percentage.',
+          'The same logic applies to other scores. A 90% is an A (4.0) on the standard scale or an A- (3.7) on the.',
         ],
       },
       {
         heading: 'From letter grade to GPA points',
         paragraphs: [
-          'GPA points come from the letter, not the percentage: on the common 4.0 scale A is 4.0, A- is 3.7, B+ is 3.3 and so on down to F at 0.0. A course’s contribution to GPA is its points multiplied by its credit hours.',
-          'To combine several courses, take the letters you calculated here to the GPA calculator. To convert a CGPA from a 10-point system into a percentage, use the CGPA to percentage converter, which follows each university’s own formula.',
+          'GPA points come from the letter, not the percentage: on the common 4.0 scale A is 4.0, A- is 3.7, B+ is 3.3.',
+          'To combine several courses, take the letters you calculated here to the GPA calculator. To convert a CGPA.',
         ],
       },
       {
         heading: 'Conduct marks, effort codes and incomplete letters',
         paragraphs: [
-          'Not every letter printed near a subject grade is an academic letter grade. Report cards may add conduct, effort, attendance or citizenship codes beside the achievement mark, sometimes using the same A-to-F alphabet for a completely different judgement. Converting an effort code through this calculator would invent GPA points the school never awarded. Convert only the academic grade attached to the course credit.',
-          'An incomplete is also not a low letter grade waiting for conversion. It records unfinished work and normally carries no GPA points until the missing assessment is completed or the deadline converts it under school policy. If a portal shows I, NG or a blank beside a percentage from completed work, treat the percentage as progress information rather than a final letter.',
+          'Not every letter printed near a subject grade is an academic letter grade. Report cards may add conduct, effort, attendance or citizenship codes.',
+          'An incomplete is also not a low letter grade waiting for conversion. It records unfinished work and normally carries no GPA points until the missing.',
         ],
       },
       {
         heading: 'Reading a percentage beside a letter on a transcript',
         paragraphs: [
-          'Some transcripts print both a percentage and a letter, and the pair can look inconsistent when the percentage was rounded for display. A printed 90 beside a B+ may have begun as 89.6 under a scale where A- starts at 90.0 and the school rounds only the displayed percentage, not the underlying grade. The reverse also happens: 89 beside an A- can reflect a local cutoff at 89 or a rounding rule applied before the letter was assigned.',
-          'Do not repair such a pair by choosing whichever value looks better. Ask which figure the institution treats as official. Admissions offices and scholarship programmes usually recalculate from letters and credits, while a teacher’s gradebook may preserve the exact percentage. If you are entering the result into a GPA calculator, use the transcript letter; if you are checking whether one more point would have changed the outcome, use the unrounded percentage from the gradebook.',
-          'Transfer records add another layer because the receiving school may preserve the sending school’s letter while discarding its percentage. That is not evidence that the percentage was wrong. It means the letter is the portable record and the percentage belonged to a local scale that does not travel with the credit.',
+          'Some transcripts print both a percentage and a letter, and the pair can look inconsistent when the percentage was rounded for display. A printed 90.',
+          'Do not repair such a pair by choosing whichever value looks better. Ask which figure the institution treats as official. Admissions offices and.',
+          'Transfer records add another layer because the receiving school may preserve the sending school’s letter while discarding its percentage. That is not.',
         ],
       },
     ],
@@ -365,18 +365,18 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
         { label: 'Percentage points short of an A (standard) or A- (plus/minus)', value: `${roundTo(90 - 89.5, 1)}` },
       ],
       takeaway:
-        'The same 89.5% is a B (3.0) on the standard scale and a B+ (3.3) on the plus/minus scale, and half a point from the next letter on both. Whether it rounds up to 90 depends on your school’s rounding rule.',
+        'The same 89.5% is a B (3.0) on the standard scale and a B+ (3.3) on the plus/minus scale, and half a point.',
     },
     faqs: [
       {
         question: 'What GPA is a 73%?',
         answer:
-          'A 73% is a C, which is 2.0 GPA points on the 4.0 scale. On the plus/minus scale it is the lowest C (2.0), with 70 to 72.99 a C- (1.7). Your school’s scale decides, so check the syllabus.',
+          'A 73% is a C, which is 2.0 GPA points on the 4.0 scale. On the plus/minus scale it is the lowest C (2.0).',
       },
       {
         question: 'What percentage is an A, B, C, D and F?',
         answer:
-          'On the common 10-point scale an A is 90–100%, a B is 80–89%, a C is 70–79%, a D is 60–69% and anything below 60% is an F. Some schools use 93, 83, 73 and 63 as the lower limits instead.',
+          'On the common 10-point scale an A is 90–100%, a B is 80–89%, a C is 70–79%, a D is 60–69% and anything below.',
       },
       {
         question: 'What is an A- on the percentage scale?',
@@ -401,32 +401,32 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       {
         question: 'What is the lowest passing letter grade?',
         answer:
-          'On most scales a D (60%) is the lowest passing grade, and a D- on the plus/minus scale. Many colleges require a C or better for major courses and prerequisites, so a D may pass the course without counting toward your program.',
+          'On most scales a D (60%) is the lowest passing grade, and a D- on the plus/minus scale. Many colleges require.',
       },
       {
         question: 'What percentage do you need to get an A?',
         answer:
-          'Most classes need 90% for an A, and some schools require 93%. On a plus/minus scale 93% is a plain A and 90% is an A-. Check your syllabus, because the cutoff and the rounding rule are set by your school or instructor.',
+          'Most classes need 90% for an A, and some schools require 93%. On a plus/minus scale 93% is a plain A and 90%.',
       },
       {
         question: 'How does the A to F grading scale work?',
         answer:
-          'The A to F grading scale groups percentages into letters: A is 90–100%, B is 80–89%, C is 70–79%, D is 60–69% and F is below 60%. Each letter maps to GPA points from 4.0 for an A down to 0.0 for an F.',
+          'The A to F grading scale groups percentages into letters: A is 90–100%, B is 80–89%, C is 70–79%, D is 60–69%.',
       },
       {
         question: 'Is there a letter grade percentage chart I can print?',
         answer:
-          'Yes. The standard and plus/minus cutoff tables on this page are a letter grade percentage chart you can print. For a chart that lists every possible score on a test of a given size, use the grading scale charts.',
+          'Yes. The standard and plus/minus cutoff tables on this page are a letter grade percentage chart you can.',
       },
       {
         question: 'What percentage is a B+?',
         answer:
-          'On the common plus/minus scale a B+ covers 87% to 89.99%, a B covers 83% to 86.99% and a B- covers 80% to 82.99%. On the standard A–F scale there is no B+, so the same 88% is simply a B.',
+          'On the common plus/minus scale a B+ covers 87% to 89.99%, a B covers 83% to 86.99% and a B- covers 80% to.',
       },
       {
         question: 'What letter grade is 87%?',
         answer:
-          '87% is a B+ on the plus/minus scale, worth 3.3 GPA points, and a B on the standard A–F scale, worth 3.0 GPA points. It is the lowest percent that earns a B+ — 86% is still a B on both scales. Which letter you report depends on which scale your school uses.',
+          '87% is a B+ on the plus/minus scale, worth 3.3 GPA points, and a B on the standard A–F scale, worth 3.0 GPA points. It is the lowest percent that.',
       },
     ],
     related: [
@@ -463,7 +463,7 @@ CORE_TOOL_PAGES['grade-curve-calculator'].related.push({ path: '/average-grade-c
   CORE_TOOL_PAGES['letter-grade-calculator'].lookupTables = [
     {
       heading: 'Percent to letter grade chart',
-      intro: 'Find any whole percentage from 60 to 100. The A–F column uses the 90/80/70/60 scale; the plus/minus column uses the 97/93/90/87/83/80/77/73/70/67/63/60 scale with its GPA points.',
+      intro: 'Find any whole percentage from 60 to 100. The A–F column uses the 90/80/70/60 scale; the plus/minus column.',
       columns: ['Percent', 'Letter (A–F scale)', 'Letter (plus/minus)', 'GPA points (plus/minus)'],
       rows: lookupRows,
     },
@@ -520,12 +520,12 @@ CORE_TOOL_PAGES['grade-curve-calculator'].related.push({ path: '/average-grade-c
     {
       question: 'What is a cube-root grade curve?',
       answer:
-        'A cube-root curve replaces each raw score with 100 times the cube root of the raw score divided by 100. On a 100-point test a raw 27 becomes about 64.6, a raw 64 becomes about 86.2 and a raw 8 becomes about 43.1. Low scores gain the most and the class spread narrows sharply, which suits a test that turned out far harder than intended.',
+        'A cube-root curve replaces each raw score with 100 times the cube root of the raw score divided by 100. On a 100-point test a raw 27 becomes about.',
     },
     {
       question: 'Which curve method should a teacher choose?',
       answer:
-        'Match the method to the problem. Flat points suit a uniformly hard test where everyone deserves the same lift. Top-score-to-100 suits a test where the best paper should define full marks. Square or cube root suits a test with many low scores that need lifting most. Target average suits a class that must land on a department average. Bell-curve rescaling suits a large class where the spread itself needs reshaping. Announce the method before the grades go out.',
+        'Match the method to the problem. Flat points suit a uniformly hard test where everyone deserves the same lift. Top-score-to-100 suits a test where.',
     },
   );
 
@@ -533,17 +533,17 @@ CORE_TOOL_PAGES['grade-curve-calculator'].related.push({ path: '/average-grade-c
     {
       question: 'Is 91 an A or an A minus?',
       answer:
-        'On the standard A–F scale, 91 is an A, because A covers 90–100%. On the plus/minus scale, 91 is an A−, because A covers 93–96.99% and A− covers 90–92.99%. The percent is the same; only the scale changes the letter, so check which scale your school uses before reporting the grade.',
+        'On the standard A–F scale, 91 is an A, because A covers 90–100%. On the plus/minus scale, 91 is an A−, because A covers 93–96.99% and A− covers.',
     },
     {
       question: 'Why do two schools give different letters for the same percent?',
       answer:
-        'Because grading scales are local policy, not a universal standard. One school’s A starts at 90, another’s at 93 on a 7-point scale, and a third uses plus/minus splits inside every band. The percent is a fact; the letter is an interpretation of that fact under a particular school’s scale.',
+        'Because grading scales are local policy, not a universal standard. One school’s A starts at 90, another’s at 93 on a 7-point scale, and a third uses.',
     },
     {
       question: 'Does plus/minus help or hurt GPA?',
       answer:
-        'It depends on where your percents fall. Plus/minus rewards scores at the top of each band — a 97 earns 4.0 where the standard scale also gives 4.0, but an 87 earns 3.3 instead of a flat 3.0 for a B — and it penalises scores at the bottom of a band, where a 90 earns 3.7 instead of 4.0. Over a whole transcript the two systems roughly balance, but individual terms can swing either way.',
+        'It depends on where your percents fall. Plus/minus rewards scores at the top of each band — a 97 earns 4.0 where the standard scale also gives 4.0.',
     },
   );
 }
