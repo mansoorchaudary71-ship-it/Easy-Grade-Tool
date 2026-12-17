@@ -36,6 +36,8 @@ export interface ProgrammaticSeoEntry {
   h1: string;
   title: string;
   metaDescription: string;
+  /** Per-page share card; falls back to the toolKey card when unset. */
+  ogImage?: string;
   targetAudience: 'college' | 'high-school' | 'teachers' | 'general';
   badge: string;
   summary: string;
@@ -75,6 +77,7 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
     title: 'Final Exam Grade Calculator - What Score Do You Need?',
     metaDescription:
       'Enter current grade, final weight and target grade to see the exact final-exam score you need - with impossible-target warnings. Free.',
+    ogImage: `${BASE_CANONICAL_ORIGIN}/og-cards/final-exam-grade-calculator-1200x630.png`,
     targetAudience: 'college',
     badge: 'Final Exam Target Solver',
     summary:

@@ -263,7 +263,8 @@ export function resolveSeoForPath(rawPath: string): ResolvedRouteSeo {
         description: entry.metaDescription,
         canonicalPath,
         canonicalUrl,
-        ogImagePlaceholder: SEO_ROUTES[entry.toolKey]?.ogImagePlaceholder || SEO_HOME.ogImagePlaceholder,
+        ogImagePlaceholder:
+          entry.ogImage || SEO_ROUTES[entry.toolKey]?.ogImagePlaceholder || SEO_HOME.ogImagePlaceholder,
         ogType: 'website',
         keywords: [
           entry.h1.toLowerCase(),
