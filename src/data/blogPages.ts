@@ -41,7 +41,7 @@ export function buildBlogIndexPage(): ToolPageEntry {
         paragraphs: [
           '“How to Grade a Stack of 30 Tests in 15 Minutes” is the workflow teachers ask about most: build the chart once, then grade by lookup instead of redoing the same division thirty times.',
           '“When to Curve Grades” walks through the five curving methods, the signs that a test actually needs one, and the fairness checks to run before curved grades are posted.',
-          '“Grading Systems Explained” compares every system a student is likely to meet — A–F, plus/minus, 7-point, pass/fail, credit/no credit and standards-based — with the same scores graded under each. “High School GPA vs College GPA” explains what actually changes after graduation: credits, weighting, and why the same grades produce different GPAs. The “Easy Grade Calculator Guide” covers the formulas, half points and what-if planning behind the everyday grading tools.',
+          '“Grading Systems Explained” compares every system a student is likely to meet — A–F, plus/minus, 7-point, pass/fail, credit/no credit and standards-based — with the same scores graded under each. “High School GPA vs College GPA” explains what actually changes after graduation: credits, weighting, and why the same grades produce different GPAs. The “How to Calculate Grades” guide covers the formulas, half points and what-if planning behind the everyday grading tools.',
         ],
       },
       {
@@ -104,7 +104,7 @@ export function buildBlogIndexPage(): ToolPageEntry {
       { path: '/blog/when-to-curve-grades/', label: 'When to Curve Grades: A Teacher’s Guide', blurb: 'Five ways to curve, and the checks to run first.' },
       { path: '/blog/grading-systems-explained/', label: 'Grading Systems Explained', blurb: 'Compare A–F, pass/fail and standards-based side by side.' },
       { path: '/blog/high-school-vs-college-gpa/', label: 'High School GPA vs College GPA', blurb: 'What changes after graduation, and why GPAs shift.' },
-      { path: '/blog/easy-grade-calculator-guide/', label: 'Easy Grade Calculator Guide', blurb: 'The formulas behind the everyday grading tools.' },
+      { path: '/blog/easy-grade-calculator-guide/', label: 'How to Calculate Grades', blurb: 'The formulas behind the everyday grading tools.' },
       { path: '/for-schools/', label: 'For Schools: free embeds', blurb: 'Free embeds for your school website.' },
       { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors and AP bonuses, weighted, side by side.' },
       { path: '/blog/how-to-calculate-grades-in-canvas/', label: 'Grades in Canvas', blurb: 'Assignment groups, weights and What-If scores.' },
@@ -569,12 +569,12 @@ export function buildHighSchoolVsCollegePost(): ToolPageEntry {
       { path: '/cumulative-gpa-calculator/', label: 'Cumulative GPA calculator', blurb: 'Combine semesters into one GPA.' },
       { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors and AP/IB bonuses.' },
       { path: '/blog/grading-systems-explained/', label: 'Grading Systems Explained', blurb: 'Every grading system, graded on the same scores.' },
-      { path: '/blog/easy-grade-calculator-guide/', label: 'Easy Grade Calculator Guide', blurb: 'Grade formulas, half points and what-if scores, explained.' },
+      { path: '/blog/easy-grade-calculator-guide/', label: 'How to Calculate Grades', blurb: 'Grade formulas, half points and what-if scores, explained.' },
     ],
   };
 }
 
-/* ---------- Easy grade calculator guide (keyword-mapped long-form post) ---------- */
+/* ---------- How to calculate grades guide (informational retarget; slug kept) ---------- */
 
 const egcRow = (earned: number, possible: number, label: string) => {
   const pct = roundTo((earned / possible) * 100, 1);
@@ -591,21 +591,21 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
   return {
     slug: 'blog/easy-grade-calculator-guide',
     path: '/blog/easy-grade-calculator-guide/',
-    navLabel: 'Easy grade calculator guide',
-    h1: 'Easy Grade Calculator Online: A Friendly Guide to Faster, Fairer Grading',
-    title: 'Easy Grade Calculator Online — A Free Guide for Teachers',
+    navLabel: 'How to calculate grades',
+    h1: 'How to Calculate Grades: Percentages, Letter Grades and Weighted Scores',
+    title: 'How to Calculate Grades - Percentages, Weights and Examples',
     metaDescription:
-      'How an easy grade calculator online turns scores into percentages and letter grades: formulas, worked examples, half points and what-if planning.',
+      'How to calculate grades from points, percentages and category weights, with worked examples, half points and common mistakes to avoid.',
     badge: 'Complete guide',
     schemaType: 'WebPage',
     intro:
-      'An easy grade calculator online turns a score into a percentage and a letter grade: points earned divided by points possible, multiplied by 100, then matched to a grading scale. Teachers use it to clear a pile of quizzes before the bell, and students use it to double-check a returned test. This guide walks through how the math works, where the time savings come from, and which slip-ups quietly skew results.',
+      'How to calculate grades starts with one division: points earned divided by points possible, multiplied by 100, then matched to a grading scale for the letter. Teachers use it to clear a pile of quizzes before the bell, and students use it to double-check a returned test. This guide walks through how the math works, where the time savings come from, and which slip-ups quietly skew results.',
     keywords: [
-      'easy grade calculator online',
-      'easy grade calculator free',
-      'easy grade calculator for teachers',
-      'easy grader for teachers',
-      'quick grade calculator',
+      'how to calculate grades',
+      'how to calculate grade percentage',
+      'weighted grade formula',
+      'points to percentage grade',
+      'how to calculate a course grade',
     ],
     featureList: [
       'Plain-English formulas with worked examples',
@@ -614,7 +614,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
     ],
     sections: [
       {
-        heading: 'What a grade calculator really does',
+        heading: 'What calculating a grade involves',
         paragraphs: [
           'Behind the friendly buttons sits one idea: a grade is a fraction wearing a percentage costume. Points earned divided by points possible, multiplied by 100, gives the percent, and a grading scale then turns that percent into a letter. A calculator repeats those steps the same way every single time, which is exactly why it earns more trust than mental arithmetic at the end of a long day.',
         ],
@@ -628,7 +628,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
           {
             heading: 'Why a calculator beats doing it by hand',
             paragraphs: [
-              'Long division is easy once and error-prone thirty times in a row. A simple grade calculator removes the repetition, keeps rounding consistent from the first paper to the last, and leaves teachers free to spend their attention on feedback instead of arithmetic.',
+              'Long division is easy once and error-prone thirty times in a row. Doing the division once, in a chart, removes the repetition, keeps rounding consistent from the first paper to the last, and leaves teachers free to spend their attention on feedback instead of arithmetic.',
             ],
           },
         ],
@@ -636,25 +636,25 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
       {
         heading: 'Who gets the most out of a free grading tool',
         paragraphs: [
-          'Grading tools attract three groups of people, and each group uses them a little differently. The searches that bring them in are telling: “easy grade calculator free” almost always means no sign-up, no paywall and no software to install, which is a fair standard to hold any tool to.',
+          'Grading tools attract three groups of people, and each group uses them a little differently. The expectation is consistent: no sign-up, no paywall and no software to install, which is a fair standard to hold any tool to.',
         ],
         subsections: [
           {
             heading: 'Teachers with a stack of papers',
             paragraphs: [
-              'An easy grade calculator for teachers earns its keep when one test goes to several classes. The chart is built once for the test length and the grading scale, printed or saved as a PDF, and every paper in every period is then graded by lookup: count the wrong answers, read across the row, write the result. An easy grader for teachers also keeps the scale identical across sections, so two students with the same score always receive the same grade.',
+              'A ready-made chart earns its keep when one test goes to several classes. The chart is built once for the test length and the grading scale, printed or saved as a PDF, and every paper in every period is then graded by lookup: count the wrong answers, read across the row, write the result. It also keeps the scale identical across sections, so two students with the same score always receive the same grade.',
             ],
           },
           {
             heading: 'Students checking a result',
             paragraphs: [
-              'A quick grade calculator works just as well on the other side of the desk. A student holding a quiz marked 14 out of 18 can see in seconds that it equals 77.8%, a C on the standard scale, and can then decide how much the next quiz needs to improve. Knowing the number early beats guessing at it.',
+              'The same division works just as well on the other side of the desk. A student holding a quiz marked 14 out of 18 can see in seconds that it equals 77.8%, a C on the standard scale, and can then decide how much the next quiz needs to improve. Knowing the number early beats guessing at it.',
             ],
           },
           {
             heading: 'Parents and tutors',
             paragraphs: [
-              'Parents and tutors use the same math to sanity-check a report card or to set a realistic target before an exam. Because the steps are visible, a teacher grade calculator also works as a conversation starter: everyone can see how 17 out of 20 became 85%, instead of taking the number on faith.',
+              'Parents and tutors use the same math to sanity-check a report card or to set a realistic target before an exam. Because the steps are visible, the visible steps also work as a conversation starter: everyone can see how 17 out of 20 became 85%, instead of taking the number on faith.',
             ],
           },
         ],
@@ -668,25 +668,25 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
           {
             heading: 'Entering correct answers or wrong answers',
             paragraphs: [
-              'Some graders think in answers right, others in answers missed. People who type “easy grade calculator number correct” are usually after the first style: a quick way to enter how many answers a student got right and watch the percentage appear. Both routes land on the same result, because correct answers equal questions minus wrong answers, so the better choice is simply whichever matches how the test was marked.',
+              'Some graders think in answers right, others in answers missed. Some people prefer to enter how many answers a student got right and watch the percentage appear. Both routes land on the same result, because correct answers equal questions minus wrong answers, so the better choice is simply whichever matches how the test was marked.',
             ],
           },
           {
             heading: 'Half points for partial credit',
             paragraphs: [
-              'An easy grade calculator with half points handles the answers that deserve something between full marks and zero. On a 20-question quiz, 17.5 correct works out to 87.5%, a B on the standard scale and a B+ on a plus/minus scale. Without half-point support, partial answers have to be rounded up or down one at a time, and those small decisions add up across a class.',
+              'Half-point support handles the answers that deserve something between full marks and zero. On a 20-question quiz, 17.5 correct works out to 87.5%, a B on the standard scale and a B+ on a plus/minus scale. Without half-point support, partial answers have to be rounded up or down one at a time, and those small decisions add up across a class.',
             ],
           },
           {
             heading: 'Points mode for uneven assignments',
             paragraphs: [
-              'Not every assignment is built from equal questions. When the worth of each item varies, an easy grade calculator points setting works from points earned out of points possible instead: 42 out of 50 is 84%, a B, whether it came from five long answers or fifty short ones.',
+              'Not every assignment is built from equal questions. When the worth of each item varies, points mode works from points earned out of points possible instead: 42 out of 50 is 84%, a B, whether it came from five long answers or fifty short ones.',
             ],
           },
           {
             heading: 'Installing it like an app',
             paragraphs: [
-              'Plenty of teachers grade on a phone or tablet in the staff room. An easy grade calculator app saves a trip to the browser bar, and Easy Grade Tool can be installed to the home screen and keeps working offline once the page has loaded, which helps in classrooms with unreliable Wi-Fi.',
+              'Plenty of teachers grade on a phone or tablet in the staff room. Easy Grade Tool can be installed to the home screen and keeps working offline once the page has loaded, which helps in classrooms with unreliable Wi-Fi.',
             ],
           },
         ],
@@ -705,15 +705,15 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
         ],
         subsections: [
           {
-            heading: 'How a what if grade calculator works',
+            heading: 'Working backwards from a target grade',
             paragraphs: [
-              'A what if grade calculator reverses the usual formula. Take a course where coursework is worth 70% of the final grade and the current coursework average is 82%. To finish at 85%, the final exam, worth the remaining 30%, needs (85 − 0.7 × 82) ÷ 0.3 = 92%. Seeing that number in October is far more useful than discovering it in June.',
+              'What-if planning reverses the usual formula. Take a course where coursework is worth 70% of the final grade and the current coursework average is 82%. To finish at 85%, the final exam, worth the remaining 30%, needs (85 − 0.7 × 82) ÷ 0.3 = 92%. Seeing that number in October is far more useful than discovering it in June.',
             ],
           },
           {
             heading: 'Single tests versus the whole course',
             paragraphs: [
-              'A test grade calculator answers for one exam. A grade score calculator turns any single result into a percentage and a letter, which suits quizzes and homework. Whole-course questions, such as category weights or a final exam target, belong to the weighted and final-exam planners instead, and choosing the narrowest tool that fits the question keeps the answer clear.',
+              'One exam needs only its own percentage and letter, which suits quizzes and homework. Whole-course questions, such as category weights or a final exam target, belong to the weighted and final-exam planners instead, and choosing the narrowest tool that fits the question keeps the answer clear.',
             ],
           },
         ],
@@ -772,7 +772,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
         ],
       },
       {
-        heading: 'How to pick a tool that stays easy',
+        heading: 'How to pick the right grading tool',
         paragraphs: [
           'The best grading tool is the one that fades into the background. A few quick checks show whether a calculator will do that.',
         ],

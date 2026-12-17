@@ -422,7 +422,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="cs-news-card nl1b">
             <div className="nl1b-arc" aria-hidden="true" />
             <p className="nl1b-eyebrow"><span className="nl1b-dot" aria-hidden="true" /> Free study updates</p>
-            <h2 className="nl1b-title">Get updates on new grade formulas &amp; academic tools</h2>
+            <p className="nl1b-title">Get updates on new grade formulas &amp; academic tools</p>
             <p className="nl1b-sub">
               Free study updates when new grading scales, curve calculators and semester planning tools are added.
             </p>
@@ -517,7 +517,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               {FOOTER_COLUMNS.map((col) => (
                 <div key={col.heading} className="md:col-span-2">
-                  <h2 className={colHeadCls}>{col.heading}</h2>
+                  <p className={colHeadCls}>{col.heading}</p>
                   <ul className="space-y-3 list-none p-0 m-0">
                     {col.links.map((tool) => {
                       const isActive = isSamePath(location.pathname, tool.path);
@@ -541,7 +541,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               {/* Support + Contact Us (merged so Company gets its own column) */}
               <div className="md:col-span-2">
-                <h2 className={colHeadCls}>Support</h2>
+                <p className={colHeadCls}>Support</p>
                 <ul className="space-y-3.5 list-none p-0 m-0">
                   <li>
                     <button

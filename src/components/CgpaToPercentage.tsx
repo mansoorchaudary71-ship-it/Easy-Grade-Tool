@@ -528,7 +528,7 @@ export const CgpaToPercentage: React.FC<CgpaToPercentageProps> = ({
       {!hideHeading && (
         <ToolHeading
           badge="25 University Formulas + HEC Pakistan • 10.0 / 5.0 / 4.0 Scales"
-          title="CGPA to Percentage Calculator"
+          title="CGPA to Percentage Calculator - All University Formulas"
           description="This CGPA to percentage calculator converts your 10.0, 5.0, or 4.0 scale CGPA into an exact percentage using verified university ordinances (VTU, Mumbai University, MAKAUT, GTU, SPPU, Anna University, BHU) or standard UGC/CBSE multipliers."
         />
       )}

@@ -27,8 +27,8 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
     slug: 'test-grade-calculator',
     path: '/test-grade-calculator/',
     navLabel: 'Test Grade',
-    h1: 'Test Grade Calculator',
-    title: 'Test Grade Calculator — Score Percentage & Letter Grade',
+    h1: 'Test Grade Calculator - Score, Percentage & Letter Grade',
+    title: 'Test Grade Calculator - Score, Percentage & Letter Grade',
     metaDescription:
       'Free test grade calculator: enter points earned and points possible for the percentage and letter grade — 37 out of 45 is 82.2%, a B, with bonus points.',
     badge: 'Single test or quiz',
@@ -52,7 +52,7 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
     ],
     sections: [
       {
-        heading: 'How a test grade is calculated',
+        heading: 'Score to percentage: how a test grade is calculated',
         paragraphs: [
           'A test grade is the share of the available points you earned: percentage = points earned ÷ points possible × 100. If a test is worth 50 points and you scored 42, the result is 42 ÷ 50 = 0.84, or 84%.',
           'The letter comes from the grading scale your teacher or school uses, not from the math itself. On the common 10-point scale 84% is a B; on a plus/minus scale it is a B. The same 89.6% can be a B+ on one scale and a B on another, which is why this calculator lets you switch scales.',
@@ -154,6 +154,10 @@ export const CORE_TOOL_PAGES: Record<CoreToolPageSlug, ToolPageEntry> = {
       { path: '/letter-grade-calculator/', label: 'Letter grade calculator', blurb: 'Percent, letter and GPA points on common scales.' },
       { path: '/grade-curve-calculator/', label: 'Grade curve calculator', blurb: 'Curve a whole class of test scores five ways.' },
       { path: '/blog/how-to-grade-30-tests-in-15-minutes/', label: 'How to grade 30 tests in 15 minutes', blurb: 'Turn a stack of tests into lookups and finish in minutes.' },
+      { path: '/grading-scale/20-questions/', label: 'grading scale for 20 questions', blurb: 'Printable chart for every score on a 20-question test.' },
+      { path: '/grading-scale/25-questions/', label: 'grading scale for 25 questions', blurb: 'Printable chart for every score on a 25-question test.' },
+      { path: '/grading-scale/30-questions/', label: 'grading scale for 30 questions', blurb: 'Printable chart for every score on a 30-question test.' },
+      { path: '/blog/how-to-calculate-grades-in-moodle/', label: 'calculate grades in Moodle', blurb: 'Aggregation methods and category totals explained.' },
     ],
   },
 

@@ -56,38 +56,47 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
       label: `${cgpa.toFixed(1)} CGPA`,
       value: `${uni.compute(cgpa).toFixed(2)}%`,
     }));
-    const prevUni = idx > 0 ? CGPA_UNIVERSITY_PAGES[idx - 1] : null;
-    const nextUni = idx < CGPA_UNIVERSITY_PAGES.length - 1 ? CGPA_UNIVERSITY_PAGES[idx + 1] : null;
-    const neighbourRelated: ToolPageEntry['related'] = [];
-    if (prevUni) neighbourRelated.push({ path: `/cgpa-to-percentage/${prevUni.id}/`, label: `${titleShort(prevUni.name)} CGPA to %`, blurb: `${shortName(prevUni.name)} CGPA to percentage formula.` });
-    if (nextUni) neighbourRelated.push({ path: `/cgpa-to-percentage/${nextUni.id}/`, label: `${titleShort(nextUni.name)} CGPA to %`, blurb: `${shortName(nextUni.name)} CGPA to percentage formula.` });
+    const siblings = CGPA_UNIVERSITY_PAGES.filter((u) => u.id !== uni.id && u.formulaLabel === uni.formulaLabel).slice(0, 4);
+    const neighbourRelated: ToolPageEntry['related'] = siblings.map((u) => ({ path: `/cgpa-to-percentage/${u.id}/`, label: `same formula: ${titleShort(u.name)}`, blurb: `${shortName(u.name)} CGPA to percentage (${u.formulaLabel}).` }));
     // Titles are capped at 65 characters by the launch checks. The compact
     // name plus formula fits everywhere except piecewise formulas, where the
     // parenthetical descriptor keeps the title short and distinct instead.
-    let title = `${compact} CGPA to Percentage — ${uni.formulaLabel}`;
+    let title = `${compact} CGPA to Percentage - ${uni.formulaLabel}`;
     if (title.length > 65) {
       const desc = descriptor(uni.name);
       title = desc
         ? `${compact} (${desc}) CGPA to Percentage`
         : `${compact} CGPA to Percentage`;
     }
-    const metaName = compact;
+    const metaName = uni.id === 'mumbai-university-eng' ? `${compact} (Engineering)` : compact;
     // Launch checks require descriptions of 100–175 characters, measured on
     // the rendered attribute — so the meta text must contain no character
     // that HTML-escapes longer (the piecewise formula's "<" became "&lt;").
     // The Mumbai Engineering formula is therefore written out in words here.
     const metaFormula =
       uni.id === 'mumbai-university-eng'
-        ? 'CGPA 7 or above: 7.4 times CGPA plus 12; below 7: 7.1 times CGPA plus 12'
+        ? 'the piecewise 7.1/7.4 formula'
         : uni.formulaLabel;
-    // Threshold 170, not 175, leaves margin for any escaping.
-    const longMeta = uni.verified
-      ? `${metaName} CGPA to percentage: ${metaFormula}. For example, 8.5 CGPA = ${ex85.toFixed(2)}%. Free converter; check the scope notes below.`
-      : `${metaName} CGPA to percentage: no official conversion rule verified. Labeled estimate ${metaFormula}; 8.5 CGPA = ${ex85.toFixed(2)}%. Sources cited.`;
-    const metaDescription =
-      longMeta.length <= 170
-        ? longMeta
-        : `${metaName} CGPA to percentage: ${metaFormula}. For example, 8.5 CGPA = ${ex85.toFixed(2)}%. Free converter.`;
+    // Metas target 140-160 characters, unique per university (name, formula
+    // and worked value), each carrying its official-source status: verified
+    // pages cite the official source; unverified pages say plainly that no
+    // official rule was verified and the figure is a labeled estimate.
+    const metaBase = uni.verified
+      ? `${metaName} CGPA to percentage with ${metaFormula}: 8.5 CGPA = ${ex85.toFixed(2)}%. Free converter; official source cited below.`
+      : `${metaName} CGPA to percentage: no official conversion rule verified, so this labeled estimate uses ${metaFormula}; 8.5 CGPA = ${ex85.toFixed(2)}%.`;
+    const metaExtras = uni.verified
+      ? [' Check the scope notes for your scheme and batch.', ' Check scope notes below.', ' Scope notes below.', ' Free.']
+      : [' Confirm with the university before official use.', ' Sources cited below.', ' Free.'];
+    let metaDescription = metaBase;
+    for (const extra of metaExtras) {
+      if (metaDescription.length >= 140) break;
+      if (metaDescription.length + extra.length <= 160) metaDescription += extra;
+    }
+    if (metaDescription.length > 160) {
+      metaDescription = uni.verified
+        ? `${metaName} CGPA to percentage: ${metaFormula}; 8.5 CGPA = ${ex85.toFixed(2)}%. Official source and scope notes cited below.`
+        : `${metaName} CGPA to percentage: no official rule verified; labeled estimate ${metaFormula}, 8.5 CGPA = ${ex85.toFixed(2)}%.`;
+    }
     return {
       slug: `cgpa-to-percentage/${uni.id}`,
       path: `/cgpa-to-percentage/${uni.id}/`,

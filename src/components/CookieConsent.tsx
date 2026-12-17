@@ -55,11 +55,10 @@ export const CookieConsent: React.FC = () => {
     <div className="egt-cookie-banner" role="region" aria-label="Cookie consent">
       <div className="egt-cookie-card">
         <div className="egt-cookie-text">
-          <p className="egt-cookie-title">We value your privacy</p>
+          <p className="egt-cookie-title">Cookies</p>
           <p className="egt-cookie-body">
-            We use essential browser storage to save your calculator entries on this device.
-            With your permission, we also use Google Analytics cookies to see which tools are
-            used. No ads, and your grades never leave your browser.{' '}
+            Essential storage saves your entries on this device. Google Analytics runs only
+            if you accept. No ads; grades never leave your browser.{' '}
             <Link to="/cookie-policy/" className="egt-cookie-link">Cookie Policy</Link>
           </p>
           {settingsOpen && (

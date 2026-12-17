@@ -195,6 +195,35 @@ const CGPA_STEPS: { title: string; sub: string }[] = [
   { title: 'Use it for applications and forms', sub: 'Jobs, admissions, visas.' },
 ];
 
+/** Same generic steps ToolHeading falls back to, for slugs with no journey entry. */
+const GENERIC_STEPS: { title: string; sub: string }[] = [
+  { title: 'Enter your numbers', sub: 'Type scores, grades or credits.' },
+  { title: 'See the answer instantly', sub: 'Results update as you type.' },
+  { title: 'Keep it, no sign-up', sub: 'Print it, save it as PDF, come back any time.' },
+];
+
+/**
+ * Mobile above-the-fold split (Phase 4, 2026-12-17): the hero shows at most
+ * ~40 words of intro so the tool starts in the first screen; the remaining
+ * sentences render verbatim below the tool, so no copy is lost from the
+ * prerendered HTML. Splits on sentence boundaries only — a first sentence
+ * longer than 40 words stays whole rather than breaking mid-sentence.
+ */
+function splitIntro(intro: string): { lead: string; rest: string } {
+  // Split after sentence punctuation + space + capital, so decimals in
+  // formulas (8.20, 74.5%) never become false sentence boundaries.
+  const sentences = intro.split(/(?<=[.!?]["'”’)]?)\s+(?=[A-Z"“(])/);
+  if (sentences.length < 2) return { lead: intro, rest: '' };
+  const words = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim().split(/\s+/).filter(Boolean).length;
+  let lead = '';
+  let i = 0;
+  while (i < sentences.length && (lead === '' || words(lead) + words(sentences[i]) <= 40)) {
+    lead = lead === '' ? sentences[i] : `${lead} ${sentences[i]}`;
+    i += 1;
+  }
+  return { lead: lead.trim(), rest: sentences.slice(i).join(' ').trim() };
+}
+
 /** Shared table markup (same classes as the lookup tables): a real <table> for snippet-style answers. */
 function renderTable(table: Pick<ToolPageTable, 'columns' | 'rows'>): React.ReactNode {
   return (
@@ -277,9 +306,13 @@ export interface ToolPageShellProps {
 export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool, guide, hero }) => {
   // Same ids the prerender step uses for the FAQPage schema, so visible FAQs and structured data always match.
   const faqItems = entry.faqs.map((f, i) => ({ id: `${slug}-faq-${i}`, category: slug, question: f.question, answer: f.answer }));
+  // Custom heroes (math/finance) carry their own intro/steps; only the
+  // ToolHeading path gets the <=40-word lead + steps-below-tool treatment.
+  const { lead: introLead, rest: introRest } = hero ? { lead: entry.intro, rest: '' } : splitIntro(entry.intro);
+  const steps = JOURNEY_STEPS[slug] ?? (slug.startsWith('cgpa-to-percentage/') ? CGPA_STEPS : GENERIC_STEPS);
 
   return (
-    <article className="w-full max-w-5xl mx-auto py-4 sm:py-8 font-sans space-y-10 sm:space-y-14">
+    <article className="w-full max-w-5xl mx-auto py-3 sm:py-8 font-sans space-y-6 sm:space-y-14">
       <SEO
         title={entry.title}
         description={entry.metaDescription}
@@ -299,8 +332,9 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
           title={entry.h1}
           slug={slug}
           chips={entry.example.rows.slice(0, 3)}
-          description={entry.intro}
-          steps={JOURNEY_STEPS[slug] ?? (slug.startsWith('cgpa-to-percentage/') ? CGPA_STEPS : undefined)}
+          description={introLead}
+          steps={steps}
+          hideSteps={!!tool}
         />
       )}
 
@@ -310,7 +344,22 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
             {tool}
           </section>
           <ToolDownloadButtons title={entry.h1} />
+          {/* Journey steps sit below the tool (Phase 4): the calculator is
+              reachable in the first mobile screen, steps stay on-page. */}
+          {!hero && (
+            <section aria-label="How it works" className="egt-steps-below print:hidden">
+              <ol className="nova-steps" aria-label="How it works">
+                {steps.map((s) => (
+                  <li key={s.title}><strong>{s.title}</strong><span>{s.sub}</span></li>
+                ))}
+              </ol>
+            </section>
+          )}
         </>
+      )}
+
+      {introRest && (
+        <p className="max-w-4xl text-base text-slate-700 leading-relaxed m-0">{renderRichText(introRest)}</p>
       )}
 
       {entry.lookupTables?.map((table) => (

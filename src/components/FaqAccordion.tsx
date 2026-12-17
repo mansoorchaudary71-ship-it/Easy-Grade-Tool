@@ -157,10 +157,13 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = '
     };
   }, [faqSchema]);
 
-  const topic = config.title.replace(/\s*(FAQs?|Frequently Asked Questions.*)$/i, '').trim();
+  const topic = config.title
+    .replace(/\s*:.*$/, '')
+    .replace(/\s*(FAQs?|questions?|Frequently Asked Questions.*)$/i, '')
+    .trim();
   const headingText = /^frequently asked questions/i.test(config.title)
     ? config.title
-    : `Frequently asked questions about the ${/^[A-Z][A-Z]/.test(topic) ? topic : topic.charAt(0).toLowerCase() + topic.slice(1)}`;
+    : `Frequently asked questions about ${/^[A-Z][A-Z]/.test(topic) ? topic : `the ${topic}`}`;
 
   return (
     <>
