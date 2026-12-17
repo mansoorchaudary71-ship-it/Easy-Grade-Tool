@@ -46,7 +46,7 @@ const MANUAL: Record<string, { title?: string; h1?: string }> = {
     h1: 'How to Grade Tests Faster: A Stack of 30 in 15 Minutes, Without Errors',
   },
   'grading-scale': {
-    title: 'Grading Scale Chart — Free Generator for 5 to 100 Questions',
+    title: 'Grading Scale Chart Generator - 5 to 100 Questions',
     h1: 'Grading Scale Chart Generator',
   },
   'final-grade-planner': {
@@ -76,7 +76,8 @@ export function applyOnPageSeo(pages: Record<string, ToolPageEntry>): void {
     if (manual.h1) entry.h1 = manual.h1;
 
     if (!entry.title.toLowerCase().includes(kw)) {
-      const tail = entry.title.includes(' — ') ? entry.title.slice(entry.title.indexOf(' — ')) : '';
+      const sep = entry.title.includes(' — ') ? ' — ' : entry.title.includes(' - ') ? ' - ' : '';
+      const tail = sep ? entry.title.slice(entry.title.indexOf(sep)) : '';
       entry.title = `${shown}${tail}`;
     }
     if (!entry.h1.toLowerCase().includes(kw)) {

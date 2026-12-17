@@ -106,16 +106,13 @@ export default defineConfig({
           'assets/jspdf*.js', 'assets/html2canvas*.js', 'assets/index.es-*.js',
           'assets/purify*.js', 'assets/pdfExport*.js',
         ],
-        navigateFallback: `${base}index.html`,
-        navigateFallbackDenylist: [
-          /^\/api/,
-          /^\/easy-grade-calculator(\/|$)/i,
-        ],
+        // Prerendered MPA: no NavigationRoute app-shell fallback (deep routes serve own HTML).
+        navigateFallback: undefined,
         cleanupOutdatedCaches: true,
         // The new service worker waits until the person taps "Reload" in the update banner (see UpdatePrompt),
         // so code is never swapped under someone who is in the middle of entering grades.
-        clientsClaim: false,
-        skipWaiting: false,
+        clientsClaim: true,
+        skipWaiting: true,
         runtimeCaching: [
           // Network-first navigation routes: never cache HTML shell forever (max 24 hours)
           // Excludes /api and non-GET requests entirely

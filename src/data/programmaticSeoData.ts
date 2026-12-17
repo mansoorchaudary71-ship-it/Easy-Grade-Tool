@@ -71,10 +71,10 @@ export const PROGRAMMATIC_SEO_REGISTRY: Record<string, ProgrammaticSeoEntry> = {
     slug: 'final-exam-grade-calculator',
     path: '/final-exam-grade-calculator/',
     toolKey: 'quick',
-    h1: 'Final Exam Grade Calculator',
-    title: 'Final Exam Grade Calculator — What Score Do You Need?',
+    h1: 'Final Exam Grade Calculator - What Score Do You Need?',
+    title: 'Final Exam Grade Calculator - What Score Do You Need?',
     metaDescription:
-      'Final exam grade calculator: enter your current grade, the final exam weight and your target grade to find the exact score you need to pass or get an A.',
+      'Enter current grade, final weight and target grade to see the exact final-exam score you need - with impossible-target warnings. Free.',
     targetAudience: 'college',
     badge: 'Final Exam Target Solver',
     summary:

@@ -442,7 +442,7 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
     path: '/grading-scale/',
     navLabel: 'Grading Scales',
     h1: 'Grading Scale Chart Generator',
-    title: 'Grading Scale Chart — Free Generator for 5 to 100 Questions',
+    title: 'Grading Scale Chart Generator - 5 to 100 Questions',
     metaDescription:
       'Free grading scale chart generator: pick 5 to 100 questions and read the percent and letter grade for every score. Standard, plus/minus and 7-point, printable.',
     badge: 'Score charts',
@@ -499,7 +499,7 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
     ],
     sections: [
       {
-        heading: 'Pick the chart that matches your test',
+        heading: 'Choose question count: pick the chart that matches your test',
         paragraphs: [
           'Short checks swing hardest: on the [5-question chart](/grading-scale/5-questions/) one miss costs 20 points and no score lands in the C band, while the [10-question chart](/grading-scale/10-questions/) moves in clean tens. Mid-size quizzes sit on the [12-question](/grading-scale/12-questions/), [15-question](/grading-scale/15-questions/), [16-question](/grading-scale/16-questions/) and [18-question](/grading-scale/18-questions/) charts, where one miss costs between 5.56% and 8.33%.',
           'Unit and chapter tests usually land on the [20-question chart](/grading-scale/20-questions/) at 5% per question, the [25-question chart](/grading-scale/25-questions/) at 4%, or the [30-question chart](/grading-scale/30-questions/) at 3.33%. Longer exams have charts too, up to 100 questions. Each size page states its points per question, its miss limits on all three scales, and its rounding edges, so the chart you print matches the paper you set.',
@@ -520,7 +520,7 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
         ],
       },
       {
-        heading: 'Print one chart, grade the whole stack',
+        heading: 'Printable scales: print one chart, grade the whole stack',
         paragraphs: ['A printed chart turns grading into counting. The routine that works for a class set:'],
         bullets: [
           'Open the chart for your test size and set the scale switch to standard or plus/minus before printing.',
@@ -637,8 +637,8 @@ export function buildAverageGradePage(): ToolPageEntry {
     slug: 'average-grade-calculator',
     path: '/average-grade-calculator/',
     navLabel: 'Average Grade',
-    h1: 'Average Grade Calculator',
-    title: 'Average Grade Calculator: Mean, Median & Letter Grade',
+    h1: 'Average Grade Calculator - Mean, Median & Letter Grade',
+    title: 'Average Grade Calculator - Mean, Median & Letter Grade',
     metaDescription: 'Free average grade calculator: paste scores to get the mean, median, highest and lowest score and the letter grade for tests, quizzes and assignments.',
     badge: 'Mean and median',
     intro: 'An average grade is the mean of scores that count equally: add them up and divide by how many there are. Paste scores separated by commas, spaces or new lines to get the mean, median, highest and lowest score and the letter grade.',

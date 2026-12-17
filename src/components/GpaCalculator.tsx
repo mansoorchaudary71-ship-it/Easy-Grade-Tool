@@ -232,7 +232,7 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
       {!hideHeading && (
         <ToolHeading
           badge="GPA Calculator"
-          title="GPA Calculator — Projected GPA on the 4.0 Scale"
+          title="GPA Calculator - Projected GPA on the 4.0 Scale"
           description="Use our free projected GPA calculator to enter your courses and credit hours and see your semester and overall GPA before grades post."
         />
       )}

@@ -237,16 +237,16 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
       <span className="home-hero-links-label">Also:</span>
       <Link to="/grade-calculator/" className="home-hero-link">Weighted grade calculator</Link>
       <Link to="/gpa-calculator/" className="home-hero-link">GPA calculator</Link>
-      <Link to="/final-exam-grade-calculator/" className="home-hero-link">Final exam calculator</Link>
+      <Link to="/final-exam-grade-calculator/" className="home-hero-link">what you need on the final</Link>
     </nav>
   ) : null;
   const heading = (
     <ToolHeading
       badge={calcTab === 'quick-chart' ? 'Quick Grade' : 'Grade Calculator'}
-      title={calcTab === 'quick-chart' ? 'EZ Grader Chart & Easy Grade Calculator' : 'Grade Calculator'}
+      title={calcTab === 'quick-chart' ? 'EZ Grader Chart' : 'Grade Calculator'}
       description={
         calcTab === 'quick-chart'
-          ? 'Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.'
+          ? 'Enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.'
           : 'Work out your course grade from weighted categories or total points: enter each score with its weight to see your current percentage, letter grade and what you need on the final.'
       }
       hideSteps={isHero}
@@ -265,18 +265,18 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
           ogImage={activeSeo.ogImagePlaceholder}
           applicationCategory={activeSeo.applicationCategory}
           featureList={activeSeo.featureList}
-          name={isWeightedRoute ? 'Grade Calculator' : 'Easy Grade Calculator & Quick Grade Chart'}
-          breadcrumbLabel={isWeightedRoute ? 'Grade Calculator' : 'Quick Grade Calculator'}
+          name={isWeightedRoute ? 'Grade Calculator' : 'EZ Grader Chart'}
+          breadcrumbLabel={isWeightedRoute ? 'Grade Calculator' : 'EZ Grader Chart'}
         />
       )}
 
       {!hideHeading && (isHero ? (
-        <section className="hero3" aria-label="EZ Grader Chart and Easy Grade Calculator">
+        <section className="hero3" aria-label="EZ Grader Chart">
           <div className="hero3-copy">
             <span className="hero3-badge"><span className="hero3-dot" />EZ Grader Chart</span>
-            <h1 className="hero3-h1">Grade a whole test<br />in <em>seconds.</em></h1>
+            <h1 className="hero3-h1">Grade a whole test{' '}<br />in <em>seconds.</em></h1>
             <p className="hero3-sub">Type the total questions — every score and letter grade appears instantly.</p>
-            <p className="sr-only">Easy grade calculator and EZ grader chart online: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.</p>
+            <p className="sr-only">EZ Grader chart: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.</p>
             <form className="hero3-pill" onSubmit={(e) => { e.preventDefault(); const v = (e.currentTarget.elements.namedItem('hero-questions') as HTMLInputElement)?.value || '20'; window.dispatchEvent(new CustomEvent('egt:set-questions', { detail: v })); document.getElementById('panel-quick-chart')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
               <label htmlFor="hero-questions">Questions</label>
               <input id="hero-questions" name="hero-questions" type="number" min={1} max={1000} defaultValue={20} inputMode="numeric" aria-label="Number of questions" />
@@ -319,7 +319,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
           <QuickGrader setToast={setToast} />
           {!hideSeo && <div className="mt-6"><ToolDownloadButtons title="Grade Calculator" /></div>}
           <nav aria-label="Grading scale charts by test size" className="mt-8 rounded-[28px] bg-white border border-white/80 p-5 sm:p-6 print:hidden">
-            <h2 className="text-lg font-bold text-slate-800 m-0">Ready-made grading scale charts</h2>
+            <h2 className="text-lg font-bold text-slate-800 m-0">Printable grading scales</h2>
             <p className="text-sm text-slate-700 mt-1 mb-4">Pick your test size for the percentage and letter grade of every score.</p>
             <ul className="m-0 p-0 list-none flex flex-wrap gap-2">
               {GRADING_SCALE_SIZES.map((n) => (
@@ -365,7 +365,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700 block mb-1">Assessments</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight m-0">
-                  {courseName ? courseName : 'Weighted & Points Calculator'}
+                  {courseName ? courseName : mode === 'weighted' ? 'Weighted grade calculator' : 'Points grade calculator'}
                 </h2>
                 <p className="text-slate-700 font-medium text-sm mt-1 m-0">
                   Add assignments, quizzes, and exams to calculate your current standing. Leave the score empty for work that is not graded yet.

@@ -49,7 +49,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
     imageAlt:
       'Hand pressing a pocket calculator beside a syllabus listing weighted grade percentages.',
     blocks: [
-      title('Weighted Grade Calculator: Your Course Grade from Syllabus Weights'),
+      title('Weighted grade calculator'),
       p(
         'A ',
         ['weighted grade calculator', true],
@@ -79,14 +79,14 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
         'Weights do not have to total 100. Weights of 20, 30 and 40 give the same result as 22.2, 33.3 and 44.4 because only the ratios matter. If your entered weights total far from the syllabus total, though, a category is probably missing — check before trusting the letter.',
       ),
 
-      h2('Weighted mode or points mode?'),
+      h2('Points grade calculator: weighted mode or points mode?'),
       p(
         'Check the syllabus wording. Percentages beside categories mean Weighted (%) mode. A course graded by adding every point earned and dividing by every point possible needs Points mode, where a 200-point exam naturally outweighs a 10-point quiz. Mixing the two — weighting categories and also pooling their raw points — double-counts size and gives a number no syllabus would produce. The ',
         ['points grade calculator', 'link', '/points-grade-calculator/'],
         ' shows the pooled-points method on its own.',
       ),
 
-      h2('Common weighting mistakes'),
+      h2('Common mistakes'),
       ul(
         'Averaging category percentages equally: 85, 90 and 78 average 84.3%, but weighted 20/30/50 they give 83.0%.',
         'Typing a weight as 0.20 in a formula that expects 20, or the reverse, shrinking one category to almost nothing.',
@@ -116,7 +116,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
     imageAlt:
       'Notebook, calculator and pen on a desk for working out the score needed on a final exam.',
     blocks: [
-      title('Final Exam Grade Calculator: Find the Score You Need on the Final'),
+      title('What score do you need on the final?'),
       p(
         'A ',
         ['final exam grade calculator', true],
@@ -251,7 +251,7 @@ export const TOOL_GUIDE_CONTENT: Record<ToolGuideKey, ToolGuideContent> = {
     imageAlt:
       'Printed test score reports and a desk calculator used to work out a test grade percentage.',
     blocks: [
-      title('Test Grade Calculator: Test Percentage and Letter Grade'),
+      title('Score, percentage and letter grade'),
       p(
         'A ',
         ['test grade calculator', true],

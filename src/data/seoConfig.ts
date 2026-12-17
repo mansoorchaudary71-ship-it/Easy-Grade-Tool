@@ -57,24 +57,21 @@ export const OG_IMAGES: Record<ToolKey | 'default', string> = {
 export const OG_IMAGE_PLACEHOLDERS = OG_IMAGES;
 
 export const SEO_HOME: RouteSeoConfig = {
-  title: 'EZ Grader: Free Grade Calculator for Teachers Online',
+  title: 'EZ Grader Chart - Free Easy Grader for Teachers | Easy Grade Tool',
   description:
-    'Free EZ grader chart for teachers: enter the number of questions to see the percentage and letter grade for every wrong-answer count. Print it, no sign-up.',
+    'Grade a whole test in seconds with the free EZ Grader chart. Enter total questions, get every score, percentage and letter grade - printable, no sign-up.',
   canonicalPath: '/',
   canonicalUrl: `${BASE_CANONICAL_ORIGIN}/`,
   ogImagePlaceholder: OG_IMAGES.quick,
   ogType: 'website',
   keywords: [
-    'easy grade calculator',
-    'easy grader tool',
-    'easy grader for teachers',
     'ez grader chart',
+    'easy grader for teachers',
+    'easy grader tool',
     'printable grader chart',
     'free grading tools for teachers',
     'online grader for classroom tests',
-    'quick grade calculator',
     'test score calculator',
-    'grade calculator',
   ],
   schemaType: 'WebApplication',
   applicationCategory: 'EducationalApplication',
@@ -220,9 +217,9 @@ export const SEO_STATIC_PAGES: Record<'about' | 'privacy' | 'terms' | 'contact' 
 
 export const SEO_ROUTES: Record<ToolKey, RouteSeoConfig> = {
   quick: {
-    title: 'Weighted Grade Calculator — Course Grade by Category',
+    title: 'Grade Calculator - Weighted & Points Course Grade',
     description:
-      'Free weighted grade calculator: enter each category score and syllabus weight to get your current course percentage and letter grade, updated as you type.',
+      'Calculate your course grade by category weights or total points. Add assignments, see your current percentage, letter grade and what you need next - free.',
     canonicalPath: '/grade-calculator/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/grade-calculator/`,
     ogImagePlaceholder: OG_IMAGE_PLACEHOLDERS.quick,
@@ -245,9 +242,9 @@ export const SEO_ROUTES: Record<ToolKey, RouteSeoConfig> = {
     ],
   },
   gpa: {
-    title: 'GPA Calculator — Projected GPA, 4.0 Scale & Quality Points',
+    title: 'GPA Calculator - 4.0 Scale, Credit Hours & Quality Points',
     description:
-      'Free GPA calculator: enter courses, letter grades and credit hours to project your semester and overall GPA on the 4.0 scale, with quality points shown.',
+      'Calculate semester and cumulative GPA on the 4.0 scale from grades and credit hours, with quality points and projected GPA - free, no sign-up.',
     canonicalPath: '/gpa-calculator/',
     canonicalUrl: `${BASE_CANONICAL_ORIGIN}/gpa-calculator/`,
     ogImagePlaceholder: OG_IMAGE_PLACEHOLDERS.gpa,
@@ -273,7 +270,7 @@ export const SEO_ROUTES: Record<ToolKey, RouteSeoConfig> = {
     ],
   },
   cgpa: {
-    title: 'CGPA to Percentage Calculator — 10.0, 5.0 & 4.0 Scales',
+    title: 'CGPA to Percentage Calculator - All University Formulas',
     description:
       'Convert CGPA to percentage and SGPA to CGPA on 10.0, 5.0, and 4.0 scales using verified CBSE, UGC, VTU, Mumbai University, GTU, and SPPU formulas. Free.',
     canonicalPath: '/cgpa-to-percentage-calculator/',

@@ -103,16 +103,7 @@ export const TOOL_GROUPS: NavGroup[] = [
     heading: 'Math tools',
     items: byPath(['/gcf-calculator/', '/pythagorean-theorem-calculator/', '/mean-median-mode-calculator/']),
   },
-  {
-    id: 'finance',
-    heading: 'Finance tools',
-    items: byPath(['/heloc-calculator/', '/texas-paycheck-calculator/', '/future-value-calculator/', '/loan-calculator/', '/mortgage-calculator/']),
-  },
-  {
-    id: 'everyday',
-    heading: 'Everyday tools',
-    items: byPath(['/tip-calculator/', '/password-generator/']),
-  },
+  // Finance/everyday tools removed from global nav (domain routing); pages stay live via More tools/search.
 ];
 
 /** Flat list of every item inside the Tools menu. */

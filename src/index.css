@@ -6850,3 +6850,74 @@ input[type="number"]:focus {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
+
+/* ------------------------------------------------------------------ */
+/* Phase 4 mobile UX (2026-12-17): tool above the fold, slim cookie.   */
+/* index.css is imported FIRST in main.tsx, so every override here     */
+/* carries a higher-specificity prefix (article / .egt-cookie-banner)  */
+/* to win over the later styles/*.css sheets without !important.       */
+/* Desktop design is untouched: hero rules are <=640px only, and the   */
+/* decorative instrument (.mh-lab, aria-hidden) returns above that.    */
+/* ------------------------------------------------------------------ */
+.egt-steps-below .nova-steps {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Slim cookie card: shorter copy (CookieConsent.tsx) + tighter box.
+   Buttons keep the 44px touch target from dribbble-overhaul.css. */
+.egt-cookie-banner .egt-cookie-card {
+  padding: 14px 18px;
+  gap: 16px;
+  border-radius: 18px;
+}
+.egt-cookie-banner .egt-cookie-title {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+.egt-cookie-banner .egt-cookie-body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.egt-cookie-banner .egt-cookie-btn {
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  /* Compact tool hero: eyebrow + H1 + <=40-word lead only, so the
+     calculator starts in the first screen. Chips repeat example rows
+     shown again below the tool; the instrument is decorative. */
+  article .mh-hero {
+    padding: 20px 18px;
+    gap: 0;
+    margin-bottom: 4px;
+    border-radius: 22px;
+  }
+  article .mh-hero .mh-eyebrow {
+    margin-bottom: 6px;
+  }
+  article .mh-hero .mh-title {
+    font-size: 30px;
+    line-height: 1.08;
+  }
+  article .mh-hero .mh-sub {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  article .mh-hero .mh-chips,
+  article .mh-hero .mh-lab {
+    display: none;
+  }
+  body .egt-cookie-banner {
+    padding: 8px;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  }
+  .egt-cookie-banner .egt-cookie-card {
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 16px;
+  }
+}

@@ -25,7 +25,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   customFaq,
 }) => {
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-12 sm:space-y-16 py-4 sm:py-8 font-sans">
+    <div className="w-full max-w-5xl mx-auto space-y-8 sm:space-y-16 py-3 sm:py-8 font-sans">
       {/* 2. Tool Calculator Interface */}
       <section aria-label="Calculator Workspace" className="w-full">
         {children}
