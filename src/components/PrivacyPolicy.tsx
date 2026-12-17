@@ -150,7 +150,17 @@ export const PrivacyPolicy: React.FC = () => {
                 set. If advertising is ever added, this policy and the{' '}
                 <Link to="/cookie-policy" className="text-teal-700 font-semibold underline">Cookie Policy</Link>{' '}
                 will be updated first, disclosing the ad cookies and the opt-out controls
-                (including Google&apos;s Ads Settings) before they are used.
+                (including{' '}
+                <a
+                  href="https://adssettings.google.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-700 font-semibold underline hover:text-teal-600"
+                >
+                  Google&apos;s Ads Settings
+                </a>
+                ) before they are used. You can also review or change your Google ad
+                personalisation choices there at any time.
               </p>
             </div>
 
