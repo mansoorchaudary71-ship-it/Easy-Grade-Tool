@@ -405,9 +405,10 @@ export const CgpaEducationalGuide: React.FC = () => {
           </p>
           <p className="text-slate-600 leading-relaxed mb-4">
             <strong>Pakistan.</strong> Institutions regulated by the Higher Education Commission (HEC) — including
-            NUST, LUMS, COMSATS, FAST-NUCES and UET — primarily use a 4.00 scale. Convert linearly: percentage =
-            CGPA × 25, so 3.36 CGPA is 84.00%. For official HEC equivalence, use the HEC band table instead of
-            the linear figure — 3.00 CGPA is 71% officially, not 75%:{' '}
+            NUST, LUMS, COMSATS, FAST-NUCES and UET — primarily use a 4.00 scale. The linear figure, percentage =
+            CGPA × 25 (3.36 CGPA is 84.00%), is an estimate. For official HEC equivalence, use the band table HEC
+            recommends in §13.1 of its uniform semester system guidelines instead — 3.00 CGPA is 71% by that table,
+            not 75%:{' '}
             <Link to="/cgpa-to-percentage/hec-pakistan/" className="underline">HEC CGPA to percentage calculator</Link>.
           </p>
           <p className="text-slate-600 leading-relaxed mb-4">
@@ -430,6 +431,28 @@ export const CgpaEducationalGuide: React.FC = () => {
             page, so none is stated here. The guide notes only in general terms that universities across Europe and
             North America grade on different scales and apply distinct ordinances. Do not convert a UK degree class or
             a German 1–6 mark with any formula on this page.
+          </p>
+
+          <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 mt-8 mb-3 tracking-tight">
+            Which Number Is Official and Which Is an Estimate?
+          </h2>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            Three kinds of answer appear on this page, and they are not interchangeable. A{' '}
+            <strong>university rule</strong> — VTU&apos;s (CGPA − 0.75) × 10, Mumbai University&apos;s 7.1 × CGPA + 11,
+            GTU&apos;s (CGPA − 0.5) × 10 — is the figure that university itself assigns, so it is the one to quote on
+            forms for that university. A <strong>board or national rule</strong>, such as CBSE&apos;s × 9.5 or the
+            band table HEC recommends for Pakistan, applies where the board or commission is the authority. Everything
+            else is an <strong>estimate</strong>: the standard × 9.5 fallback where no university rule is published,
+            the linear × 25 on a 4.0 scale, the × 20 on a 5.0 scale, and the proportional (CGPA ÷ maximum) × 100 for
+            scales the calculator does not cover. Estimates are labeled as estimates in the directory below. If your
+            transcript prints a percentage, quote that figure over any conversion, including ours.
+          </p>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            Worked check: an 8.0 CGPA is 76.00% by the standard estimate, 72.50% under the VTU rule and 67.80% under
+            Mumbai University&apos;s rule. Only one of those is official for a given student — the one from their own
+            university. Open your university&apos;s page below for its exact rule, or the{' '}
+            <Link to="/cgpa-to-percentage/hec-pakistan/" className="underline">HEC Pakistan page</Link> for the 4.0
+            band table, before quoting a number on an application.
           </p>
 
           {/* In-content index of every university page (mass audit 2026-12-12):

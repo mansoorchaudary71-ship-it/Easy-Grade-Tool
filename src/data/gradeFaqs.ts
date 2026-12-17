@@ -245,63 +245,62 @@ export const WEIGHTED_COURSE_FAQS: FAQItem[] = [
   },
 ];
 
-/** Generic grade-intent FAQs for /grade-calculator/ (replaces WEIGHTED_COURSE_FAQS there). */
+/** Weighted-course FAQs for /grade-calculator/ (intent: course grade from weighted categories). */
 export const GENERIC_GRADE_FAQS: FAQItem[] = [
   {
-    id: 'generic-how-to-calculate',
+    id: 'weighted-how-calculated',
     category: 'general',
-    question: 'How do I calculate a grade from points?',
+    question: 'How do I calculate my weighted course grade?',
     answer:
-      'Divide the points earned by the points possible and multiply by 100. A score of 42 out of 50 gives 42 ÷ 50 × 100 = 84%, which is a B on the standard scale.',
+      'Multiply each category average by its syllabus weight, add the products and divide by the total weight. Homework 85% at weight 20, quizzes 90% at weight 30 and tests 78% at weight 50 give (85 × 20 + 90 × 30 + 78 × 50) ÷ 100 = 83.0%, a B on the standard scale.',
   },
   {
-    id: 'generic-calculator-vs-chart',
+    id: 'weighted-vs-simple-average',
     category: 'general',
-    question: 'What is the difference between this grade calculator and the EZ grader chart?',
+    question: 'Why is my weighted grade different from a simple average?',
     answer:
-      'The calculator works out one score from any points earned and points possible. The EZ grader chart lists every score for one test size, so it is built for speed across a stack of papers. Use the chart when every question counts the same, and the calculator when questions carry different point values.',
+      'A simple average treats every category alike; a weighted grade lets heavy categories count more. Scores of 85, 90 and 78 average 84.3% equally, but at weights 20, 30 and 50 they give 83.0%, because the lowest score sits in the heaviest category.',
   },
   {
-    id: 'generic-percent-to-letter',
-    category: 'general',
-    question: 'How do I turn a percentage into a letter grade?',
-    answer:
-      'Match the percentage to your school’s scale. On the standard scale, 90% and above is an A, 80% a B, 70% a C and 60% a D, with anything below 60% an F. On the plus/minus scale the bands split further — 87% is a B+, for example.',
-  },
-  {
-    id: 'generic-points-instead-of-percent',
-    category: 'general',
-    question: 'Can I grade with points instead of percentages?',
-    answer:
-      'Yes. Enter the points earned and the points possible for each piece of work and the calculator converts each one to a percentage first. Scores of 45 out of 50, 88 out of 100 and 27 out of 30 give 160 of 180 points, or 88.9%.',
-  },
-  {
-    id: 'generic-grade-calculator-for-teachers',
-    category: 'general',
-    question: 'What is a grade calculator for teachers?',
-    answer:
-      'A tool that turns scores into percentages and letter grades without hand division. Teachers use it between classes to check one paper, and use the EZ grader chart when a whole stack shares the same test size.',
-  },
-  {
-    id: 'generic-ungraded-work',
+    id: 'weighted-ungraded-work',
     category: 'general',
     question: 'How do I calculate my grade if some work is not graded yet?',
     answer:
-      'Enter only the work that has a score. The result is your standing on the graded work so far, not a prediction — ungraded work is not counted as zero, and the figure changes as new scores arrive.',
+      'Enter only the categories that have scores. The result is your standing on graded work so far, with the entered weights rescaled. Do not enter 0% for work you have not done yet — that records it as failed.',
   },
   {
-    id: 'generic-final-exam-target',
+    id: 'weighted-weights-not-100',
+    category: 'general',
+    question: 'What if my weights do not add up to 100?',
+    answer:
+      'Nothing breaks: only the ratios matter, so weights of 20, 30 and 40 match 22.2, 33.3 and 44.4. If the total is far from your syllabus total, though, check that no category is missing.',
+  },
+  {
+    id: 'weighted-points-mode',
+    category: 'general',
+    question: 'My class grades by total points, not weights. What do I enter?',
+    answer:
+      'Switch to Points mode and enter points earned and points possible for each item. Scores of 45 out of 50, 88 out of 100 and 27 out of 30 pool to 160 of 180 points, or 88.9%. Use Weighted (%) mode only when the syllabus assigns category percentages.',
+  },
+  {
+    id: 'weighted-one-test',
+    category: 'general',
+    question: 'Can I grade a single test here?',
+    answer:
+      'You can, but the test grade calculator is built for one paper: points earned, points possible, bonus points and the points needed for the next letter. This page is for combining weighted categories into a course grade, and the EZ grader chart on the homepage grades a whole stack by wrong answers.',
+  },
+  {
+    id: 'weighted-final-exam-target',
     category: 'general',
     question: 'What do I need on the final exam to keep my grade?',
     answer:
-      'That depends on your current grade, the final’s weight and your target. The final exam grade calculator solves it directly: enter those three numbers and it gives the exact score you need, or says plainly if the target is out of reach.',
+      'That depends on your current weighted grade, the final’s weight and your target. The final exam grade calculator solves it directly and says plainly when a target is out of reach.',
   },
   {
-    id: 'generic-free-to-use',
+    id: 'weighted-free-to-use',
     category: 'general',
-    question: 'Is this grade calculator free to use?',
+    question: 'Is this weighted grade calculator free to use?',
     answer:
       'Yes. It runs in your browser, needs no account and works on a phone or a computer. Nothing you type is uploaded.',
   },
 ];
-

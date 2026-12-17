@@ -307,7 +307,7 @@ export const QuickGradeGuide: React.FC = () => (
             <Link to="/test-grade-calculator/" className={A}>test grade calculator</Link>.
           </li>
           <li>Course grades with categories: the{' '}
-            <Link to="/category-grade-calculator/" className={A}>weighted grade calculator</Link>.
+            <Link to="/grade-calculator/" className={A}>weighted grade calculator</Link>.
           </li>
           <li>Hard exam, low scores: the grade curve calculator.</li>
           <li>Printing a reference sheet for the class: the grading scale charts.</li>
@@ -341,7 +341,7 @@ export const QuickGradeGuide: React.FC = () => (
         <p className={P}>
           A test percentage becomes one assessment in a weighted course total, and the course letter feeds your GPA.
           Start with the chart or the test calculator, move on to the{' '}
-          <Link to="/category-grade-calculator/" className={A}>weighted grade calculator</Link> for the whole course,
+          <Link to="/grade-calculator/" className={A}>weighted grade calculator</Link> for the whole course,
           use the final exam page to plan the last assessment, and take the letters to the GPA calculator for a
           semester or cumulative figure.
         </p>

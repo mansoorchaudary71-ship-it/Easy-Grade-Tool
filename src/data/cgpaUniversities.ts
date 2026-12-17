@@ -86,7 +86,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.75) * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.75)),
     sourceNote:
-      'Confirmed from Maulana Abul Kalam Azad University of Technology (formerly WBUT) official examination notification: Percentage = (CGPA − 0.75) × 10.',
+      'MAKAUT (formerly WBUT) published equivalence table: Percentage = (DGPA − 0.75) × 10 at every anchor row (6.25=55% to 8.25=75%); intermediate values are straight-line arithmetic through those rows.',
     verified: true,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} − 0.75) × 10 = ${(cgpa - 0.75).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
@@ -99,7 +99,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.5) * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.5)),
     sourceNote:
-      'Confirmed from Gujarat Technological University (GTU) official circular: Percentage = (CGPA − 0.5) × 10.',
+      'GTU 2024 M.E. admission instructions name Percentage = (CGPA − 0.5) × 10 for GTU candidates; confirm the rule for your programme and batch.',
     verified: true,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} − 0.50) × 10 = ${(cgpa - 0.5).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
@@ -178,7 +178,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from Amity University examination regulations across campuses: Percentage = CGPA × 10.',
+      'Amity University Haryana examination regulations and placement guidelines: Percentage = CGPA × 10 as an approximate, indicative equivalence; confirm your campus rule.',
     verified: true,
     stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
@@ -215,7 +215,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from Anna University CBCS Regulations (R-2015, R-2017, R-2019 & R-2021): Percentage = CGPA × 10.',
+      'Anna University: Percentage = CGPA × 10 — ACoE letter for University Departments R-2015, R-2018 and R-2019, and Regulation 2021 clause 15.5.3 for non-autonomous affiliated B.E./B.Tech. Autonomous colleges set their own rules.',
     verified: true,
     stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
@@ -266,7 +266,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, (cgpa - 0.5) * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10 + 0.5)),
     sourceNote:
-      'Confirmed from BPUT Rourkela academic regulations: Percentage = (CGPA − 0.5) × 10.',
+      'BPUT Rourkela notice (archived copy linked on the BPUT page): Percentage = (CGPA − 0.5) × 10.',
     verified: true,
     stepExplanation: (cgpa, res) =>
       `(${cgpa} − 0.50) × 10 = ${(cgpa - 0.5).toFixed(2)} × 10 = ${res.toFixed(2)}%`,
@@ -327,7 +327,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 9.5)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 9.5)),
     sourceNote:
-      'Confirmed from University of Delhi CBCS notification for batches up to AY 2021–2022: Final Percentage = CGPA × 9.5.',
+      'University of Delhi CBCS batches up to AY 2021–2022: Final Percentage = CGPA × 9.5, as cited in DU PG admission instructions referencing the Examination Branch notification.',
     verified: true,
     stepExplanation: (cgpa, res) => `${cgpa} × 9.5 = ${res.toFixed(2)}%`,
   },
@@ -365,7 +365,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from KTU 2019 B.Tech regulations: Equivalent Percentage = CGPA × 10.',
+      'KTU B.Tech 2019-scheme regulation R6.21 as amended by U.O. No. 1584/2023/KTU (29 June 2023), and B.Tech Regulations 2024 R 9.5: Equivalent Percentage = CGPA × 10. The pre-2023 formula subtracted 2.5.',
     verified: true,
     stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
@@ -386,7 +386,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
       return Math.min(10, Math.max(0, raw));
     },
     sourceNote:
-      'Confirmed from University of Mumbai Faculty of Technology circular: Percentage = (7.4 × CGPA) + 12 for CGPA ≥ 7.0, and (7.1 × CGPA) + 12 for CGPA < 7.0.',
+      'University of Mumbai Circular No. Exam/Engg./720 of 2015 (Faculty of Technology, ten-point CGPI): Percentage = (7.4 × CGPI) + 12 for CGPI ≥ 7.0, and (7.1 × CGPI) + 12 for CGPI < 7.0, rounded up to the next full integer. Confirm current scope with your college examination section.',
     verified: true,
     stepExplanation: (cgpa, res) =>
       cgpa >= 7
@@ -425,7 +425,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from RGPV Bhopal Ordinance No. 12: Percentage = CGPA × 10.',
+      'RGPV Ordinance No. 32 (five-year dual-degree Master of Applied Management, admissions from 2013-14): Percentage marks scored = CGPA Obtained × 10. Other programmes should confirm the ordinance for their programme and admission year.',
     verified: true,
     stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
@@ -437,7 +437,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from SRMIST academic regulations: Percentage = CGPA × 10.',
+      'SRMIST Academic Regulations 2021, R 8.7 (B.Tech from 2022-23, M.Tech Integrated from 2021-22): Equivalent Percentage of Marks = CGPA × 10. Earlier batches should check their own regulation.',
     verified: true,
     stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },
@@ -449,7 +449,7 @@ export const CGPA_UNIVERSITIES: CgpaUniversity[] = [
     compute: (cgpa: number) => Math.min(100, Math.max(0, cgpa * 10)),
     inverse: (pct: number) => Math.min(10, Math.max(0, pct / 10)),
     sourceNote:
-      'Confirmed from VIT academic regulations: Equivalent Percentage = CGPA × 10.',
+      'VIT FFCS Academic Regulations Version 4.0, section 9.10 (admissions from 2021-22): Percentage equivalent of CGPA = CGPA × 10 (example: 8.75 = 87.5%).',
     verified: true,
     stepExplanation: (cgpa, res) => `${cgpa} × 10 = ${res.toFixed(2)}%`,
   },

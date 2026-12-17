@@ -103,7 +103,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Turn each letter into grade points',
-        text: 'Use the 4.0 scale: A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps (A- = 3.7, B+ = 3.3). If your school counts A+ as 4.33, set that in the calculator.',
+        text: 'Use the 4.0 scale: A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0, with plus/minus steps (A- = 3.7, B+ = 3.3). If your school counts A+ as 4.3 (a few use 4.33), set that in the calculator.',
       },
       {
         name: 'Multiply grade points by credit hours',
@@ -448,6 +448,31 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
     ],
   },
+  '/target-gpa-calculator': {
+    name: 'How to Work Out the GPA Your Remaining Credits Must Average',
+    description:
+      'Solve for the average GPA your planned credits must earn to reach a target cumulative GPA, from your current GPA and completed credits.',
+    totalTime: 'PT2M',
+    steps: [
+      {
+        name: 'Enter your current GPA and completed credits',
+        text: 'Read both from your transcript. Completed credits anchor the average, so use the credit total behind the GPA you entered.',
+      },
+      {
+        name: 'Enter the target GPA and planned credits',
+        text: 'Use the cumulative GPA you want to finish with and the credits still to take, for example a 3.5 target with 15 credits left.',
+        formula: 'Required GPA = (target GPA × total credits − current GPA × completed credits) ÷ planned credits',
+      },
+      {
+        name: 'Read the required average',
+        text: 'At 3.2 over 30 credits with a 3.5 target and 15 credits left, the required average is 4.10 — above the 4.0 ceiling, so the target is impossible with those credits.',
+      },
+      {
+        name: 'Re-target or add credits if it is impossible',
+        text: 'A required average above your scale ceiling cannot be met. Lower the target to the highest reachable GPA shown, or spread the plan over more planned credits and solve again.',
+      },
+    ],
+  },
   '/rubric-calculator': {
     name: 'How to Calculate a Weighted Rubric Score',
     description: 'Score named rubric criteria by weight or total points, exclude excused criteria from the denominator, and compare level conversions.',
@@ -632,7 +657,7 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       },
       {
         name: 'Check your school’s scale for official use',
-        text: 'Some schools value A+ at 4.33, so a straight-A record reads above 4.0. On the scales used here A+ is 4.0.',
+        text: 'Some schools value A+ at 4.3, so a straight-A record reads above 4.0. On the scales used here A+ is 4.0.',
       },
     ],
   },
@@ -657,6 +682,31 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
       {
         name: 'Add quality points and divide by total credits',
         text: 'Total quality points ÷ total credits = GPA. Never average the letters themselves — letters have no arithmetic, only their points do.',
+      },
+    ],
+  },
+  '/gpa-converter': {
+    name: 'How to Convert Between GPA Scales',
+    description:
+      'Convert SGPA, CGPA, percentage and 4.0 or 5.0 GPA with the formula shown, and check where a university formula overrules the generic conversion.',
+    totalTime: 'PT1M',
+    steps: [
+      {
+        name: 'Pick the scale you have and the scale you need',
+        text: 'SGPA and CGPA usually sit on a 10-point scale, percentage on 100, and GPA on 4.0 (or 5.0 for weighted high school GPAs).',
+      },
+      {
+        name: 'Apply the formula for that direction',
+        text: 'SGPA to percentage multiplies by 10, percentage to 4.0 GPA divides by 25, and 4.0 GPA to percentage multiplies by 25. SGPA 8.2 is 82%, which is a 3.28 GPA.',
+        formula: 'Percentage = SGPA × 10; 4.0 GPA = percentage ÷ 25',
+      },
+      {
+        name: 'Check for an official university formula',
+        text: 'Some universities use ×9.5 or a piecewise formula instead of ×10. For anything official, the university ordinance overrules the generic conversion.',
+      },
+      {
+        name: 'Round once, at the end',
+        text: 'Convert from the unrounded value and round the answer to two decimals. Report the number with its scale attached.',
       },
     ],
   },

@@ -32,7 +32,7 @@ export function buildBlogIndexPage(): ToolPageEntry {
     badge: 'Blog',
     schemaType: 'WebPage',
     intro:
-      'Short, practical articles about the maths behind the calculators: how to grade faster without errors, when a curve is fair, and how GPA really works. Every number in every article is produced by the same code as the tools.',
+      'Start with the guide that matches your question: grade a stack of tests faster, decide whether a curve is fair, or compare grading systems on the same scores. Short, practical articles about the math behind the calculators, with every number produced by the same code as the tools.',
     keywords: ['grading guides', 'teacher tips', 'how to grade tests', 'grade curve guide', 'gpa explained'],
     featureList: ['Written by the developer of Easy Grade Tool', 'Worked examples with real numbers', 'New guides added as the tools grow'],
     sections: [
@@ -64,6 +64,13 @@ export function buildBlogIndexPage(): ToolPageEntry {
           'New guides appear when a tool is added or when the same question keeps arriving by email. If a guide and its calculator ever disagree, the methodology and corrections policy on the About page explains how to report it.',
         ],
       },
+      {
+        heading: 'Common mistakes these guides help you avoid',
+        paragraphs: [
+          'Three errors account for most grading disputes. First, comparing letter grades across different scales: a 91% is an A on a 90/80/70/60 scale and a B on a 7-point scale, so the scale must travel with the letter. Second, curving selectively or secretly, which students rightly read as favoritism rather than repair. Third, redoing the same division for every paper in a stack, where one tired slip gives one student the wrong grade.',
+          'Each guide below takes one of those errors apart with worked numbers, then links to the calculator that prevents it. If a guide and a calculator ever seem to disagree, check that both are set to the same scale before assuming either is wrong.',
+        ],
+      },
     ],
     example: {
       heading: 'From the latest guide',
@@ -79,7 +86,7 @@ export function buildBlogIndexPage(): ToolPageEntry {
       {
         question: 'Who writes the Easy Grade Tool blog?',
         answer:
-          'Muhammad Mansoor Haidar, the owner and developer of Easy Grade Tool. Articles are checked against the same verified maths the calculators use, and corrections are published under the methodology and corrections policy on the About page.',
+          'Muhammad Mansoor Haidar, the owner and developer of Easy Grade Tool. Articles are checked against the same verified math the calculators use, and corrections are published under the methodology and corrections policy on the About page.',
       },
       {
         question: 'How often are new guides added?',
@@ -101,7 +108,7 @@ export function buildBlogIndexPage(): ToolPageEntry {
       { path: '/for-schools/', label: 'For Schools: free embeds', blurb: 'Free embeds for your school website.' },
       { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors and AP bonuses, weighted, side by side.' },
       { path: '/blog/how-to-calculate-grades-in-canvas/', label: 'Grades in Canvas', blurb: 'Assignment groups, weights and What-If scores.' },
-      { path: '/blog/what-is-a-good-gpa/', label: 'What Is a Good GPA?', blurb: 'Benchmarks by level, honestly labelled.' },
+      { path: '/blog/what-is-a-good-gpa/', label: 'What Is a Good GPA?', blurb: 'Benchmarks by level, honestly labeled.' },
       { path: '/how-we-verify-calculations/', label: 'How We Verify Calculations', blurb: 'Tested formulas, official sources and corrections.' },
       { path: '/editorial-policy/', label: 'Editorial Policy', blurb: 'Authorship, sourcing, dates and corrections.' },
     ],
@@ -116,11 +123,11 @@ export function buildGradeFasterPost(): ToolPageEntry {
     h1: 'How to Grade a Stack of 30 Tests in 15 Minutes — Without Errors',
     title: 'How to Grade 30 Tests in 15 Minutes — Without Errors',
     metaDescription:
-      'Grading 30 tests by hand repeats the same maths 30 times. Build the chart once, count wrong answers, read off every grade. The workflow, explained.',
+      'Grading 30 tests by hand repeats the same math 30 times. Build the chart once, count wrong answers, read off every grade. The workflow, explained.',
     badge: 'Teacher guide',
     schemaType: 'WebPage',
     intro:
-      'Every teacher knows the stack: thirty tests, the same questions, different mistakes. Working out (questions − wrong) ÷ questions × 100 thirty times is slow and invites slips — and one slip means one student gets the wrong letter. The fix is to do the maths once, before you start.',
+      'Build the grading chart once, then grade all 30 tests by lookup: count the wrong answers, read the row, write the percentage and letter. That is the whole workflow, and it takes about 15 minutes for a typical objective test. Working out (questions − wrong) ÷ questions × 100 thirty times by hand is slower and invites slips — and one slip means one student gets the wrong letter.',
     keywords: ['how to grade tests faster', 'grade tests quickly', 'ez grader chart', 'teacher grading tips', 'grading workflow'],
     featureList: ['The chart-first workflow', 'Count wrong answers, not right ones', 'One scale for the whole stack'],
     sections: [
@@ -150,9 +157,16 @@ export function buildGradeFasterPost(): ToolPageEntry {
         ],
       },
       {
-        heading: 'Why this works: the error maths',
+        heading: 'Why this works: the error math',
         paragraphs: [
           'Each long division is a fresh chance to slip, and the slips are not random: tired graders transpose digits, divide by the wrong total, and round inconsistently between the first test and the thirtieth. A chart compresses thirty calculations into one verified table, so there is exactly one place an error could live — and you can check that place once, before the stack, instead of hunting through thirty results after a complaint.',
+        ],
+      },
+      {
+        heading: 'Common mistakes and limits of the chart method',
+        paragraphs: [
+          'The most common mistake is using the wrong chart: a chart built for 20 questions gives wrong percentages for a 25-question test, because each wrong answer costs 5 points on one and 4 on the other. Match the chart to the test length and scale before the first paper, and rebuild it if you drop a flawed question mid-stack — dropping a question changes the total for everyone.',
+          'Half points and weighted questions are the method’s real limits. A chart assumes equal-weight, right-or-wrong questions; partial credit needs a chart built in half-point steps or the [test grade calculator](/test-grade-calculator/), and category weights belong in the [weighted grade calculator](/weighted-gpa-calculator/). Forcing either case through a plain chart quietly misgrades the students nearest a letter boundary.',
         ],
       },
     ],
@@ -208,7 +222,7 @@ export function buildCurveGuidePost(): ToolPageEntry {
     badge: 'Teacher guide',
     schemaType: 'WebPage',
     intro:
-      'A curve is a promise: one rule, applied to everyone, announced the same way to everyone. Used well it repairs a test that misfired. Used casually it teaches students that grades are negotiable. Here is how to tell the difference, and how each of the five standard methods behaves on a real set of scores.',
+      'Curve only when the test misfired — a flawed question, a misjudged difficulty level, a disruption — not when the class simply scored lower than you hoped. Pick one of the five standard methods, apply it to everyone, and announce it with the grades. This guide shows the signs that justify a curve and how each method behaves on the same real scores.',
     keywords: ['when to curve grades', 'should teachers curve grades', 'grade curve methods', 'bell curve grades', 'curving a test fairly'],
     featureList: ['The five signs a test needs a curve', 'All five methods on the same scores', 'Fairness checks before you post grades'],
     sections: [
@@ -254,13 +268,20 @@ export function buildCurveGuidePost(): ToolPageEntry {
       {
         heading: 'When not to curve',
         paragraphs: [
-          'Do not curve to reach a quota of As, to match another section’s distribution after the fact, or because individual students lobbied. Do not curve a test that did its job: a mean of 78 with a sensible spread is a working instrument, and moving it teaches students that preparation matters less than pressure. And never curve selectively — a rule that applies to some students is not a curve, it is a favour.',
+          'Do not curve to reach a quota of As, to match another section’s distribution after the fact, or because individual students lobbied. Do not curve a test that did its job: a mean of 78 with a sensible spread is a working instrument, and moving it teaches students that preparation matters less than pressure. And never curve selectively — a rule that applies to some students is not a curve, it is a favor.',
         ],
       },
       {
         heading: 'Fairness checks before you post curved grades',
         paragraphs: [
           'Run these four checks on the before-and-after table (the grade curve calculator prints one). No student’s rank should change unless the method says so, as with the square-root curve’s narrowing gaps. The cap decision (at 100, or uncapped) should be made before you see names. Students near a letter boundary should be explainable in one sentence. Finally, announce the method with the grades: “the top score became 100 and everyone gained 15” ends arguments that “grades were adjusted” starts.',
+        ],
+      },
+      {
+        heading: 'Troubleshooting: when a curve goes wrong',
+        paragraphs: [
+          'If curved scores pass 100, decide the cap before you see names: capping at 100 is the usual choice, and it should be stated with the method. If the top score goes down, you are probably using a bell curve whose target average sits below the class’s high scores — that is correct behavior for that method, but if lowering any score is unacceptable, choose flat points or top-score-to-100 instead.',
+          'Small classes are the bell curve’s weak spot: with a handful of students, one outlier moves the mean and standard deviation enough to swing everyone’s result, so flat points are easier to defend. And if only one question was flawed, dropping or recrediting that question for everyone repairs the test more precisely than curving the whole distribution. Run your scores through the [grade curve calculator](/grade-curve-calculator/) and read the before-and-after table before posting anything.',
         ],
       },
     ],
@@ -334,7 +355,7 @@ export function buildGradingSystemsPost(): ToolPageEntry {
     badge: 'Teacher guide',
     schemaType: 'WebPage',
     intro:
-      'A grade is a translation: a student’s work goes in, a symbol comes out, and the symbol only means something if everyone reading it shares the same dictionary. This guide compares the dictionaries schools actually use, grades the same scores under each, and explains when each system helps and when it hides information.',
+      'Most US schools use A–F letter grades with 90/80/70/60 cutoffs, with plus/minus variants in colleges, 7-point scales in many middle and high schools, pass/fail for electives, and standards-based reporting growing in K-12. This guide grades the same scores under each system, so you can see exactly what each symbol hides and what it reveals.',
     keywords: [
       'grading systems explained',
       'types of grading systems',
@@ -366,13 +387,20 @@ export function buildGradingSystemsPost(): ToolPageEntry {
       {
         heading: 'The alternatives: mastery, contract, specifications, ungrading',
         paragraphs: [
-          'Mastery grading lets students revise until they demonstrate the skill, with the grade reflecting the final state rather than the first attempt. Contract grading agrees the grade in advance: complete the listed work to the listed standard and the grade follows. Specifications grading (specs grading) grades bundles of work pass/fail against published specs, with the bundle chosen deciding the maximum grade. Ungrading drops grades during the course in favour of feedback and self-assessment, with a final grade negotiated or assigned at the end. All four trade simple comparability for a closer link between the grade and what the student can actually do.',
+          'Mastery grading lets students revise until they demonstrate the skill, with the grade reflecting the final state rather than the first attempt. Contract grading agrees the grade in advance: complete the listed work to the listed standard and the grade follows. Specifications grading (specs grading) grades bundles of work pass/fail against published specs, with the bundle chosen deciding the maximum grade. Ungrading drops grades during the course in favor of feedback and self-assessment, with a final grade negotiated or assigned at the end. All four trade simple comparability for a closer link between the grade and what the student can actually do.',
         ],
       },
       {
         heading: 'How to choose a grading system',
         paragraphs: [
           'Match the system to the decision the grade must support. If the grade feeds a GPA, a transcript or a transfer, use a system with fine distinctions and published cutoffs — A–F or plus/minus — because readers need comparability. If the grade must encourage risk-taking in an elective or a first attempt at a hard skill, pass/fail protects that. If the grade must tell a student exactly what to improve, standards-based reporting beats any single letter. And whatever system you choose, publish its cutoffs before the course starts: a grading system students cannot read in advance is not a system, it is a surprise.',
+        ],
+      },
+      {
+        heading: 'Common mistakes when comparing grading systems',
+        paragraphs: [
+          'The first mistake is comparing letters without their scales: an A on a 90/80/70/60 scale, an A- on a plus/minus scale and a B on a 7-point scale can all describe the same 91%. Always state the scale beside the letter, and convert through the percentage — the [letter grade calculator](/letter-grade-calculator/) does this for every scale in this guide.',
+          'The second is forcing one system into another’s arithmetic. Standards-based reports do not average into a GPA without a published conversion, and a pass/fail course carries no distinction between a strong pass and a bare pass for a transcript reader to recover later. If a receiving school or employer needs a number your system does not produce, ask what conversion they apply rather than inventing one.',
         ],
       },
     ],
@@ -422,7 +450,7 @@ export function buildGradingSystemsPost(): ToolPageEntry {
       { path: '/blog/when-to-curve-grades/', label: 'When to Curve Grades', blurb: 'Five methods and the fairness checks.' },
       { path: '/gpa-to-letter-grade/', label: 'GPA to letter grade', blurb: 'Convert a GPA back to its letter.' },
       { path: '/for-schools/', label: 'For Schools: free embeds', blurb: 'Put these calculators on your own school website.' },
-      { path: '/standards-based-grading-calculator/', label: 'Standards-based grading calculator', blurb: 'Summarise proficiency evidence by standard.' },
+      { path: '/standards-based-grading-calculator/', label: 'Standards-based grading calculator', blurb: 'Summarize proficiency evidence by standard.' },
     ],
   };
 }
@@ -450,11 +478,11 @@ export function buildHighSchoolVsCollegePost(): ToolPageEntry {
     h1: 'High School GPA vs College GPA: What Actually Changes',
     title: 'High School GPA vs College GPA — Credits, Weighting & Targets',
     metaDescription:
-      'High school GPA vs college GPA: why the same grades give different GPAs — credit hours, AP and honors weighting, cumulative maths, and the targets that matter in each.',
+      'High school GPA vs college GPA: why the same grades give different GPAs — credit hours, AP and honors weighting, cumulative math, and the targets that matter in each.',
     badge: 'Student guide',
     schemaType: 'WebPage',
     intro:
-      'Students arrive at college expecting their GPA to behave the way it did at school, and it does not: credits replace equal-weighted courses, weighting rules change, and the cumulative maths gets slower every semester. This guide shows exactly what changes, with the same grades computed both ways.',
+      'The short answer: high school GPA may add honors and AP bonuses and often counts courses equally, while college GPA weights each course by credit hours and generally adds no difficulty bonus. Credits replace equal-weighted courses, weighting rules change, and the cumulative math gets slower every semester. This guide shows exactly what changes, with the same grades computed both ways.',
     keywords: [
       'high school gpa vs college gpa',
       'college gpa vs high school gpa',
@@ -466,32 +494,39 @@ export function buildHighSchoolVsCollegePost(): ToolPageEntry {
       'The same grades computed as HS weighted, HS unweighted and college GPA',
       'Credit hours explained with real numbers',
       'AP and honors weighting, and where it stops applying',
-      'Cumulative GPA behaviour by year',
+      'Cumulative GPA behavior by year',
     ],
     sections: [
       {
         heading: 'The three differences that matter',
         paragraphs: [
-          'First, credits. High school courses usually count equally — one credit each — so every grade pulls the average equally. College courses carry different credit hours, so a 4-credit A outweighs a 2-credit A by double. Second, weighting. High schools add bonuses for honors and AP courses; colleges generally do not weight by course difficulty in the GPA itself (a college A is 4.0 whether the course was introductory or advanced), though admissions readers absolutely notice rigor separately. Third, the record itself: high school GPA is often reported per year and recomputed by colleges, while college GPA is one cumulative figure that follows you across all four years.',
+          'First, credits. Many high schools count courses equally — one credit each — so every grade pulls the average equally; check your school, because some weight by credits too. College courses carry different credit hours, so a 4-credit A outweighs a 2-credit A by double. Second, weighting. High schools may add bonuses for honors and AP courses; colleges generally do not weight by course difficulty in the GPA itself (a college A is 4.0 whether the course was introductory or advanced), though admissions readers can still see course rigor on the transcript. Third, the record itself: colleges may recompute a high school GPA from the transcript using their own rules, while college GPA is one cumulative figure that follows you across all four years.',
         ],
       },
       {
         heading: 'Why the same grades give different GPAs',
         paragraphs: [
-          'Take five grades — A, B+, A, B, A — and compute them three ways. As an unweighted high school GPA they average 3.66. Add the usual honors (+0.5) and AP (+1.0) bonuses and the weighted high school GPA is 4.16. As a college GPA with credit hours 2/4/3/4/2 and no difficulty bonuses, the same letters give 3.55, because the credits — not the course labels — decide the weight. The letters never changed; only the weighting rules did.',
+          'Take five grades — A in AP Calculus, B+ in Honors English, A in US History, B in AP Biology and A in Spanish II — and compute them three ways. As an unweighted high school GPA they average 3.66. Add the usual honors (+0.5) and AP (+1.0) bonuses (2.5 bonus points over five courses) and the weighted high school GPA is 4.16. As a college GPA with credit hours 2/4/3/4/2 and no difficulty bonuses, the same letters give 3.55, because the credits — not the course labels — decide the weight. The letters never changed; only the weighting rules did.',
           'To move a GPA between scales, use the [GPA converter](/gpa-converter/) — SGPA, CGPA, percentage and 4.0 GPA with the formula shown for each direction.',
         ],
       },
       {
         heading: 'Cumulative GPA slows down every year',
         paragraphs: [
-          'In high school, each year is a fresh average of that year’s courses, and colleges often recompute from the transcript anyway. In college, every semester joins one cumulative average, so the same strong semester moves a first-year cumulative far more than a final-year one. That is why early semesters deserve disproportionate attention: a weak first year is not erased by a strong final year, it is diluted by it — slowly.',
+          'A high school record may be read year by year as well as cumulatively, and colleges may recompute it from the transcript. In college, every semester joins one cumulative average, so the same strong semester moves a first-year cumulative far more than a final-year one. That is why early semesters deserve disproportionate attention: a weak first year is not erased by a strong final year, it is diluted by it — slowly. The [how to raise your GPA guide](/blog/how-to-raise-your-gpa/) shows the required-term-GPA math behind that slowdown.',
         ],
       },
       {
         heading: 'What to aim for, in each system',
         paragraphs: [
-          'In high school, aim for the strongest unweighted GPA you can pair with the hardest courses you can handle — colleges read both numbers together, and a slightly lower GPA with AP rigor usually beats a perfect GPA with none. In college, aim for consistency in high-credit courses first, because credits are the lever: one A in a 4-credit course is worth two As in 2-credit courses. And in both systems, check the catalog: thresholds for good standing, scholarships and program entry are set by institutions, not by any national table.',
+          'In high school, aim for the strongest unweighted GPA you can pair with the hardest courses you can handle — colleges read both numbers together, and there is no universal exchange rate between a lower GPA and harder courses. In college, aim for consistency in high-credit courses first, because credits are the lever: one A in a 4-credit course is worth two As in 2-credit courses. And in both systems, check the catalog: thresholds for good standing, scholarships and program entry are set by institutions, not by any national table.',
+        ],
+      },
+      {
+        heading: 'Common mistakes when comparing the two GPAs',
+        paragraphs: [
+          'Comparing a weighted high school GPA with an unweighted college GPA, assuming AP credit raises college GPA, and expecting a strong final year to erase a weak first year are the three usual errors. AP work can earn college credit and change which courses you take, but it does not add bonus points to the college GPA itself.',
+          'Always state which system produced the number. The [GPA scale guide](/blog/gpa-scale-explained/) explains the points behind each letter, and [what is a good GPA](/blog/what-is-a-good-gpa/) gives clearly labeled benchmarks for each level.',
         ],
       },
     ],
@@ -515,7 +550,7 @@ export function buildHighSchoolVsCollegePost(): ToolPageEntry {
       {
         question: 'Is college GPA harder to raise than high school GPA?',
         answer:
-          'Usually, because of cumulative maths: each new semester is averaged with all previous credits, so the more credits banked, the slower the cumulative moves. High school yearly averages reset the denominator each year.',
+          'Usually, because of cumulative math: each new semester is averaged with all previous credits, so the more credits banked, the slower the cumulative moves. A high school record read year by year gives each year more visible weight than one college cumulative figure does.',
       },
       {
         question: 'Do AP courses boost college GPA?',
@@ -525,7 +560,7 @@ export function buildHighSchoolVsCollegePost(): ToolPageEntry {
       {
         question: 'What GPA should I aim for in college?',
         answer:
-          'Around 3.0 keeps most scholarships and programs open; 3.5 and above is strong for competitive graduate programs. The binding thresholds are your school’s and program’s own — check the catalog, then use the target-GPA solver to plan semesters.',
+          'As general orientation, around 3.0 is a solid B average and 3.5 and above is generally strong; neither figure is a universal cutoff. The binding thresholds are your school’s and program’s own — check the catalog, then use the target-GPA solver to plan semesters.',
       },
     ],
     related: [
@@ -546,7 +581,7 @@ const egcRow = (earned: number, possible: number, label: string) => {
   return { label, value: `${pct}% — ${percentToLetter(pct, SCALE_STANDARD).letter}` };
 };
 
-const egcLookupRows = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10].map((wrong) => {
+const egcLookupRows = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((wrong) => {
   const right = 20 - wrong;
   const pct = roundTo((right / 20) * 100, 1);
   return [String(wrong), `${right} out of 20`, `${pct}%`, percentToLetter(pct, SCALE_STANDARD).letter];
@@ -564,7 +599,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
     badge: 'Complete guide',
     schemaType: 'WebPage',
     intro:
-      'An easy grade calculator online does one small job very well: it takes the number of questions and the number of wrong answers, then hands back a percentage and a letter grade. Teachers lean on it to clear a pile of quizzes before the bell, and students use it to double-check a returned test. This guide walks through how the maths works, where the time savings come from, and which slip-ups quietly skew results.',
+      'An easy grade calculator online turns a score into a percentage and a letter grade: points earned divided by points possible, multiplied by 100, then matched to a grading scale. Teachers use it to clear a pile of quizzes before the bell, and students use it to double-check a returned test. This guide walks through how the math works, where the time savings come from, and which slip-ups quietly skew results.',
     keywords: [
       'easy grade calculator online',
       'easy grade calculator free',
@@ -619,7 +654,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
           {
             heading: 'Parents and tutors',
             paragraphs: [
-              'Parents and tutors use the same maths to sanity-check a report card or to set a realistic target before an exam. Because the steps are visible, a teacher grade calculator also works as a conversation starter: everyone can see how 17 out of 20 became 85%, instead of taking the number on faith.',
+              'Parents and tutors use the same math to sanity-check a report card or to set a realistic target before an exam. Because the steps are visible, a teacher grade calculator also works as a conversation starter: everyone can see how 17 out of 20 became 85%, instead of taking the number on faith.',
             ],
           },
         ],
@@ -651,7 +686,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
           {
             heading: 'Installing it like an app',
             paragraphs: [
-              'Plenty of teachers grade on a phone or tablet in the staff room. An easy grade calculator app saves a trip to the browser bar, and Easy Grade Tool can be installed to the home screen and keeps working offline once the page has loaded, which helps in classrooms with unreliable wifi.',
+              'Plenty of teachers grade on a phone or tablet in the staff room. An easy grade calculator app saves a trip to the browser bar, and Easy Grade Tool can be installed to the home screen and keeps working offline once the page has loaded, which helps in classrooms with unreliable Wi-Fi.',
             ],
           },
         ],
@@ -690,7 +725,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
         ],
         subsections: [
           {
-            heading: 'How to easily calculate grade?',
+            heading: 'How do you calculate a grade easily?',
             paragraphs: [
               'Divide the points earned by the points possible, multiply by 100, and compare the result with the grading scale. When every question counts the same, subtract the wrong answers from the total first: 17 correct out of 20 is 17 ÷ 20 × 100 = 85%, a B on the common 90/80/70/60 scale. A calculator repeats those steps instantly, and a printed chart does them once for every possible score.',
             ],
@@ -704,7 +739,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
           {
             heading: 'Is 7.6 CGPA first class?',
             paragraphs: [
-              'In most Indian universities, yes. First class generally begins at around 60%, and a 7.6 CGPA converts to 72.2% under the common CGPA × 9.5 rule, which clears that line comfortably. It stays under the 75% mark many universities use for distinction, although a university that multiplies by 10 would read the same CGPA as 76%. The university’s own circular decides, and the CGPA to percentage calculator lists formulas for specific universities.',
+              'It depends on your university. Under the common CGPA × 9.5 rule, 7.6 converts to 72.2%; a university that multiplies by 10 would read the same CGPA as 76%. Whether either figure is first class or distinction is set by your university’s own circular, so check that document rather than a generic cutoff. The CGPA to percentage calculator lists formulas for specific universities.',
             ],
           },
           {
@@ -731,7 +766,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
           {
             heading: 'One scale, one rounding rule, one chart',
             paragraphs: [
-              'Consistent easy grade calculator grading removes most of these in a single move. When the whole stack shares one scale, one rounding rule and one chart, there is exactly one place an error could hide, and it can be checked before the first paper is marked.',
+              'Consistent grading removes most of these in a single move. When the whole stack shares one scale, one rounding rule and one chart, there is exactly one place an error could hide, and it can be checked before the first paper is marked. The [percentage to letter grade guide](/blog/percentage-to-letter-grade-guide/) compares the standard, plus/minus and 7-point scales side by side.',
             ],
           },
         ],
@@ -765,7 +800,7 @@ export function buildEasyGradeCalculatorGuidePost(): ToolPageEntry {
     ],
     lookupTables: [
       {
-        heading: 'Quick lookup: every score on a 20-question quiz',
+        heading: 'Quick lookup: 20-question quiz, from 0 to 10 wrong',
         intro: 'Standard 90/80/70/60 scale. Each row is worked out with the same formula the calculators use.',
         columns: ['Wrong answers', 'Score', 'Percent', 'Letter'],
         rows: egcLookupRows,

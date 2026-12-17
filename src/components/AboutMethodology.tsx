@@ -92,7 +92,7 @@ export const AboutMethodology: React.FC = () => {
             </ul>
             <p className="text-sm sm:text-base leading-[1.7] text-slate-600 m-0">
               <strong>Corrections policy:</strong> found a wrong result or an outdated formula? Email{' '}
-              <a className="inline-flex items-center gap-1.5 underline font-semibold break-all" href={`mailto:${CORRECTIONS_EMAIL}`}><EmailIcon className="w-5 h-5 shrink-0 text-[#2563eb]" />{CORRECTIONS_EMAIL}</a> with the calculator, the numbers you entered and the result you expected. Verified errors are fixed and the review date above is updated.
+              <a className="inline-flex items-center gap-1.5 underline font-semibold break-all" href={`mailto:${CORRECTIONS_EMAIL}`}><EmailIcon className="w-3.5 h-3.5 shrink-0" />{CORRECTIONS_EMAIL}</a> with the calculator, the numbers you entered and the result you expected. Verified errors are fixed and the review date above is updated.
             </p>
           </section>
 
@@ -379,7 +379,7 @@ export const AboutMethodology: React.FC = () => {
                 <div className="text-xs font-mono text-slate-500 uppercase tracking-wider">Maintainer &amp; Support</div>
                 <div className="font-bold text-sm text-slate-900 ">Muhammad Mansoor Haidar — Founder &amp; Lead Operator</div>
                 <div className="text-xs text-slate-600 font-medium">
-                  Direct communication: <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 text-teal-600 hover:underline font-semibold break-all"><EmailIcon className="w-5 h-5 shrink-0 text-[#2563eb]" />{CONTACT_EMAIL}</a>
+                  Direct communication: <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 text-teal-600 hover:underline font-semibold break-all"><EmailIcon className="w-3.5 h-3.5 shrink-0" />{CONTACT_EMAIL}</a>
                 </div>
               </div>
 
@@ -400,7 +400,7 @@ export const AboutMethodology: React.FC = () => {
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition-all shadow-sm shadow-teal-700/20 shrink-0"
               >
-                <EmailIcon className="w-5 h-5 shrink-0 text-[#2563eb]" />
+                <EmailIcon className="w-3.5 h-3.5 shrink-0" />
                 <span>Contact Maintainer</span>
               </a>
             </div>

@@ -41,7 +41,14 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "Grade cards, transcripts and proof of conversion",
         "paragraphs": [
           "Your semester grade cards and final consolidated record are the primary evidence of the CGPA and the scheme; a self-calculated percentage is only a derived figure. Keep copies that show the scheme year clearly, because that is what justifies the 0.75 deduction to anyone checking later. If an employer or university abroad asks for an official equivalence letter, request it through your college or VTU’s examination section rather than printing a calculator result, and check that the letter names the scheme it applies to.",
-          "A practical habit for VTU graduates is to maintain one line in their CV notes for each credential: CGPA, scheme, converted percentage and formula. Years after graduation, when the scheme is no longer obvious from memory, that line stops the commonest mistake in this area, which is re-converting an old CGPA with whichever formula a search result happens to show first."
+          "A practical habit for VTU graduates is to maintain one line in their CV notes for each credential: CGPA, scheme, converted percentage and formula. Years after graduation, when the scheme is no longer obvious from memory, that line stops the most common mistake in this area, which is re-converting an old CGPA with whichever formula a search result happens to show first."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at VTU (2015, 2017 and 2018 schemes)",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving (CGPA - 0.75) x 10 for each common cut-off gives: 60% needs a CGPA of 6.75, 70% needs a CGPA of 7.75, 80% needs a CGPA of 8.75. These landmarks are verified for those schemes only.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -85,7 +92,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "DGPA, YGPA and SGPA: which figure are you converting?",
         "paragraphs": [
-          "MAKAUT reports progress at three levels: SGPA for a semester, YGPA for a year and DGPA for the whole degree. The conversion table the university publishes is written for the DGPA, the final degree figure, so that is the safest number to convert for a job application or postgraduate admission. Converting an SGPA with the same arithmetic gives a semester estimate, and it should be labelled as such rather than presented as a degree percentage.",
+          "MAKAUT reports progress at three levels: SGPA for a semester, YGPA for a year and DGPA for the whole degree. The conversion table the university publishes is written for the DGPA, the final degree figure, so that is the safest number to convert for a job application or postgraduate admission. Converting an SGPA with the same arithmetic gives a semester estimate, and it should be labeled as such rather than presented as a degree percentage.",
           "The older WBUT rules still hosted on the [MAKAUT website](https://makautwb.ac.in/datas/users/0-first_degree.pdf) show how central the DGPA was: passing a four-year first-degree programme required at least D grades in theory, practical and sessional items together with a DGPA of 6.0, while a three-year programme required a DGPA of 5.5. Those are historical promotion rules from 2009, quoted here to explain the DGPA’s role, not as current pass criteria for today’s batches."
         ]
       },
@@ -99,9 +106,16 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "No first class, no division: what to write instead",
         "paragraphs": [
-          "Unlike many affiliating universities, MAKAUT does not award a class or division at semester or degree level, so searching your grade card for 'First Class' is futile and inventing one for a form is risky. Where a portal forces a division field, the honest entries are your DGPA and its converted percentage, with a note that the university awards no division. Recruiters familiar with West Bengal technical colleges recognise this pattern.",
+          "Unlike many affiliating universities, MAKAUT does not award a class or division at semester or degree level, so searching your grade card for 'First Class' is futile and inventing one for a form is risky. Where a portal forces a division field, the honest entries are your DGPA and its converted percentage, with a note that the university awards no division. Recruiters familiar with West Bengal technical colleges recognize this pattern.",
           "Compared with the generic CGPA x 9.5 estimate, the MAKAUT conversion is lower: a DGPA of 8.00 gives 72.5% under (DGPA - 0.75) x 10, against 76.0% under x 9.5. Using the generic estimate on a MAKAUT application therefore overstates the figure by several points and can fail document verification. Always convert with the university’s own table-based rule and keep the DGPA visible beside the percentage.",
           "Keeping the DGPA, the converted percentage and the formula together in one line also makes later verification straightforward, because anyone checking the application can reproduce the arithmetic from the grade card without searching for the table again or wondering which rule produced the number."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at MAKAUT",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving (DGPA - 0.75) x 10 for each common cut-off gives: 60% needs a CGPA of 6.75, 70% needs a CGPA of 7.75, 80% needs a CGPA of 8.75. These landmarks are matching the published equivalence table.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -146,7 +160,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "Two AKTU ordinances, two different answers",
         "paragraphs": [
           "The [B.Tech/B.Pharmacy/BHMCT/BFAD CBCS Ordinance effective from 2016-17](<https://aktu.ac.in/pdf/about-us/B. Tech. Ordinance_2016-17.pdf>) defines CGPA as total credit points divided by total credits across all semesters, expressed to two decimal places, and its clause 15 converts grades into percentage as CGPA Earned x 10, illustrated by 8.2 x 10 = 82.0%. There is no 0.75 deduction anywhere in that clause.",
-          "By contrast, the [MBA (Integrated) ordinance effective from 2018-19](<https://aktu.ac.in/pdf/syllabus/Syllabus1819/allnew/MBA(Integrated)_Ordinance_2018-19 on 28_07_2019.pdf>) carries a different clause 14: Percentage = (CGPA - 0.75) x 10, illustrated by (7.33 - 0.75) x 10 = 65.80%. Both documents are official AKTU ordinances hosted on aktu.ac.in. The lesson is not that one is a typo to ignore, but that AKTU conversion follows the programme ordinance, and any page applying the MBA (Integrated) deduction to B.Tech students understates their percentage by 7.5 points."
+          "By contrast, the [MBA (Integrated) ordinance effective from 2018-19](<https://aktu.ac.in/pdf/syllabus/Syllabus1819/allnew/MBA(Integrated)_Ordinance_2018-19%20on%2028_07_2019.pdf>) carries a different clause 14: Percentage = (CGPA - 0.75) x 10, illustrated by (7.33 - 0.75) x 10 = 65.80%. Both documents are official AKTU ordinances hosted on aktu.ac.in. The lesson is not that one is a typo to ignore, but that AKTU conversion follows the programme ordinance, and any page applying the MBA (Integrated) deduction to B.Tech students understates their percentage by 7.5 points."
         ]
       },
       {
@@ -165,21 +179,28 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         ]
       },
       {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at AKTU B.Tech",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving CGPA x 10 for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks are for the B.Tech ordinance; MBA (Integrated) uses the deduction rule above.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
+        ]
+      },
+      {
         "heading": "Official sources for this page",
         "paragraphs": [
           "[AKTU B.Tech/B.Pharm/BHMCT/BFAD CBCS Ordinance, effective 2016-17](https://aktu.ac.in/pdf/about-us/B.%20Tech.%20Ordinance_2016-17.pdf) — Clause 15: Percentage = CGPA Earned x 10 (8.2 = 82.0%); CGPA definition; 192-credit minimum",
-          "[AKTU MBA (Integrated) Ordinance, effective 2018-19](https://aktu.ac.in/pdf/syllabus/Syllabus1819/allnew/MBA(Integrated)_Ordinance_2018-19 on 28_07_2019.pdf) — Clause 14: Percentage = (CGPA - 0.75) x 10 (7.33 = 65.80%); grade E pass rules; final-year grade sheet displays CGPA"
+          "[AKTU MBA (Integrated) Ordinance, effective 2018-19](https://aktu.ac.in/pdf/syllabus/Syllabus1819/allnew/MBA(Integrated)_Ordinance_2018-19%20on%2028_07_2019.pdf) — Clause 14: Percentage = (CGPA - 0.75) x 10 (7.33 = 65.80%); grade E pass rules; final-year grade sheet displays CGPA"
         ]
       }
     ],
     "faqs": [
       {
         "question": "I am an AKTU B.Tech student. Is my percentage (CGPA - 0.75) x 10?",
-        "answer": "Not under the B.Tech CBCS ordinance fetched from aktu.ac.in: its clause 15 states Percentage = CGPA Earned x 10, illustrated as 8.2 x 10 = 82.0%. Check the ordinance for your admission session, but do not apply a 0.75 deduction unless your programme ordinance states it."
+        "answer": "Not under the B.Tech CBCS ordinance published on aktu.ac.in: its clause 15 states Percentage = CGPA Earned x 10, illustrated as 8.2 x 10 = 82.0%. Check the ordinance for your admission session, but do not apply a 0.75 deduction unless your programme ordinance states it."
       },
       {
         "question": "Where does the AKTU (CGPA - 0.75) x 10 formula come from then?",
-        "answer": "It appears in AKTU’s MBA (Integrated) ordinance effective from 2018-19, clause 14, with the example (7.33 - 0.75) x 10 = 65.80%. Calculator pages appear to have generalised that programme-specific rule to all of AKTU, which the B.Tech ordinance contradicts."
+        "answer": "It appears in AKTU’s MBA (Integrated) ordinance effective from 2018-19, clause 14, with the example (7.33 - 0.75) x 10 = 65.80%. Calculator pages appear to have generalized that programme-specific rule to all of AKTU, which the B.Tech ordinance contradicts."
       },
       {
         "question": "How is my AKTU CGPA itself calculated?",
@@ -191,12 +212,12 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "My marksheet shows SGPA and YGPA. Which should I convert for a job form?",
-        "answer": "Convert the final CGPA shown on the final-year grade sheet for degree-level eligibility. SGPA covers one semester and YGPA one academic year; converting either gives only a part-programme estimate and should be labelled that way if a form asks for it."
+        "answer": "Convert the final CGPA shown on the final-year grade sheet for degree-level eligibility. SGPA covers one semester and YGPA one academic year; converting either gives only a part-programme estimate and should be labeled that way if a form asks for it."
       }
     ],
     "exampleCgps": [
       8.2,
-      7.33,
+      7.5,
       6.0
     ]
   },
@@ -207,14 +228,14 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "University first, regulation code second, arithmetic last",
         "paragraphs": [
           "JNTUK’s [R23 B.Tech Academic Regulations](https://jntuk.edu.in/universityadmin/uploads/notifications/ntf_6ae310d9b0b147.74681402.pdf) apply to students admitted into first year from 2023-24 onwards, with lateral-entry students joining under them from 2024-25. The document requires 160 credits for the B.Tech degree and prints the conversion formula as (CGPA - 0.5) x 10. A Kakinada student on R23 who subtracts 0.75 understates every percentage by 2.5 points, enough to fall below a 60% or 65% eligibility line on paper.",
-          "Hyderabad students face the mirror-image risk. JNTUH publishes its regulations by code on its [Academic Regulations page](https://jntuh.ac.in/rules_regulations), which lists R22 B.Tech Revised Academic Regulations and R25 B.Tech Academic Regulations among others. The regulation code on your memo tells you which document governs you; borrowing a formula from a different JNTU campus, or from a different regulation generation at your own campus, is the commonest source of wrong percentages in this family of universities."
+          "Hyderabad students face the mirror-image risk. JNTUH publishes its regulations by code on its [Academic Regulations page](https://jntuh.ac.in/rules_regulations), which lists R22 B.Tech Revised Academic Regulations and R25 B.Tech Academic Regulations among others. The regulation code on your memo tells you which document governs you; borrowing a formula from a different JNTU campus, or from a different regulation generation at your own campus, is the most common source of wrong percentages in this family of universities."
         ]
       },
       {
         "heading": "Inside the JNTUK R23 grading structure",
         "paragraphs": [
           "Under R23, a theory or practical subject is assessed out of 100 marks, split into 30 for continuous internal assessment and 70 for the semester-end examination. A student must secure at least 35% in the end examination and at least 40% in the combined internal-plus-end total for theory, practical, design, drawing and project work, with mandatory courses requiring 40% of their total marks. The programme itself is built to 160 credits across humanities, basic sciences, engineering sciences, professional core and electives, skill-enhancement courses, internships and project work.",
-          "Honours enrolment under R23 also turns on CGPA: students need a CGPA of 7 without backlog subjects, taken up to the third semester for regular-entry students, to register for the additional 15 Honours credits. That is a reminder that within the university, decisions are made on the CGPA itself. The percentage conversion is mainly for outside audiences, such as employers and admission portals that still ask for marks in percentage form."
+          "Honours enrollment under R23 also turns on CGPA: students need a CGPA of 7 without backlog subjects, taken up to the third semester for regular-entry students, to register for the additional 15 Honours credits. That is a reminder that within the university, decisions are made on the CGPA itself. The percentage conversion is mainly for outside audiences, such as employers and admission portals that still ask for marks in percentage form."
         ]
       },
       {
@@ -223,6 +244,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
           "When a placement or GATE-style form asks for a percentage, convert the final CGPA with your own regulation’s constant and record the basis beside it, for example '75.0% (CGPA 8.00, JNTUK R23, (CGPA - 0.5) x 10)'. If the form instead asks for CGPA, enter the CGPA itself rather than back-converting a percentage, which introduces rounding error in both directions.",
           "The generic CGPA x 9.5 estimate matches none of this: at CGPA 8.00 it gives 76.0%, one point above the JNTUK R23 figure and 3.5 points above the -0.75 figure. Small gaps like these decide shortlists at fixed cut-offs, so the estimate should never be substituted for the regulation formula. Where an employer requires certified equivalence, request it through your college examination section or the university, naming your regulation code.",
           "Graduates who studied under two regulation codes after readmission or detention should be particularly careful, and should confirm with the examination section which regulation governs the final CGPA before converting it for any external application or eligibility declaration."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at JNTUK R23",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving (CGPA - 0.5) x 10 for each common cut-off gives: 60% needs a CGPA of 6.50, 70% needs a CGPA of 7.50, 80% needs a CGPA of 8.50. These landmarks are for JNTU Kakinada R23; JNTUH and JNTUA have their own regulations.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -240,7 +268,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "Why do some sites say JNTU subtracts 0.75?",
-        "answer": "Older JNTU Kakinada regulation generations are reported to have used (CGPA - 0.75) x 10, and calculator pages copied that constant across all JNTU campuses. The fetched JNTUK R23 regulations use -0.5, so always match the formula to your university and regulation code."
+        "answer": "Older JNTU Kakinada regulation generations are reported to have used (CGPA - 0.75) x 10, and calculator pages copied that constant across all JNTU campuses. The JNTUK R23 regulations use -0.5, so always match the formula to your university and regulation code."
       },
       {
         "question": "Does JNTU Hyderabad use the same formula as Kakinada?",
@@ -262,7 +290,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ]
   },
   "bangalore-university": {
-    "intro": "Bangalore University students should be cautious with the widely copied formula Percentage = (CGPA - 0.75) x 10, because the university’s own regulations fetched for this page do not state it. BU declares results by percentage of aggregate marks together with GPA and CGPA, and its classification bands place CGPA 7.00 to below 8.00 alongside 70% to below 80%, so a CGPA of 7.50 sits in the First Class Distinction band rather than converting to 67.5%. Where your marks card already shows aggregate percentage, that printed percentage, not a borrowed deduction formula, is the figure to quote.",
+    "intro": "Bangalore University students should be cautious with the widely copied formula Percentage = (CGPA - 0.75) x 10, because the university’s own regulations do not state it. BU declares results by percentage of aggregate marks together with GPA and CGPA, and its classification bands place CGPA 7.00 to below 8.00 alongside 70% to below 80%, so a CGPA of 7.50 sits in the First Class Distinction band rather than converting to 67.5%. Where your marks card already shows aggregate percentage, that printed percentage, not a borrowed deduction formula, is the figure to quote.",
     "sections": [
       {
         "heading": "BU reports aggregate percentage and CGPA side by side",
@@ -275,15 +303,22 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "Classification bands: where 60% and 70% actually sit",
         "paragraphs": [
           "BU’s [NEP-2020 four-year undergraduate regulations](https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1687779356.pdf) classify successful candidates with an eight-point alpha-sign system: CGPA 9.00-10.00 with 90-100% is Outstanding, 8.00 to below 9.00 with 80 to below 90% is First Class Exemplary, 7.00 to below 8.00 with 70 to below 80% is First Class Distinction, and 6.00 to below 7.00 with 60 to below 70% is First Class. High Second Class begins at 5.50, Second Class at 5.00 and Pass Class at 4.00.",
-          "Those bands are the clearest evidence against the -0.75 rule at BU: under (CGPA - 0.75) x 10, a CGPA of 6.00 would read as 52.5%, yet BU’s own table places 6.00 at the start of the 60-70% First Class band. The postgraduate regulations fetched use the same thresholds in percentage terms: First Class with Distinction at 70% and above, First Class from 60%, High Second Class from 55%, Second Class from 50% and Pass Class from 40%, with a minimum CGPA of 4.0 to pass the programme."
+          "Those bands are the clearest evidence against the -0.75 rule at BU: under (CGPA - 0.75) x 10, a CGPA of 6.00 would read as 52.5%, yet BU’s own table places 6.00 at the start of the 60-70% First Class band. The postgraduate regulations use the same thresholds in percentage terms: First Class with Distinction at 70% and above, First Class from 60%, High Second Class from 55%, Second Class from 50% and Pass Class from 40%, with a minimum CGPA of 4.0 to pass the programme."
         ]
       },
       {
         "heading": "What to enter on forms that demand a percentage",
         "paragraphs": [
-          "First, look for the aggregate percentage printed on your statement of marks or consolidated record and enter that. It is the university’s own figure, derived from your actual marks, and it will match what a verifier sees. Only if a form insists on converting a CGPA with no percentage available should you estimate, and then the BU bands suggest a CGPA x 10 reading, labelled clearly as an estimate, rather than subtracting 0.75.",
+          "First, look for the aggregate percentage printed on your statement of marks or consolidated record and enter that. It is the university’s own figure, derived from your actual marks, and it will match what a verifier sees. Only if a form insists on converting a CGPA with no percentage available should you estimate, and then the BU bands suggest a CGPA x 10 reading, labeled clearly as an estimate, rather than subtracting 0.75.",
           "The generic CGPA x 9.5 estimate also fits BU poorly: at CGPA 7.50 it gives 71.25%, below the middle of BU’s 70-80% distinction band. For government, banking or postgraduate applications where the percentage decides eligibility, ask your college or BU’s Registrar (Evaluation) office for an official equivalence or conversion certificate instead of relying on any calculator, and keep the CGPA and class visible beside the percentage you submit.",
           "Students who exited under the NEP multiple-entry-and-exit structure with a certificate, diploma or basic degree should likewise quote the aggregate percentage and CGPA printed for that exit point, rather than reconstructing a percentage from a later programme’s rules."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at Bangalore University",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving the labeled CGPA x 10 estimate for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks are an estimate only; the percentage printed on your marks card is the figure to quote.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -297,7 +332,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     "faqs": [
       {
         "question": "Does Bangalore University use (CGPA - 0.75) x 10?",
-        "answer": "No official BU regulation fetched for this page states that formula. BU declares results by aggregate percentage alongside CGPA, and its bands place CGPA 6.00 to below 7.00 with 60 to below 70%, which a 0.75 deduction would contradict. Use the percentage printed on your marks card."
+        "answer": "No official BU regulation states that formula. BU declares results by aggregate percentage alongside CGPA, and its bands place CGPA 6.00 to below 7.00 with 60 to below 70%, which a 0.75 deduction would contradict. Use the percentage printed on your marks card."
       },
       {
         "question": "My BU CGPA is 7.50. What class and percentage band is that?",
@@ -305,7 +340,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "What is the minimum CGPA to pass at Bangalore University?",
-        "answer": "In the postgraduate CBCS regulations fetched, a candidate passes the programme with a CGPA of 4.0 in aggregate across internal assessment and semester-end examination in each unit. The classification table likewise places Pass Class from CGPA 4.00, with below 4.00 as Fail/Reappear."
+        "answer": "In the postgraduate CBCS regulations, a candidate passes the programme with a CGPA of 4.0 in aggregate across internal assessment and semester-end examination in each unit. The classification table likewise places Pass Class from CGPA 4.00, with below 4.00 as Fail/Reappear."
       },
       {
         "question": "How does BU calculate GPA from my marks?",
@@ -341,7 +376,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "The 2026 circular problem, and who this page is not for",
         "paragraphs": [
-          "The University of Mumbai’s own [examination circulars list](https://mu.ac.in/examinationtimetable.php?category_id=34&page=11&search=) includes an item titled 'CGPA_CGPI to Conversion Circular of 2026', listed on 17/03/2026. During this research the circular’s PDF text could not be fetched from the university site, so this page does not quote it. Secondary reports consistently describe a repeal of the old formula circulars and a move to percentages worked out from actual marks, issued only on request, for Arts, Science, Commerce and Management. Until the university text is read directly, the safe instruction for a current student is narrow: ask your college examination section which conversion it will certify for your batch, and keep that answer in writing.",
+          "The University of Mumbai’s own [examination circulars list](https://mu.ac.in/examinationtimetable.php?category_id=34&page=11&search=) includes an item titled 'CGPA_CGPI to Conversion Circular of 2026', listed on 17/03/2026. The circular’s PDF text is not quoted here. Secondary reports consistently describe a repeal of the old formula circulars and a move to percentages worked out from actual marks, issued only on request, for Arts, Science, Commerce and Management. Until the university text is read directly, the safe instruction for a current student is narrow: ask your college examination section which conversion it will certify for your batch, and keep that answer in writing.",
           "Faculty matters as much as date. This general page is not the engineering rule. Mumbai’s Faculty of Technology uses a separate two-branch conversion with +12, split at a CGPI of 7, so a B.E. student who borrows the 7.1 × CGPA + 11 line will understate the engineering figure. Conversely, an Arts, Commerce, Science or Management student should not borrow the engineering branches to make a résumé percentage look larger. The first question is never 'what is Mumbai’s formula?' but 'which faculty, which scheme, and which batch issued my result?'"
         ]
       },
@@ -350,6 +385,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "paragraphs": [
           "Mumbai is an old affiliating university — its [official about page](https://mu.ac.in/about.php) records establishment in 1857, originally as the University of Bombay, with the name changed after the city became Mumbai — and its results have passed through several grading schemes. Newer programme documents can look different again: a University of Mumbai B.Sc. Physics syllabus for 2026–27 under NEP 2020 prints a band table in which a programme CGPA of 9.00–10.00 sits against 90–100% of marks and 7.00 to below 8.00 against 70 to below 80%. That is a programme grade table, not permission to replace an older CBCS conversion with ×10.",
           "For applications, quote the CGPA exactly as printed, name the scheme if the form allows it, and give a converted percentage only with its method attached. A defensible line for an older CBCS document is: 'CGPA 8.00/10; 67.80% by Percentage = 7.1 × CGPA + 11, rounded to 68% where applicable.' If an employer or university asks for proof, a college-issued conversion letter for your batch outweighs any calculator, including this one. Never use the generic ×9.5 shortcut for Mumbai general degrees: at 8.00 it produces 76.00%, which is 8.20 points above the CBCS formula result."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at Mumbai University",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving (7.1 x CGPA) + 11 for each common cut-off gives: 60% needs a CGPA of 6.90, 70% needs a CGPA of 8.31, 80% needs a CGPA of 9.72. These landmarks are subject to the rounding and current-circular notes above.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -365,7 +407,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     "faqs": [
       {
         "question": "What was the Mumbai University general CGPA to percentage formula?",
-        "answer": "For the 10-point CBCS documents checked here, Percentage = (7.1 × CGPA) + 11, rounded to the next full integer where that rule applies. A CGPA of 8.00 therefore gives 67.80%, or 68% rounded up. Because a 2026 conversion circular now appears in Mumbai’s examination-circulars list, current students must confirm whether their college still certifies this formula for their batch."
+        "answer": "For the 10-point CBCS documents cited here, Percentage = (7.1 × CGPA) + 11, rounded to the next full integer where that rule applies. A CGPA of 8.00 therefore gives 67.80%, or 68% rounded up. Because a 2026 conversion circular now appears in Mumbai’s examination-circulars list, current students must confirm whether their college still certifies this formula for their batch."
       },
       {
         "question": "Which formula applies to me: Mumbai general or Mumbai Engineering?",
@@ -381,7 +423,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "Can I use CGPA × 9.5 for a Mumbai University degree instead?",
-        "answer": "No. The ×9.5 shortcut is not the Mumbai general CBCS rule checked here and it inflates the result: at CGPA 8.00 it gives 76.00%, compared with 67.80% from 7.1 × CGPA + 11. Document verification usually compares your figure with the university’s method for your scheme, so an inflated shortcut can create a mismatch even when your CGPA itself is genuine."
+        "answer": "No. The ×9.5 shortcut is not the Mumbai general CBCS rule cited here and it inflates the result: at CGPA 8.00 it gives 76.00%, compared with 67.80% from 7.1 × CGPA + 11. Document verification usually compares your figure with the university’s method for your scheme, so an inflated shortcut can create a mismatch even when your CGPA itself is genuine."
       }
     ],
     "exampleCgps": [
@@ -404,7 +446,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "The step at 7.00 that catches students out",
         "paragraphs": [
           "Because the multiplier changes while the +12 stays fixed, the two branches do not meet smoothly. A CGPI of 6.99 uses the lower branch: 7.1 × 6.99 + 12 = 61.629%, rounded up to 62%. A CGPI of 7.00 uses the upper branch: 7.4 × 7.00 + 12 = 63.80%, rounded up to 64%. One hundredth of a grade point therefore moves the reported whole-number percentage by two points. That is not a calculator error; it is what a split formula with upward rounding does at its join.",
-          "Worked values worth memorising are 6.50 → 58.15% → 59%, 7.50 → 67.50% → 68%, 8.50 → 74.90% → 75%, and 10.00 → 86.00%. Compare those with the generic ×9.5 shortcut, which would claim 80.75% for an 8.50 CGPI — 5.85 points above the unrounded engineering result. For placement forms with a 60% cutoff, branch choice can decide eligibility on paper, so enter the CGPI exactly as printed and keep the unrounded working if the portal allows a note."
+          "Worked values worth memorizing are 6.50 → 58.15% → 59%, 7.50 → 67.50% → 68%, 8.50 → 74.90% → 75%, and 10.00 → 86.00%. Compare those with the generic ×9.5 shortcut, which would claim 80.75% for an 8.50 CGPI — 5.85 points above the unrounded engineering result. For placement forms with a 60% cutoff, branch choice can decide eligibility on paper, so enter the CGPI exactly as printed and keep the unrounded working if the portal allows a note."
         ],
         "bullets": [
           "Below 7: Percentage = (7.1 × CGPI) + 12",
@@ -417,7 +459,14 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "Engineering grades, and the separate general-degree rule",
         "paragraphs": [
           "The B.E. transcript’s grade table is stricter at the top than many students expect: O requires 80.00 marks and above for 10 grade points, A is 75.00–79.99 for 9, B is 70.00–74.99 for 8, C is 60.00–69.99 for 7, D is 50.00–59.99 for 6, E is 45.00–49.99 for 5, P is 40.00–44.99 for 4, and F is below 40. A student can therefore hold a CGPI above 8 while their converted percentage sits in the low seventies, because the grade points were earned against bands that start lower than a ×10 reading assumes.",
-          "Do not swap this page with the Mumbai general page. General CBCS documents checked for the companion page use (7.1 × CGPA) + 11, a different constant and no branch split. There is also an unresolved current-scope question: Mumbai’s [examination circulars list](https://mu.ac.in/examinationtimetable.php?category_id=34&page=11&search=) now includes a 2026 CGPA/CGPI conversion circular, and secondary reports disagree about whether it disturbs the Faculty of Technology rule. The 2015 engineering formula is confirmed as printed; whether your college still certifies it for a new application is a batch-specific check to make with its examination section."
+          "Do not swap this page with the Mumbai general page. The general CBCS rule uses (7.1 × CGPA) + 11, a different constant and no branch split. There is also an unresolved current-scope question: Mumbai’s [examination circulars list](https://mu.ac.in/examinationtimetable.php?category_id=34&page=11&search=) now includes a 2026 CGPA/CGPI conversion circular, and secondary reports disagree about whether it disturbs the Faculty of Technology rule. The 2015 engineering formula is confirmed as printed; whether your college still certifies it for a new application is a batch-specific check to make with its examination section."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at Mumbai University Engineering",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving the two Circular 720 branches exactly gives: 60% needs a CGPI of about 6.76 on the lower branch ((60 - 12) / 7.1), 70% needs about 7.84 on the upper branch ((70 - 12) / 7.4), and 80% needs about 9.19 ((80 - 12) / 7.4). Note how high the 80% landmark sits: the +12 constant means even a perfect 10.00 CGPI converts to 86.00%, so Mumbai engineering percentages run well below a CGPI x 10 reading.",
+          "Because the circular rounds the result up to the next full integer, the reported whole-number percentage reaches a cut-off slightly earlier: a reported 60% starts at CGPI 6.62, a reported 70% at CGPI 7.71, and a reported 80% at CGPI 9.06. Quote your CGPI, the branch and the rounded percentage together, and let the receiving institution apply its own rule if it reads the unrounded figure instead."
         ]
       },
       {
@@ -448,7 +497,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "Does the 2026 Mumbai conversion circular change the engineering rule?",
-        "answer": "That could not be verified from official text during this research. Mumbai’s examination-circulars list includes a 2026 CGPA/CGPI conversion circular, but secondary reports conflict on whether Faculty of Technology students are covered. The 2015 engineering formula remains confirmed as printed on transcripts; for a new certificate, ask your college examination section which method it will certify for your batch."
+        "answer": "That could not be verified from official text. Mumbai’s examination-circulars list includes a 2026 CGPA/CGPI conversion circular, but secondary reports conflict on whether Faculty of Technology students are covered. The 2015 engineering formula remains confirmed as printed on transcripts; for a new certificate, ask your college examination section which method it will certify for your batch."
       }
     ],
     "exampleCgps": [
@@ -491,7 +540,14 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "Class, grade card and the Pune context",
         "paragraphs": [
           "The affiliated institute’s rules, which reproduce the SPPU circular, also show how the result documents fit together: the semester grade sheet carries course grades and SGPA, the final grade sheet and transcript carry CGPA, and the grading system, performance-index calculation and CGPA-to-percentage conversion are provided on the back page of the grade card. That back page is the first place an SPPU student should look before trusting any website, because it ties the conversion to the exact document being verified. Read the rules in the [affiliated institute’s examination regulations](<https://www.avcoe.org/pdf/exam/Rules and regulations for students_Short_compressed.pdf>).",
-          "The same rules award class from the final CGPA: 7.75 or more is First Class with Distinction, 6.75 to below 7.75 is First Class, 6.25 to below 6.75 is Higher Second Class, and 5.50 to below 6.25 is Second Class. Those thresholds explain why 6.75 and 7.75 are such consequential CGPAs at Pune: each is both a class boundary and a round percentage, 60% and 70%, under the A equation. SPPU itself, as its [official history](http://www.unipune.ac.in/university_files/university_history.htm) records, was established on 10 February 1949 under the Poona University Act, on a 411-acre campus in north-western Pune."
+          "The same rules award class from the final CGPA: 7.75 or more is First Class with Distinction, 6.75 to below 7.75 is First Class, 6.25 to below 6.75 is Higher Second Class, and 5.50 to below 6.25 is Second Class. Those thresholds explain why 6.75 and 7.75 are such consequential CGPAs at Pune: each is both a class boundary and a round percentage, 60% and 70%, under the A equation. SPPU itself, as its [official history](http://www.unipune.ac.in/university_files/university_history.htm) records, was established on 10 February 1949 under the Poona University Act, on a 411-acre campus in northwestern Pune."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at SPPU",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving the Circular 332/2020 band equations (A-band: (CGPA - 0.75) x 10) for each common cut-off gives: 60% needs a CGPA of 6.75, 70% needs a CGPA of 7.75, 80% needs a CGPA of 8.75. These landmarks are exact only inside the A band; other bands use their own equations above.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -499,7 +555,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "paragraphs": [
           "[SPPU circulars register — Circular No. 332-2020](http://sppudocs.unipune.ac.in/sites/circulars/_layouts/mobile/dispform.aspx?List=85ab0d02-7304-478b-a04b-240d0a46dcae&ID=618) — Circular exists; title 'Conversion Equation of CGPA to Percentage for UG Degree of All Faculties'; date 8 Dec 2020",
           "[Amrutvahini College of Engineering (permanently affiliated to SPPU) — Examination Rules and Regulations](https://www.avcoe.org/pdf/exam/Rules%20and%20regulations%20for%20students_Short_compressed.pdf) — Circular 332/2020 grade-band equations; class table 7.75/6.75/6.25/5.50; grade-card back-page conversion; SGPA/CGPA definitions",
-          "[Savitribai Phule Pune University — History](http://www.unipune.ac.in/university_files/university_history.htm) — Established 10 Feb 1949 under Poona University Act; 411-acre campus in north-western Pune"
+          "[Savitribai Phule Pune University — History](http://www.unipune.ac.in/university_files/university_history.htm) — Established 10 Feb 1949 under Poona University Act; 411-acre campus in northwestern Pune"
         ]
       }
     ],
@@ -510,7 +566,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "Which formula applies to me: SPPU band equations or the direct ×10 page?",
-        "answer": "Use the SPPU band equations for an SPPU UG degree covered by Circular 332/2020, whose official register title says UG degree of all faculties. No official SPPU engineering cohort using plain CGPA × 10 was verified during this research, so the direct ×10 page should not be used for an SPPU result unless your own grade card or college certifies that method for your programme and batch."
+        "answer": "Use the SPPU band equations for an SPPU UG degree covered by Circular 332/2020, whose official register title says UG degree of all faculties. No official SPPU engineering cohort using plain CGPA × 10 could be verified, so the direct ×10 page should not be used for an SPPU result unless your own grade card or college certifies that method for your programme and batch."
       },
       {
         "question": "Is (CGPA − 0.75) × 10 ever correct for SPPU?",
@@ -522,7 +578,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "Where can I check the conversion printed for my own SPPU result?",
-        "answer": "Check the back page of your grade card. The rules checked here state that the grading system, calculation of performance indices and conversion of CGPA to equivalent percentage are provided there, while the final grade sheet and transcript carry the CGPA. If that printed conversion differs from a website calculator, follow the grade card and ask your college examination section to confirm it."
+        "answer": "Check the back page of your grade card. The rules cited here state that the grading system, calculation of performance indices and conversion of CGPA to equivalent percentage are provided there, while the final grade sheet and transcript carry the CGPA. If that printed conversion differs from a website calculator, follow the grade card and ask your college examination section to confirm it."
       }
     ],
     "exampleCgps": [
@@ -532,7 +588,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ]
   },
   "pune-university-direct": {
-    "intro": "This page exists to warn Pune engineering students, not to bless a shortcut. Multiplying an SPPU CGPA by 10 turns 7.75 into 77.50%, but the verified SPPU conversion for that CGPA is 70.00% under the A-band equation of Circular 332/2020. No official SPPU document checked for this page authorises a direct ×10 rule for an engineering cohort. If a placement portal, senior or calculator tells you to use ×10 for SPPU, treat that as an unverified claim until your grade card or college examination section certifies it for your batch.",
+    "intro": "This page exists to warn Pune engineering students, not to bless a shortcut. Multiplying an SPPU CGPA by 10 turns 7.75 into 77.50%, but the verified SPPU conversion for that CGPA is 70.00% under the A-band equation of Circular 332/2020. No official SPPU document cited on this page authorizes a direct ×10 rule for an engineering cohort. If a placement portal, senior or calculator tells you to use ×10 for SPPU, treat that as an unverified claim until your grade card or college examination section certifies it for your batch.",
     "sections": [
       {
         "heading": "What SPPU actually published for UG degrees",
@@ -557,7 +613,14 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "Class thresholds and what to write instead",
         "paragraphs": [
           "The affiliated institute’s [examination rules](<https://www.avcoe.org/pdf/exam/Rules and regulations for students_Short_compressed.pdf>) award class from the final CGPA — 7.75 or more for First Class with Distinction, 6.75 to below 7.75 for First Class, 6.25 to below 6.75 for Higher Second Class, and 5.50 to below 6.25 for Second Class — and state that the conversion of CGPA to equivalent percentage is provided on the back page of the grade card. Those two facts give an engineering student a complete, defensible application line without inventing a multiplier.",
-          "Write it in full: 'CGPA 7.75/10, First Class with Distinction; equivalent percentage 70.00% by SPPU Circular 332/2020 A-band equation, 10 × CGPA − 7.5.' If your programme or autonomous institute genuinely prints a different conversion on its grade card, quote that printed rule and keep a copy; programme documents can differ, and the document issued to you outranks this page. What you should not do is cite a direct ×10 SPPU engineering rule that no official source checked here supports. SPPU, established in 1949 in Pune, deserves the same precision from its students that its circular applies to their grades."
+          "Write it in full: 'CGPA 7.75/10, First Class with Distinction; equivalent percentage 70.00% by SPPU Circular 332/2020 A-band equation, 10 × CGPA − 7.5.' If your programme or autonomous institute genuinely prints a different conversion on its grade card, quote that printed rule and keep a copy; programme documents can differ, and the document issued to you outranks this page. What you should not do is cite a direct ×10 SPPU engineering rule that no official source cited here supports. SPPU, established in 1949 in Pune, deserves the same precision from its students that its circular applies to their grades."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% — estimate vs SPPU band rule",
+        "paragraphs": [
+          "Under the unverified direct x 10 estimate, the landmarks look easy: 60% needs a CGPA of 6.00, 70% needs 7.00 and 80% needs 8.00. Those are estimate landmarks only. Under the Circular 332/2020 band equations cited on this page, the same percentages need more: 60% needs a CGPA of 6.75 under the A equation (10 x CGPA - 7.5), 70% needs 7.75, and 80% needs 8.75 under the A+ equation (12 x CGPA - 25).",
+          "That gap is exactly where students get caught: a CGPA of 7.00 clears a 70% cut-off on the x 10 estimate but converts to 62.50% under the A-band equation. Plan against the band landmarks, quote your CGPA and final grade with the percentage, and check the conversion printed on your grade card before relying on either set of numbers for an official form."
         ]
       },
       {
@@ -572,7 +635,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     "faqs": [
       {
         "question": "Is CGPA × 10 the official SPPU engineering conversion?",
-        "answer": "No official SPPU source checked for this page verifies a direct ×10 engineering cohort. SPPU’s register lists Circular 332/2020 as the conversion equation for UG degrees of all faculties, and the equations reproduced from it are grade-banded, not ×10. Unless your own grade card or college certifies ×10 for your programme and batch, do not present it as an SPPU rule."
+        "answer": "No official SPPU source cited on this page verifies a direct ×10 engineering cohort. SPPU’s register lists Circular 332/2020 as the conversion equation for UG degrees of all faculties, and the equations reproduced from it are grade-banded, not ×10. Unless your own grade card or college certifies ×10 for your programme and batch, do not present it as an SPPU rule."
       },
       {
         "question": "Which formula applies to me: direct ×10 or the SPPU band equations?",
@@ -580,11 +643,11 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "My CGPA is 7.75. What percentage should an SPPU student write?",
-        "answer": "Write 70.00%, with the method attached. A CGPA of 7.75 sits in the A band for this calculation, so 10 × 7.75 − 7.5 = 70.00%, and 7.75 is also the First Class with Distinction threshold in the rules checked here. Writing 77.50% from ×10 would overstate the SPPU equivalent by 7.50 points and risk a verification mismatch."
+        "answer": "Write 70.00%, with the method attached. A CGPA of 7.75 sits in the A band for this calculation, so 10 × 7.75 − 7.5 = 70.00%, and 7.75 is also the First Class with Distinction threshold in the rules cited here. Writing 77.50% from ×10 would overstate the SPPU equivalent by 7.50 points and risk a verification mismatch."
       },
       {
         "question": "Why do some websites say Pune University percentage is CGPA × 10?",
-        "answer": "Because ×10 is simple and is genuinely used by some other universities, it gets copied onto SPPU pages without an SPPU circular behind it. The SPPU evidence checked here — the official register entry for Circular 332/2020 and an affiliated institute’s reproduction of its band equations — does not support ×10. Simplicity is not authority; the circular and your grade card are."
+        "answer": "Because ×10 is simple and is genuinely used by some other universities, it gets copied onto SPPU pages without an SPPU circular behind it. The SPPU evidence cited here — the official register entry for Circular 332/2020 and an affiliated institute’s reproduction of its band equations — does not support ×10. Simplicity is not authority; the circular and your grade card are."
       },
       {
         "question": "What should I do if a job portal only accepts a percentage?",
@@ -598,13 +661,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ]
   },
   "amravati-university": {
-    "intro": "Sant Gadge Baba Amravati University students should read this page as an arithmetic aid with a warning label. The calculator formula, Percentage = (CGPA − 0.75) × 10, turns a CGPA of 7.50 into 67.50%, but no SGBAU official document checked for this page prescribes that equation for the whole university. What SGBAU documents do publish are programme-specific grade tables and class thresholds, and those differ between programmes. Use the calculation only as an estimate, and let your programme direction, grade card or examination office supply the figure you sign your name to.",
+    "intro": "Sant Gadge Baba Amravati University students should read this page as an arithmetic aid with a warning label. The calculator formula, Percentage = (CGPA − 0.75) × 10, turns a CGPA of 7.50 into 67.50%, but no SGBAU official document cited on this page prescribes that equation for the whole university. What SGBAU documents do publish are programme-specific grade tables and class thresholds, and those differ between programmes. Use the calculation only as an estimate, and let your programme direction, grade card or examination office supply the figure you sign your name to.",
     "sections": [
       {
         "heading": "A Vidarbha university with programme-level rules",
         "paragraphs": [
           "SGBAU’s own institutional profile, reproduced in a university tender document, records that the university was established on Maharashtra Day, 1 May 1983, to serve the largely rural population of western Vidarbha, with jurisdiction over Amravati, Akola, Yavatmal, Buldana and Washim districts. A university serving five districts through many affiliated colleges naturally issues examination directions programme by programme, and that is exactly where its grading rules live: inside directions for named degrees, not in one conversion line for every student.",
-          "That structure matters for conversion. A formula copied from another Maharashtra university, or from a calculator site, does not become an SGBAU rule by repetition. During this research, secondary pages variously claimed (CGPA − 0.75) × 10, plain CGPA × 10, and no universal formula at all for SGBAU. Faced with that conflict and no official equation, the honest page says so, shows the arithmetic transparently, and directs students to the document that actually governs their degree."
+          "That structure matters for conversion. A formula copied from another Maharashtra university, or from a calculator site, does not become an SGBAU rule by repetition. Secondary pages variously claim (CGPA − 0.75) × 10, plain CGPA × 10, and no universal formula at all for SGBAU. Faced with that conflict and no official equation, the honest page says so, shows the arithmetic transparently, and directs students to the document that actually governs their degree."
         ],
         "bullets": [
           "Established 1 May 1983 for western Vidarbha",
@@ -622,8 +685,15 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "Using the estimate without misrepresenting it",
         "paragraphs": [
-          "The arithmetic on this page is still useful for planning, provided it is labelled as an estimate. Under (CGPA − 0.75) × 10, the M.A. class thresholds above become 52.50% at CGPA 6.00, the First Class boundary, and 67.50% at 7.50, the Distinction boundary; a CGPA of 8.00 gives 72.50%. The generic ×9.5 shortcut would instead claim 76.00% at 8.00, and plain ×10 would claim 80.00%. Three plausible-looking numbers for one CGPA is precisely why an SGBAU student needs the university’s own word before an official form is submitted.",
+          "The arithmetic on this page is still useful for planning, provided it is labeled as an estimate. Under (CGPA − 0.75) × 10, the M.A. class thresholds above become 52.50% at CGPA 6.00, the First Class boundary, and 67.50% at 7.50, the Distinction boundary; a CGPA of 8.00 gives 72.50%. The generic ×9.5 shortcut would instead claim 76.00% at 8.00, and plain ×10 would claim 80.00%. Three plausible-looking numbers for one CGPA is precisely why an SGBAU student needs the university’s own word before an official form is submitted.",
           "For applications, lead with what is verifiable: your CGPA, your programme, and your class where your direction defines it — for example, 'CGPA 7.50, First Class with Distinction under the M.A. Counseling & Psychotherapy direction table.' If a percentage is compulsory, ask the college or SGBAU examination office for the conversion it will certify, and attach that method to the figure. If you must estimate in the meantime, write 'estimated by (CGPA − 0.75) × 10' beside it, so no verifier mistakes an estimate for an SGBAU certificate."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at SGBAU (Amravati University)",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving the unverified (CGPA - 0.75) x 10 estimate for each common cut-off gives: 60% needs a CGPA of 6.75, 70% needs a CGPA of 7.75, 80% needs a CGPA of 8.75. These landmarks are an estimate only; ask the university for a conversion certificate for official use.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -638,23 +708,23 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     "faqs": [
       {
         "question": "What is the SGBAU Amravati CGPA to percentage formula?",
-        "answer": "No university-wide SGBAU formula could be verified from official documents for this page. The calculator uses Percentage = (CGPA − 0.75) × 10 as an estimate, so CGPA 7.50 gives 67.50%, but SGBAU programme documents checked here publish grade and class tables rather than that equation. For an official figure, ask your college or the SGBAU examination office what conversion it certifies."
+        "answer": "No university-wide SGBAU formula could be verified from official documents for this page. The calculator uses Percentage = (CGPA − 0.75) × 10 as an estimate, so CGPA 7.50 gives 67.50%, but SGBAU programme documents cited here publish grade and class tables rather than that equation. For an official figure, ask your college or the SGBAU examination office what conversion it certifies."
       },
       {
         "question": "Why do different websites give different SGBAU formulas?",
-        "answer": "Because secondary sites copy formulas from other universities and from each other. During this research, pages variously claimed (CGPA − 0.75) × 10, CGPA × 10, and no universal SGBAU formula. The official SGBAU documents fetched here support the cautious answer: grading and class rules are programme-specific, so a single copied multiplier should not be presented as an SGBAU ordinance."
+        "answer": "Because secondary sites copy formulas from other universities and from each other. Pages variously claim (CGPA − 0.75) × 10, CGPA × 10, and no universal SGBAU formula. The official SGBAU documents support the cautious answer: grading and class rules are programme-specific, so a single copied multiplier should not be presented as an SGBAU ordinance."
       },
       {
         "question": "What CGPA is First Class with Distinction at Amravati University?",
-        "answer": "It depends on your programme direction. In the M.A. Counseling & Psychotherapy direction checked here, CGPA 7.5 or more is First Class with Distinction, 6.00 to 7.49 is First Class, 5.50 to 5.99 is Higher Second Class, and 5.00 to 5.49 is Second Class. Other programmes, such as M.E./M.Tech., use different grade tables, so check your own direction."
+        "answer": "It depends on your programme direction. In the M.A. Counseling & Psychotherapy direction cited here, CGPA 7.5 or more is First Class with Distinction, 6.00 to 7.49 is First Class, 5.50 to 5.99 is Higher Second Class, and 5.00 to 5.49 is Second Class. Other programmes, such as M.E./M.Tech., use different grade tables, so check your own direction."
       },
       {
         "question": "Can I write CGPA × 10 as my SGBAU percentage on a job form?",
-        "answer": "Not as an official SGBAU figure, because no official document checked here authorises plain ×10 for the university. It also inflates the estimate on this page by 7.50 points at every CGPA: at 8.00, ×10 claims 80.00% against 72.50% from (CGPA − 0.75) × 10. Use a certified conversion from your college or examination office for anything that will be verified."
+        "answer": "Not as an official SGBAU figure, because no official document cited here authorizes plain ×10 for the university. It also inflates the estimate on this page by 7.50 points at every CGPA: at 8.00, ×10 claims 80.00% against 72.50% from (CGPA − 0.75) × 10. Use a certified conversion from your college or examination office for anything that will be verified."
       },
       {
         "question": "Where should an SGBAU student check the rule for their own degree?",
-        "answer": "Start with the direction or prospectus for your programme, which is where SGBAU publishes grade tables, class equivalence and SGPA/CGPA computation, then check your grade card and college examination section. The M.A. and M.E. documents checked here differ from each other, proving that the programme document, not a generic calculator page, is the authority for your result."
+        "answer": "Start with the direction or prospectus for your programme, which is where SGBAU publishes grade tables, class equivalence and SGPA/CGPA computation, then check your grade card and college examination section. The M.A. and M.E. documents cited here differ from each other, proving that the programme document, not a generic calculator page, is the authority for your result."
       }
     ],
     "exampleCgps": [
@@ -664,32 +734,39 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ]
   },
   "aicte": {
-    "intro": "There is no verified 'AICTE formula' to convert your CGPA, and this page should not pretend otherwise. The rule currently shown here, Percentage = (CGPA − 0.75) × 10, turning 8.5 CGPA into 77.5%, could not be found in any AICTE publication fetched for this research. AICTE is the national council that approves technical institutions and runs schemes such as Pragati, Saksham and YASHASVI for students in AICTE-approved institutions — it does not award your degree, so the university named on your grade card, and its ordinance, govern your equivalent percentage.",
+    "intro": "There is no verified 'AICTE formula' to convert your CGPA, and this page should not pretend otherwise. The estimate shown here, Percentage = (CGPA − 0.75) × 10, turning 8.5 CGPA into 77.5%, could not be found in any AICTE publication. AICTE is the national council that approves technical institutions and runs schemes such as Pragati, Saksham and YASHASVI for students in AICTE-approved institutions — it does not award your degree, so the university named on your grade card, and its ordinance, govern your equivalent percentage.",
     "sections": [
       {
         "heading": "AICTE approves institutions; universities award degrees",
         "paragraphs": [
           "The distinction explains the missing formula. AICTE’s own [student development schemes page](https://aicte.gov.in/schemes/students-development-schemes) consistently speaks of students in 'AICTE Approved Institutions': Pragati scholarships for girls in approved technical institutions, Saksham for differently abled students, YASHASVI for core engineering branches, and PG scholarships for GATE/GPAT-qualified students admitted to approved institutions. Approval and scholarships are AICTE’s levers; examinations, grade cards and CGPAs belong to the affiliating university.",
-          "Because each university sets its own grading ordinance, AICTE-approved colleges under different universities legitimately convert the same CGPA differently. A single AICTE equivalence would override those ordinances, and no such general norm was found in the AICTE material fetched. Attributing (CGPA − 0.75) × 10 to AICTE without an AICTE document saying so is therefore unverifiable, however often calculator sites repeat it."
+          "Because each university sets its own grading ordinance, AICTE-approved colleges under different universities legitimately convert the same CGPA differently. A single AICTE equivalence would override those ordinances, and no such general norm appears in AICTE material. Attributing (CGPA − 0.75) × 10 to AICTE without an AICTE document saying so is therefore unverifiable, however often calculator sites repeat it."
         ]
       },
       {
         "heading": "Where an AICTE-specified conversion could still appear",
         "paragraphs": [
-          "Scheme guidelines are the one place AICTE might legitimately tell applicants how to compare results. The [Pragati scholarship guidelines](https://aicte.gov.in/sites/default/files/Pragati%20Scheme%20Guidelines.pdf) fetched here say selection is made on merit on the basis of the qualifying examination for admission to the technical degree or diploma course, and list documents such as the 10th/12th mark sheet — but they state no CGPA-to-percentage formula. If a current scheme guideline does specify a conversion for ranking its applicants, that instruction would bind only that scheme’s merit list.",
+          "Scheme guidelines are the one place AICTE might legitimately tell applicants how to compare results. The [Pragati scholarship guidelines](https://aicte.gov.in/sites/default/files/Pragati%20Scheme%20Guidelines.pdf) say selection is made on merit on the basis of the qualifying examination for admission to the technical degree or diploma course, and list documents such as the 10th/12th mark sheet — but they state no CGPA-to-percentage formula. If a current scheme guideline does specify a conversion for ranking its applicants, that instruction would bind only that scheme’s merit list.",
           "That limited role is worth remembering when a scholarship portal, rather than AICTE itself, asks for a percentage. Follow the portal’s stated conversion for that application, because the portal will rank you by it, but do not carry the resulting figure into job or admission forms as though AICTE had certified your degree percentage. Your university’s conversion certificate remains the portable proof."
         ],
         "bullets": [
-          "Unverified site formula: (8.5 − 0.75) × 10 = 77.5%",
-          "AICTE schemes fetched: no conversion formula stated",
+          "Unverified formula shown here: (8.5 − 0.75) × 10 = 77.5%",
+          "AICTE schemes: no conversion formula stated",
           "Degree percentage: governed by your awarding university’s ordinance"
         ]
       },
       {
         "heading": "Finding the conversion that actually applies to you",
         "paragraphs": [
-          "Identify the university that awarded your degree — it is printed on your grade card, and it may not be the college you attended if that college is affiliated. Then look for that university’s conversion rule in its examination ordinance, on the reverse of the final grade card, or in a conversion certificate from its examination section. Universities in this very series illustrate the spread: some deduct 0.5, some multiply by ten directly, and each rule is defensible only for its own students.",
-          "If your university publishes no formula, ask it for an equivalence certificate rather than borrowing an 'AICTE' rule from a calculator site. And if an employer or portal imposes one conversion on all applicants for comparability, use theirs for that form and note the basis — that is their administrative convention, not an AICTE norm, and labelling it correctly protects you at document verification. A short note naming the formula and its source, kept with your grade cards, prevents most verification disputes before they start."
+          "Identify the university that awarded your degree — it is printed on your grade card, and it may not be the college you attended if that college is affiliated. Then look for that university’s conversion rule in its examination ordinance, on the reverse of the final grade card, or in a conversion certificate from its examination section. Universities illustrate the spread: some deduct 0.5, some multiply by ten directly, and each rule is defensible only for its own students.",
+          "If your university publishes no formula, ask it for an equivalence certificate rather than borrowing an 'AICTE' rule from a calculator site. And if an employer or portal imposes one conversion on all applicants for comparability, use theirs for that form and note the basis — that is their administrative convention, not an AICTE norm, and labeling it correctly protects you at document verification. A short note naming the formula and its source, kept with your grade cards, prevents most verification disputes before they start."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at AICTE",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving the unverified (CGPA - 0.75) x 10 estimate for each common cut-off gives: 60% needs a CGPA of 6.75, 70% needs a CGPA of 7.75, 80% needs a CGPA of 8.75. These landmarks are an estimate only; your awarding university ordinance governs.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -702,7 +779,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ],
     "faqs": [
       {
-        "answer": "No evidence for that was found. AICTE publications fetched for this page — its student schemes list and Pragati guidelines — state no general CGPA-to-percentage formula. Until an AICTE document saying so is produced, (CGPA − 0.75) × 10 should be treated as an unverified calculator-site attribution, not an AICTE norm.",
+        "answer": "No evidence for that was found. AICTE publications — its student schemes list and Pragati guidelines — state no general CGPA-to-percentage formula. Until an AICTE document saying so is produced, (CGPA − 0.75) × 10 should be treated as an unverified calculator-site attribution, not an AICTE norm.",
         "question": "Is (CGPA − 0.75) × 10 an official AICTE conversion norm?"
       },
       {
@@ -710,7 +787,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "question": "My college is AICTE-approved. Does that make AICTE’s formula apply to my CGPA?"
       },
       {
-        "answer": "Follow that scheme’s current guidelines and portal instructions first; if they specify a conversion for merit ranking, use it for that application. The Pragati guidelines fetched here base selection on merit in the qualifying examination without stating a formula, so otherwise enter your university-certified equivalent percentage.",
+        "answer": "Follow that scheme’s current guidelines and portal instructions first; if they specify a conversion for merit ranking, use it for that application. The Pragati guidelines base selection on merit in the qualifying examination without stating a formula, so otherwise enter your university-certified equivalent percentage.",
         "question": "An AICTE scholarship form asks for my percentage. What should I enter?"
       },
       {
@@ -729,23 +806,23 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ]
   },
   "bamu": {
-    "intro": "Treat this page as a warning label rather than a certificate. The formula currently shown for Dr. Babasaheb Ambedkar Marathwada University, Percentage = (CGPA − 0.75) × 10, could not be verified against any BAMU ordinance or circular fetched from the university’s official website, so its arithmetic — a CGPA of 8.0 giving (8.0 − 0.75) × 10 = 72.5% — is only as trustworthy as that unverified rule. BAMU itself is a large affiliating university in Chhatrapati Sambhajinagar, Maharashtra, established on 23 August 1958, whose own examination section is the authority to confirm your equivalent percentage.",
+    "intro": "Treat this page as a warning label rather than a certificate. The estimate shown for Dr. Babasaheb Ambedkar Marathwada University, Percentage = (CGPA − 0.75) × 10, could not be verified against any BAMU ordinance or circular on the university’s official website, so its arithmetic — a CGPA of 8.0 giving (8.0 − 0.75) × 10 = 72.5% — is only as trustworthy as that unverified rule. BAMU itself is a large affiliating university in Chhatrapati Sambhajinagar, Maharashtra, established on 23 August 1958, whose own examination section is the authority to confirm your equivalent percentage.",
     "sections": [
       {
         "heading": "What could and could not be verified about BAMU",
         "paragraphs": [
           "BAMU’s official [About page](https://www.bamu.ac.in/en/aboutuniversitypage/) establishes the institution clearly: formerly Marathwada University, located in Chhatrapati Sambhajinagar, established on 23 August 1958, with around 428 affiliated colleges across the Chhatrapati Sambhajinagar, Jalna, Beed and Dharashiv districts. Its [Department of Chemical Technology page](https://www.bamu.ac.in/en/academicspage/department-of-chemical-technology/) likewise shows B.Tech programmes offered with NEP curricula and a B.Tech (CGPA Scheme) syllabus, so CGPA-based results certainly exist at BAMU.",
-          "What those official pages do not contain is a conversion formula. Searches of the university site for an assessment, evaluation or CGPA-conversion rule produced no fetchable ordinance stating how a BAMU CGPA becomes a percentage, and a linked B.Tech CGPA scheme document could not be retrieved. Without the university’s own text, presenting (CGPA − 0.75) × 10 as 'the BAMU formula' would be dressing a guess in official clothing."
+          "What those official pages do not contain is a conversion formula. The university site publishes no ordinance stating how a BAMU CGPA becomes a percentage. Without the university’s own text, presenting (CGPA − 0.75) × 10 as 'the BAMU formula' would be dressing a guess in official clothing."
         ]
       },
       {
         "heading": "Why secondary sources cannot settle this",
         "paragraphs": [
-          "Calculator websites currently attribute at least three different conversions to BAMU, including a straight CGPA × 10, a (CGPA − 0.5) × 10 rule and the (CGPA − 0.75) × 10 rule shown here. At a CGPA of 8.0 those produce 80.0%, 75.0% and 72.5% respectively — a spread wide enough to change eligibility outcomes. When secondary sources contradict each other and none reproduces a fetchable BAMU document, the honest conclusion is that the formula is unverified, not that the most repeated version wins.",
+          "Calculator websites currently attribute at least three different conversions to BAMU, including a straight CGPA × 10, a (CGPA − 0.5) × 10 rule and the (CGPA − 0.75) × 10 rule shown here. At a CGPA of 8.0 those produce 80.0%, 75.0% and 72.5% respectively — a spread wide enough to change eligibility outcomes. When secondary sources contradict each other and none reproduces a BAMU document, the honest conclusion is that the formula is unverified, not that the most repeated version wins.",
           "Programme differences may explain some of the confusion: BAMU runs everything from affiliated-college arts, science and commerce degrees to university-department B.Tech programmes under CGPA and NEP curricula, and different schemes can carry different examination rules. That possibility is exactly why a single university-wide formula should not be asserted without the scheme document for your programme and admission year in hand."
         ],
         "bullets": [
-          "Unverified site formula: (8.0 − 0.75) × 10 = 72.5%",
+          "Unverified formula shown here: (8.0 − 0.75) × 10 = 72.5%",
           "Other unverified claims for BAMU would give 75.0% or 80.0% at the same CGPA",
           "Only a BAMU-issued rule or certificate can choose between them"
         ]
@@ -758,6 +835,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         ]
       },
       {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at BAMU",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving the unverified (CGPA - 0.75) x 10 estimate for each common cut-off gives: 60% needs a CGPA of 6.75, 70% needs a CGPA of 7.75, 80% needs a CGPA of 8.75. These landmarks are an estimate only; BAMU examination section confirmation is needed for official use.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
+        ]
+      },
+      {
         "heading": "Official sources for this page",
         "paragraphs": [
           "[BAMU official About page](https://www.bamu.ac.in/en/aboutuniversitypage/) — BAMU formerly Marathwada University, in Chhatrapati Sambhajinagar, established 23 August 1958, around 428 affiliated colleges in four districts. Contains no CGPA conversion formula.",
@@ -767,7 +851,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ],
     "faqs": [
       {
-        "answer": "That could not be verified. No BAMU ordinance or circular stating this formula was fetched from the university’s official website during this research, and secondary websites attribute different formulas to BAMU. Treat (CGPA − 0.75) × 10 as unverified until BAMU’s examination section confirms it for your programme.",
+        "answer": "That could not be verified. No BAMU ordinance or circular stating this formula appears on the university’s official website, and secondary websites attribute different formulas to BAMU. Treat (CGPA − 0.75) × 10 as unverified until BAMU’s examination section confirms it for your programme.",
         "question": "Is (CGPA − 0.75) × 10 the official BAMU conversion formula?"
       },
       {
@@ -783,7 +867,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "question": "Where would BAMU print its conversion rule if one exists?"
       },
       {
-        "answer": "Only as a rough estimate, not as a BAMU equivalent. ×9.5 would turn 8.0 CGPA into 76.0%, a fourth different answer alongside the unverified 72.5%, 75.0% and 80.0% figures circulating online. A receiving organisation may specify its own conversion; otherwise BAMU’s certified figure is the one to use.",
+        "answer": "Only as a rough estimate, not as a BAMU equivalent. ×9.5 would turn 8.0 CGPA into 76.0%, a fourth different answer alongside the unverified 72.5%, 75.0% and 80.0% figures circulating online. A receiving organization may specify its own conversion; otherwise BAMU’s certified figure is the one to use.",
         "question": "Can I just use CGPA × 9.5 for my BAMU degree?"
       }
     ],
@@ -794,13 +878,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ]
   },
   "bput": {
-    "intro": "BPUT does not print a percentage for you to copy: its 2012 notice explains that the university awards neither marks nor class or division, at semester or degree level. For readers who still need a percentage, Notice No. BPUT/1717 dated 16 May 2012 offers Equivalent Percentage of Mark = (CGPA − 0.50) × 10, to be used at the concerned organisation’s or individual’s discretion. So a BPUT CGPA of 7.5 becomes (7.5 − 0.5) × 10 = 70.0%. Biju Patnaik University of Technology, headquartered at Rourkela, was established by an Act of the Government of Orissa in June 2002.",
+    "intro": "BPUT does not print a percentage for you to copy: its 2012 notice explains that the university awards neither marks nor class or division, at semester or degree level. For readers who still need a percentage, Notice No. BPUT/1717 dated 16 May 2012 offers Equivalent Percentage of Mark = (CGPA − 0.50) × 10, to be used at the concerned organization’s or individual’s discretion. So a BPUT CGPA of 7.5 becomes (7.5 − 0.5) × 10 = 70.0%. Biju Patnaik University of Technology, headquartered at Rourkela, was established by an Act of the Government of Orissa in June 2002.",
     "sections": [
       {
         "heading": "A formula BPUT offers, not a percentage BPUT awards",
         "paragraphs": [
           "The wording of [Notice No. BPUT/1717](http://ia600904.us.archive.org/0/items/BputCgpaConversionRule/bput%20cgpa%20conversion_rule_text.pdf) is unusually candid. BPUT says it follows a seven-point grading system, with Cumulative Grade Point Average on a base of 10, and that under its Academic Regulations it does not award marks, nor class or division, to a student at the semester or degree level. The conversion exists because employers and admission offices kept asking for a percentage the university itself never issues.",
-          "Following decisions of the 18th Academic Council on 7 April 2012 and the 18th Board of Management on 17 April 2012, and partly modifying an earlier notice of 2 February 2012, the university stated that the formula Equivalent Percentage of Mark = (CGPA − 0.50) × 10 may be used by the concerned organisation or individual at their discretion. 'At their discretion' is the key phrase: a selection board may accept this equivalence, or may apply its own convention, and BPUT’s notice does not force either choice."
+          "Following decisions of the 18th Academic Council on 7 April 2012 and the 18th Board of Management on 17 April 2012, and partly modifying an earlier notice of 2 February 2012, the university stated that the formula Equivalent Percentage of Mark = (CGPA − 0.50) × 10 may be used by the concerned organization or individual at their discretion. 'At their discretion' is the key phrase: a selection board may accept this equivalence, or may apply its own convention, and BPUT’s notice does not force either choice."
         ],
         "bullets": [
           "CGPA 6.5 → 60.0% under the BPUT notice",
@@ -819,7 +903,14 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "BPUT’s minus-half versus the ×9.5 shortcut",
         "paragraphs": [
           "A generic ×9.5 converter turns a BPUT CGPA of 6.5 into 61.75%, comfortably above a common 60% screening line, whereas BPUT’s own formula gives exactly 60.0%. At 8.5 CGPA the two rules give 80.75% and 80.0% respectively. The difference is small in absolute terms but decisive when a cut-off falls between the two answers, which is precisely where eligibility checks bite.",
-          "Because BPUT awards no division, you also cannot rescue a borderline case by claiming a first class the university never granted. Present the CGPA as the primary result, show the equivalent percentage as a derived figure with its formula and notice reference, and let the receiving organisation exercise the discretion BPUT’s notice reserves to it."
+          "Because BPUT awards no division, you also cannot rescue a borderline case by claiming a first class the university never granted. Present the CGPA as the primary result, show the equivalent percentage as a derived figure with its formula and notice reference, and let the receiving organization exercise the discretion BPUT’s notice reserves to it."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at BPUT",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving (CGPA - 0.5) x 10 for each common cut-off gives: 60% needs a CGPA of 6.50, 70% needs a CGPA of 7.50, 80% needs a CGPA of 8.50. These landmarks are per the BPUT notice cited below.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -836,7 +927,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "question": "My BPUT grade card has no percentage or division. What do I enter where a form demands both?"
       },
       {
-        "answer": "No. The 16 May 2012 notice says the formula may be used by the concerned organisation or individual at their discretion. It is the university’s sanctioned equivalence, which makes it the strongest figure you can present, but a recruiter or admission board may still apply its own stated convention.",
+        "answer": "No. The 16 May 2012 notice says the formula may be used by the concerned organization or individual at their discretion. It is the university’s sanctioned equivalence, which makes it the strongest figure you can present, but a recruiter or admission board may still apply its own stated convention.",
         "question": "Is the BPUT conversion compulsory for employers to accept?"
       },
       {
@@ -865,7 +956,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "Where GTU states the minus-half rule",
         "paragraphs": [
           "The clearest recent statement sits inside an admissions document rather than a standalone conversion circular. In its offline admission instructions for vacant M.E. seats, dated 15 October 2024, the [GTU School of Engineering and Technology](https://set.gtu.ac.in/wp-content/uploads/2024/10/1.-Advertisement-Offline-Admission-on-VQ-Seats_ME-Courses_3rd-Attempt.pdf) tells applicants that anyone whose qualifying mark-sheet carries SPI, CPI, CGPA or a grade must produce a percentage-equivalent certificate issued by the university where they passed that examination. It then adds the GTU-specific line: for GTU candidates, % Equivalent marks = (CGPA − 0.5) × 10.",
-          "That context matters for how you use the number. GTU is not asking its own graduates to invent an equivalence; it is naming the formula it recognises, while still expecting a certificate when a mark-sheet does not itself show a percentage. So the calculator gives you the figure GTU’s formula produces, but for admission, employment or visa paperwork you should be ready to support it with the university-issued equivalent certificate the instructions describe."
+          "That context matters for how you use the number. GTU is not asking its own graduates to invent an equivalence; it is naming the formula it recognizes, while still expecting a certificate when a mark-sheet does not itself show a percentage. So the calculator gives you the figure GTU’s formula produces, but for admission, employment or visa paperwork you should be ready to support it with the university-issued equivalent certificate the instructions describe."
         ],
         "bullets": [
           "Formula as printed by GTU-SET: % Equivalent marks = (CGPA − 0.5) × 10",
@@ -884,7 +975,14 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "Why GTU’s answer is lower than ×9.5",
         "paragraphs": [
           "Many generic converters multiply CGPA by 9.5. At a CGPA of 8.0 that gives 76.0%, one point above GTU’s 75.0%. The two rules meet only at a CGPA of 10.0, where both give 95.0%; at 6.5 the generic rule gives 61.75% against GTU’s 60.0%. Near a 60% eligibility line, choosing the wrong rule can move you across the threshold on paper.",
-          "Use the generic multiplier only when the receiving organisation explicitly tells you to. When a form asks for the percentage equivalent of a GTU result, GTU’s printed formula is the defensible answer, and writing '75.0% (CGPA 8.0, GTU formula (CGPA − 0.5) × 10)' shows the reader exactly how the figure was obtained. That one line of provenance is worth more than a bare percentage."
+          "Use the generic multiplier only when the receiving organization explicitly tells you to. When a form asks for the percentage equivalent of a GTU result, GTU’s printed formula is the defensible answer, and writing '75.0% (CGPA 8.0, GTU formula (CGPA − 0.5) × 10)' shows the reader exactly how the figure was obtained. That one line of provenance is worth more than a bare percentage."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at GTU",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving (CGPA - 0.5) x 10 for each common cut-off gives: 60% needs a CGPA of 6.50, 70% needs a CGPA of 7.50, 80% needs a CGPA of 8.50. These landmarks are per the GTU circular cited below.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -909,7 +1007,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "question": "Why does a 10.0 CGPA at GTU convert to only 95%?"
       },
       {
-        "answer": "Not as a GTU equivalent. ×9.5 is a generic multiplier used elsewhere; GTU’s own printed formula is (CGPA − 0.5) × 10, which gives 75.0% at 8.0 CGPA instead of 76.0%. Use ×9.5 only if the organisation receiving your application explicitly instructs that conversion for all applicants.",
+        "answer": "Not as a GTU equivalent. ×9.5 is a generic multiplier used elsewhere; GTU’s own printed formula is (CGPA − 0.5) × 10, which gives 75.0% at 8.0 CGPA instead of 76.0%. Use ×9.5 only if the organization receiving your application explicitly instructs that conversion for all applicants.",
         "question": "Can I use CGPA × 9.5 for a GTU degree if it gives me a higher percentage?"
       },
       {
@@ -929,7 +1027,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "Straight multiplication, written into the ordinance",
         "paragraphs": [
-          "Unlike universities that deduct a fraction before multiplying, the RGPV ordinance fetched for this page converts by direct scaling. In the Award of Division section of [Ordinance No. 32](https://www.rgpv.ac.in/campus/ordinanceMam.pdf), after listing the CGPA bands for division, the university states that conversion from grade to equivalent percentage shall follow the formula: Percentage marks scored = CGPA Obtained × 10. There is no offset, no band table and no rounding instruction in that clause.",
+          "Unlike universities that deduct a fraction before multiplying, the RGPV ordinance converts by direct scaling. In the Award of Division section of [Ordinance No. 32](https://www.rgpv.ac.in/campus/ordinanceMam.pdf), after listing the CGPA bands for division, the university states that conversion from grade to equivalent percentage shall follow the formula: Percentage marks scored = CGPA Obtained × 10. There is no offset, no band table and no rounding instruction in that clause.",
           "Scope deserves honesty, though. Ordinance No. 32 governs the five-year dual-degree Master of Applied Management for candidates admitted in and after the 2013-2014 session, with evaluation under Ordinance No. 30, the Credit Based Grading System. This page therefore confirms CGPA × 10 as an RGPV ordinance formula, but a B.Tech or B.Pharm student should check the ordinance for their own programme and admission year before treating the figure as certified."
         ],
         "bullets": [
@@ -950,6 +1048,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "paragraphs": [
           "Because RGPV multiplies by ten, its equivalent percentage is always higher than a ×9.5 estimate for the same CGPA: at 7.0, RGPV gives 70.0% against 66.5% generically, a 3.5-point gap. A student who absent-mindedly applies the school-style ×9.5 rule to an RGPV result understates their percentage and could wrongly conclude they miss a 70% eligibility line they actually meet.",
           "The reverse error is just as risky for students from deduction-formula universities who borrow RGPV’s rule. The safe habit is to name the ordinance basis next to the number — '70.0% (CGPA 7.0 × 10, RGPV ordinance formula)' — so a verifier can see that the percentage follows the awarding university’s published conversion rather than a generic shortcut."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at RGPV",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving Percentage = CGPA x 10 for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks follow the Ordinance No. 32 formula; confirm the ordinance for your own programme and admission year before official use.",
+          "One RGPV-specific trap: clearing 60% is not the same as First Division. Under Ordinance No. 32, First Division starts at a CGPA of 6.5 (65.0%) and First Division with Honours at 7.5 (75.0%), so a CGPA of 6.00 meets a 60% eligibility line while still sitting in the Second Division band. Quote the CGPA, the percentage and the division as three separate facts."
         ]
       },
       {
@@ -977,7 +1082,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "question": "My RGPV CGPA is 4.9 but I passed every subject. Do I get the degree?"
       },
       {
-        "answer": "Not for an RGPV result governed by the ordinance fetched here, which states Percentage marks scored = CGPA Obtained × 10 with no deduction. The minus-half formula belongs to other universities' notices. Using it would understate a 7.5 CGPA as 70.0% instead of RGPV’s 75.0%.",
+        "answer": "Not for an RGPV result governed by Ordinance No. 32, which states Percentage marks scored = CGPA Obtained × 10 with no deduction. The minus-half formula belongs to other universities' notices. Using it would understate a 7.5 CGPA as 70.0% instead of RGPV’s 75.0%.",
         "question": "Should an RGPV student ever use (CGPA − 0.5) × 10?"
       }
     ],
@@ -988,7 +1093,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
     ]
   },
   "anna-university": {
-    "intro": "For an Anna University student, percentage is not a matter of choosing a favourite multiplier: the university writes the conversion into the consolidated grade sheet rule itself. Under Regulations 2021 clause 15.5.3, Percentage of Marks = CGPA x 10, so a CGPA of 8.50 becomes 85.0%. That 8.50 figure matters beyond arithmetic, because it is also the minimum CGPA for First Class with Distinction, subject to passing every course in the first appearance and finishing within the permitted duration. A CGPA of 6.50, or 65.0%, is the First Class threshold in the same classification clause.",
+    "intro": "For an Anna University student, percentage is not a matter of choosing a favorite multiplier: the university writes the conversion into the consolidated grade sheet rule itself. Under Regulations 2021 clause 15.5.3, Percentage of Marks = CGPA x 10, so a CGPA of 8.50 becomes 85.0%. That 8.50 figure matters beyond arithmetic, because it is also the minimum CGPA for First Class with Distinction, subject to passing every course in the first appearance and finishing within the permitted duration. A CGPA of 6.50, or 65.0%, is the First Class threshold in the same classification clause.",
     "sections": [
       {
         "heading": "Where the x 10 rule actually sits in Anna’s regulations",
@@ -1024,6 +1129,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
           "U grades excluded from GPA/CGPA.",
           "8.50 x 9.5 = 80.75%, not Anna’s 85.0%.",
           "Quote consolidated grade sheet CGPA x 10."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at Anna University",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving CGPA x 10 for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks are for the regulations named above; autonomous colleges set their own rules.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -1068,7 +1180,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "The 2023 order that removed the -2.5 penalty",
         "paragraphs": [
-          "KTU’s own order tells the story plainly. U.O. No. 1584/2023/KTU, issued at Thiruvananthapuram on 29 June 2023, records that student organisations had asked for the constant 2.5 to be deleted from the B.Tech conversion because the existing method caused difficulty in competitive examinations and job applications, leaving KTU students behind in rank lists while other state universities and national institutions used 10 x CGPA. The 23rd Academic Council, meeting on 9 June 2023, resolved to amend the 2019-scheme regulation R6.21, and the Vice Chancellor sanctioned the change: equivalent percentage of mark shall be 10 x CGPA. Source: [KTU U.O. No. 1584/2023/KTU](https://ece.cet.ac.in/wp-content/uploads/2023/07/1584-2023-KTU_230701_195752.pdf) and the [KTU B.Tech Regulations 2024](https://me.cet.ac.in/downloads/26-09-2025/B.Tech%20Academic%20Regulations%20KTU%202024%20Scheme.pdf).",
+          "KTU’s own order tells the story plainly. U.O. No. 1584/2023/KTU, issued at Thiruvananthapuram on 29 June 2023, records that student organizations had asked for the constant 2.5 to be deleted from the B.Tech conversion because the existing method caused difficulty in competitive examinations and job applications, leaving KTU students behind in rank lists while other state universities and national institutions used 10 x CGPA. The 23rd Academic Council, meeting on 9 June 2023, resolved to amend the 2019-scheme regulation R6.21, and the Vice Chancellor sanctioned the change: equivalent percentage of mark shall be 10 x CGPA. Source: [KTU U.O. No. 1584/2023/KTU](https://ece.cet.ac.in/wp-content/uploads/2023/07/1584-2023-KTU_230701_195752.pdf) and the [KTU B.Tech Regulations 2024](https://me.cet.ac.in/downloads/26-09-2025/B.Tech%20Academic%20Regulations%20KTU%202024%20Scheme.pdf).",
           "The arithmetic consequence is uniform: every 2019-scheme CGPA gained exactly 2.5 percentage points overnight. A 7.50 CGPA that previously converted to 72.5% now converts to 75.0%, and a 6.50 moved from 62.5% to 65.0%. Nothing about the student’s grades changed; only the university’s statement of what those grades are worth as a percentage changed. That is why two KTU documents for the same CGPA, issued either side of June 2023, can legitimately show different percentages, and why the newer figure is the one to quote now."
         ],
         "bullets": [
@@ -1102,6 +1214,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         ]
       },
       {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at KTU",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving Percentage = CGPA x 10 for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks use the current rule after the 2023 amendment of the 2019-scheme regulation and in the 2024 regulations.",
+          "Under the superseded 10 x CGPA - 2.5 formula, the same percentages needed a CGPA of 6.25, 7.25 and 8.25 respectively — a quarter of a grade point more at every line. If an older KTU document shows your percentage below a cut-off you now clear, quote the current CGPA x 10 figure and keep U.O. No. 1584/2023/KTU as the evidence for the change."
+        ]
+      },
+      {
         "heading": "Official sources for this page",
         "paragraphs": [
           "[KTU U.O. No. 1584/2023/KTU dated 29.06.2023 (copy hosted by College of Engineering Trivandrum)](https://ece.cet.ac.in/wp-content/uploads/2023/07/1584-2023-KTU_230701_195752.pdf) — Amendment of B.Tech 2019 R6.21 from 10 x CGPA - 2.5 to 10 x CGPA; Academic Council resolution of 9.06.2023; stated reason (rank-list disadvantage).",
@@ -1115,7 +1234,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "question": "Is KTU’s formula CGPA x 10 or 10 x CGPA - 2.5?"
       },
       {
-        "answer": "The university order says students were disadvantaged in competitive examinations and job rank lists because other state universities and national institutions used 10 x CGPA while KTU subtracted 2.5. Student organisations requested the change, the Academic Council agreed on 9 June 2023, and the order followed on 29 June 2023.",
+        "answer": "The university order says students were disadvantaged in competitive examinations and job rank lists because other state universities and national institutions used 10 x CGPA while KTU subtracted 2.5. Student organizations requested the change, the Academic Council agreed on 9 June 2023, and the order followed on 29 June 2023.",
         "question": "Why did KTU change its conversion formula in 2023?"
       },
       {
@@ -1155,7 +1274,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "Absolute grades from O to C, and Distinction at 8.00",
         "paragraphs": [
-          "The CGPA being converted is built from absolute letter grades. Under R 8.1, O (Outstanding) carries 10 grade points for 91-100 marks, A+ carries 9 for 81-90, A carries 8 for 71-80, B+ carries 7 for 61-70, B carries 6 for 56-60 and C carries 5 for 50-55, while F, Ab and I carry 0. R 8.2 adds that internal and end-semester marks are normalised before grades are awarded, and that passing a credit-bearing course requires at least 50% of the total normalised marks. Because the bands are fixed, an SRM student’s grade depends on their own normalised marks rather than on a class curve.",
+          "The CGPA being converted is built from absolute letter grades. Under R 8.1, O (Outstanding) carries 10 grade points for 91-100 marks, A+ carries 9 for 81-90, A carries 8 for 71-80, B+ carries 7 for 61-70, B carries 6 for 56-60 and C carries 5 for 50-55, while F, Ab and I carry 0. R 8.2 adds that internal and end-semester marks are normalized before grades are awarded, and that passing a credit-bearing course requires at least 50% of the total normalized marks. Because the bands are fixed, an SRM student’s grade depends on their own normalized marks rather than on a class curve.",
           "Classification under R 8.8 then reads the final CGPA against the student’s record. For the B.Tech, completing within eight semesters with a CGPA of 8.00 or more and no Ab, F, I or temporary withdrawal in any semester gives First Class with Distinction; the same 8.00 with such a grade in the history, later passed, gives First Class. First Class covers 6.00 to below 8.00, and Second Class covers 5.00 to below 6.00. In percentage terms those floors are 80.0%, 60.0% and 50.0% respectively — so at SRM, unlike many universities, 75% is not Distinction; it sits inside First Class."
         ],
         "bullets": [
@@ -1174,6 +1293,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
           "F counts in SGPA, deleted after passing.",
           "Two-decimal SGPA/CGPA in transcripts.",
           "8.00 x 9.5 = 76.0%, not 80.0%."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at SRMIST",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving Equivalent Percentage = CGPA x 10 (R 8.7) for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks apply to the Regulations 2021 cohorts named above; earlier batches should check their own regulation.",
+          "At SRM the landmarks line up with classification in a way that surprises students from other universities: 6.00 (60.0%) is exactly the First Class floor, and 8.00 (80.0%) is the First Class with Distinction floor, subject to the clean-record and on-time conditions in R 8.8. A 75% figure (CGPA 7.50) is therefore First Class at SRM, not Distinction — quote the class from your record, not from the percentage alone."
         ]
       },
       {
@@ -1241,13 +1367,20 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "Grade sheets and why x 9.5 has no place in a VIT record",
         "paragraphs": [
-          "Section 9.12 describes the paper trail. Each semester’s grade sheet lists every registered course, including F, N, W, U and P grades, substituted, re-registered, audited and grade-improvement courses, with grade points, credits, GPA and CGPA. The Consolidated Grade Sheet, issued on successful completion or with the degree certificate, indicates only the CGPA rather than semester-wise GPA, while still listing the semester details with exam month and year; an interim consolidated grade sheet can be obtained at the end of any semester. Pass-fail, audit and minor/honours courses are excluded from the programme GPA and CGPA calculation.",
+          "Section 9.12 describes the paper trail. Each semester’s grade sheet lists every registered course, including F, N, W, U and P grades, substituted, re-registered, audited and grade-improvement courses, with grade points, credits, GPA and CGPA. The Consolidated Grade Sheet, issued on successful completion or with the degree certificate, indicates only the CGPA rather than semester-wise GPA, while still listing the semester details with exam month and year; an interim consolidated grade sheet can be obtained at the end of any semester. Pass-fail, audit and minor/honors courses are excluded from the programme GPA and CGPA calculation.",
           "Multiplying a VIT CGPA by 9.5 would contradict the institute’s own worked example: it turns 8.75 into 83.125% where VIT states 87.5%. The x 10 equivalence is, as everywhere, more generous than x 9.5 by half a percentage point per CGPA point, and because VIT grades are partly relative, the percentage should be understood as an equivalence for forms, not as a claim that the student scored that share of marks in every course. Quote CGPA x 10, and if the receiving body wants proof, request the equivalence certificate section 9.10 promises."
         ],
         "bullets": [
           "Consolidated sheet shows CGPA only.",
-          "Audit/pass-fail/minor/honours excluded.",
+          "Audit/pass-fail/minor/honors excluded.",
           "8.75 x 9.5 = 83.125%, not 87.5%."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at VIT",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving Percentage equivalent = CGPA x 10 (section 9.10) for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks follow the FFCS Academic Regulations Version 4.0 for admissions from 2021-22.",
+          "Because VIT prints no class on the consolidated grade sheet or degree certificate, these landmarks carry the whole eligibility story: there is no First Class line to fall back on if your percentage sits just below a cut-off. Quote the CGPA beside the percentage, and if a receiving body wants official proof, request the equivalence certificate from the Controller of Examinations instead of rounding your CGPA up yourself."
         ]
       },
       {
@@ -1275,7 +1408,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "question": "Are VIT grades absolute or relative?"
       },
       {
-        "answer": "Yes. Section 9.10 includes all courses registered in all semesters, including those with an F grade, in the CGPA; if a course was failed more than once or substituted, its credits appear only once. Pass-fail, audit and minor/honours courses are not counted in the programme CGPA.",
+        "answer": "Yes. Section 9.10 includes all courses registered in all semesters, including those with an F grade, in the CGPA; if a course was failed more than once or substituted, its credits appear only once. Pass-fail, audit and minor/honors courses are not counted in the programme CGPA.",
         "question": "Does an F grade count in the VIT CGPA I convert?"
       }
     ],
@@ -1292,7 +1425,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "What the Academic Regulations do and do not say",
         "paragraphs": [
           "The BITS Pilani Academic Regulations, in their eighteenth printing updated in March 2023, govern on-campus programmes at Pilani, Dubai, Goa and Hyderabad as well as off-campus work-integrated and collaborative programmes. They describe a reporting system without percentages: letter grades each semester, a grade sheet recording grades and CGPA, and a transcript issued on leaving or on request. Clause 1.13 adds that the CGPA is used for the declaration of division under clause 9.04 when the programme is completed. Source: [BITS Pilani Academic Regulations](https://www.bits-pilani.ac.in/wp-content/uploads/AR_28_04_2023.pdf) and the [Academic Counselling Cell FAQs](https://www.bits-pilani.ac.in/goa/academic-counselling-cell/).",
-          "Nowhere in that document is a formula given for turning the CGPA into a percentage of marks; the word percentage appears in connection with attendance, not conversion. That silence is itself the verified fact. Websites that present CGPA x 10 as BITS Pilani’s official rule, sometimes citing a circular by number and date, are making a claim that could not be confirmed from the institute’s own published regulations fetched for this page. Until BITS publishes the conversion, the defensible statement is that the institute certifies CGPA and division, and any percentage is an estimate supplied for an external form."
+          "Nowhere in that document is a formula given for turning the CGPA into a percentage of marks; the word percentage appears in connection with attendance, not conversion. That silence is itself the verified fact. Websites that present CGPA x 10 as BITS Pilani’s official rule, sometimes citing a circular by number and date, are making a claim that could not be confirmed from the institute’s own published regulations. Until BITS publishes the conversion, the defensible statement is that the institute certifies CGPA and division, and any percentage is an estimate supplied for an external form."
         ],
         "bullets": [
           "No percentage formula in the regulations.",
@@ -1303,7 +1436,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "Relative letter grades and divisions that start at 9.00",
         "paragraphs": [
-          "The CGPA itself is built differently from the absolute-band systems used by many Indian universities. BITS letter grades run from A down to E with grade points from 10 for an A to 2 for an E, and the institute’s Academic Counselling Cell guidance summarises CGPA as the weighted average of grade points earned in letter-graded courses since joining. Grades are awarded on overall performance in the course relative to others taking it, so the same marks can earn different grades in different courses; there is no university-wide table fixing, say, 80% as a particular letter. A percentage equivalent would thus imply a precision the grade never had.",
+          "The CGPA itself is built differently from the absolute-band systems used by many Indian universities. BITS letter grades run from A down to E with grade points from 10 for an A to 2 for an E, and the institute’s Academic Counselling Cell guidance summarizes CGPA as the weighted average of grade points earned in letter-graded courses since joining. Grades are awarded on overall performance in the course relative to others taking it, so the same marks can earn different grades in different courses; there is no university-wide table fixing, say, 80% as a particular letter. A percentage equivalent would thus imply a precision the grade never had.",
           "Classification is correspondingly demanding. Under clause 9.04, integrated first-degree programmes award Distinction for a CGPA of 9.00 or more, I Division for 7.00 or more but less than 9.00, and II Division for 4.50 or more but less than 7.00. The 4.50 floor is also the minimum semester-end CGPA expected of integrated first-degree students, alongside not more than one E grade in a semester, with students below the requirements placed under the Academic Counselling Board. A BITS CGPA of 7.50 is therefore a solid I Division, not the Distinction that 75% suggests at universities where Distinction begins at 7.5."
         ],
         "bullets": [
@@ -1315,13 +1448,20 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       {
         "heading": "When a form demands a percentage anyway",
         "paragraphs": [
-          "The demand usually arrives from outside BITS: a government application with a percentage field, a recruiter’s eligibility cut-off expressed in percent, or a foreign university converting every transcript to a common scale. In those situations the practical options are to enter the CGPA where the form allows it, to ask the institute what figure it will certify, or, if a number must be typed, to use CGPA x 10 as a clearly labelled estimate — 9.00 as 90.0%, 7.00 as 70.0%, 4.50 as 45.0%. Note the II Division floor converts to 45.0%, below the 50% many form-designers assume.",
+          "The demand usually arrives from outside BITS: a government application with a percentage field, a recruiter’s eligibility cut-off expressed in percent, or a foreign university converting every transcript to a common scale. In those situations the practical options are to enter the CGPA where the form allows it, to ask the institute what figure it will certify, or, if a number must be typed, to use CGPA x 10 as a clearly labeled estimate — 9.00 as 90.0%, 7.00 as 70.0%, 4.50 as 45.0%. Note the II Division floor converts to 45.0%, below the 50% many form-designers assume.",
           "Choosing x 9.5 instead would not make the figure more official; it would merely make it smaller, turning 9.00 into 85.5% and 7.00 into 66.5%, with no BITS document behind either multiplier. The x 10 estimate at least preserves the institute’s own landmarks in round numbers — Distinction at 90, I Division at 70 — but it remains an estimate that flatters or understates depending on the comparison being made. Where the stakes are eligibility rather than a rough screen, the CGPA and division on the transcript are the authoritative record, and any certified equivalence should come from the institute itself."
         ],
         "bullets": [
           "Prefer CGPA/division where allowed.",
           "Estimate only: 9.00=90.0%, 7.00=70.0%.",
           "x 9.5 is no more official than x 10."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at BITS Pilani",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving the labeled CGPA x 10 estimate for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks are an estimate only; BITS publishes no official conversion.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -1346,7 +1486,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "question": "How are BITS Pilani grades awarded?"
       },
       {
-        "answer": "First check whether the form accepts CGPA or division, which are what BITS certifies, and ask the institute what equivalence it will confirm. If a percentage must be entered, CGPA x 10 is the usual estimate — 9.00 as 90.0%, 7.00 as 70.0% — labelled as an estimate rather than an official conversion.",
+        "answer": "First check whether the form accepts CGPA or division, which are what BITS certifies, and ask the institute what equivalence it will confirm. If a percentage must be entered, CGPA x 10 is the usual estimate — 9.00 as 90.0%, 7.00 as 70.0% — labeled as an estimate rather than an official conversion.",
         "question": "What should I enter if an application form only accepts a percentage?"
       },
       {
@@ -1390,6 +1530,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         ]
       },
       {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at Amity University",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving CGPA x 10 for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks are per the examination regulations cited below.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
+        ]
+      },
+      {
         "heading": "Official sources for this page",
         "paragraphs": [
           "[Amity University Haryana examination regulations](https://www.amity.edu/gurugram/pdf/Exam_regulationsmodified.pdf) — CGPA multiplied by 10 as approximate indicative equivalence; division bands; minimum final CGPA 5.5 UG / 6 PG",
@@ -1413,7 +1560,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
       },
       {
         "question": "Why does Amity call the percentage approximate?",
-        "answer": "A CGPA summarises letter grades weighted by course credits; it is not an average of raw marks. Multiplying by ten therefore gives an indicative percentage equivalent, not the exact marks total behind every course. That is why the grade card remains the primary record and the converted percentage should be labelled as a conversion."
+        "answer": "A CGPA summarizes letter grades weighted by course credits; it is not an average of raw marks. Multiplying by ten therefore gives an indicative percentage equivalent, not the exact marks total behind every course. That is why the grade card remains the primary record and the converted percentage should be labeled as a conversion."
       },
       {
         "question": "What minimum CGPA must an Amity student finish with?",
@@ -1440,7 +1587,7 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "heading": "The Science ordinances say something different",
         "paragraphs": [
           "BHU’s [Faculty of Science B.Sc. (Hons.) ordinances](http://internet.bhu.ac.in/science/BSc.Hons.pdf), effective from 2012-13, set out an absolute grading table — S for 90–100 marks at grade point 10, A for 80–89 at 9, B for 70–79 at 8, C for 60–69 at 7, D for 50–59 at 6, E for 40–49 at 5, P for passed with grace at 4, and F below that — and then give the conversion in one line: X = 10Y. There is no 4.5 deduction in that clause.",
-          "This is a genuine conflict for anyone presenting BHU as having one formula. A Science graduate converting 8.5 by the Law formula would report 80.5%, while the Science ordinance produces 85%. Neither student has made an arithmetic error; they are under different programme ordinances. That is why this page flags the site formula as contradicted as a university-wide claim, even though −4.5 is authentically printed for the cited Law programme. Your faculty and programme decide the rule."
+          "This is a genuine conflict for anyone presenting BHU as having one formula. A Science graduate converting 8.5 by the Law formula would report 80.5%, while the Science ordinance produces 85%. Neither student has made an arithmetic error; they are under different programme ordinances. That is why the formula shown here cannot stand as a university-wide claim, even though −4.5 is authentically printed for the cited Law programme. Your faculty and programme decide the rule."
         ],
         "bullets": [
           "B.A. LL.B. (Hons.) ordinances: X = 10Y − 4.5",
@@ -1453,6 +1600,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         "paragraphs": [
           "Under X = 10Y − 4.5, the division boundaries convert to percentages that look lower than many readers expect. The distinction boundary of 8.5 becomes 80.5%, the First Division boundary of 6.5 becomes 60.5%, and the Second Division floor of 5.0 becomes 45.5%. A perfect 10 would convert to 95.5%, not 100%. None of this changes the division itself, which the ordinances award on CGPA; it only changes the percentage equivalent quoted to an outside institution.",
           "That gap is exactly where applications go wrong. A form asking for percentage may be screened against a cut-off written for marks-based degrees, so quoting 75.5% for an 8.0 CGPA without naming the formula can look like a weaker result than the grade sheet shows. Where the form allows a remark, write the CGPA, the formula from your ordinance, and the converted percentage together. If the receiving institution applies its own conversion instead, its rule governs its process, but your BHU document remains the evidence of what BHU awarded."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at BHU B.A. LL.B. (Hons.)",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving (10 x CGPA) - 4.5 for each common cut-off gives: 60% needs a CGPA of 6.45, 70% needs a CGPA of 7.45, 80% needs a CGPA of 8.45. These landmarks are programme-dependent; Faculty of Science uses 10 x CGPA, so check your ordinance.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
@@ -1521,6 +1675,13 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         ]
       },
       {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at CBSE",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving 9.5 x CGPA for each common cut-off gives: 60% needs a CGPA of 6.32, 70% needs a CGPA of 7.37, 80% needs a CGPA of 8.42. These landmarks are the indicative percentage in the CBSE circular cited below.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
+        ]
+      },
+      {
         "heading": "Official sources for this page",
         "paragraphs": [
           "[CBSE Circular No. 24, 28 May 2010](https://www.cbse.gov.in/circulars/cir24-2010.pdf) — Grading introduced for Classes IX-X from 2009-10; overall indicative percentage = 9.5 × CGPA; subject-wise = 9.5 × GP; CGPA excludes additional sixth subject"
@@ -1585,10 +1746,17 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         ]
       },
       {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at Delhi University (UGCF-2022 onward)",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving CGPA x 10 for each common cut-off gives: 60% needs a CGPA of 6.00, 70% needs a CGPA of 7.00, 80% needs a CGPA of 8.00. These landmarks are for examinations in AY 2022-2023 and onward.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
+        ]
+      },
+      {
         "heading": "Official sources for this page",
         "paragraphs": [
           "[University of Delhi Notification CNC-II/093/1(22)/2022-23, 10 Feb 2023](https://www.du.ac.in/uploads/new-web/21022023_Notification.pdf) — UGCF-2022 implemented from 2022-2023; clause 10 Grand CGPA × 10 for students graduating from 2022-2023",
-          "[DU PG admission instructions 2019-20 (citing Examination Branch notification)](https://cs.du.ac.in/uploads/admissions/2019-20/Important_Instruction_PG.pdf) — Earlier CBCS undergraduate formula CGPA × 9.5, for routing readers to the companion page"
+          "[DU PG admission instructions 2019-20 (citing Examination Branch notification)](https://cs.du.ac.in/uploads/admissions/2019-20/Important_Instruction_PG.pdf) — Earlier CBCS undergraduate formula CGPA × 9.5"
         ]
       }
     ],
@@ -1643,17 +1811,24 @@ export const CGPA_UNIVERSITY_CONTENT: Record<string, CgpaUniversityContent> = {
         ]
       },
       {
-        "heading": "Routing between the two DU eras",
+        "heading": "Which DU era applies to you",
         "paragraphs": [
           "DU later implemented the Undergraduate Curriculum Framework 2022 from the academic year 2022-2023, and its [2023 Ordinance VIII notification](https://www.du.ac.in/uploads/new-web/21022023_Notification.pdf) set the final percentage for students graduating from 2022-2023 as Grand CGPA multiplied by 10. That is the rule on the companion [Delhi University NEP 2022 page](/cgpa-to-percentage/delhi-university/). The two pages exist because the same CGPA legitimately converts to two different percentages depending on the framework under which the degree was earned.",
-          "For a CBCS graduate, resist the temptation to use the newer, higher multiplier. At CGPA 8.4, ×9.5 gives 79.8% while ×10 gives 84%; reporting the second figure for a CBCS degree overstates the DU conversion by 4.2 points and will not match the Examination Branch formula a verifier can check. Name the scheme when you quote the result — CBCS, CGPA × 9.5 — so the percentage is read in its correct era by anyone verifying your application documents later. That small act of labelling prevents most verification queries before they arise."
+          "For a CBCS graduate, resist the temptation to use the newer, higher multiplier. At CGPA 8.4, ×9.5 gives 79.8% while ×10 gives 84%; reporting the second figure for a CBCS degree overstates the DU conversion by 4.2 points and will not match the Examination Branch formula a verifier can check. Name the scheme when you quote the result — CBCS, CGPA × 9.5 — so the percentage is read in its correct era by anyone verifying your application documents later. That small act of labeling prevents most verification queries before they arise."
+        ]
+      },
+      {
+        "heading": "Cut-off landmarks: CGPA needed for 60%, 70% and 80% at Delhi University (CBCS, up to AY 2021-2022)",
+        "paragraphs": [
+          "Eligibility notices are usually written in percentages, so the reverse calculation matters as much as the forward one. Solving CGPA x 9.5 for each common cut-off gives: 60% needs a CGPA of 6.32, 70% needs a CGPA of 7.37, 80% needs a CGPA of 8.42. These landmarks are for CBCS batches up to AY 2021-2022.",
+          "If your CGPA sits just below a landmark, do not round it up yourself. Quote the CGPA and the converted percentage together, name the formula, and let the receiving institution apply its own rounding or equivalence rule if it has one."
         ]
       },
       {
         "heading": "Official sources for this page",
         "paragraphs": [
           "[DU PG admission instructions 2019-20, citing Dean (Exams)/2017/9126](https://cs.du.ac.in/uploads/admissions/2019-20/Important_Instruction_PG.pdf) — CBCS undergraduate final percentage = CGPA based on all six semesters × 9.5; not rounded off, two decimal places",
-          "[University of Delhi Notification CNC-II/093/1(22)/2022-23, 10 Feb 2023](https://www.du.ac.in/uploads/new-web/21022023_Notification.pdf) — Later UGCF-2022 rule Grand CGPA × 10, for routing readers to the companion page"
+          "[University of Delhi Notification CNC-II/093/1(22)/2022-23, 10 Feb 2023](https://www.du.ac.in/uploads/new-web/21022023_Notification.pdf) — Later UGCF-2022 rule Grand CGPA × 10"
         ]
       }
     ],

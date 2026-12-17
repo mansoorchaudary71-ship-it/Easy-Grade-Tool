@@ -82,8 +82,8 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
         : uni.formulaLabel;
     // Threshold 170, not 175, leaves margin for any escaping.
     const longMeta = uni.verified
-      ? `${metaName} CGPA to percentage: ${metaFormula}. For example, 8.5 CGPA = ${ex85.toFixed(2)}%. Free converter with the university's formula.`
-      : `${metaName} CGPA to percentage: no official conversion rule verified. Labelled estimate ${metaFormula}; 8.5 CGPA = ${ex85.toFixed(2)}%. Sources cited.`;
+      ? `${metaName} CGPA to percentage: ${metaFormula}. For example, 8.5 CGPA = ${ex85.toFixed(2)}%. Free converter; check the scope notes below.`
+      : `${metaName} CGPA to percentage: no official conversion rule verified. Labeled estimate ${metaFormula}; 8.5 CGPA = ${ex85.toFixed(2)}%. Sources cited.`;
     const metaDescription =
       longMeta.length <= 170
         ? longMeta
@@ -105,8 +105,8 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
       ],
       featureList: [
         uni.verified
-          ? `The verified conversion: ${uni.formulaLabel}`
-          : `Labelled estimate: ${uni.formulaLabel} — no official rule verified`,
+          ? `Conversion documented below: ${uni.formulaLabel} — check the scope notes for your scheme, programme and batch`
+          : `Labeled estimate: ${uni.formulaLabel} — no official rule verified`,
         'Any CGPA from 0 to 10, converted instantly',
         'Inverse check: percentage back to CGPA',
         'Official sources cited on this page',
@@ -117,8 +117,8 @@ export function buildCgpaUniversityPages(): ToolPageEntry[] {
         scenario: `Three CGPA values converted with ${uni.formulaLabel}.`,
         rows: examples,
         takeaway: uni.verified
-          ? `Change the CGPA and the percentage follows ${uni.formulaLabel} — the conversion this page documents from official sources.`
-          : `These values use the labelled estimate ${uni.formulaLabel}; no official ${short} conversion rule could be verified, so confirm with the university before official use.`,
+          ? `Change the CGPA and the percentage follows ${uni.formulaLabel}. Read the scope notes below: scheme, programme, campus or grade band can change which rule applies to you.`
+          : `These values use the labeled estimate ${uni.formulaLabel}; no official ${short} conversion rule could be verified, so confirm with the university before official use.`,
       },
       faqs: content?.faqs ?? [],
       faqHeading: {

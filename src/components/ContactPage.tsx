@@ -14,7 +14,7 @@ import { AmbientAura } from './AmbientAura';
 import { SEO_STATIC_PAGES, CONTACT_EMAIL } from '../data/seoConfig';
 import { CORRECTIONS_EMAIL } from '../data/siteIdentity';
 import { FounderCard, MailtoForm, TrustFaq, trustSchema } from './TrustShared';
-import { EmailIcon, ContactActionButtons } from './ContactIcons';
+import { EmailIcon } from './ContactIcons';
 
 const FAQS = [
   { q: 'How fast will I get a reply?', a: 'Support hours are Monday to Saturday, 9:00 AM to 6:00 PM PKT. Email, call or WhatsApp 03409290101 and Muhammad Mansoor Haidar will reply within those hours.' },
@@ -62,9 +62,17 @@ export const ContactPage: React.FC = () => {
               question about a calculator, a correction to a formula or a university CGPA conversion,
               a privacy request, or general feedback — every message goes to him directly.
             </p>
-            <div className="mt-6">
-              <ContactActionButtons email={CONTACT_EMAIL} tel="tel:+923409290101" whatsapp="https://wa.me/923409290101" />
-              <p className="text-sm font-semibold text-slate-700 mt-3 break-all">{CONTACT_EMAIL} · 03409290101</p>
+            <div className="flex flex-wrap items-center gap-3 mt-6">
+              {/* UI overhaul 2026-11-30: new-design tokens — Coursera blue
+                  #0056D2, hover #0b408b. The staged draft's hover:bg-black
+                  (heavy black) is NOT carried over: light-mode-only. */}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0056D2] text-white text-xs sm:text-sm font-semibold hover:bg-[#0b408b] transition-colors shadow-xs active:scale-95"
+              >
+                <EmailIcon />
+                <span>{CONTACT_EMAIL}</span>
+              </a>
             </div>
             <p className="text-xs text-slate-500 mt-4">
               Corrections to a formula or a grading table can also be sent to{' '}
@@ -72,7 +80,7 @@ export const ContactPage: React.FC = () => {
                 href={`mailto:${CORRECTIONS_EMAIL}`}
                 className="inline-flex items-center gap-1.5 text-teal-700 underline font-semibold hover:text-teal-600 break-all"
               >
-                <EmailIcon className="w-5 h-5 shrink-0 text-[#2563eb]" />{CORRECTIONS_EMAIL}
+                <EmailIcon className="w-3.5 h-3.5 shrink-0" />{CORRECTIONS_EMAIL}
               </a>
               .
             </p>

@@ -74,193 +74,95 @@ export const TOOL_FAQS: Record<ToolKey, ToolFaqConfig> = {
     ],
   },
   gpa: {
-    eyebrow: 'Academic Standing FAQs',
-    title: 'How is GPA Calculated? College & University FAQs',
+    eyebrow: 'GPA FAQs',
+    title: 'GPA Calculator Questions: 4.0 Scale and Quality Points',
     description:
-      'Authoritative answers regarding 4.0 grade point averages, credit weighting, quality points, and registrar transcript policies.',
-    ctaText: 'Add your semester courses above to see your cumulative GPA and quality points update in real time.',
+      'How GPA is calculated from courses, grades and credit hours — quality points, projected GPA, pass/fail and repeats, and where weighted GPA belongs.',
+    ctaText: 'Add your courses above to see your GPA and quality points update as you type.',
     items: [
       {
         id: 'gpa-how-4-scale',
         category: 'gpa',
-        question: 'How to calculate your GPA on a 4.0 scale?',
+        question: 'How do I calculate my GPA on a 4.0 scale?',
         answer:
-          'Turn each letter into grade points (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0), multiply by the course credits, add the results and divide by the total credits. For example, an A in a 3-credit course, a B+ in a 4-credit course and a B in a 3-credit course give 12 + 13.2 + 9 = 34.2 quality points over 10 credits, a GPA of 3.42.',
-      },
-      {
-        id: 'gpa-from-percentages',
-        category: 'gpa',
-        question: 'How to calculate my GPA if only percentages are known?',
-        answer:
-          'Convert each percentage to a letter first, using the school’s scale, then follow the usual steps. The letter grade calculator and the letter grade to GPA converter handle that first step, and the results can be typed straight into this page.',
-      },
-      {
-        id: 'gpa-calculate-by-hand',
-        category: 'gpa',
-        question: 'How do I calculate GPA from semester grades without a tool?',
-        answer:
-          'List each course with its credits and grade points, multiply the two, add the products and divide by the credits. Anyone who needs to calculate a GPA this way for a transcript can check the answer against the calculator above.',
-      },
-      {
-        id: 'gpa-how-i-calculate',
-        category: 'gpa',
-        question: 'How I calculate my GPA when a transcript shows plus and minus grades?',
-        answer:
-          'Use the plus/minus values the school publishes, commonly A− = 3.7, B+ = 3.3, B− = 2.7 and so on. Switching the calculator to the plus/minus scale applies those values automatically, and the GPA compute step is still one credit-weighted average.',
-      },
-      {
-        id: 'gpa-with-grades',
-        category: 'gpa',
-        question: 'Is there a GPA calculator with grades instead of percentages?',
-        answer:
-          'Yes. Each course row accepts a letter grade, so a student can type A, B+ or C− directly. A percentage can be entered instead and the page converts it using the chosen scale.',
-      },
-      {
-        id: 'gpa-average-calculator',
-        category: 'gpa',
-        question: 'Is this an average GPA calculator?',
-        answer:
-          'In practice, yes. It averages grade points, weighted by credit hours, across every course entered. That is different from a simple mean, because a 4-credit course counts more than a 1-credit course.',
-      },
-      {
-        id: 'gpa-meter',
-        category: 'gpa',
-        question: 'What is a GPA meter?',
-        answer:
-          'The phrase is an informal way to ask where a GPA stands right now. The result card on this page shows the GPA, the quality points behind it and the total credits, which is the quickest read-out of a student’s standing.',
-      },
-      {
-        id: 'gpa-score-calculator',
-        category: 'gpa',
-        question: 'How does a score GPA calculator treat test percentages?',
-        answer:
-          'A score GPA calculator first converts the percentage into a letter on the chosen scale and then into grade points. Because the cutoffs differ, an 86% can be a B on the standard scale (3.0 points) and a B on the plus/minus scale too, but 87% becomes a B+ (3.3 points) only on the plus/minus scale.',
-      },
-      {
-        id: 'gpa-calculation',
-        category: 'gpa',
-        question: 'How do I calculate my GPA?',
-        answer:
-          'Your Grade Point Average (GPA) is calculated on a 4.0 scale by converting each course letter grade into numerical grade points (A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0, B- = 2.7, C+ = 2.3, C = 2.0, D = 1.0, F = 0.0). You multiply each grade point value by the course credit hours to obtain "quality points", add all quality points together across all courses, and divide by the total number of credits attempted.',
+          'Turn each letter into grade points (A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0, C = 2.0, D = 1.0, F = 0.0), multiply by the course credits, add the results and divide by the total credits. Example: an A in a 3-credit course, a B+ in a 4-credit course and a B in a 3-credit course give 12 + 13.2 + 9 = 34.2 quality points over 10 credits, a GPA of 3.42.',
       },
       {
         id: 'projected-gpa',
         category: 'gpa',
         question: 'How do I calculate a projected GPA?',
         answer:
-          'A projected GPA estimates where your GPA will land after the courses you are taking now. Enter your current cumulative GPA and credits earned, add this term\'s courses with the grades you expect, and divide total quality points by total credits. For example, 60 credits at a 3.2 GPA is 192 quality points; adding 15 credits at 3.6 gives 54 more, so (192 + 54) ÷ 75 = 3.28.',
+          'A projected GPA estimates where your GPA will land after the courses you are taking now. Enter your current cumulative GPA and credits earned, add this term’s courses with the grades you expect, and divide total quality points by total credits. Example: 60 credits at a 3.2 GPA is 192 quality points; adding 15 credits at 3.6 gives 54 more, so (192 + 54) ÷ 75 = 3.28.',
       },
       {
-        id: 'gpa-for-73-percent',
+        id: 'gpa-from-percentages',
         category: 'gpa',
-        question: 'What GPA is a 73?',
+        question: 'How do I calculate GPA if I only know percentages?',
         answer:
-          'A 73% is a C on most grading scales, which is worth 2.0 on the 4.0 scale. On the plus/minus scale 73 is the lowest C (2.0): 70 to 72 is a C- (1.7) and 77 starts a C+ (2.3). Some schools set their own cutoffs, so check your syllabus.',
+          'Convert each percentage to a letter first, using your school’s scale, then follow the usual steps. The letter grade calculator maps a percentage to its letter and points, and the letter grade to GPA converter lists every letter’s points; either result can be typed straight into this page.',
       },
       {
         id: 'gpa-quality-points-chart',
         category: 'gpa',
         question: 'What is the quality points chart for a 3-credit course?',
         answer:
-          'Quality points are grade points multiplied by credits. For a 3-credit course on the 4.0 scale: A (4.0) = 12, A- (3.7) = 11.1, B+ (3.3) = 9.9, B (3.0) = 9, B- (2.7) = 8.1, C+ (2.3) = 6.9, C (2.0) = 6, D (1.0) = 3 and F (0.0) = 0.',
+          'Quality points are grade points multiplied by credits. For a 3-credit course on the 4.0 scale: A (4.0) = 12, A- (3.7) = 11.1, B+ (3.3) = 9.9, B (3.0) = 9, B- (2.7) = 8.1, C+ (2.3) = 6.9, C (2.0) = 6, D (1.0) = 3 and F (0.0) = 0. Add the quality points for all courses and divide by total credits to get the GPA.',
       },
       {
-        id: 'quality-points-explained',
+        id: 'gpa-for-73-percent',
         category: 'gpa',
-        question: 'What are quality points and how are they calculated?',
+        question: 'What GPA is a 73?',
         answer:
-          'Quality points represent the numerical value of a grade relative to course credit hours. They are determined by multiplying the assigned grade points for the letter grade by the number of credit hours for that course. For instance, an "A" (4.0 points) in a 4-credit course yields 16 quality points (4.0 × 4 = 16), which are then summed across all courses to find your GPA.',
+          'A 73% is a C on the standard scale, worth 2.0 points. On the plus/minus scale 73 is the lowest C (2.0): 70 to 72 is a C- (1.7) and 77 starts a C+ (2.3). Some schools set their own cutoffs, so check your syllabus.',
+      },
+      {
+        id: 'gpa-pass-fail-repeats',
+        category: 'gpa',
+        question: 'How do pass/fail and repeated courses affect GPA?',
+        answer:
+          'Pass/fail courses normally earn credits without grade points, so they stay out of both the quality points and the credit total. Repeated courses follow your school’s policy: under grade replacement only the newer attempt counts in the GPA, while under averaging both attempts stay in. An F is 0.0 points, and its credits usually remain in the denominator until a repeat policy removes them.',
+      },
+      {
+        id: 'gpa-a-plus',
+        category: 'gpa',
+        question: 'Does an A+ count as more than 4.0?',
+        answer:
+          'On the standard scale used here, A+ is 4.0, the same as an A. Some schools value A+ at 4.3 (a few use 4.33), which can lift a GPA above 4.0; if yours does, set that value in the calculator so the result matches your transcript.',
       },
       {
         id: 'semester-vs-cumulative-gpa',
         category: 'gpa',
         question: 'What is the difference between semester GPA and cumulative GPA?',
         answer:
-          'A semester GPA reflects your academic performance during a single semester or term. The cumulative GPA represents the overall average of all quality points earned across every semester throughout your entire college or university enrollment.',
+          'A semester GPA covers one term only. A cumulative GPA combines every term by adding all quality points and dividing by all credits. This calculator’s prior GPA and credits fields turn a semester result into a cumulative figure; the semester GPA calculator and cumulative GPA calculator pages each focus on one of the two.',
       },
       {
-        id: 'retaken-courses-gpa',
+        id: 'gpa-weighted-pointer',
         category: 'gpa',
-        question: 'How do retaken courses affect my GPA?',
+        question: 'Where do I calculate a weighted or high school GPA?',
         answer:
-          'Most institutions have grade forgiveness or repeat policies where the new grade replaces the prior grade in the cumulative GPA calculation, significantly improving your academic standing. However, both course attempts usually remain recorded on your official university transcript.',
+          'This calculator works on the unweighted 4.0 scale. For honors and AP/IB bonus points, use the weighted GPA calculator, which adds your school’s bonus to each course before averaging. For a school schedule with regular, honors and AP levels side by side, use the high school GPA calculator; the weighted vs unweighted GPA guide explains which figure colleges read.',
       },
       {
         id: 'good-gpa-guidelines',
         category: 'gpa',
-        question: 'What is considered a good GPA for college honors and graduate school?',
+        question: 'What is considered a good GPA?',
         answer:
-          'Most colleges require a 2.0 GPA for good academic standing. A GPA of 3.0 or above is generally competitive for graduate school programs, while a GPA of 3.5 or higher typically qualifies students for Dean\'s List recognition, honors societies, and academic distinction (cum laude).',
+          'It depends on the goal. Many colleges set good academic standing around 2.0, many scholarships and graduate programs ask for 3.0 or higher, and competitive programs often look for 3.5 and above. The binding number is always the cutoff your school or program publishes, not a national standard.',
       },
       {
-        id: 'gpa-weighted-vs-unweighted',
+        id: 'gpa-average-calculator',
         category: 'gpa',
-        question: 'What is the difference between weighted and unweighted GPA?',
+        question: 'Is GPA a simple average of my grades?',
         answer:
-          'An unweighted GPA uses the plain 4.0 scale, so an A is 4.0 in every course. A weighted GPA adds bonus points for harder courses, commonly +0.5 for honors and +1.0 for AP or IB, so the scale can reach 5.0. Weighted vs unweighted GPA is mostly a high school distinction, and your transcript may list both.',
+          'No — it is a credit-weighted average. Grade points are multiplied by credit hours first, so a 4-credit course counts twice as much as a 2-credit course with the same grade. Averaging the letters or points without credits gives a different, usually wrong, number.',
       },
       {
-        id: 'gpa-unweighted-meaning',
+        id: 'gpa-needed-target',
         category: 'gpa',
-        question: 'What is the unweighted GPA meaning?',
+        question: 'How do I work out the GPA I need next term?',
         answer:
-          'Unweighted GPA means a grade point average that ignores course difficulty. Every A counts 4.0, every B 3.0 and so on, whether the class is regular, honors or AP. The calculator above gives an unweighted GPA.',
-      },
-      {
-        id: 'gpa-weighted-calculator',
-        category: 'gpa',
-        question: 'Is there a weighted GPA calculator here?',
-        answer:
-          'This calculator works on the 4.0 scale (with an optional 4.33 for A+). To find a weighted GPA, add your school’s bonus, such as +0.5 for honors or +1.0 for AP, to the grade points of those courses, then multiply by credits and divide by total credits. Bonus values vary, so use your school’s weighting table.',
-      },
-      {
-        id: 'gpa-college-admissions',
-        category: 'gpa',
-        question: 'How does weighted GPA affect college admissions?',
-        answer:
-          'Many colleges recalculate GPA on their own scale, often unweighted, and look at the rigor of the courses you chose. A weighted GPA shows that you took harder classes, but it is not directly comparable between schools because weighting systems differ. Your school profile explains how your school weights courses.',
-      },
-      {
-        id: 'gpa-high-school-how',
-        category: 'gpa',
-        question: 'How do I calculate my high school GPA?',
-        answer:
-          'Convert each final course grade to grade points (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0), multiply by the credit value, add the results and divide by total credits. If every course has the same credit, divide by the number of courses. A student with 4.0, 3.0, 4.0 and 3.0 in four equal courses has a 3.5 GPA.',
-      },
-      {
-        id: 'gpa-high-school-calculator',
-        category: 'gpa',
-        question: 'Can I use this as a high school GPA calculator?',
-        answer:
-          'Yes. Enter each course with its letter grade and credit value (use 1.0 for equal credits) to get your semester GPA, then add your prior GPA and credits for a cumulative figure. It gives the unweighted GPA on a 4.0 scale.',
-      },
-      {
-        id: 'gpa-scale-4-high-school',
-        category: 'gpa',
-        question: 'What is the GPA scale 4.0 high school students use?',
-        answer:
-          'On the common 4.0 scale an A is 4.0, a B is 3.0, a C is 2.0, a D is 1.0 and an F is 0.0, with plus and minus grades such as A- at 3.7 and B+ at 3.3. Schools that weight courses add bonus points for honors, AP or IB classes on top of this.',
-      },
-      {
-        id: 'gpa-needed-for-college',
-        category: 'gpa',
-        question: 'What GPA do I need to get into college?',
-        answer:
-          'It depends on the college. Community colleges and open-admission schools often set no minimum, many state universities report a middle range of roughly 3.0 to 3.8, and the most selective colleges typically admit students close to 4.0 unweighted. Check each school’s admitted-student profile.',
-      },
-      {
-        id: 'gpa-semester-vs-cumulative',
-        category: 'gpa',
-        question: 'What is the difference between a semester GPA and a cumulative GPA?',
-        answer:
-          'A semester GPA covers the courses from one term only. A cumulative GPA combines every term by adding all quality points and dividing by all credits attempted. The calculator’s prior GPA and credits fields turn a semester result into a cumulative GPA.',
-      },
-      {
-        id: 'gpa-quality-points',
-        category: 'gpa',
-        question: 'How do I use a quality points calculator?',
-        answer:
-          'Quality points are grade points multiplied by credit hours. An A (4.0) in a 3-credit course is 12.0 quality points. Add the quality points for all courses and divide by the total credits to get your GPA. The calculator shows the quality points for each course.',
+          'Work backwards: needed term GPA = (target cumulative GPA × total credits after the term − current GPA × current credits) ÷ next term’s credits. If the result is above 4.0, the target cannot be reached in one term. The target GPA calculator solves this across however many credits you have left.',
       },
     ],
   },
