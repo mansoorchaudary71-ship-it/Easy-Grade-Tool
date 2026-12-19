@@ -1,4 +1,8 @@
 import type { ToolPageEntry, ToolPageFaq, ToolPageRelated, ToolPageSection, ToolPageTable } from './toolPageTypes';
+import { CONTENT_REVIEWED_ON } from './siteIdentity';
+
+/** Human form of CONTENT_REVIEWED_ON, so trust-page copy can never drift from the constant other pages render. */
+const CONTENT_REVIEWED_LABEL = new Date(`${CONTENT_REVIEWED_ON}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 /**
  * Guides-engine tranche (2026-12-12): long-form guides and trust pages.
@@ -576,7 +580,7 @@ export function buildVerifyCalculationsPage(): ToolPageEntry {
         'When an official rule cannot be verified, the page must say so. Some university conversion formulas circulating on calculator sites could not be traced to an ordinance during research; those are labelled estimates with honest source notes rather than presented as verified. Absence of evidence is reported as absence, never filled with a plausible invention.',
       ]},
       { heading: 'Dates mean what they say', paragraphs: [
-        'Page “last updated” bylines and schema dates come from each page’s real last-change date, aligned with the sitemap. Unchanged pages are not stamped fresh to look current. Publish dates are claimed only where the ship date is known. Separately, formulas and grading tables were last reviewed on October 25, 2026; that review date moves only when formulas are actually re-verified.',
+        `Schema dateModified values come from each page’s real last-change date, aligned with the sitemap lastmod. Unchanged pages are not stamped fresh to look current. Publish dates are claimed only where the ship date is known. Separately, formulas and grading tables were last reviewed on ${CONTENT_REVIEWED_LABEL}; that review date moves only when formulas are actually re-verified.`,
         'This distinction matters. Editing a guide’s wording updates that guide’s date; it does not prove every formula on the site was rechecked that day. Conversely, a formula correction should update the affected page and, when the broader review is genuinely repeated, the formulas-last-checked date.',
       ]},
       { heading: 'Privacy and independence', paragraphs: [
@@ -594,7 +598,7 @@ export function buildVerifyCalculationsPage(): ToolPageEntry {
       { question: 'Who verifies Easy Grade Tool calculations?', answer: 'Muhammad Mansoor Haidar, the owner and developer, maintains the formulas and automated checks. No separate editorial team or named academic reviewer is claimed.' },
       { question: 'Are worked examples tested?', answer: 'Yes. Formula functions and worked examples are checked by automated verification before release, and guide examples state their arithmetic for reader reproduction.' },
       { question: 'What happens when a formula cannot be verified?', answer: 'It is labelled an estimate with an honest source note, or omitted. Unverifiable institutional rules are not presented as official.' },
-      { question: 'When were formulas last checked?', answer: 'Formulas and grading tables were last reviewed on October 25, 2026. Individual page update dates are separate and reflect each page’s real last change.' },
+      { question: 'When were formulas last checked?', answer: `Formulas and grading tables were last reviewed on ${CONTENT_REVIEWED_LABEL}. Individual page update dates are separate and reflect each page’s real last change.` },
       { question: 'How do I report a wrong result?', answer: 'Email support@easygradetool.com with the page, inputs, shown result, expected result and any official source governing the policy.' },
       { question: 'Are my calculator inputs uploaded?', answer: 'No. Calculations run in your browser. Google Analytics counts visits as disclosed in the privacy policy, but entered grades are not sent for calculation.' },
     ],
@@ -623,7 +627,7 @@ export function buildEditorialPolicyPage(): ToolPageEntry {
         'When a number is an estimate, the page says estimate. When a conversion depends on a local table, the table or its absence is disclosed. When a target is mathematically impossible, the guide says impossible rather than softening the result into encouragement.',
       ]},
       { heading: 'Dating policy', paragraphs: [
-        'Each page’s visible update date and schema dateModified reflect that page’s real last change and align with the sitemap. Pages are not blanket-stamped with the current date. Publish dates appear only where the ship date is known. A separate formulas-last-checked date—October 25, 2026—moves only after formulas and grading tables are actually re-verified.',
+        `Each page’s schema dateModified reflects that page’s real last change and aligns with the sitemap lastmod. Pages are not blanket-stamped with the current date. Publish dates appear only where the ship date is known. A separate formulas-last-checked date—${CONTENT_REVIEWED_LABEL}—moves only after formulas and grading tables are actually re-verified.`,
         'Substantive corrections update the affected page date. Typographical or layout changes also change the page, so its date may move without implying a formula review. Readers should use the formulas-last-checked date for formula currency and the page date for content currency.',
       ]},
       { heading: 'Corrections and updates', paragraphs: [
