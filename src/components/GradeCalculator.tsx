@@ -273,7 +273,6 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
       {!hideHeading && (isHero ? (
         <section className="hero3" aria-label="EZ Grader Chart">
           <div className="hero3-copy">
-            <span className="hero3-badge"><span className="hero3-dot" />EZ Grader Chart</span>
             <h1 className="hero3-h1">Grade a whole test{' '}<br />in <em>seconds.</em></h1>
             <p className="hero3-sub">Type the total questions — every score and letter grade appears instantly.</p>
             <p className="sr-only">EZ Grader chart: enter the number of questions to see the percentage and letter grade for every number of wrong answers, then print the chart or save it as a PDF.</p>

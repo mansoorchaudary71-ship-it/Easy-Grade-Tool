@@ -869,6 +869,18 @@ main a[class~="text-white"] svg{color:#fff}
 }
 @media print{.hero3{display:none}}
 
+/* Hero No.1 full-bleed square (user 2026-12-19): same hero, area extended
+   edge to edge, square corners, touching the header above with no gap and
+   filling the screen height. Breaks out of the padded main container. */
+main .hero3{width:100vw;margin-left:calc(50% - 50vw);margin-top:-44px;margin-bottom:1.25rem;
+  min-height:calc(100svh - 65px);border-radius:0;border-left:0;border-right:0;border-top:0;
+  border-bottom:3px solid #2563eb;box-shadow:none;
+  padding:48px clamp(20px,6vw,96px)}
+main .hero3 .hero3-h1{margin-top:0}
+@media (max-width:880px){
+  main .hero3{margin-top:-33px;min-height:calc(100svh - 57px);border-radius:0;padding:36px 20px 28px}
+}
+
 /* Card No.2 Category Gradient Rail (2026-12-16): compact 118px calculator
    cards, one homepage grid. Left rail colour = category. */
 .uo-tools-grid{gap:.875rem}
