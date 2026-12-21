@@ -201,6 +201,7 @@ export const Footer: React.FC<FooterProps> = ({
   const featureEmailId = useId();
 
   const subscribeEmailId = useId();
+  const subscribeMessageId = useId();
 
   // Accessible focus trap, Escape key handling, and focus restoration for modal dialogs
   const modalRef = useRef<HTMLDivElement | null>(null);
@@ -315,7 +316,7 @@ export const Footer: React.FC<FooterProps> = ({
       if (setToast) setToast('Please enter your email address.');
       return;
     }
-    if (!clean.includes('@') || !clean.includes('.')) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) {
       setSubscribeMessage({ text: 'Please enter a valid email format (e.g. name@school.edu).', isError: true });
       if (setToast) setToast('Please enter a valid email format.');
       return;
@@ -441,6 +442,8 @@ export const Footer: React.FC<FooterProps> = ({
                   }}
                   placeholder="Enter your email"
                   autoComplete="email"
+                  aria-invalid={subscribeMessage?.isError ? true : undefined}
+                  aria-describedby={subscribeMessage ? subscribeMessageId : undefined}
                   className="nl1b-input"
                 />
                 <button type="submit" className="nl1b-btn">
@@ -457,7 +460,8 @@ export const Footer: React.FC<FooterProps> = ({
               </p>
               {subscribeMessage && (
                 <div
-                  role="status"
+                  id={subscribeMessageId}
+                  role={subscribeMessage.isError ? 'alert' : 'status'}
                   className={`nl1b-msg text-sm font-semibold px-4 py-2.5 rounded-2xl flex items-center justify-center gap-2 border ${
                     subscribeMessage.isError
                       ? 'bg-rose-50 text-rose-800 border-rose-200'

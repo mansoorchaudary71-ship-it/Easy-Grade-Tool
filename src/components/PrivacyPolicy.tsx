@@ -130,9 +130,11 @@ export const PrivacyPolicy: React.FC = () => {
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Information We Collect Automatically: Analytics &amp; Server Logs</h2>
               </div>
               <p className="text-slate-600 leading-[1.7] mb-4">
-                This site uses Google Analytics (measurement ID G-H9RJ2Q89XF, loaded from
-                googletagmanager.com after the page paints) to count visits and see which
-                calculators are used. Google Analytics may set cookies in your browser and
+                This site uses Google Analytics (measurement ID G-H9RJ2Q89XF) to count visits
+                and see which calculators are used, but only with your consent: it loads from
+                googletagmanager.com only after you tap Accept on the cookie banner, and if
+                you decline it never loads and sets no cookies. When it does run, Google
+                Analytics may set cookies in your browser and
                 receives standard visit data such as the pages you view, your approximate
                 location, device and browser type, and IP address, under Google&apos;s own
                 privacy policy. It does not receive the grades, scores or names you type into

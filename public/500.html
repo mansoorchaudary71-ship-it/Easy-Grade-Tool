@@ -1,14 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H9RJ2Q89XF"></script>
+    <!-- Google tag (gtag.js), consent-gated exactly like index.html:
+         gtag.js loads ONLY if the visitor already accepted analytics
+         cookies in the cookie banner (localStorage egt-cookie-consent).
+         Until then no analytics request is made and no cookie is set. -->
     <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-H9RJ2Q89XF');
+  (function () {
+    try {
+      var raw = window.localStorage.getItem('egt-cookie-consent');
+      if (!raw || JSON.parse(raw).analytics !== true) return;
+    } catch (e) { return; }
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H9RJ2Q89XF';
+    document.head.appendChild(s);
+  })();
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
