@@ -24,7 +24,7 @@ export const QuestionCountChartTool: React.FC<{ questions: number }> = ({ questi
             onChange={(v) => setPlus(v === 'plus')}
             options={[{ value: 'standard', label: 'A–F' }, { value: 'plus', label: 'Plus / minus' }]}
           />
-          <Link to="/" className={`${PILL_OFF} no-underline`}>Custom cutoffs or another test size</Link>
+          <Link to="/" className={`${PILL_OFF} no-underline`}>{`Custom cutoffs, or a size other than ${questions}`}</Link>
         </div>
       </section>
 
@@ -36,7 +36,7 @@ export const QuestionCountChartTool: React.FC<{ questions: number }> = ({ questi
             </caption>
             <thead>
               <tr className="text-left text-slate-600 ">
-                <th scope="col" className="py-2 pr-3">Wrong</th>
+                <th scope="col" className="py-2 pr-3">{`Wrong of ${questions}`}</th>
                 <th scope="col" className="py-2 pr-3">Correct</th>
                 <th scope="col" className="py-2 pr-3">Percent</th>
                 <th scope="col" className="py-2">Grade</th>
@@ -46,7 +46,7 @@ export const QuestionCountChartTool: React.FC<{ questions: number }> = ({ questi
               {rows.map((r) => (
                 <tr key={r.wrong} className="border-t border-slate-200/70 ">
                   <th scope="row" className="py-2 pr-3 font-bold font-mono">{r.wrong}</th>
-                  <td className="py-2 pr-3 font-mono">{r.correct}</td>
+                  <td className="py-2 pr-3 font-mono">{`${r.correct} of ${questions}`}</td>
                   <td className="py-2 pr-3 font-mono">{r.formattedPercentage}%</td>
                   <td className="py-2 font-bold">{r.letter}</td>
                 </tr>
@@ -56,7 +56,7 @@ export const QuestionCountChartTool: React.FC<{ questions: number }> = ({ questi
         </div>
         <button type="button" onClick={() => window.print()} className={`${BTN_PRIMARY} mt-4 print:hidden`}>
           <Printer className="w-4 h-4" aria-hidden="true" />
-          <span>Print this chart</span>
+          <span>{`Print the ${questions}-question chart`}</span>
         </button>
       </section>
     </div>

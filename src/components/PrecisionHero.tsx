@@ -58,7 +58,7 @@ function Bars({ values, labels }: { values: number[]; labels: string[] }) {
   );
 }
 
-function InstrumentBody({ kind }: { kind: InstrumentKind }) {
+function InstrumentBody({ kind, ladder }: { kind: InstrumentKind; ladder?: [string, string][] }) {
   switch (kind) {
     case 'gpa':
       return <Bars values={[45, 62, 78, 96]} labels={['Sem 1', 'Sem 2', 'Sem 3', 'Goal']} />;
@@ -67,7 +67,7 @@ function InstrumentBody({ kind }: { kind: InstrumentKind }) {
     case 'scale':
       return (
         <div className="ph-ladder">
-          {[['A', '90–100'], ['B', '80–89'], ['C', '70–79'], ['D', '60–69'], ['F', '<60']].map(([l, r], i) => (
+          {(ladder ?? [['A', '90–100'], ['B', '80–89'], ['C', '70–79'], ['D', '60–69'], ['F', '<60']]).map(([l, r], i) => (
             <span key={l} className={i === 0 ? 'ph-rung ph-rung-top' : 'ph-rung'}><b>{l}</b>{r}</span>
           ))}
         </div>
@@ -116,10 +116,10 @@ function InstrumentBody({ kind }: { kind: InstrumentKind }) {
   }
 }
 
-export const PrecisionInstrument: React.FC<{ kind: InstrumentKind }> = ({ kind }) => (
+export const PrecisionInstrument: React.FC<{ kind: InstrumentKind; note?: string; ladder?: [string, string][] }> = ({ kind, note, ladder }) => (
   <div className="mh-lab ph-lab" aria-hidden="true">
     <div className="mh-dial"><div>{DIAL[kind]}</div></div>
-    <InstrumentBody kind={kind} />
-    <p className="mh-lab-note">{NOTE[kind]}</p>
+    <InstrumentBody kind={kind} ladder={ladder} />
+    <p className="mh-lab-note">{note ?? NOTE[kind]}</p>
   </div>
 );

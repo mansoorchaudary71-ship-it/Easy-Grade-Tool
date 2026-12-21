@@ -504,6 +504,14 @@ const pointsPage: ToolPageEntry = {
         'Rounding the percent before reading the letter is the other frequent slip. 143 out of 160 is 89.375%, a B on the standard scale, even though it rounds to 89% and sits one point below the 144 needed for an A. Keep the unrounded value until the letter is assigned, unless your school rounds first.',
       ],
     },
+    {
+      heading: 'Rubric points: when the total is built from criteria',
+      paragraphs: [
+        'Rubrics produce the strangest totals in grading: a project marked on content out of 30, organisation out of 20, evidence out of 25 and presentation out of 12 totals 87 points, and a student earning 24, 16, 19 and 10 has 69 of 87, which is 79.3% — a C that sits one point below the B line at 70 points. The criterion scores explain the result; the points total carries the grade.',
+        'That structure also tells the student where the next grade lives. The cheapest point is usually in the criterion with the widest gap between earned and possible, not the one already near its ceiling. Raising evidence from 19 to 21 of 25 lifts the total to 71 of 87, or 81.6%, and crosses into B territory, while polishing presentation from 10 to 12 gains the same two points with far more effort per mark.',
+        'When a rubric criterion is excused or not applicable, remove its points from both sides of the division. Leaving 12 presentation points in the possible total while excusing the student from earning them quietly caps the grade at 75 of 87, or 86.2%, no matter how strong the rest of the work is.',
+      ],
+    },
   ],
   example: {
     heading: 'Worked example: 137 out of 160 points',
@@ -583,6 +591,10 @@ const categoryPage: ToolPageEntry = {
   metaDescription:
     'Free category grade calculator: average the work inside homework, quiz or test categories, apply each syllabus weight, and see every contribution in points.',
   badge: 'Weighted categories',
+  relatedHeading: 'Tools beside the category calculator',
+  relatedTag: 'Try it',
+  figureHeading: 'Category grades at a glance',
+  instrumentNote: 'Categories · weights · contributions',
   intro:
     'A category grade is the average inside one syllabus bucket — all homework, all quizzes, all tests — before that bucket’s weight is applied. Build each category average here, add its weight, and see how many course points every category contributes.',
   keywords: [
@@ -640,6 +652,14 @@ const categoryPage: ToolPageEntry = {
       paragraphs: [
         'Apply category rules before averaging. A dropped lowest score is removed from both the points earned and the points possible. An excused absence is removed the same way. A missing assignment recorded as zero stays in with its full points possible, which is why one zero in a small category hurts so much: quizzes of 90, 92 and 0 average 60.7%, not the 91% the two completed quizzes suggest.',
         'Extra credit inside a category raises that category average, sometimes past 100%, and the weight then decides how much of that bonus reaches the course grade. Bonus points in a 10%-weight homework category are worth a quarter of the same bonus in a 40%-weight exam category.',
+      ],
+    },
+    {
+      heading: 'A worked term: where the course grade is really decided',
+      paragraphs: [
+        'Consider a course weighted 15% homework, 25% quizzes, 40% unit tests and 20% final project. A student averaging 92% on homework, 84% on quizzes, 76% on tests and 88% on the project earns 13.8 + 21 + 30.4 + 17.6 = 82.8% overall. The contribution view shows why: the tests, at the heaviest weight and the lowest average, supply the largest block of points and the largest shortfall at the same time.',
+        'That picture directs effort better than the averages alone. Lifting homework from 92% to a perfect 100% gains only 1.2 course points, because the category is light. Lifting tests from 76% to 84% gains 3.2 points and moves the course grade to 86%. Students who revise by category weight, not by which average looks worst, spend their hours where the grade is actually decided.',
+        'Mid-term, the same arithmetic runs in reverse. With homework, quizzes and tests already graded, the project average needed for a target course grade is whatever remains after the known contributions are subtracted, divided by the project weight — the calculation the weighted grade calculator performs for the whole course at once.',
       ],
     },
     {

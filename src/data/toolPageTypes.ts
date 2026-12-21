@@ -80,6 +80,19 @@ export interface ToolPageEntry {
   ogImage?: string;
   /** Set on /grading-scale/N-questions/ pages: the test size the chart is built for. */
   questions?: number;
+  /** Page-specific journey steps shown below the tool (similarity fix 2026-12-21:
+      programmatic families carry their own steps instead of one shared set). */
+  steps?: { title: string; sub: string }[];
+  /** Page-specific heading for the related-tools block. */
+  relatedHeading?: string;
+  /** Page-specific hero instrument note (replaces the category note). */
+  instrumentNote?: string;
+  /** Page-specific hero instrument ladder rows [label, value]. */
+  instrumentLadder?: [string, string][];
+  /** Page-specific heading above the figure gallery. */
+  figureHeading?: string;
+  /** Page-specific tag text on related-tool cards. */
+  relatedTag?: string;
   /** Optional heading for the FAQ block (otherwise PAGE_FAQ_HEADINGS or the default is used). */
-  faqHeading?: { eyebrow: string; title: string; description: string; ctaText: string };
+  faqHeading?: { eyebrow?: string; title: string; description?: string; ctaText?: string };
 }

@@ -51,18 +51,20 @@ export function trustSchema(pageType: string, path: string, name: string, descri
 const card = 'bg-white/80 rounded-3xl border border-slate-200/70 shadow-sm p-6 sm:p-8 space-y-4';
 const btn = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors shadow-xs active:scale-95';
 
-export const FounderCard: React.FC = () => (
+export const FounderCard: React.FC<{ note?: string }> = ({ note }) => (
   <section aria-labelledby="founder-title" className={card}>
     <h2 id="founder-title" className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2 m-0">
       <User className="w-5 h-5 text-teal-600" aria-hidden="true" /><span>Founder &amp; Editorial Transparency</span>
     </h2>
     <p className="text-sm sm:text-base leading-[1.7] text-slate-600 m-0">
-      <strong>{TRUST.founder}</strong>, {TRUST.role} of Easy Grade Tool, builds the calculators,
-      checks the grading formulas against published scales and university ordinances, and answers
-      correction emails personally. He brings 10 years of hands-on experience in Pakistani
-      utility billing systems, civic and municipal portals, and consumer digital e-services to
-      the verification standards behind this site. Easy Grade Tool is independent and is not affiliated with any
-      school, college, university, examination board or education department.
+      {note ?? (
+        <>
+          <strong>{TRUST.founder}</strong>, {TRUST.role} of Easy Grade Tool, builds the calculators,
+          checks the grading formulas against published scales and university ordinances, and answers
+          correction emails personally. Easy Grade Tool is independent and is not affiliated with any
+          school, college, university, examination board or education department.
+        </>
+      )}
     </p>
     <ul className="space-y-2 text-sm sm:text-base text-slate-600 list-none p-0 m-0">
       <li className="flex gap-2"><MapPin className="w-4 h-4 mt-1 shrink-0 text-teal-600" aria-hidden="true" />{TRUST.address}</li>

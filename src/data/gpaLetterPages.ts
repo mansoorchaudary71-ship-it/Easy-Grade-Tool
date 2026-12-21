@@ -342,6 +342,14 @@ export function buildLetterToGpaPage(): ToolPageEntry {
         ],
       },
       {
+        heading: 'Reading a transcript line by line',
+        paragraphs: [
+          'A transcript row such as "HIST 210, 3 credits, B+" contains everything the conversion needs and nothing it does not. The letter supplies 3.3 points, the credits supply the multiplier, and the product — 9.9 quality points — is what enters the term total. The course title and number identify the record for a human reader; they play no part in the arithmetic, however senior the course sounds.',
+          'That separation explains a common surprise: a B+ in a first-year seminar and a B+ in a final-year capstone contribute identically per credit. Difficulty enters a GPA only where a school weights it explicitly, through honors or Advanced Placement bonuses in high school, or not at all in most college records. Anyone comparing two transcripts should therefore ask about credits and weighting before drawing conclusions from the letters alone.',
+          'Incomplete and withdrawn rows deserve the same literal reading. An incomplete carries no points until a final letter replaces it, and a withdrawal normally leaves both the points and the credits out of the average. Entering either as an F invents a failure the transcript does not record, and the error is large: a single 3-credit F among four B courses pulls a 3.0 record down to 2.4.',
+        ],
+      },
+      {
         heading: 'Common mistakes: pass/fail, F and equal-weight averaging',
         paragraphs: [
           'Three letters need care. A pass in a pass/fail course has no grade points at all — it is not a C, and entering it as one drags the average down. An F is 0.0 points, but its credits usually stay in the denominator, so an F in a 3-credit course costs far more than a missing course would. And averaging letters without credits treats a 1-credit A and a 4-credit B as equals, which no transcript does.',

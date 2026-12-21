@@ -69,10 +69,11 @@ function scoreAnswer(x: number, n: number): string {
 }
 
 export function scaleExtras(n: number, path: string): SeoExtra {
-  // Content program run 2, group 1 (2026-12-15): these sizes carry hand-written
-  // copy in gradingScaleRun2Content.ts, including the specific-score FAQs this
+  // Content program run 2, group 1 (2026-12-15) plus similarity fix
+  // (2026-12-21): every size now carries hand-written copy in
+  // gradingScaleRun2Content.ts, including the specific-score FAQs this
   // module used to generate, so nothing is appended here.
-  if (RUN2_GROUP1_SIZES.includes(n)) return {};
+  if (RUN2_GROUP1_SIZES.includes(n) || [35, 40, 45, 50, 60, 75, 80, 100].includes(n)) return {};
   const kws = kwFor(path);
   if (!kws.length) return {};
   const used = new Set<string>();

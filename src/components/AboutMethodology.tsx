@@ -416,7 +416,7 @@ export const AboutMethodology: React.FC = () => {
               <li><Link to="/contact" className="text-teal-700 font-semibold underline">Contact &amp; corrections</Link> — report a wrong result or a changed university conversion.</li>
             </ul>
           </section>
-          <FounderCard />
+          <FounderCard note="Easy Grade Tool is built and maintained by Muhammad Mansoor Haidar, its founder and lead operator, working from Lahore, Pakistan. The methodology on this page is his working standard: published scales and ordinances first, estimates labelled, corrections applied in the open." />
         </div>
       </div>
     </>

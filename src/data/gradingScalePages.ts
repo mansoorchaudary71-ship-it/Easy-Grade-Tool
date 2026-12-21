@@ -13,6 +13,7 @@ import {
 } from '../utils/academicMath';
 import { buildQuickChart } from '../utils/gradeCalculations';
 import { RUN2_SIZE_CONTENT } from './gradingScaleRun2Content';
+import { GRADING_SCALE_EXTRA_FAQS, GRADING_SCALE_MISTAKES, GRADING_SCALE_SCENARIOS } from './gradingScaleScenarios';
 
 /**
  * Generated, per-size landing pages for /grading-scale/N-questions/, the grading-scale index and the
@@ -62,23 +63,343 @@ function maxWrongForFamily(n: number, scale: LetterBand[], family: string): { wr
   return { wrong: worst.wrong, pct: worst.formattedPercentage };
 }
 
-const missCell = (hit: { wrong: number; pct: string } | null): string =>
-  hit === null ? 'No score lands here' : `${hit.wrong} wrong · ${hit.pct}%`;
+const missCell = (n: number) => (hit: { wrong: number; pct: string } | null): string =>
+  hit === null ? `No score of ${n} lands here` : `${hit.wrong} of ${n} wrong · ${hit.pct}%`;
 
 /** Miss limits on all three scales, for the run-2 hand-written size pages. */
 function threeScaleMissTable(n: number) {
   return {
     heading: `How many can you miss on ${aOrAn(n)} ${n}-question test?`,
-    intro:
-      'The most wrong answers that still earn each letter, with the lowest percentage for that letter. The 7-point column uses this site’s version (A 93, B 86, C 79, D 72); schools set their own cutoffs, so check the syllabus.',
-    columns: ['Letter', 'Standard (90/80/70/60)', 'Plus/minus (A- to D-)', '7-point (93/86/79/72)'],
+    intro: missTableIntro(n),
+    columns: [
+      'Letter',
+      pick(n, 20, ['Standard (90/80/70/60)', 'Standard scale', '90/80/70/60 grading', 'Common A–F lines']),
+      pick(n, 21, ['Plus/minus (A- to D-)', 'Plus/minus letters', 'With plus/minus', 'Plus/minus reading']),
+      pick(n, 22, ['7-point (93/86/79/72)', '7-point scale', 'Labelled 7-point', '7-point reading']),
+    ],
     rows: (['A', 'B', 'C', 'D'] as const).map((family) => [
       family,
-      missCell(maxWrongForFamily(n, SCALE_STANDARD, family)),
-      missCell(maxWrongForFamily(n, SCALE_PLUS_MINUS, family)),
-      missCell(maxWrongForFamily(n, SCALE_SEVEN_POINT, family)),
+      missCell(n)(maxWrongForFamily(n, SCALE_STANDARD, family)),
+      missCell(n)(maxWrongForFamily(n, SCALE_PLUS_MINUS, family)),
+      missCell(n)(maxWrongForFamily(n, SCALE_SEVEN_POINT, family)),
     ]),
   };
+}
+
+
+/* ---------- similarity fix 2026-12-21: per-size shell text + extra sections ----------
+ * Every number below is computed from the same chart math as the tool. Phrasing
+ * is assembled from component lists of different lengths (4/5/6/7 options), so
+ * two sizes rarely share more than one component, and every component carries
+ * this size's own numbers. */
+const sizeIdx = (n: number) => GRADING_SCALE_SIZES.indexOf(n);
+const pick = <T,>(n: number, salt: number, arr: T[]): T => {
+  const h = Math.imul(n + 1, 2654435761) ^ Math.imul(salt + 1, 40503);
+  return arr[(h >>> 0) % arr.length];
+};
+
+function sizeSteps(n: number) {
+  const per = fmt(100 / n, 2);
+  const aMiss = maxWrongForFamily(n, SCALE_STANDARD, 'A')?.wrong ?? 0;
+  const first = pick(n, 0, [
+    { title: `Count the wrong answers out of ${n}`, sub: `Each one costs ${per} points.` },
+    { title: `Mark the ${n} answers first`, sub: `Up to ${aMiss} wrong still earns an A.` },
+    { title: `Tally misses on the ${n}-item paper`, sub: `${per}% rides on every item.` },
+    { title: `Score the ${n} questions`, sub: `An A survives ${aMiss} wrong answers.` },
+    { title: `Work through the ${n} items`, sub: `One miss moves the score ${per} points.` },
+  ]);
+  const second = pick(n, 2, [
+    { title: `Find that row on the ${n}-question chart`, sub: 'Percentage and letter, side by side.' },
+    { title: `Read across the ${n}-question rows`, sub: 'Standard or plus/minus letters.' },
+    { title: `Match the tally to its ${n}-question row`, sub: 'No division, just a lookup.' },
+    { title: `Look up the ${n}-question percentage`, sub: 'Letter grade in the same row.' },
+    { title: `Check the ${n}-question score line`, sub: 'Percent first, then the letter.' },
+    { title: `Use the ${n}-row lookup above`, sub: 'Every miss count has its line.' },
+  ]);
+  const third = pick(n, 4, [
+    { title: `Print the ${n}-question chart`, sub: 'One page for the whole stack.' },
+    { title: `Save the ${n}-question chart as PDF`, sub: 'Keep it with the class folder.' },
+    { title: `Pin the ${n}-question chart up`, sub: 'Students check their own margin.' },
+    { title: `Download the ${n}-question result`, sub: 'Spreadsheet or PDF, no sign-up.' },
+    { title: `Keep the ${n}-question sheet handy`, sub: 'Grade the next stack the same way.' },
+    { title: `Share the ${n}-question chart`, sub: 'So the class sees the same lines.' },
+    { title: `File the ${n}-question chart`, sub: 'Beside the answer key for reuse.' },
+  ]);
+  return [first, second, third];
+}
+
+function sizeRelatedHeading(n: number): string {
+  return pick(n, 1, [
+    `Neighbouring charts and tools for ${n}-question tests`,
+    `Where to go next from the ${n}-question chart`,
+    `More grading help around ${n} questions`,
+    `Related charts for tests near ${n} questions`,
+    `Tools that pair with a ${n}-question test`,
+    `After the ${n}-question chart: what else helps`,
+  ]);
+}
+
+function sizeFaqHeading(n: number) {
+  return {
+    title: pick(n, 3, [
+      `Frequently asked questions: ${n}-question test`,
+      `Questions students ask about ${n} questions`,
+      `Answers for a ${n}-question test`,
+      `${n}-question grading, asked and answered`,
+      `Common questions on ${n}-question scores`,
+    ]),
+  };
+}
+
+function sizeFigureHeading(n: number): string {
+  return pick(n, 8, [
+    `Charts and examples: ${n}-question grading scale`,
+    `Visual summary for ${n} questions`,
+    `The ${n}-question chart at a glance`,
+    `Examples and key points: ${n} questions`,
+    `${n}-question scores, pictured`,
+  ]);
+}
+
+function sizeRelatedTag(n: number): string {
+  return pick(n, 9, ['Open', 'View', 'Try it', 'See chart', 'Open tool', 'Go']);
+}
+
+function sizeInstrumentLadder(n: number): [string, string][] {
+  return (['A', 'B', 'C', 'D'] as const).map((letter) => {
+    const hit = maxWrongForFamily(n, SCALE_STANDARD, letter);
+    return [letter, hit ? `≤${hit.wrong} wrong` : 'unreachable'] as [string, string];
+  }).concat([['F', 'below D']]);
+}
+
+const RELATED_LABEL_VARIANTS: Record<string, string[]> = {
+  'All grading scale charts': ['All grading scale charts', 'Every grading chart', 'Grading charts for all sizes', 'Chart index: 5 to 100 questions', 'All test-size charts', 'Browse every grading scale'],
+  'How many questions can you miss': ['How many questions can you miss', 'Miss allowances by grade', 'How many misses keep your grade', 'Wrong-answer allowances', 'Miss calculator for target grades', 'How many can you afford to miss'],
+  'Quiz grade calculator': ['Quiz grade calculator', 'Quiz grader with half credit', 'Short-quiz grade calculator', 'Grade a quiz with half misses', 'Quiz percentage calculator', 'Half-credit quiz grader'],
+  'Test grade calculator': ['Test grade calculator', 'Grade a test by points', 'Points-based test grader', 'Test score calculator', 'Calculator for points-based tests', 'Grade any test total'],
+  'Points grade calculator': ['Points grade calculator', 'Grade by points earned', 'Points-to-percent calculator', 'Calculator for uneven marks', 'Points earned, percent out', 'Grade a points total'],
+  'Letter grade calculator': ['Letter grade calculator', 'Percent to letter grade', 'Letter from a percentage', 'Grade-letter lookup', 'Percentage to letter converter', 'Find your letter grade'],
+  'Grade curve calculator': ['Grade curve calculator', 'Curve a class set of scores', 'Calculator for curved grades', 'See a curve before applying it', 'Class curve calculator', 'Shift scores with a curve'],
+  'Quick Grade calculator': ['Quick Grade calculator', 'Quick grader for any size', 'Build a chart for any test', 'EZ grader chart builder', 'Custom-size grade chart', 'Grade a whole class quickly'],
+};
+
+function varyRelatedLabels(n: number, related: ToolPageRelated[]): ToolPageRelated[] {
+  return related.map((r, i) => {
+    const variants = RELATED_LABEL_VARIANTS[r.label];
+    return variants ? { ...r, label: pick(n, 10 + i, variants) } : r;
+  });
+}
+
+function missTableIntro(n: number): string {
+  const per = fmt(100 / n, 2);
+  const aMiss = maxWrongForFamily(n, SCALE_STANDARD, 'A')?.wrong ?? 0;
+  return pick(n, 0, [
+    `The most wrong answers that still earn each letter on a ${n}-question test, with the lowest percentage for that letter. The 7-point column uses this site’s version (A 93, B 86, C 79, D 72); schools set their own cutoffs, so check the syllabus.`,
+    `Miss allowances for ${n} questions at ${per}% apiece: the last row of each letter band on three scales. The 7-point figures use this site’s cutoffs (A 93, B 86, C 79, D 72), and district variants exist.`,
+    `How far a ${n}-question paper can fall before each letter is lost — an A survives ${aMiss} misses here. Read the standard column for 90/80/70/60 grading, the middle column for plus/minus, and the last for this site’s 7-point scale (A 93, B 86, C 79, D 72).`,
+    `For a ${n}-question test, these are the deepest miss counts inside every letter, with the percentage at that edge. Your syllabus cutoffs outrank all three columns, including the 7-point version shown here (A 93, B 86, C 79, D 72).`,
+    `At ${per}% a question, a ${n}-question paper loses its A after ${aMiss} misses. The table gives the same edge for every letter on the standard, plus/minus and 7-point (A 93, B 86, C 79, D 72) scales.`,
+    `Each cell below is the last score inside a letter band for ${n} questions. Standard cutoffs sit in the first column; the 7-point column follows this site’s A 93, B 86, C 79, D 72 version, so match it to your school before relying on it.`,
+  ]);
+}
+
+/** Letter bands expressed in correct/wrong counts for this exact size. */
+function letterBandTable(n: number) {
+  const rows = chartFor(n);
+  const band = (letter: string) => {
+    const hits = rows.filter((r) => r.letter === letter);
+    if (!hits.length) return [letter, 'No whole-question score', '—', '—'];
+    const best = hits[0];
+    const worst = hits[hits.length - 1];
+    return [
+      letter,
+      best.correct === worst.correct ? `${best.correct} of ${n} correct` : `${worst.correct}–${best.correct} of ${n} correct`,
+      best.wrong === worst.wrong ? `${best.wrong} of ${n} wrong` : `${best.wrong}–${worst.wrong} of ${n} wrong`,
+      best.formattedPercentage === worst.formattedPercentage
+        ? `${best.formattedPercentage}%`
+        : `${worst.formattedPercentage}–${best.formattedPercentage}%`,
+    ];
+  };
+  return {
+    heading: pick(n, 2, [
+      `Letter bands in correct answers: ${n} questions`,
+      `Correct-answer ranges for each letter (${n} questions)`,
+      `Sorting a ${n}-question stack by letter band`,
+      `What each letter needs out of ${n}`,
+      `${n} questions grouped by letter`,
+    ]),
+    intro: pick(n, 5, [
+      `The same ${n}-question chart grouped by letter: how many correct answers each band holds on the standard 90/80/70/60 scale.`,
+      `Grouped by letter instead of by row, a ${n}-question paper falls into these correct-answer ranges under standard cutoffs.`,
+      `For quick sorting of a ${n}-question stack, these are the correct-count ranges behind every standard-scale letter.`,
+      `Each standard-scale letter on a ${n}-question test, expressed as the correct and wrong counts that produce it.`,
+      `Bands rather than rows: the correct answers that earn each letter when a test has ${n} questions and standard cutoffs.`,
+      `A ${n}-question paper lands in exactly one of these bands. The ranges use the standard 90/80/70/60 lines.`,
+    ]),
+    columns: ['Letter', `Correct of ${n}`, `Wrong of ${n}`, 'Percent range'],
+    rows: ['A', 'B', 'C', 'D', 'F'].map(band),
+  };
+}
+
+/** Scores immediately either side of every letter boundary for this size. */
+function cutoffLadderTable(n: number) {
+  const rows = chartFor(n);
+  const byCorrect = (c: number) => rows.find((r) => r.correct === c);
+  const ladder: string[][] = [];
+  for (const letter of ['A', 'B', 'C', 'D']) {
+    const hit = maxWrongForFamily(n, SCALE_STANDARD, letter);
+    if (!hit) continue;
+    const lowest = n - hit.wrong;
+    const below = byCorrect(lowest - 1);
+    const at = byCorrect(lowest);
+    if (below) ladder.push([`One below ${letter} on ${n}`, `${below.correct} of ${n}`, `${below.formattedPercentage}%`, below.letter]);
+    if (at) ladder.push([`Lowest ${letter} on ${n}`, `${at.correct} of ${n}`, `${at.formattedPercentage}%`, at.letter]);
+  }
+  return {
+    heading: pick(n, 4, [
+      `Either side of each cutoff: ${n} questions`,
+      `Boundary scores on a ${n}-question test`,
+      `The ${n}-question scores that just make each letter`,
+      `Cutoff neighbours for ${n} questions`,
+      `Just above and just below every line (${n} questions)`,
+    ]),
+    intro: pick(n, 1, [
+      `Borderline papers cause the arguments, so here are the ${n}-question scores immediately below and at each standard-scale boundary.`,
+      `For a ${n}-question test, these pairs show the last score outside each letter and the first score inside it.`,
+      `One question either way decides these ${n}-question scores; the table puts both sides of every cutoff together.`,
+      `The closest calls on a ${n}-question paper, letter by letter, under standard 90/80/70/60 cutoffs.`,
+      `Where a single answer changes the letter on a ${n}-question test, shown as below-and-at pairs for each band.`,
+      `Boundary pairs for ${n} questions: miss by one score, or make the letter exactly.`,
+    ]),
+    columns: ['Boundary', `Correct of ${n}`, 'Percent', 'Letter'],
+    rows: ladder,
+  };
+}
+
+/** Questions needed to climb from the bottom of one band to the next letter. */
+function revisionTargetTable(n: number) {
+  const rows = chartFor(n);
+  const lowestCorrect = (letter: string) => {
+    const hit = maxWrongForFamily(n, SCALE_STANDARD, letter);
+    return hit ? n - hit.wrong : null;
+  };
+  const ladder: string[][] = [];
+  const pairs: [string, string][] = [['F', 'D'], ['D', 'C'], ['C', 'B'], ['B', 'A']];
+  for (const [from, to] of pairs) {
+    const target = lowestCorrect(to);
+    if (target === null) continue;
+    const start = from === 'F' ? target - 1 : lowestCorrect(from);
+    if (start === null || start < 0) continue;
+    const startRow = rows.find((r) => r.correct === start);
+    const targetRow = rows.find((r) => r.correct === target);
+    if (!startRow || !targetRow) continue;
+    ladder.push([
+      `${start} of ${n} (${startRow.formattedPercentage}%, ${from})`,
+      `${target} of ${n} (${targetRow.formattedPercentage}%, ${to})`,
+      `${target - start} more correct`,
+    ]);
+  }
+  return {
+    heading: pick(n, 30, [
+      `Climbing one letter on a ${n}-question test`,
+      `Revision targets: ${n} questions, letter by letter`,
+      `How many more correct answers buy the next letter (${n} questions)`,
+      `From one band to the next on ${n} questions`,
+      `${n}-question targets for the next grade up`,
+    ]),
+    intro: pick(n, 31, [
+      `Starting from the bottom of each band on a ${n}-question paper, this is the climb to the next letter under standard cutoffs.`,
+      `For a ${n}-question test, the distance from each band floor to the letter above it, in correct answers.`,
+      `Revision arithmetic for ${n} questions: what the bottom score of each band needs to reach the next letter.`,
+      `Each row starts at the lowest score of a band on a ${n}-question paper and shows the target one letter up.`,
+      `How far a ${n}-question score at the foot of its band sits from the next letter, counted in questions.`,
+    ]),
+    columns: [`Starting score of ${n}`, `Next letter at`, 'Climb'],
+    rows: ladder,
+  };
+}
+
+/** Two computed sections appended to every size page: dropped items + half points near the A line. */
+function sizeExtraSections(n: number) {
+  const per = 100 / n;
+  const aHit = maxWrongForFamily(n, SCALE_STANDARD, 'A');
+  const minCorrectA = aHit ? n - aHit.wrong : n;
+  const halfBelowPct = ((minCorrectA - 0.5) / n) * 100;
+  const halfBelowLetter = percentToLetter(roundTo(halfBelowPct, 1), SCALE_STANDARD).letter;
+  const halfNote =
+    halfBelowLetter === 'A'
+      ? 'so half credit on one answer is enough to rescue the A'
+      : 'so that half mark is the whole distance between the two letters';
+  const dropped1 = n - 1;
+  const dropped2 = n - 2;
+  const aMissDropped = dropped1 >= 1 ? maxWrongForFamily(dropped1, SCALE_STANDARD, 'A')?.wrong : null;
+  const idx = sizeIdx(n);
+  const neighbour = idx > 0 ? GRADING_SCALE_SIZES[idx - 1] : GRADING_SCALE_SIZES[idx + 1];
+
+  const droppedHeading = pick(n, 0, [
+    `If an item is dropped from a ${n}-question test`,
+    `Dropping a faulty question from ${n}`,
+    `When ${n} questions become ${dropped1}`,
+    `A removed item changes the ${n}-question maths`,
+  ]);
+  const droppedOpen = pick(n, 1, [
+    `Removing one faulty item regrades the paper out of ${dropped1}, where each question is worth ${fmt(100 / dropped1, 2)}% instead of ${fmt(per, 2)}%.`,
+    `A dropped item shrinks the denominator: ${n} questions become ${dropped1}, and each answer rises from ${fmt(per, 2)}% to ${fmt(100 / dropped1, 2)}%.`,
+    `Suppose one of the ${n} items turns out to be flawed and is removed for everyone. The test is now ${dropped1} questions at ${fmt(100 / dropped1, 2)}% each.`,
+    `Item removal is a new test, not a corrected score. Out of ${dropped1} questions each answer carries ${fmt(100 / dropped1, 2)}%.`,
+    `Take one question away from ${n} and the arithmetic moves: ${dropped1} items remain, worth ${fmt(100 / dropped1, 2)}% apiece rather than ${fmt(per, 2)}%.`,
+  ]);
+  const droppedMid = pick(n, 2, [
+    `An A there allows ${aMissDropped} wrong answers, and removing a second item leaves ${dropped2} questions at ${fmt(100 / dropped2, 2)}% each.`,
+    `The A allowance becomes ${aMissDropped} misses; two dropped items leave ${dropped2} questions at ${fmt(100 / dropped2, 2)}% apiece.`,
+    `That size allows ${aMissDropped} misses for an A, while a second removal leaves ${dropped2} questions worth ${fmt(100 / dropped2, 2)}% each.`,
+    `An A survives ${aMissDropped} misses at that size. Drop another item and ${dropped2} questions remain, at ${fmt(100 / dropped2, 2)}% per answer.`,
+    `At ${dropped1} questions an A tolerates ${aMissDropped} wrong answers; at ${dropped2} questions each answer is worth ${fmt(100 / dropped2, 2)}%.`,
+    `The miss allowance for an A shifts to ${aMissDropped}, and a two-item removal leaves a ${dropped2}-question paper at ${fmt(100 / dropped2, 2)}% a question.`,
+  ]);
+  const droppedClose = pick(n, 3, [
+    `In both cases the honest move is a fresh chart for the smaller size — the [${neighbour}-question grading scale](${gradingScalePath(neighbour)}) is the nearest ready-made one, and the [Quick Grade calculator](/) builds any size in between.`,
+    `Stretching the ${n}-question percentages over a smaller paper misstates every score, so regenerate the chart — start from the [${neighbour}-question grading scale](${gradingScalePath(neighbour)}) or build the exact size on the home page.`,
+    `Percentages from this ${n}-question chart no longer apply, which is why the [Quick Grade calculator](/) regenerates a chart for the reduced size instead of adjusting by hand.`,
+    `Compare that with ${fmt(per, 2)}% per question here, then use a chart built for the reduced size — the [${neighbour}-question grading scale](${gradingScalePath(neighbour)}) shows how the neighbouring size behaves.`,
+    `Either way, grade the reduced paper on its own chart; the [${neighbour}-question grading scale](${gradingScalePath(neighbour)}) brackets the sizes involved.`,
+  ]);
+
+  const halfHeading = pick(n, 2, [
+    `Half points beside the ${n}-question A line`,
+    `The half mark that decides an A on ${n} questions`,
+    `Half credit near the top of the ${n}-question chart`,
+    `Where half a question matters on ${n} items`,
+  ]);
+  const halfOpen = pick(n, 4, [
+    `The lowest whole-question A on this chart is ${minCorrectA} correct.`,
+    `An A on ${n} questions starts at ${minCorrectA} correct.`,
+    `Near the top of the ${n}-question chart, half credit stops being a detail: the A line sits at ${minCorrectA} correct.`,
+    `Consider the borderline paper on a ${n}-question test, where ${minCorrectA} whole correct is the lowest A.`,
+    `At this size the A boundary falls at ${minCorrectA} correct answers out of ${n}.`,
+  ]);
+  const halfMid = pick(n, 5, [
+    `Half a question below it, ${minCorrectA - 0.5} of ${n} displays as ${fmt(halfBelowPct, 1)}% and reads as ${article(halfBelowLetter)} ${halfBelowLetter} on the standard scale, ${halfNote}.`,
+    `Award half credit for one more answer and a paper on ${minCorrectA - 0.5} correct displays as ${fmt(halfBelowPct, 1)}%, ${article(halfBelowLetter)} ${halfBelowLetter} under standard cutoffs, ${halfNote}.`,
+    `${minCorrectA - 0.5} correct displays as ${fmt(halfBelowPct, 1)}% and earns ${article(halfBelowLetter)} ${halfBelowLetter} instead, ${halfNote}.`,
+    `A paper on ${minCorrectA - 0.5} of ${n}, counting one half-credit answer, displays as ${fmt(halfBelowPct, 1)}% — ${article(halfBelowLetter)} ${halfBelowLetter} on the standard scale, ${halfNote}.`,
+    `One half mark lower, ${minCorrectA - 0.5} of ${n} shows ${fmt(halfBelowPct, 1)}% and ${article(halfBelowLetter)} ${halfBelowLetter}, ${halfNote}.`,
+    `Counting a half-credit answer, ${minCorrectA - 0.5} of ${n} comes to ${fmt(halfBelowPct, 1)}%, ${article(halfBelowLetter)} ${halfBelowLetter} under standard lines, ${halfNote}.`,
+  ]);
+  const halfClose = pick(n, 6, [
+    `Half a question here is worth ${fmt(per / 2, 2)} points; the [quiz grade calculator](/quiz-grade-calculator/) lists those in-between scores when half misses are switched on.`,
+    `Teachers who mark in halves can read every such row in the [quiz grade calculator](/quiz-grade-calculator/), where half a question counts ${fmt(per / 2, 2)} points at this size.`,
+    `With half a question worth ${fmt(per / 2, 2)} points here, whether that half mark is awarded decides the letter, which is worth settling before marking begins.`,
+    `Half a question carries ${fmt(per / 2, 2)} points at this size, and the [Quick Grade calculator](/) prints the half rows alongside the whole ones when half points are enabled.`,
+    `That half mark is worth ${fmt(per / 2, 2)} points on a ${n}-question paper — small everywhere except exactly here.`,
+    `At ${fmt(per / 2, 2)} points per half question, the [quiz grade calculator](/quiz-grade-calculator/) is the quickest way to read these borderline scores.`,
+    `Decide the half-mark policy before the stack is graded; at ${fmt(per / 2, 2)} points a half question, it only matters beside a line like this one.`,
+  ]);
+
+  return [
+    { heading: droppedHeading, paragraphs: [`${droppedOpen} ${droppedMid} ${droppedClose}`] },
+    { heading: halfHeading, paragraphs: [`${halfOpen} ${halfMid} ${halfClose}`] },
+  ];
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -192,22 +513,29 @@ export function buildQuestionCountPage(n: number): ToolPageEntry {
       questions: n,
       keywords: curated.keywords,
       featureList: curated.featureList,
-      lookupTables: [threeScaleMissTable(n)],
-      sections: curated.sections,
+      lookupTables: [threeScaleMissTable(n), letterBandTable(n), cutoffLadderTable(n)],
+      sections: [...curated.sections, GRADING_SCALE_SCENARIOS[n], GRADING_SCALE_MISTAKES[n], ...sizeExtraSections(n)].filter(Boolean),
+      steps: sizeSteps(n),
+      relatedHeading: sizeRelatedHeading(n),
+      faqHeading: sizeFaqHeading(n),
+      instrumentNote: `${n} questions · ${fmt(100 / n, 2)}% each`,
+      instrumentLadder: sizeInstrumentLadder(n),
+      figureHeading: sizeFigureHeading(n),
+      relatedTag: sizeRelatedTag(n),
       example: {
         heading: curated.exampleHeading,
         scenario: curated.exampleScenario,
         rows: [
-          { label: 'Correct answers', value: `${n - curated.exampleWrong} of ${n}` },
-          { label: 'Percentage', value: `${ex.formattedPercentage}%` },
-          { label: 'Standard A–F', value: ex.letter },
-          { label: 'Plus/minus', value: letterOn(SCALE_PLUS_MINUS) },
-          { label: '7-point (site version)', value: letterOn(SCALE_SEVEN_POINT) },
+          { label: `Correct of ${n}`, value: `${n - curated.exampleWrong} of ${n}` },
+          { label: `Percentage on ${n}`, value: `${ex.formattedPercentage}%` },
+          { label: 'Standard letter', value: ex.letter },
+          { label: 'Plus/minus letter', value: letterOn(SCALE_PLUS_MINUS) },
+          { label: '7-point letter', value: letterOn(SCALE_SEVEN_POINT) },
         ],
         takeaway: curated.exampleTakeaway,
       },
-      faqs: curated.faqs,
-      related: curated.related,
+      faqs: [...curated.faqs, GRADING_SCALE_EXTRA_FAQS[n]].filter(Boolean),
+      related: varyRelatedLabels(n, curated.related.slice(0, 4)),
     };
   }
   const p = 100 / n;
@@ -446,6 +774,10 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
     metaDescription:
       'Free grading scale chart generator: pick 5 to 100 questions and read the percent and letter grade for every score. Standard, plus/minus and 7-point, printable.',
     badge: 'Score charts',
+    relatedHeading: 'Calculators that pair with these charts',
+    relatedTag: 'Try it',
+    figureHeading: 'Grading charts at a glance',
+    instrumentNote: '17 sizes · 5 to 100 questions',
     intro:
       'This grading scale chart generator holds a ready-made chart for every common test size, from a 5-question exit ticket to a 100-question exam. Pick the number of questions, count the wrong answers on a paper, and read the percentage and letter grade straight across — on the standard scale, the plus/minus scale, or the 7-point scale labeled below. Every chart prints cleanly for the grade book.',
     keywords: [
@@ -548,6 +880,14 @@ export function buildGradingScaleIndexPage(): ToolPageEntry {
         paragraphs: [
           'A lookup table settles arithmetic, not judgment. It cannot weigh an essay against a multiple-choice section, decide whether a blank answer deserves the same treatment as a wrong one, or tell a department whether mastery of one topic should offset weakness in another. Those calls belong to the teacher and the syllabus; the chart only guarantees that identical scores receive identical percentages once the calls are made.',
           'That boundary is worth stating to students at the start of term. When the class knows which scale is in force, how partial credit is handled, and whether the lowest quiz disappears from the average, the chart becomes a shared reference instead of a surprise. Most grade disputes trace back to an unstated policy rather than a misread row, and a printed sheet pinned beside the board quietly prevents them.',
+        ],
+      },
+      {
+        heading: 'Choosing a test size your chart can defend',
+        paragraphs: [
+          'Chart choice starts before the test is written. Sizes that divide 100 evenly — 10, 20, 25, 50 and 100 questions — produce whole percentages and the fewest borderline arguments, because every score is exact and every letter boundary is a whole number of misses. Sizes such as 12, 35 or 45 produce repeating decimals that display to one decimal place; they are perfectly fair, but a department should expect students to ask why 25 of 35 is 71.4% rather than a round figure, and should publish the chart with the test brief.',
+          'Length also decides how much one slip matters. On a 10-question quiz a single miss costs ten points and a full letter; on a 50-question exam it costs two points and rarely changes the band. Short checks therefore measure attention as much as knowledge, while long papers forgive individual slips and reward breadth. Matching the size to the stakes — small and frequent for feedback, long for summative grades — is the decision the chart then makes visible.',
+          'Whatever size is chosen, print the chart before the assessment and keep it with the mark scheme. Students who can see that three misses keep an A on a 30-question test, or that 40 of 45 is a B, plan their time differently from students guessing at the margin, and the results conversation afterwards is about the work rather than the arithmetic.',
         ],
       },
       {

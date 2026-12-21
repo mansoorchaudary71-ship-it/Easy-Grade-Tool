@@ -72,7 +72,7 @@ export const UniversityCgpaTool: React.FC<UniversityCgpaToolProps> = ({ universi
             </p>
             {backToCgpa !== null && (
               <p className="m-0 mt-2 text-sm text-slate-600 ">
-                Check: {percentage.toFixed(2)}% converts back to {backToCgpa.toFixed(2)} CGPA.
+                {`Inverse check for ${university.name}: ${percentage.toFixed(2)}% returns ${backToCgpa.toFixed(2)} CGPA.`}
               </p>
             )}
           </>
@@ -80,8 +80,7 @@ export const UniversityCgpaTool: React.FC<UniversityCgpaToolProps> = ({ universi
           <p className="m-0 text-slate-600 ">Enter a CGPA between 0 and 10 to convert it.</p>
         )}
         <p className="m-0 mt-3 text-sm text-slate-600 ">
-          University ordinances change. For an official transcript, confirm the current formula with
-          the university — this page follows the ordinance noted above.
+          {`Ordinances at ${university.name} can change between batches. For an official transcript, confirm the current ${university.formulaLabel} rule with the university — this page follows the source noted above.`}
         </p>
       </section>
     </div>

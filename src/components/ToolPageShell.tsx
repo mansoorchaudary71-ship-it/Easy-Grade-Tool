@@ -309,7 +309,7 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
   // Custom heroes (math/finance) carry their own intro/steps; only the
   // ToolHeading path gets the <=40-word lead + steps-below-tool treatment.
   const { lead: introLead, rest: introRest } = hero ? { lead: entry.intro, rest: '' } : splitIntro(entry.intro);
-  const steps = JOURNEY_STEPS[slug] ?? (slug.startsWith('cgpa-to-percentage/') ? CGPA_STEPS : GENERIC_STEPS);
+  const steps = entry.steps ?? JOURNEY_STEPS[slug] ?? (slug.startsWith('cgpa-to-percentage/') ? CGPA_STEPS : GENERIC_STEPS);
 
   return (
     <article className="w-full max-w-5xl mx-auto py-3 sm:py-8 font-sans space-y-6 sm:space-y-14">
@@ -335,6 +335,8 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
           description={introLead}
           steps={steps}
           hideSteps={!!tool}
+          instrumentNote={entry.instrumentNote}
+          instrumentLadder={entry.instrumentLadder}
         />
       )}
 
@@ -396,10 +398,10 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
         </div>
       )}
 
-      <FigureGallery heading={`Charts and examples: ${entry.h1}`} figures={getRegistryFigures(entry)} />
+      <FigureGallery heading={entry.figureHeading ?? `Charts and examples: ${entry.h1}`} figures={getRegistryFigures(entry)} />
 
       <section aria-label="Related calculators" className="space-y-3 print:hidden content-auto">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">Related tools and guides</h2>
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 m-0">{entry.relatedHeading ?? 'Related tools and guides'}</h2>
         <ul className="grid sm:grid-cols-2 gap-3 list-none p-0 m-0">
           {entry.related.map((r) => (
             <li key={r.path}>
@@ -412,7 +414,7 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({ entry, slug, tool,
                   <span className="uo-tool-icon" aria-hidden="true"><Calculator className="size-4" strokeWidth={2} /></span>
                 </span>
                 <span className="uo-tool-desc">{r.blurb}</span>
-                <span className="uo-tool-tag">Open <ArrowRight className="size-4" aria-hidden="true" /></span>
+                <span className="uo-tool-tag">{entry.relatedTag ?? 'Open'} <ArrowRight className="size-4" aria-hidden="true" /></span>
               </Link>
             </li>
           ))}

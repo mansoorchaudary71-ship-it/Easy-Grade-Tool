@@ -212,7 +212,7 @@ export const TermsOfService: React.FC = () => {
               </p>
             </div>
           </article>
-          <FounderCard />
+          <FounderCard note="These terms are published by Muhammad Mansoor Haidar, Founder & Lead Operator of Easy Grade Tool, based in Lahore, Pakistan. Questions about permitted use, classroom printing or the calculators themselves reach him directly at the address below; the site has no separate legal department or support desk." />
         </div>
       </div>
     </>

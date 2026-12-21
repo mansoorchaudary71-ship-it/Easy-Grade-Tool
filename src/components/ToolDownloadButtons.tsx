@@ -47,7 +47,7 @@ export const ToolDownloadButtons: React.FC<{ title: string }> = ({ title }) => {
         {done === 'pdf' ? 'PDF downloaded' : 'Download PDF'}
       </button>
       <span style={{ fontSize: 13, color: '#64748b' }}>
-        Your current inputs and results, as a proper spreadsheet or PDF report.
+        {`Save this result: ${title}`}
       </span>
     </div>
   );

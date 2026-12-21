@@ -50,7 +50,7 @@ export const ContactPage: React.FC = () => {
         <AmbientAura />
 
         <div className="w-full max-w-4xl mx-auto space-y-8 min-w-0 [overflow-wrap:anywhere]">
-          <FounderCard />
+          <FounderCard note="Messages sent from this page reach Muhammad Mansoor Haidar, the founder and lead operator of Easy Grade Tool in Lahore, Pakistan. He answers correction reports personally, so include the page address and the figure you expected when you write." />
           {/* Email card */}
           <div className="bg-gradient-to-r from-slate-50/80 to-blue-50/70 backdrop-blur-md rounded-3xl border border-white/60 shadow-sm p-6 sm:p-8 md:p-10 w-full">
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight mb-4 flex items-center gap-2.5">

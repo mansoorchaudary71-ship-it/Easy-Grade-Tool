@@ -21,6 +21,9 @@ interface ToolHeadingProps {
   slug?: string;
   /** Worked-example chips (label/value) shown under the intro. */
   chips?: { label: string; value: string }[];
+  /** Page-specific instrument note under the hero dial. */
+  instrumentNote?: string;
+  instrumentLadder?: [string, string][];
 }
 
 /**
@@ -43,6 +46,8 @@ export const ToolHeading: React.FC<ToolHeadingProps> = ({
   steps,
   slug,
   chips,
+  instrumentNote,
+  instrumentLadder,
 }) => {
   const journeySteps = steps ?? [
     { title: 'Enter your numbers', sub: 'Type scores, grades or credits.' },
@@ -81,7 +86,7 @@ export const ToolHeading: React.FC<ToolHeadingProps> = ({
         )}
         {action}
       </div>
-      <PrecisionInstrument kind={kind} />
+      <PrecisionInstrument kind={kind} note={instrumentNote} ladder={instrumentLadder} />
     </div>
   );
 };

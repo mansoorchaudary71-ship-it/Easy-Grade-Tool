@@ -246,7 +246,7 @@ export const PrivacyPolicy: React.FC = () => {
               Last updated: December 2026. Effective immediately for all visitors worldwide. Data privacy contact: Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan, 03409290101.
             </div>
           </article>
-          <FounderCard />
+          <FounderCard note="Privacy questions for Easy Grade Tool go to its operator, Muhammad Mansoor Haidar in Lahore, Pakistan, who also builds and maintains the calculators. Because entries stay in your browser, most privacy requests are answered by explaining what the site never receives in the first place." />
         </div>
       </div>
     </>

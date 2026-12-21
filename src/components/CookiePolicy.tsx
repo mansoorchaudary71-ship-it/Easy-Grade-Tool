@@ -53,7 +53,7 @@ export const CookiePolicy: React.FC = () => {
             <p className="pt-4 border-t border-slate-200/60 text-xs font-mono text-slate-500">Last updated: {TRUST.updated}</p>
           </article>
           <TrustFaq faqs={FAQS} />
-          <FounderCard />
+          <FounderCard note="Muhammad Mansoor Haidar runs Easy Grade Tool from Lahore, Pakistan and maintains this cookie disclosure himself. If a cookie described here behaves differently in your browser, tell him which page and browser you used so the disclosure can be corrected." />
         </div>
       </div>
     </>
