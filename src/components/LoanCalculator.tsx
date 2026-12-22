@@ -12,6 +12,7 @@ import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
 import { ScrollableTableContainer } from './ScrollableTableContainer';
 import { ToolDownloadButtons } from './ToolDownloadButtons';
+import { PdfIcon } from './DownloadIcons';
 
 interface PaymentResultCardProps {
   principal: number;
@@ -291,9 +292,9 @@ export const PaymentResultCard: React.FC<PaymentResultCardProps> = ({
                   setToast?.(`Could not generate ${title} PDF.`);
                 }
               }}
-              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-[#2457F5] hover:bg-[#1A41C9] text-white font-bold shadow-md text-xs transition-all cursor-pointer active:scale-95"
+              className="flex-1 egt-download-btn"
             >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <PdfIcon />
               <span>Export PDF</span>
             </button>
             <button
@@ -306,7 +307,7 @@ export const PaymentResultCard: React.FC<PaymentResultCardProps> = ({
                   setToast?.('Use Export PDF to save a printable report.');
                 }
               }}
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 font-semibold shadow-sm text-xs transition-all cursor-pointer active:scale-95"
+              className="egt-download-btn"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Print</span>

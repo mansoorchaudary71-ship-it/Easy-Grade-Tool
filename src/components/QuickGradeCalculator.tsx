@@ -255,7 +255,7 @@ export const QuickGradeCalculator: React.FC<QuickGradeCalculatorProps> = ({ setT
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-6 bg-[#2457F5] hover:bg-[#1A41C9] text-white rounded-full font-bold shadow-md text-xs transition-all cursor-pointer active:scale-95"
+                className="egt-download-btn"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print Chart</span>

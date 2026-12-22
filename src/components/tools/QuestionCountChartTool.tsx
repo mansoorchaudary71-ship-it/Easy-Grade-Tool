@@ -54,7 +54,7 @@ export const QuestionCountChartTool: React.FC<{ questions: number }> = ({ questi
             </tbody>
           </table>
         </div>
-        <button type="button" onClick={() => window.print()} className={`${BTN_PRIMARY} mt-4 print:hidden`}>
+        <button type="button" onClick={() => window.print()} className="egt-download-btn mt-4 print:hidden">
           <Printer className="w-4 h-4" aria-hidden="true" />
           <span>{`Print the ${questions}-question chart`}</span>
         </button>

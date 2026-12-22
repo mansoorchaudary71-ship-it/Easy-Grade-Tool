@@ -36,6 +36,7 @@ import { SEO_ROUTES } from '../data/seoConfig';
 import { AmbientAura } from './AmbientAura';
 import { CgpaEducationalGuide } from './CgpaEducationalGuide';
 import { ToolDownloadButtons } from './ToolDownloadButtons';
+import { PdfIcon } from './DownloadIcons';
 import { triggerHapticFeedback as triggerHaptic } from '../utils/haptics';
 
 interface CgpaToPercentageProps {
@@ -1144,15 +1145,15 @@ export const CgpaToPercentage: React.FC<CgpaToPercentageProps> = ({
             <button
               type="button"
               onClick={handleExportPdf}
-              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#2457F5] hover:bg-[#1A41C9] text-white font-bold shadow-md text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
+              className="egt-download-btn"
             >
-              <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+              <PdfIcon />
               <span>PDF</span>
             </button>
             <button
               type="button"
               onClick={handlePrint}
-              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#2457F5] hover:bg-[#1A41C9] text-white font-bold shadow-md text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
+              className="egt-download-btn"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Print</span>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FileSpreadsheet, FileText, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { ExcelIcon, PdfIcon } from './DownloadIcons';
 
 /**
  * Excel + PDF download buttons for a tool. Files are generated in the
@@ -24,26 +25,20 @@ export const ToolDownloadButtons: React.FC<{ title: string }> = ({ title }) => {
     }
   };
 
-  const btn: React.CSSProperties = {
-    display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44,
-    padding: '10px 18px', borderRadius: 999, fontWeight: 800, fontSize: 14,
-    cursor: busy ? 'wait' : 'pointer', border: '1px solid transparent',
-    boxShadow: '0 6px 18px rgba(37,99,235,.18)',
-  };
   return (
     <div
       className="print:hidden"
-      style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}
+      style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}
       aria-label={`Download ${title} results`}
     >
       <button type="button" onClick={() => run('xlsx')} disabled={busy}
-        style={{ ...btn, background: '#15803d', color: '#fff' }}>
-        {done === 'xlsx' ? <Check className="size-4" aria-hidden="true" /> : <FileSpreadsheet className="size-4" aria-hidden="true" />}
+        className="egt-download-btn" style={{ cursor: busy ? 'wait' : 'pointer' }}>
+        {done === 'xlsx' ? <Check aria-hidden="true" /> : <ExcelIcon />}
         {done === 'xlsx' ? 'Excel downloaded' : 'Download Excel'}
       </button>
       <button type="button" onClick={() => run('pdf')} disabled={busy}
-        style={{ ...btn, background: '#2563eb', color: '#fff' }}>
-        {done === 'pdf' ? <Check className="size-4" aria-hidden="true" /> : <FileText className="size-4" aria-hidden="true" />}
+        className="egt-download-btn" style={{ cursor: busy ? 'wait' : 'pointer' }}>
+        {done === 'pdf' ? <Check aria-hidden="true" /> : <PdfIcon />}
         {done === 'pdf' ? 'PDF downloaded' : 'Download PDF'}
       </button>
       <span style={{ fontSize: 13, color: '#64748b' }}>

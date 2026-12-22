@@ -226,7 +226,7 @@ export const GradeCurveTool: React.FC = () => {
             )}
           </>
         )}
-        <button type="button" onClick={() => window.print()} className={`${BTN_PRIMARY} print:hidden`}>
+        <button type="button" onClick={() => window.print()} className="egt-download-btn print:hidden">
           <Printer className="w-4 h-4" aria-hidden="true" />
           <span>Print or save as PDF</span>
         </button>

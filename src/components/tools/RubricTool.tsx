@@ -275,7 +275,7 @@ export const RubricTool: React.FC = () => {
               </div>
             </>
           ) : null}
-          <button type="button" onClick={() => window.print()} className={`${BTN_PRIMARY} ${FOCUS} print:hidden`}>
+          <button type="button" onClick={() => window.print()} className="egt-download-btn print:hidden">
             <Printer className="h-4 w-4" aria-hidden="true" /> Print or save as PDF
           </button>
         </section>

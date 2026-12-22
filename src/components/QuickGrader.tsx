@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useDeferredValue, useRef } from 'react';
+import { PdfIcon } from './DownloadIcons';
 import {
   Printer,
   ChevronDown,
@@ -815,7 +816,7 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
                 </table>
               </div>
               <div className="flex flex-wrap gap-3">
-                <button type="button" className={BTN_SOFT} onClick={downloadCsv}>
+                <button type="button" className="egt-download-btn" onClick={downloadCsv}>
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>Download CSV</span>
                 </button>
@@ -863,7 +864,7 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
             <div className="flex flex-wrap gap-2 self-start sm:self-auto print:hidden">
               <button
                 type="button"
-                className={BTN_SOLID}
+                className="egt-download-btn"
                 onClick={handlePrint}
                 onMouseEnter={preloadPdf}
                 onFocus={preloadPdf}
@@ -875,13 +876,13 @@ export const QuickGrader: React.FC<QuickGraderProps> = ({ setToast }) => {
               </button>
               <button
                 type="button"
-                className={BTN_OUTLINE}
+                className="egt-download-btn"
                 onClick={handleDownloadPdf}
                 onMouseEnter={preloadPdf}
                 onFocus={preloadPdf}
                 onTouchStart={preloadPdf}
               >
-                <Download className="w-4 h-4" aria-hidden="true" />
+                <PdfIcon />
                 <span>Download PDF</span>
               </button>
             </div>

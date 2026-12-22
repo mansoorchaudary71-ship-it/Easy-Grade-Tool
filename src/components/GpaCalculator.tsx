@@ -17,6 +17,7 @@ import { SemanticGuideImage } from './SemanticGuideImage';
 import { FAQ } from './FAQ';
 import { ContentSection } from './GuideShell';
 import { ToolDownloadButtons } from './ToolDownloadButtons';
+import { PdfIcon } from './DownloadIcons';
 
 interface GpaCalculatorProps {
   setToast?: (msg: string) => void;
@@ -500,7 +501,7 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
                     setToast?.('Use Export GPA PDF to save a printable transcript.');
                   }
                 }}
-                className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#2457F5] hover:bg-[#1A41C9] text-white font-bold shadow-md text-xs sm:text-sm transition-all cursor-pointer active:scale-95"
+                className="flex-1 egt-download-btn"
               >
                 <Printer className="w-4 h-4" aria-hidden="true" />
                 <span>Print Result</span>
@@ -523,9 +524,9 @@ export const GpaCalculator: React.FC<GpaCalculatorProps> = ({
                     setToast?.('Could not generate GPA PDF.');
                   }
                 }}
-                className="min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 font-semibold shadow-xs text-xs transition-all cursor-pointer active:scale-95"
+                className="egt-download-btn"
               >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <PdfIcon />
                 <span>Export GPA PDF</span>
               </button>
             </div>

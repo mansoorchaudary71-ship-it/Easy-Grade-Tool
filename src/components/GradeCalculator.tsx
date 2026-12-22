@@ -21,6 +21,7 @@ import { SEO_HOME, SEO_ROUTES } from '../data/seoConfig';
 import { EducationalGuide } from './EducationalGuide';
 import { HomeSections } from './HomeSections';
 import { ToolDownloadButtons } from './ToolDownloadButtons';
+import { PdfIcon } from './DownloadIcons';
 import { GRADING_SCALE_SIZES, gradingScalePath } from '../data/gradingScaleSizes';
 
 export interface GradeCalculatorProps {
@@ -671,7 +672,7 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
                         setToast?.('Use Export PDF to save a printable report.');
                       }
                     }}
-                    className={`flex-1 ${BTN_SOLID}`}
+                    className="flex-1 egt-download-btn"
                   >
                     <Printer className="w-4 h-4" aria-hidden="true" />
                     <span>Print Result</span>
@@ -718,9 +719,9 @@ export const GradeCalculator: React.FC<GradeCalculatorProps> = ({
                         setToast?.('Could not generate PDF report.');
                       }
                     }}
-                    className={`${BTN_SOFT} disabled:opacity-50 disabled:cursor-not-allowed`}
+                    className="egt-download-btn"
                   >
-                    <Download className="w-4 h-4" aria-hidden="true" />
+                    <PdfIcon />
                     <span>Export PDF</span>
                   </button>
                 </div>

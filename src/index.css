@@ -6921,3 +6921,56 @@ input[type="number"]:focus {
     border-radius: 16px;
   }
 }
+
+/* Premium download / print report buttons (2026-12-22): large dark navy
+   rounded-rectangle, white text, icon left, soft drop shadow. Applied via
+   .egt-download-btn on every Download PDF / Excel / Export / Print button
+   site-wide; !important overrides the older pill utility classes. */
+.egt-download-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  min-height: 60px !important;
+  padding: 16px 28px !important;
+  border-radius: 26px !important;
+  background: linear-gradient(135deg, #0f2a5c 0%, #16357a 55%, #1d4ed8 130%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+  box-shadow: 0 16px 32px -12px rgba(15, 42, 92, 0.55), 0 4px 10px -4px rgba(15, 42, 92, 0.35) !important;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+}
+.egt-download-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px -12px rgba(15, 42, 92, 0.6), 0 6px 14px -4px rgba(15, 42, 92, 0.4) !important;
+}
+.egt-download-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.egt-download-btn:focus-visible {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 3px;
+}
+.egt-download-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.egt-download-btn svg {
+  width: 23px !important;
+  height: 23px !important;
+  flex: none;
+}
+@media (max-width: 480px) {
+  .egt-download-btn {
+    padding: 15px 22px !important;
+    font-size: 15px !important;
+  }
+}
