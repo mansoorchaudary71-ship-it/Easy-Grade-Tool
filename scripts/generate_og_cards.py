@@ -150,6 +150,21 @@ CARDS.update({
     "og-cards/semester-gpa-calculator-1200x630.png": ("Semester GPA\nCalculator", "One term of courses on the 4.0 scale"),
 })
 
+# Cards for the 9 CGPA/SGPA blog guides added 2026-12-24 (previously 404
+# Discovered URLs). toolPageFinalize assigns each page
+# og-cards/blog-<slug>-1200x630.png; prebuild --missing generates these.
+CARDS.update({
+    "og-cards/blog-how-to-calculate-cgpa-from-sgpa-1200x630.png": ("Calculate CGPA\nfrom SGPA", "Weight each semester by its credits"),
+    "og-cards/blog-how-to-calculate-percentage-from-marks-1200x630.png": ("Percentage\nfrom Marks", "One paper or a whole marksheet"),
+    "og-cards/blog-how-to-calculate-sgpa-1200x630.png": ("How to Calculate\nSGPA", "Grade points, credits and one semester"),
+    "og-cards/blog-converting-cgpa-to-percentage-1200x630.png": ("Converting CGPA\nto Percentage", "Which formula should you use?"),
+    "og-cards/blog-cgpa-to-percentage-conversion-guide-1200x630.png": ("CGPA to Percentage\nConversion Guide", "Ready-reckoner table and the rules"),
+    "og-cards/blog-gpa-to-cgpa-1200x630.png": ("GPA to CGPA", "4.0 and 10-point scales, honestly"),
+    "og-cards/blog-sgpa-to-cgpa-conversion-1200x630.png": ("SGPA to CGPA\nConversion", "Credits do the work, not a table"),
+    "og-cards/blog-what-is-cgpa-1200x630.png": ("What Is CGPA?", "Meaning, scales and worked examples"),
+    "og-cards/blog-how-to-improve-cgpa-1200x630.png": ("How to\nImprove CGPA", "Remaining-credits math and a term plan"),
+})
+
 INK = (13, 12, 34)
 PINK = (234, 76, 137)
 GREY = (61, 61, 78)
