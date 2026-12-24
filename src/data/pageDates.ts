@@ -59,6 +59,16 @@ const KNOWN_DATE_PUBLISHED: Record<string, string> = {
   '/blog/how-to-calculate-grades-in-moodle/': '2026-12-12',
   '/how-we-verify-calculations/': '2026-12-12',
   '/editorial-policy/': '2026-12-12',
+  // CGPA/SGPA blog guides, shipped 2026-12-24.
+  '/blog/how-to-calculate-cgpa-from-sgpa/': '2026-12-24',
+  '/blog/how-to-calculate-percentage-from-marks/': '2026-12-24',
+  '/blog/how-to-calculate-sgpa/': '2026-12-24',
+  '/blog/converting-cgpa-to-percentage/': '2026-12-24',
+  '/blog/cgpa-to-percentage-conversion-guide/': '2026-12-24',
+  '/blog/gpa-to-cgpa/': '2026-12-24',
+  '/blog/sgpa-to-cgpa-conversion/': '2026-12-24',
+  '/blog/what-is-cgpa/': '2026-12-24',
+  '/blog/how-to-improve-cgpa/': '2026-12-24',
 };
 
 /**

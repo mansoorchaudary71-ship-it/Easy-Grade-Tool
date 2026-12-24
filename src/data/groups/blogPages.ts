@@ -14,6 +14,7 @@ import {
 } from '../blogPages';
 import { finalizeToolPages } from '../toolPageFinalize';
 import { GUIDE_ENGINE_PAGES } from '../guideEnginePages';
+import { CGPA_GUIDE_PAGES } from '../cgpaGuidePages';
 import type { ToolPageEntry } from '../toolPageTypes';
 
 export const BLOG_GROUP_PAGES: Record<string, ToolPageEntry> = finalizeToolPages({
@@ -24,4 +25,5 @@ export const BLOG_GROUP_PAGES: Record<string, ToolPageEntry> = finalizeToolPages
   'blog/high-school-vs-college-gpa': buildHighSchoolVsCollegePost(),
   'blog/easy-grade-calculator-guide': buildEasyGradeCalculatorGuidePost(),
   ...GUIDE_ENGINE_PAGES,
+  ...CGPA_GUIDE_PAGES,
 });

@@ -52,6 +52,13 @@ export function buildBlogIndexPage(): ToolPageEntry {
         ],
       },
       {
+        heading: 'CGPA and SGPA guides',
+        paragraphs: [
+          'Students on credit-based systems get a dedicated cluster: [what CGPA is](/blog/what-is-cgpa/), [how to calculate SGPA](/blog/how-to-calculate-sgpa/) for one semester, [how to calculate CGPA from SGPA](/blog/how-to-calculate-cgpa-from-sgpa/) across semesters, and why [SGPA to CGPA conversion](/blog/sgpa-to-cgpa-conversion/) is a weighted average rather than a table lookup.',
+          'Conversion questions are covered honestly: [converting CGPA to percentage](/blog/converting-cgpa-to-percentage/) compares the common formulas, the [conversion ready-reckoner](/blog/cgpa-to-percentage-conversion-guide/) tabulates CGPA 6.0 to 10.0, [GPA to CGPA](/blog/gpa-to-cgpa/) explains 4.0 and 10-point scales, [percentage from marks](/blog/how-to-calculate-percentage-from-marks/) covers the aggregate method, and [how to improve CGPA](/blog/how-to-improve-cgpa/) starts with the arithmetic of remaining credits.',
+        ],
+      },
+      {
         heading: 'Prefer the tool to the article?',
         paragraphs: [
           'Every guide ends at the calculator it describes. The EZ Grader chart, weighted GPA calculator, grade curve calculator and the rest of the suite are free, need no sign-up, and run entirely in your browser.',
@@ -110,6 +117,10 @@ export function buildBlogIndexPage(): ToolPageEntry {
       { path: '/blog/how-to-calculate-grades-in-canvas/', label: 'Grades in Canvas', blurb: 'Assignment groups, weights and What-If scores.' },
       { path: '/blog/what-is-a-good-gpa/', label: 'What Is a Good GPA?', blurb: 'Benchmarks by level, honestly labeled.' },
       { path: '/how-we-verify-calculations/', label: 'How We Verify Calculations', blurb: 'Tested formulas, official sources and corrections.' },
+      { path: '/blog/what-is-cgpa/', label: 'What Is CGPA?', blurb: 'Cumulative average, scales and meaning.' },
+      { path: '/blog/how-to-calculate-cgpa-from-sgpa/', label: 'CGPA from SGPA', blurb: 'Weight each semester by its credits.' },
+      { path: '/blog/converting-cgpa-to-percentage/', label: 'CGPA to Percentage', blurb: 'Which formula, and when it is official.' },
+      { path: '/blog/how-to-improve-cgpa/', label: 'How to Improve CGPA', blurb: 'Required SGPA from remaining credits.' },
       { path: '/editorial-policy/', label: 'Editorial Policy', blurb: 'Authorship, sourcing, dates and corrections.' },
     ],
   };

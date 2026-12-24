@@ -303,6 +303,15 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
               <Route path="/blog/how-to-calculate-grades-in-google-classroom" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-google-classroom" />} />
               <Route path="/blog/how-to-calculate-grades-in-blackboard" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-blackboard" />} />
               <Route path="/blog/how-to-calculate-grades-in-moodle" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-moodle" />} />
+              <Route path="/blog/how-to-calculate-cgpa-from-sgpa" element={<CompBlogToolPage slug="blog/how-to-calculate-cgpa-from-sgpa" />} />
+              <Route path="/blog/how-to-calculate-percentage-from-marks" element={<CompBlogToolPage slug="blog/how-to-calculate-percentage-from-marks" />} />
+              <Route path="/blog/how-to-calculate-sgpa" element={<CompBlogToolPage slug="blog/how-to-calculate-sgpa" />} />
+              <Route path="/blog/converting-cgpa-to-percentage" element={<CompBlogToolPage slug="blog/converting-cgpa-to-percentage" />} />
+              <Route path="/blog/cgpa-to-percentage-conversion-guide" element={<CompBlogToolPage slug="blog/cgpa-to-percentage-conversion-guide" />} />
+              <Route path="/blog/gpa-to-cgpa" element={<CompBlogToolPage slug="blog/gpa-to-cgpa" />} />
+              <Route path="/blog/sgpa-to-cgpa-conversion" element={<CompBlogToolPage slug="blog/sgpa-to-cgpa-conversion" />} />
+              <Route path="/blog/what-is-cgpa" element={<CompBlogToolPage slug="blog/what-is-cgpa" />} />
+              <Route path="/blog/how-to-improve-cgpa" element={<CompBlogToolPage slug="blog/how-to-improve-cgpa" />} />
               <Route path="/how-we-verify-calculations" element={<CompBlogToolPage slug="how-we-verify-calculations" />} />
               <Route path="/editorial-policy" element={<CompBlogToolPage slug="editorial-policy" />} />
               <Route path="/gpa-to-letter-grade" element={<CompGpaToolPage slug="gpa-to-letter-grade" />} />
