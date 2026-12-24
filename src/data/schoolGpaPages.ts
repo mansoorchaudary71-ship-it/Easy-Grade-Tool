@@ -261,6 +261,13 @@ export function buildCollegeGpaPage(): ToolPageEntry {
           'Transfer credits usually move as credits earned toward the degree, but the GPA at the new school is usually computed from courses taken there, not imported from the old transcript. That means a transfer student often starts with a fresh GPA at the new institution while keeping the credits. Policies differ — some programs factor transfer grades into program GPA — so the receiving school’s catalog, not a general rule, decides.',
         ],
       },
+      {
+        heading: 'Degree audit, major GPA and residency credits',
+        paragraphs: [
+          'Your degree audit answers a different question from your GPA: it tracks which requirement blocks are satisfied, which are still open, and how many credits remain in each block. A student can hold a comfortable overall average while the audit still flags an unmet residency rule — the minimum number of credits that must be earned at the degree-granting institution itself — or a missing upper-division requirement inside the major. Read the audit block by block each term rather than relying on the headline average, because graduation is decided by the blocks, not by the average alone.',
+          'The major GPA deserves the same separate attention. Departments frequently require a minimum average across major courses that sits above the institutional floor, and some cap how many major courses may be taken pass/fail or repeated. When you model a term here, run the figures twice: once with every course for the overall record, and once with only the courses your department counts toward the major. If the two results diverge, advising should target the weaker of the pair, since either one can delay graduation or admission to a capped program even while the other looks healthy.',
+        ],
+      },
     ],
     example: {
       heading: 'Worked example: a five-course college semester',

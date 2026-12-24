@@ -117,6 +117,13 @@ export function buildGpaToLetterPage(): ToolPageEntry {
           'That is why the interval answer protects you on applications and scholarship forms. Writing "between A- and A (3.85)" preserves the record; writing only "A" claims a perfect average you do not hold, and writing only "A-" understates it. For a 2.85, "between C+ and B" is accurate where "B" alone is not. Whenever a reader will compare you with other applicants, the decimal does the comparing and the letter only orients them, so lead with the number and let the interval follow it.',
         ],
       },
+      {
+        heading: 'The transcript legend decides what your letters meant',
+        paragraphs: [
+          'Every official transcript carries a legend, usually printed on the reverse or appended as a separate page, and that legend is the authoritative dictionary for the letters on it. It states whether plus and minus marks were awarded, what point value each mark carried, how repeated courses were treated, and which symbols denote withdrawal, audit or incomplete work. Two graduates can present identical averages built from visibly different letters purely because one institution recorded plus/minus marks while the other recorded whole letters only, so an admissions office reads the legend before it interprets either record.',
+          'Before quoting a letter equivalent anywhere formal, pull that legend and check three entries: the point value assigned to your highest and lowest marks, the treatment of an A+ if your school awards one, and the symbol used for courses excluded from the average. If the legend values A+ above 4.0, a perfect-looking average may sit below the ceiling your school actually used, and the honest letter answer changes with it. Keeping a copy of the legend beside the transcript prevents that misreading later, when the issuing office is harder to reach.',
+        ],
+      },
     ],
     lookupTables: [
       {
