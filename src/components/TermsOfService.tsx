@@ -201,7 +201,7 @@ export const TermsOfService: React.FC = () => {
                 <span>12. Contact &amp; Inquiries</span>
               </h2>
               <p className="text-slate-600 leading-[1.7] text-sm sm:text-base">
-                If you have questions, feedback, or concerns regarding these Terms of Use or our grading methodology, please reach out to Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call or WhatsApp 03409290101, Monday – Saturday, 9:00 AM – 6:00 PM PKT) at{' '}
+                If you have questions, feedback, or concerns regarding these Terms of Use or our grading methodology, please reach out to Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call or WhatsApp 03055728945, Monday – Saturday, 9:00 AM – 6:00 PM PKT) at{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="inline-flex items-center gap-1.5 text-teal-700 underline font-semibold hover:text-teal-600"

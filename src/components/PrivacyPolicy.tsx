@@ -210,7 +210,7 @@ export const PrivacyPolicy: React.FC = () => {
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight m-0">Data Privacy Contact</h2>
               </div>
               <p className="text-slate-600 leading-[1.7] mb-4 text-xs sm:text-sm">
-                If you have questions regarding this Privacy Policy, wish to exercise your data access or deletion rights, or have inquiries regarding our data handling practices, please contact the data privacy contact directly: Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan, <a href="tel:+923409290101" className="font-bold underline">03409290101</a> (call or WhatsApp, Monday – Saturday, 9:00 AM – 6:00 PM PKT), or by email:
+                If you have questions regarding this Privacy Policy, wish to exercise your data access or deletion rights, or have inquiries regarding our data handling practices, please contact the data privacy contact directly: Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan, <a href="tel:+923055728945" className="font-bold underline">03055728945</a> (call or WhatsApp, Monday – Saturday, 9:00 AM – 6:00 PM PKT), or by email:
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <a
@@ -245,7 +245,7 @@ export const PrivacyPolicy: React.FC = () => {
 
             {/* Last Updated line updated to today */}
             <div className="pt-6 border-t border-slate-200/60 text-xs font-mono text-slate-600 ">
-              Last updated: December 2026. Effective immediately for all visitors worldwide. Data privacy contact: Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan, 03409290101.
+              Last updated: December 2026. Effective immediately for all visitors worldwide. Data privacy contact: Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan, 03055728945.
             </div>
           </article>
           <FounderCard note="Privacy questions for Easy Grade Tool go to its operator, Muhammad Mansoor Haidar in Lahore, Pakistan, who also builds and maintains the calculators. Because entries stay in your browser, most privacy requests are answered by explaining what the site never receives in the first place." />

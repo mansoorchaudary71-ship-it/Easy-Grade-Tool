@@ -17,9 +17,9 @@ import { FounderCard, MailtoForm, TrustFaq, trustSchema } from './TrustShared';
 import { EmailIcon } from './ContactIcons';
 
 const FAQS = [
-  { q: 'How fast will I get a reply?', a: 'Support hours are Monday to Saturday, 9:00 AM to 6:00 PM PKT. Email, call or WhatsApp 03409290101 and Muhammad Mansoor Haidar will reply within those hours.' },
+  { q: 'How fast will I get a reply?', a: 'Support hours are Monday to Saturday, 9:00 AM to 6:00 PM PKT. Email, call or WhatsApp 03055728945 and Muhammad Mansoor Haidar will reply within those hours.' },
   { q: 'Can Easy Grade Tool change my official grade?', a: 'No. Easy Grade Tool is an independent calculator site, not your school or university. Results are estimates for planning; only your teacher or registrar can set or change an official grade.' },
-  { q: 'What if a link or calculator page is broken?', a: 'Email support@easygradetool.com or WhatsApp 03409290101 with the page address and what happened. Broken links are fixed and re-checked before the next release.' },
+  { q: 'What if a link or calculator page is broken?', a: 'Email support@easygradetool.com or WhatsApp 03055728945 with the page address and what happened. Broken links are fixed and re-checked before the next release.' },
   { q: 'How do I report a wrong result?', a: 'Email support@easygradetool.com with the calculator, the numbers you entered, the result shown and the result expected. Verified errors are fixed and covered by tests.' },
 ];
 
