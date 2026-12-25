@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, MapPin, Clock, User } from 'lucide-react';
 import { BASE_CANONICAL_ORIGIN, CONTACT_EMAIL } from '../data/seoConfig';
-import { WhatsAppIcon, EmailIcon } from './ContactIcons';
+import { EmailIcon, ContactIconButtons } from './ContactIcons';
 
 /** Company & Trust entity data (user brief 2026-12-15, adapted for Easy Grade Tool). */
 export const TRUST = {
@@ -72,11 +72,12 @@ export const FounderCard: React.FC<{ note?: string }> = ({ note }) => (
       <li className="flex gap-2"><EmailIcon className="w-4 h-4 mt-1 shrink-0 text-teal-600" /><a className="underline font-semibold break-all" href={`mailto:${TRUST.email}`}>{TRUST.email}</a></li>
       <li className="flex gap-2"><Clock className="w-4 h-4 mt-1 shrink-0 text-teal-600" aria-hidden="true" />Support hours: {TRUST.hours}</li>
     </ul>
-    <div className="flex flex-wrap gap-3">
-      <a href={TRUST.tel} className={`${btn} bg-[#0056D2] text-white hover:bg-[#0b408b]`}><Phone className="w-4 h-4" aria-hidden="true" />Call now</a>
-      <a href={TRUST.whatsapp} target="_blank" rel="noopener noreferrer" className={`${btn} bg-emerald-600 text-white hover:bg-emerald-700`}><WhatsAppIcon />WhatsApp</a>
-      <a href={`mailto:${TRUST.email}`} className={`${btn} bg-slate-100 text-slate-800 hover:bg-slate-200`}><EmailIcon />Email</a>
-    </div>
+    <ContactIconButtons
+      email={TRUST.email}
+      whatsapp="https://wa.me/923055728945"
+      phoneTel="tel:+923055728945"
+      phoneDisplay="+92 305 5728945"
+    />
     <p className="text-xs font-mono text-slate-500 m-0">Last updated: {TRUST.updated}</p>
   </section>
 );

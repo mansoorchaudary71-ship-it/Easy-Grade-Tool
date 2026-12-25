@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useId } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Link } from './SlashLink';
 import { DecorLines } from './DecorLines';
-import { EmailIcon } from './ContactIcons';
+import { EmailIcon, ContactIconButtons } from './ContactIcons';
 import {
   Shield,
   Sparkles,
@@ -508,6 +508,12 @@ export const Footer: React.FC<FooterProps> = ({
                 <p className="text-[13px] text-slate-500 leading-relaxed max-w-xs m-0">
                   Free grading calculators and guides for students and teachers — fast, accurate, and private by design.
                 </p>
+                <ContactIconButtons
+                  email={CONTACT_EMAIL}
+                  whatsapp="https://wa.me/923055728945"
+                  phoneTel="tel:+923055728945"
+                  phoneDisplay="+92 305 5728945"
+                />
                 <button
                   type="button"
                   onClick={scrollToTop}
