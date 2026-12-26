@@ -165,6 +165,11 @@ CARDS.update({
     "og-cards/blog-how-to-improve-cgpa-1200x630.png": ("How to\nImprove CGPA", "Remaining-credits math and a term plan"),
 })
 
+# Card for the Schoology guide added 2026-12-26.
+CARDS.update({
+    "og-cards/blog-how-to-calculate-grades-in-schoology-1200x630.png": ("Grades\nin Schoology", "Total Points vs Percent, Missing vs Excused"),
+})
+
 INK = (13, 12, 34)
 PINK = (234, 76, 137)
 GREY = (61, 61, 78)
