@@ -69,6 +69,8 @@ const KNOWN_DATE_PUBLISHED: Record<string, string> = {
   '/blog/sgpa-to-cgpa-conversion/': '2026-12-24',
   '/blog/what-is-cgpa/': '2026-12-24',
   '/blog/how-to-improve-cgpa/': '2026-12-24',
+  // Schoology guide, shipped 2026-12-26.
+  '/blog/how-to-calculate-grades-in-schoology/': '2026-12-26',
 };
 
 /**

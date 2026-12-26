@@ -872,6 +872,12 @@ const HOWTO_BY_PATH: Record<string, PageHowToData> = {
     { name: 'Apply the strategy', text: 'Use the Natural sum, weighted-mean formula or selected aggregation.' },
     { name: 'Check empty and extra-credit handling', text: 'Confirm missing entries and extra-credit maximum treatment before trusting the total.' },
   ]},
+  '/blog/how-to-calculate-grades-in-schoology': { name: 'How to Calculate Grades in Schoology', description: 'Identify Total Points or Percent per category, apply category weights, and handle Missing vs Excused.', steps: [
+    { name: 'Identify the category setting', text: 'Compare your visible scores with the category grade under Total Points and under Percent; the match is your class setting.' },
+    { name: 'Calculate each category', text: 'Total Points divides earned points by possible points; Percent averages assignment percentages.' },
+    { name: 'Apply category weights', text: 'Multiply each category percentage by its weight, add the products, and divide by the sum of weights.' },
+    { name: 'Check statuses and rounding', text: 'Missing counts as zero, Excused and Incomplete are excluded, and rounding applies only if the teacher enabled it.' },
+  ]},
 
 };
 

@@ -303,6 +303,7 @@ function AppMain({ syncComponents }: { syncComponents?: AppSyncComponents }) {
               <Route path="/blog/how-to-calculate-grades-in-google-classroom" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-google-classroom" />} />
               <Route path="/blog/how-to-calculate-grades-in-blackboard" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-blackboard" />} />
               <Route path="/blog/how-to-calculate-grades-in-moodle" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-moodle" />} />
+              <Route path="/blog/how-to-calculate-grades-in-schoology" element={<CompBlogToolPage slug="blog/how-to-calculate-grades-in-schoology" />} />
               <Route path="/blog/how-to-calculate-cgpa-from-sgpa" element={<CompBlogToolPage slug="blog/how-to-calculate-cgpa-from-sgpa" />} />
               <Route path="/blog/how-to-calculate-percentage-from-marks" element={<CompBlogToolPage slug="blog/how-to-calculate-percentage-from-marks" />} />
               <Route path="/blog/how-to-calculate-sgpa" element={<CompBlogToolPage slug="blog/how-to-calculate-sgpa" />} />

@@ -57,6 +57,7 @@ const EXTRA_PAGES: Array<[string, string, SearchEntry['kind']]> = [
   ['How to calculate grades in Google Classroom', '/blog/how-to-calculate-grades-in-google-classroom/', 'Guide'],
   ['How to calculate grades in Blackboard', '/blog/how-to-calculate-grades-in-blackboard/', 'Guide'],
   ['How to calculate grades in Moodle', '/blog/how-to-calculate-grades-in-moodle/', 'Guide'],
+  ['How to calculate grades in Schoology', '/blog/how-to-calculate-grades-in-schoology/', 'Guide'],
   ['For Schools', '/for-schools/', 'Page'],
   ['About Easy Grade Tool', '/about/', 'Page'],
   ['Contact', '/contact/', 'Page'],
