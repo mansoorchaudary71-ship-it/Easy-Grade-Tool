@@ -468,7 +468,7 @@ export function buildGoogleClassroomGuide(): ToolPageEntry {
 export function buildBlackboardGuide(): ToolPageEntry {
   return guide({
     slug: 'blog/how-to-calculate-grades-in-blackboard', navLabel: 'Grades in Blackboard', h1: 'How to Calculate Grades in Blackboard',
-    title: 'How Blackboard Calculates Grades: Points, Weighted and Graded Points | Easy Grade Tool', metaDescription: 'How Blackboard calculates grades: Points, Weighted and Advanced overall grade, proportionally versus equally, graded-points denominator, exemptions, drop scores and automatic zeros.',
+    title: 'How Blackboard Calculates Grades: Points, Weighted and Graded Points | Easy Grade Tool', metaDescription: 'How Blackboard calculates grades: Points, Weighted and Advanced, proportionally versus equally, graded-points denominator, exemptions, drop scores and automatic zeros.',
     badge: 'LMS guide', intro: 'Blackboard calculates your overall grade using one of three methods selected by your instructor: Points, Weighted or Advanced (a custom formula). The Overall Grade column combines the items your instructor grades and posts that count toward the course grade. Your result depends on which assignments and categories are included, how ungraded work is treated, and whether any activities are exempt. Grade visibility also depends on an instructor-controlled setting.',
     keywords: ['how to calculate grades in blackboard','blackboard overall grade','blackboard weighted grades','blackboard graded points','anthology blackboard gradebook'],
     featureList: ['Points, Weighted and Advanced types','Proportionally versus equally','Graded-points denominator explained','Exemptions, drop scores and automatic zeros'],
