@@ -57,6 +57,7 @@ const KNOWN_DATE_PUBLISHED: Record<string, string> = {
   '/blog/how-to-calculate-grades-in-google-classroom/': '2026-12-12',
   '/blog/how-to-calculate-grades-in-blackboard/': '2026-12-12',
   '/blog/how-to-calculate-grades-in-moodle/': '2026-12-12',
+  '/blog/late-work-policies-explained/': '2026-12-30',
   '/how-we-verify-calculations/': '2026-12-12',
   '/editorial-policy/': '2026-12-12',
   // CGPA/SGPA blog guides, shipped 2026-12-24.

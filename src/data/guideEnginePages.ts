@@ -747,6 +747,61 @@ export function buildEditorialPolicyPage(): ToolPageEntry {
   });
 }
 
+export function buildLateWorkGuide(): ToolPageEntry {
+  return guide({
+    slug: 'blog/late-work-policies-explained', navLabel: 'Late work policies', h1: 'Late Work Policies Explained: Penalties, Caps, Ceilings and Floors',
+    title: 'Late Work Policies Explained: Per-Day Penalties, Caps and Ceilings | Easy Grade Tool', metaDescription: 'Late work penalties explained: per-day deductions, caps, grade ceilings and floors, with worked examples and a late penalty calculator to check your grade.',
+    badge: 'Grading guide', intro: 'There is no single late-work rule that applies to every class. The syllabus sets the penalty type, rate and submission conditions, and some syllabi use per-day deductions, penalty caps, grade ceilings or grade floors. These four methods can produce very different grades for the same late paper, so identifying which method applies explains how much a late submission costs and why the recorded grade may differ from your expectation. Start with the [grade calculator](/grade-calculator/) only after the late penalty itself is clear.',
+    keywords: ['late work policy','late penalty calculator','per day late penalty','late work grade ceiling','grade floor missing work'],
+    featureList: ['Percentage points versus percent off','Penalty caps with worked example','Ceilings and floors compared','Grace periods and hard deadlines'],
+    sections: [
+      { heading: 'Per-day penalties: percentage points or percent of your score?', paragraphs: [
+        'Some syllabi use a per-day deduction that reduces a score for every day it is late. The key detail is whether the deduction removes percentage points from the original grade or takes a percentage off the remaining earned score. Example A: a paper earns 90 out of 100, submitted 3 days late under a 10%-per-day penalty. Percentage points off gives 90 − (10 × 3) = 60. Percent off each day gives 90 × 0.90 × 0.90 × 0.90 = 65.61.',
+        'Same paper, same delay, same stated rate, two different grades — the syllabus wording decides. Some syllabi state points per day instead, such as 5 points per day off the earned score. Check the exact wording, then use the [late penalty calculator](/late-penalty-calculator/) for the deduction and the [points grade calculator](/points-grade-calculator/) for the underlying points grade.',
+      ], table: { columns: ['Method','How the deduction works','Recorded grade'], rows: [['Percentage points','Subtract 10 points for each late day','60'],['Percent off','Reduce the remaining score by 10% each day','65.61']] } },
+      { heading: 'Penalty caps: the most you can lose', paragraphs: [
+        'Some syllabi cap the total deduction. Once the maximum penalty is reached, additional late days do not increase it under this policy type. Example B: a paper earns 84 and is 8 days late under 10% per day with a maximum deduction of 50%. Without the cap the deduction would reach 80%; with it, the deduction stops at 50%, so the recorded grade is 84 × 0.50 = 42.',
+        'When checking a cap, identify both the daily deduction and the maximum permitted penalty. Calculating the daily deduction alone can give a lower grade than the policy actually allows.',
+      ] },
+      { heading: 'Grade ceilings: the highest grade late work can earn', paragraphs: [
+        'Some syllabi set a ceiling: the highest recorded score late work can earn. It limits the top grade rather than subtracting a fixed amount. Example C: late work can earn at most 70. A paper earning 92 is recorded as 70; a paper earning 64 stays 64, because it is already below the ceiling.',
+        'A ceiling is not a per-day deduction or a cap. It restricts the maximum, and work below it is unchanged. Do not assume every late assignment automatically receives the ceiling score.',
+      ] },
+      { heading: 'Grade floors: the lowest grade submitted work can earn', paragraphs: [
+        'Some syllabi set a floor: the minimum recorded score for submitted late work. Example D: submitted late work earns at least 50, so a paper at 35 after the penalty is recorded as 50.',
+        'Missing work is different. An assignment never submitted is not late work, and a floor for submitted work does not turn it into a 50 unless the syllabus says so. See the effect of a missing mark with the [zero impact calculator](/zero-impact-calculator/).',
+      ] },
+      { heading: 'Grace periods, windows and hard deadlines', paragraphs: [
+        'Some syllabi allow a grace period with no penalty, then apply the penalty, then stop accepting work at a hard deadline. Example E: due Monday, 2-day grace period, hard deadline Friday. Tuesday or Wednesday submission: no penalty. Thursday: penalty applies. After Friday: not accepted, recorded as missing under this policy type.',
+        'Exact days and times come from the syllabus, including whether weekends, holidays or partial days count as late days — do not assume either way. Model outcomes with the [what-if grade calculator](/what-if-grade-calculator/).',
+      ], table: { columns: ['Submission day','Result'], rows: [['Tuesday or Wednesday','No penalty (grace period)'],['Thursday','Penalty applies'],['After Friday','Not accepted; recorded as missing']] } },
+      { heading: 'Which policy does my class use?', paragraphs: [
+        'First, identify the penalty wording: per-day deduction, percentage points, percent off, points per day, maximum penalty, ceiling or floor, with the stated rate and any maximum or minimum. Second, check the submission conditions: due date, grace period, window, hard deadline and how late days are counted. Third, determine the recorded-score method before applying any calculation.',
+        'If your class uses grading categories, the [category grade calculator](/category-grade-calculator/) shows how the assignment contributes to its category once its recorded grade is known.',
+      ] },
+      { heading: 'Common errors', paragraphs: [
+        'Treating percentage points and percent off as identical is the classic error; they produce different grades. Ignoring the penalty cap overstates the deduction, and confusing a ceiling with a deduction removes points the policy never removed.',
+        'Applying a floor to missing work and assuming how weekends or partial days count complete the list. Penalty type, rate, cap, ceiling, floor, grace period and deadline are set by the school and teacher; check the syllabus or ask the teacher before assuming any number here applies to your class. Other gradebooks: [how Schoology calculates grades](/blog/how-to-calculate-grades-in-schoology/), [how Moodle calculates grades](/blog/how-to-calculate-grades-in-moodle/) and [how Blackboard calculates grades](/blog/how-to-calculate-grades-in-blackboard/).',
+      ] },
+      { heading: 'Sources', paragraphs: [
+        'Late-work rules are set by each school, district and teacher in the syllabus or assignment instructions, which are the final word. The examples on this page are arithmetic illustrations of common policy types, not any one school’s rule.',
+      ] },
+    ],
+    table: { heading: 'Late-work examples at a glance', intro: 'The same earned score under different policy types.', columns: ['Example','Policy','Recorded grade'], rows: [['90, 3 days late, 10% per day','Percentage points','60'],['90, 3 days late, 10% per day','Percent off','65.61'],['84, 8 days late, 50% cap','Penalty cap','42'],['92 earned, ceiling 70','Grade ceiling','70'],['35 after penalty, floor 50','Grade floor','50']] },
+    example: { heading: 'Why wording changes the grade', scenario: 'A paper earns 90 and is 3 days late under a stated 10%-per-day penalty.', rows: [{label:'Percentage points',value:'90 − (10 × 3) = 60'},{label:'Percent off',value:'90 × 0.90 × 0.90 × 0.90 = 65.61'}], takeaway: 'The syllabus wording, not the rate alone, decides which grade is recorded.' },
+    faqs: [
+      { question: 'How much do you lose for turning work in late?', answer: 'It depends on your class policy. Some syllabi deduct a percentage or points for each late day; others set a penalty cap, grade ceiling or grade floor. Check the syllabus for the exact rate, method and deadline before estimating the loss.' },
+      { question: 'What is the difference between percentage points and percent off?', answer: 'Percentage points are subtracted directly from the original grade. Percent off reduces the remaining earned score by a percentage each day. A 90 three days late at 10% per day gives 60 by points and 65.61 by percent off.' },
+      { question: 'What is a late penalty cap?', answer: 'A cap is the maximum total deduction allowed. With 10% per day and a 50% cap, an 84 submitted 8 days late is recorded as 42, because the deduction stops at 50% instead of reaching 80%.' },
+      { question: 'What does a grade ceiling for late work mean?', answer: 'A ceiling sets the highest grade late work can receive. Under a ceiling of 70, a paper earning 92 is recorded as 70, while a paper earning 64 stays 64 because it is already below the ceiling.' },
+      { question: 'Does a grade floor apply to missing work?', answer: 'Not automatically. A floor sets a minimum for work actually submitted late, such as raising 35 to 50. Missing work was never submitted, and a floor does not make it a 50 unless the syllabus says so.' },
+      { question: 'What happens after a hard deadline?', answer: 'A hard deadline is the final submission limit in the policy. Under some syllabi, work after it is not accepted and is recorded as missing. Exact dates, times and consequences come from your assignment instructions.' },
+    ],
+    related: [rel('/late-penalty-calculator/','Late penalty calculator','Calculate a per-day deduction.'),rel('/grade-calculator/','Grade calculator','Check the overall grade.'),rel('/zero-impact-calculator/','Zero impact calculator','What a missing mark does.'),rel('/blog/how-to-calculate-grades-in-moodle/','Grades in Moodle','Aggregation methods compared.'),rel('/blog/how-to-calculate-grades-in-blackboard/','Grades in Blackboard','Points, Weighted and Advanced.'),rel('/what-if-grade-calculator/','What-if grade calculator','Forecast remaining outcomes.')],
+  });
+}
+
+
 export const GUIDE_ENGINE_PAGES: Record<string, ToolPageEntry> = {
   'blog/gpa-scale-explained': buildGpaScaleGuide(),
   'blog/what-is-a-good-gpa': buildGoodGpaGuide(),
@@ -759,6 +814,7 @@ export const GUIDE_ENGINE_PAGES: Record<string, ToolPageEntry> = {
   'blog/how-to-calculate-grades-in-blackboard': buildBlackboardGuide(),
   'blog/how-to-calculate-grades-in-moodle': buildMoodleGuide(),
   'blog/how-to-calculate-grades-in-schoology': buildSchoologyGuide(),
+  'blog/late-work-policies-explained': buildLateWorkGuide(),
   'how-we-verify-calculations': buildVerifyCalculationsPage(),
   'editorial-policy': buildEditorialPolicyPage(),
 };

@@ -126,6 +126,7 @@ CARDS.update({
     "og-cards/blog-how-to-calculate-grades-in-google-classroom-1200x630.png": ("Grades in\nGoogle Classroom", "Total points or weighted categories"),
     "og-cards/blog-how-to-calculate-grades-in-blackboard-1200x630.png": ("Grades in\nBlackboard LMS", "Overall Grade, weights and schemas"),
     "og-cards/blog-how-to-calculate-grades-in-moodle-1200x630.png": ("Grades\nin Moodle", "Natural and weighted aggregation explained"),
+    "og-cards/blog-late-work-policies-explained-1200x630.png": ("Late Work\nPolicies", "Penalties, caps, ceilings and floors"),
     "og-cards/how-we-verify-calculations-1200x630.png": ("How We Verify\nCalculations", "Tested formulas, official sources, corrections"),
     "og-cards/editorial-policy-1200x630.png": ("Editorial\nPolicy", "Authorship, sources, dates and corrections"),
 })
