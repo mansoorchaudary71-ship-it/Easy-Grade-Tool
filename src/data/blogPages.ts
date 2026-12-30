@@ -116,6 +116,7 @@ export function buildBlogIndexPage(): ToolPageEntry {
       { path: '/weighted-gpa-calculator/', label: 'Weighted GPA calculator', blurb: 'Honors and AP bonuses, weighted, side by side.' },
       { path: '/blog/how-to-calculate-grades-in-canvas/', label: 'Grades in Canvas', blurb: 'Assignment groups, weights and What-If scores.' },
       { path: '/blog/how-to-calculate-grades-in-schoology/', label: 'Grades in Schoology', blurb: 'Total Points vs Percent, Missing vs Excused.' },
+      { path: '/blog/late-work-policies-explained/', label: 'Late work policies explained', blurb: 'Per-day penalties, caps, ceilings and floors.' },
       { path: '/blog/what-is-a-good-gpa/', label: 'What Is a Good GPA?', blurb: 'Benchmarks by level, honestly labeled.' },
       { path: '/how-we-verify-calculations/', label: 'How We Verify Calculations', blurb: 'Tested formulas, official sources and corrections.' },
       { path: '/blog/what-is-cgpa/', label: 'What Is CGPA?', blurb: 'Cumulative average, scales and meaning.' },
