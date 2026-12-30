@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useDeferredValue } from 'react';
 import { Printer, Settings, Check, Search, RotateCcw, SlidersHorizontal, BookOpen } from 'lucide-react';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { ToolHeading } from './ToolHeading';
@@ -31,6 +31,7 @@ export const QuickGradeCalculator: React.FC<QuickGradeCalculatorProps> = ({ setT
   const [scaleType, setScaleType] = useState<'standard' | 'plus'>('standard');
   const [showDecimals, setShowDecimals] = useState<boolean>(false);
   const [searchFilter, setSearchFilter] = useState<string>('');
+  const deferredSearchFilter = useDeferredValue(searchFilter);
   const [showCutoffEditor, setShowCutoffEditor] = useState<boolean>(false);
 
   // Custom standard grade thresholds (default: A=90, B=80, C=70, D=60)
@@ -78,7 +79,7 @@ export const QuickGradeCalculator: React.FC<QuickGradeCalculatorProps> = ({ setT
   // Generate full grading chart data
   const chartRows = useMemo<ChartRow[]>(() => {
     const rows: ChartRow[] = [];
-    const filterNum = searchFilter.trim() !== '' ? parseInt(searchFilter, 10) : null;
+    const filterNum = deferredSearchFilter.trim() !== '' ? parseInt(deferredSearchFilter, 10) : null;
 
     for (let wrong = 0; wrong <= totalQuestions; wrong++) {
       if (filterNum !== null && !isNaN(filterNum) && wrong !== filterNum) {
@@ -99,7 +100,7 @@ export const QuickGradeCalculator: React.FC<QuickGradeCalculatorProps> = ({ setT
       });
     }
     return rows;
-  }, [totalQuestions, scaleType, thresholds, showDecimals, searchFilter]);
+  }, [totalQuestions, scaleType, thresholds, showDecimals, deferredSearchFilter]);
 
   const handlePrint = () => {
     triggerHapticFeedback(DEFAULT_HAPTIC_DURATION);
@@ -348,6 +349,13 @@ export const QuickGradeCalculator: React.FC<QuickGradeCalculatorProps> = ({ setT
               </tr>
             </thead>
             <tbody>
+              {chartRows.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="py-6 px-4 text-center text-slate-500">
+                    No matching wrong-answer count. Try a value from 0 to {totalQuestions}.
+                  </td>
+                </tr>
+              )}
               {chartRows.map((row) => (
                 <tr
                   key={row.wrong}

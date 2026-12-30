@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { Link } from './SlashLink';
@@ -139,7 +139,8 @@ export const HeaderSearch: React.FC<HeaderSearchProps> = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const results = useMemo(() => searchEntries(query), [query]);
+  const deferredQuery = useDeferredValue(query);
+  const results = useMemo(() => searchEntries(deferredQuery), [deferredQuery]);
   const listId = `header-search-list-${idSuffix}`;
   const optionId = (i: number) => `header-search-option-${idSuffix}-${i}`;
 
@@ -248,11 +249,11 @@ export const HeaderSearch: React.FC<HeaderSearchProps> = ({
         <div className="egt-header-search-menu">
           {results.length === 0 ? (
             <p className="egt-header-search-empty">
-              No matches for “{query}”. Try “GPA”, “final exam” or “grading scale”.
+              No matches for “{deferredQuery}”. Try “GPA”, “final exam” or “grading scale”.
             </p>
           ) : (
             <>
-              {!query.trim() && <p className="egt-header-search-heading">Popular</p>}
+              {!deferredQuery.trim() && <p className="egt-header-search-heading">Popular</p>}
               <ul id={listId} role="listbox" aria-label="Search results" className="m-0 list-none p-0">
                 {results.map((entry, i) => (
                   <li key={entry.path} role="presentation">

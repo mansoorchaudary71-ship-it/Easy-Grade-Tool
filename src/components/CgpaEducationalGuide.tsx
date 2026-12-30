@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useDeferredValue } from 'react';
 import { Link } from './SlashLink';
 import { Helmet } from '../utils/helmet';
 import {
@@ -99,6 +99,7 @@ const REFERENCE_SCALE_4_5 = [
 
 export const CgpaEducationalGuide: React.FC = () => {
   const [uniFilter, setUniFilter] = useState('');
+  const deferredUniFilter = useDeferredValue(uniFilter);
   const howToSchema = useMemo(() => getCgpaHowToSchema(), []);
 
   useEffect(() => {
@@ -119,7 +120,7 @@ export const CgpaEducationalGuide: React.FC = () => {
   }, [howToSchema]);
 
   const filteredUniversities = useMemo(() => {
-    const q = uniFilter.trim().toLowerCase();
+    const q = deferredUniFilter.trim().toLowerCase();
     if (!q) return CGPA_UNIVERSITIES;
     return CGPA_UNIVERSITIES.filter(
       (u) =>
@@ -127,16 +128,16 @@ export const CgpaEducationalGuide: React.FC = () => {
         u.formulaLabel.toLowerCase().includes(q) ||
         u.sourceNote.toLowerCase().includes(q)
     );
-  }, [uniFilter]);
+  }, [deferredUniFilter]);
 
   // HEC Pakistan is a 4.0-scale band-table page, not a 10-point university
   // ordinance, so it is listed explicitly under the directory rather than
   // generated from the university data. Shown when the filter is empty or
   // matches HEC / Pakistan.
   const showHecDirectoryRow = useMemo(() => {
-    const q = uniFilter.trim().toLowerCase();
+    const q = deferredUniFilter.trim().toLowerCase();
     return !q || q.includes('hec') || q.includes('pakistan') || q.includes('band');
-  }, [uniFilter]);
+  }, [deferredUniFilter]);
 
   return (
     <>
@@ -523,6 +524,13 @@ export const CgpaEducationalGuide: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/60 text-slate-700 ">
+                {filteredUniversities.length === 0 && !showHecDirectoryRow && (
+                  <tr>
+                    <td colSpan={4} className="py-6 px-4 text-center text-slate-500">
+                      No matching university found. Try a university name or formula.
+                    </td>
+                  </tr>
+                )}
                 {filteredUniversities.map((uni) => (
                   <tr key={uni.id} className="hover:bg-slate-50/80 ">
                     <td className="py-2.5 px-4 font-semibold text-slate-900 ">

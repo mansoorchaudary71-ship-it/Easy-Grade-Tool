@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useDeferredValue } from 'react';
 import { LayoutGroup, motion } from 'motion/react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from './SlashLink';
@@ -120,6 +120,7 @@ export const CgpaToPercentage: React.FC<CgpaToPercentageProps> = ({
   // Accessible searchable combobox state
   const [isComboOpen, setIsComboOpen] = useState<boolean>(false);
   const [uniQuery, setUniQuery] = useState<string>('');
+  const deferredUniQuery = useDeferredValue(uniQuery);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(0);
   const comboContainerRef = useRef<HTMLDivElement>(null);
   const comboSearchInputRef = useRef<HTMLInputElement>(null);
@@ -238,7 +239,7 @@ export const CgpaToPercentage: React.FC<CgpaToPercentageProps> = ({
 
   // Filtered universities for searchable combobox
   const filteredUniversities = useMemo(() => {
-    const q = uniQuery.trim().toLowerCase();
+    const q = deferredUniQuery.trim().toLowerCase();
     if (!q) return CGPA_UNIVERSITIES;
     return CGPA_UNIVERSITIES.filter(
       (u) =>
@@ -246,7 +247,7 @@ export const CgpaToPercentage: React.FC<CgpaToPercentageProps> = ({
         u.formulaLabel.toLowerCase().includes(q) ||
         u.id.toLowerCase().includes(q)
     );
-  }, [uniQuery]);
+  }, [deferredUniQuery]);
 
   const popularFiltered = useMemo(
     () => filteredUniversities.filter((u) => u.group === 'Popular'),

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue } from 'react';
 import {
   Search,
   X,
@@ -257,6 +257,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   setToast,
 }) => {
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -299,7 +300,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   // Combined filtered items
   const filteredItems: PaletteItem[] = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
+    const trimmed = deferredQuery.trim().toLowerCase();
     if (!trimmed) {
       return [...PALETTE_TOOLS, ...pageItems, ...quickActions];
     }
@@ -318,7 +319,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     const actionsMatching = [...pageItems, ...quickActions].filter(matchesQuery);
 
     return [...toolsMatching, ...actionsMatching];
-  }, [query, quickActions, pageItems]);
+  }, [deferredQuery, quickActions, pageItems]);
 
   // Keep selected index within bounds when results change
   useEffect(() => {
@@ -500,7 +501,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               </p>
               <p className="command-palette-empty-desc">
                 We couldn&apos;t find anything matching &ldquo;
-                <strong>{query}</strong>&rdquo;. Try searching for <em>grades</em>, <em>loans</em>, <em>tips</em>, or <em>passwords</em>.
+                <strong>{deferredQuery}</strong>&rdquo;. Try searching for <em>grades</em>, <em>loans</em>, <em>tips</em>, or <em>passwords</em>.
               </p>
               <button
                 type="button"
